@@ -403,9 +403,9 @@ You can preview a transition without running the game — see
 ### Blending clips by a value
 
 A walk and a run can play together, weighted by how fast the character goes. A weight set
-while a clip is stopped is the weight it starts at, so start them both at `0` and set the
-weights every frame; started in the same frame they stay in step when their speeds keep
-the ratio of their lengths.
+while a clip is not running is the weight it starts at, so start both at `0` and set the
+weights every frame. Started in the same frame, two cycles stay in step while their speeds
+keep the ratio of their lengths: give both the same number of cycles a second.
 
 === "Lua"
 
@@ -413,19 +413,27 @@ the ratio of their lengths.
     function Player:init()
         RegisterEngineEvent(self, "onUpdate")
         local model = Model(self.scene, self.entity)
+        local actions = self.scene:getActionSystem()
         self.walk = model:findAnimation("Walk")
         self.run = model:findAnimation("Run")
+        self.walkLength = actions:getDuration(self.walk.entity)
+        self.runLength = actions:getDuration(self.run.entity)
         for _, clip in ipairs({self.walk, self.run}) do
             clip.loop = true
             clip.blendWeight = 0
             clip:start()
         end
+        self.speed = 0 -- how fast the character goes, set by the movement code
     end
 
     function Player:onUpdate()
         local t = math.min(math.max((self.speed - 1.2) / 3.0, 0), 1)
         self.walk.blendWeight = 1 - t
         self.run.blendWeight = t
+        -- the walk at 1.2 m/s and the run at 4.2 m/s, so their cycles a second
+        local cycles = (1 - t) / self.walkLength * self.speed / 1.2 + t / self.runLength * self.speed / 4.2
+        self.walk.speed = cycles * self.walkLength
+        self.run.speed = cycles * self.runLength
     end
     ```
 
@@ -438,18 +446,23 @@ the ratio of their lengths.
         clip.start();
     }
 
-    // every frame
+    // every frame, with speed set by the movement code
+    float walkLength = scene->getSystem<ActionSystem>()->getDuration(walk.getEntity());
+    float runLength = scene->getSystem<ActionSystem>()->getDuration(run.getEntity());
     float t = std::clamp((speed - 1.2f) / 3.0f, 0.0f, 1.0f);
     walk.setBlendWeight(1 - t);
     run.setBlendWeight(t);
+    float cycles = (1 - t) / walkLength * speed / 1.2f + t / runLength * speed / 4.2f;
+    walk.setSpeed(cycles * walkLength);
+    run.setSpeed(cycles * runLength);
     ```
 
 ### Posing bones over the clips
 
 A script that sets a bone a clip keys in `onUpdate` loses it: the clips pose the skeleton
-after it. The scene's `ActionSystem` calls `onPostAnimation` once the clips are applied,
-with every transform up to date, and bones set there are drawn this frame. Place feet on
-the ground, turn the head toward something, or hold a hand on a handle there.
+after it. The scene's `ActionSystem` calls `onPostAnimation` once the clips are applied and
+the transforms updated, and bones set there are drawn this frame. Place feet on the ground,
+turn the head toward something, or hold a hand on a handle there.
 
 === "Lua"
 
@@ -460,7 +473,7 @@ the ground, turn the head toward something, or hold a hand on a handle there.
     end
 
     function Player:onPostAnimation()
-        -- the clip's pose is in place: turn the head a little further
+        -- the clip posed the head this frame: turn it a little further
         self.head.rotation = self.head.rotation * Quaternion(20, Vector3(0, 1, 0))
     end
     ```
@@ -482,9 +495,12 @@ the ground, turn the head toward something, or hold a hand on a handle there.
     }
     ```
 
-World positions read there show the clips' pose, so two-bone IK can aim from them. A bone
-set there moves its children too; read a child's world position after
-`Object::updateTransform()` on the chain if the code needs it before the frame ends.
+The turn is added to the clip's pose, which the clip sets again every frame. A bone that no
+running clip keys keeps what was set last frame, so give it a rotation from a base of your
+own instead, or the turn adds up. World positions read there show the clips' pose, so
+two-bone IK can aim from them. A bone set there moves its children too; read a child's world
+position after `Object::updateTransform()` on the chain if the code needs it before the frame
+ends. Networked replicas move later in the frame, so theirs are a frame old there.
 
 ## Keyframe tracks (timeline-authored)
 

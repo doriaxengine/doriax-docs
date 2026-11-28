@@ -97,9 +97,11 @@ The clip's current blend weight (`0.0`–`1.0`). When several clips animate the 
 
 Setting `blendWeight` cancels any in-progress fade and holds the weight at the given value. For time-based transitions prefer [fadeIn / fadeOut](#fadein-fadeout), which animate this value for you. Reading it returns the live weight while a fade is running.
 
-A weight set while the clip is stopped is the weight its next `start()` begins at, so clips a
-script blends by hand can start at `0` without a frame at full weight. Otherwise `start()`
-begins at full weight; `fadeIn` and `fadeOut` set their own.
+A weight set while the clip is not running (stopped, paused, or with a `stop()` or `restart()`
+waiting for the next update) is the weight its next `start()` begins at, so clips a script
+blends by hand can start at `0` without a frame at full weight. A paused clip resumes at its
+weight. Otherwise `start()` begins at full weight; `fadeIn` and `fadeOut` set their own, and a
+weight set in `onStart` is kept.
 
 ---
 

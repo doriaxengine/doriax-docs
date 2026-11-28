@@ -32,11 +32,12 @@ stops a particle action and clears its particles.
 | --- | --- | --- |
 | `onPostAnimation` | `void()` | C++ \| Lua |
 
-`onPostAnimation` runs every frame once the scene's clips have posed their targets, with
-every transform up to date: world positions of bones already show the clips' pose. Bones
-posed there, also ones a clip keys, are skinned and drawn this frame, which is where feet
-placed on the ground or a head turned toward something go. Each scene has its own, and
-while it has subscribers the scene updates its transforms once more a frame.
+`onPostAnimation` runs every frame once the scene's clips have posed their targets and the
+transforms are updated: world positions of bones already show the clips' pose (networked
+replicas move later in the frame). Bones posed there, also ones a clip keys, are skinned and
+drawn this frame, which is where feet placed on the ground or a head turned toward something
+go. Each scene has its own, and while it has subscribers the scene updates its transforms once
+more a frame. A script's subscription is removed with the script, like other events.
 
 === "C++"
 
