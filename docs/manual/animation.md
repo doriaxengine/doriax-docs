@@ -400,6 +400,50 @@ blending.
 You can preview a transition without running the game — see
 [Blending clips in the editor](../editor/animation.md#skeletal-animation).
 
+### Blending clips by a value
+
+A walk and a run can play together, weighted by how fast the character goes. A weight set
+while a clip is stopped is the weight it starts at, so start them both at `0` and set the
+weights every frame; started in the same frame they stay in step when their speeds keep
+the ratio of their lengths.
+
+=== "Lua"
+
+    ```lua
+    function Player:init()
+        RegisterEngineEvent(self, "onUpdate")
+        local model = Model(self.scene, self.entity)
+        self.walk = model:findAnimation("Walk")
+        self.run = model:findAnimation("Run")
+        for _, clip in ipairs({self.walk, self.run}) do
+            clip.loop = true
+            clip.blendWeight = 0
+            clip:start()
+        end
+    end
+
+    function Player:onUpdate()
+        local t = math.min(math.max((self.speed - 1.2) / 3.0, 0), 1)
+        self.walk.blendWeight = 1 - t
+        self.run.blendWeight = t
+    end
+    ```
+
+=== "C++"
+
+    ```cpp
+    for (Animation clip : {walk, run}){
+        clip.setLoop(true);
+        clip.setBlendWeight(0);
+        clip.start();
+    }
+
+    // every frame
+    float t = std::clamp((speed - 1.2f) / 3.0f, 0.0f, 1.0f);
+    walk.setBlendWeight(1 - t);
+    run.setBlendWeight(t);
+    ```
+
 ## Keyframe tracks (timeline-authored)
 
 In the editor, the Animation Timeline writes keyframe data into component tracks. These
