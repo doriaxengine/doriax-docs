@@ -444,6 +444,48 @@ the ratio of their lengths.
     run.setBlendWeight(t);
     ```
 
+### Posing bones over the clips
+
+A script that sets a bone a clip keys in `onUpdate` loses it: the clips pose the skeleton
+after it. The scene's `ActionSystem` calls `onPostAnimation` once the clips are applied,
+with every transform up to date, and bones set there are drawn this frame. Place feet on
+the ground, turn the head toward something, or hold a hand on a handle there.
+
+=== "Lua"
+
+    ```lua
+    function Player:init()
+        RegisterEvent(self, self.scene:getActionSystem().onPostAnimation, "onPostAnimation")
+        self.head = Model(self.scene, self.entity):getBone("Head")
+    end
+
+    function Player:onPostAnimation()
+        -- the clip's pose is in place: turn the head a little further
+        self.head.rotation = self.head.rotation * Quaternion(20, Vector3(0, 1, 0))
+    end
+    ```
+
+=== "C++"
+
+    ```cpp
+    Player::Player(Scene* scene, Entity entity): ScriptBase(scene, entity){
+        REGISTER_EVENT(scene->getSystem<ActionSystem>()->onPostAnimation, onPostAnimation);
+    }
+
+    Player::~Player(){
+        UNREGISTER_EVENT(scene->getSystem<ActionSystem>()->onPostAnimation, onPostAnimation);
+    }
+
+    void Player::onPostAnimation(){
+        Bone head = Model(scene, entity).getBone("Head");
+        head.setRotation(head.getRotation() * Quaternion(20, Vector3(0, 1, 0)));
+    }
+    ```
+
+World positions read there show the clips' pose, so two-bone IK can aim from them. A bone
+set there moves its children too; read a child's world position after
+`Object::updateTransform()` on the chain if the code needs it before the frame ends.
+
 ## Keyframe tracks (timeline-authored)
 
 In the editor, the Animation Timeline writes keyframe data into component tracks. These

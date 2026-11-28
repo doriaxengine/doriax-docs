@@ -372,6 +372,10 @@ do to the world — see [What a 3D callback may do](physics.md#what-a-3d-callbac
 
 Use these to chain gameplay reactions to tweens, timelines, or audio playback.
 
+The scene's `ActionSystem` has `onPostAnimation`, every frame once the clips have posed
+their targets and before they are drawn, to pose bones over them. See
+[ActionSystem](../reference/classes/actionsystem.md#events).
+
 ## Service events
 
 The [monetization services](monetization.md) and [multiplayer](multiplayer.md) report

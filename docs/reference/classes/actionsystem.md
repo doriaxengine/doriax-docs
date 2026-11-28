@@ -25,3 +25,29 @@ stopped action starts over from its `startOffset`, or from a random point with `
 `getDuration(entity)` returns an action's length in seconds, and `getFrameDuration(frame)`
 the length of one [ActionFrame](actionframe.md) of an animation. `particleActionReset(entity)`
 stops a particle action and clears its particles.
+
+## Events
+
+| Event | Signature | Languages |
+| --- | --- | --- |
+| `onPostAnimation` | `void()` | C++ \| Lua |
+
+`onPostAnimation` runs every frame once the scene's clips have posed their targets, with
+every transform up to date: world positions of bones already show the clips' pose. Bones
+posed there, also ones a clip keys, are skinned and drawn this frame, which is where feet
+placed on the ground or a head turned toward something go. Each scene has its own, and
+while it has subscribers the scene updates its transforms once more a frame.
+
+=== "C++"
+
+    ```cpp
+    REGISTER_EVENT(getScene()->getSystem<ActionSystem>()->onPostAnimation, onPostAnimation);
+    ```
+
+=== "Lua"
+
+    ```lua
+    RegisterEvent(self, self.scene:getActionSystem().onPostAnimation, "onPostAnimation")
+    ```
+
+See [Posing bones over the clips](../../manual/animation.md#posing-bones-over-the-clips).
