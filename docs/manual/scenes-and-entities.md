@@ -148,6 +148,7 @@ Every scene owns rendering and interaction state that affects all entities withi
 | Shadow quality | PCF filtering level for smoother shadow edges (`NONE` to `HIGH`) |
 | Light state | `OFF`, `ON`, or `AUTO` (auto-detects lights in the scene) |
 | Global illumination | Ambient light color and intensity |
+| Sky lighting | Tint and strength of the ambient light and reflections the sky gives, without changing the sky as drawn, its mirror in water or the fog — see [Rendering Pipeline](rendering-pipeline.md#image-based-lighting-ibl) |
 | Ambient occlusion (GTAO) | Ground truth ambient occlusion — enable plus radius, intensity, thin occluders, and half resolution — see [Rendering Pipeline](rendering-pipeline.md#ambient-occlusion-gtao) |
 | Reflections (SSR) | Screen-space reflections — enable plus distance, thickness, intensity, and glossy blur — see [Rendering Pipeline](rendering-pipeline.md#screen-space-reflections-ssr) |
 | Ambient light (2D) | Flat ambient color and intensity for 2D scenes, with its own 2D shadow quality — see [2D lighting](2d-graphics.md#2d-lighting) |

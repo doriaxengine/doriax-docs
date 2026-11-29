@@ -337,6 +337,22 @@ Typical workflow:
 The material preview sphere in the Properties window updates when **Receive IBL** is
 toggled, so you can compare lit-only vs environment-lit looks before play mode.
 
+**Sky Lighting**, in the scene's Properties, scales and tints the light the sky gives: the
+diffuse fill and the reflections of meshes, and the light inside water. The sky as drawn, the
+sky that water mirrors and the color the [fog](#fog) takes with Sky Blend stay as they are, so
+it can brighten the shade at dusk, as an eye opening up, or warm the skylight indoors, as a
+camera's white balance does, without touching the sky. Reflection probes keep their own
+intensity.
+
+```cpp
+scene.setSkyLighting(1.4f, Vector3(1.0f, 0.97f, 0.9f));
+```
+
+```lua
+scene.skyLightingIntensity = 1.4
+scene.skyLightingColor = Vector3(1.0, 0.97, 0.9)
+```
+
 !!! note "One sky per scene"
     The render system uses the first Sky component in the scene for both drawing and IBL
     generation. Keep a single active sky environment unless you know you are replacing it.

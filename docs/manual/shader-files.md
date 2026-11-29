@@ -78,6 +78,14 @@ one the engine's built-in shader. Terrain builds its vertices in its own shader 
 shader file. See [Custom Shaders](../editor/custom-shaders.md) for
 the editor side.
 
+Projects from v0.8.5 gave a component or a scene default a fork, a copy of the engine's
+shaders named under `customShader` and `customDepthShader` or by a path without extension,
+and a mesh its wind or see-through under `vertexOffsetShader` and `coverageShader`. These are
+no longer read: when a scene loads, the editor names each one in a warning in the Output
+window, with the engine file that replaces a single effect, such as `shaders/wind.glsl`; a
+mesh with both effects needs one file with both hooks. Saving the scene drops them, and an
+export saves every scene, so port a fork to a shader file first.
+
 ## Mesh hooks
 
 | Hook | Stage | Runs in |
@@ -272,6 +280,7 @@ map sample times the sky's color, linear.
 | `vec4 tint` | The sky's color, linear |
 | `vec3 sunDirection` | Toward the strongest directional light, in the sky's own space |
 | `vec3 sunColor` | That light's color times its intensity, linear; black without one |
+| `float sunIntensity` | That light's intensity alone; 0 without one |
 | `vec2 pixel` | |
 
 The sun follows the scene's light, so a disc drawn from it always sits where the shadows
@@ -622,8 +631,9 @@ These go in a Sky's Shader row, or in the scene's default sky shader:
 Both put the sun where the scene's strongest directional light comes from. The gradient
 keeps its colors at any hour, and the light only adds the disc and the glow. The physical
 sky follows the light: aim it near the horizon for a sunset, and below it for dusk. It
-needs a directional light, and without one it stays black. The light keeps its own color,
-so for a red evening light, change the light's color as the sun goes down.
+needs a directional light, and without one it stays black. It takes the light's intensity
+but not its color, since the air colors the sunlight itself: the light's color is left for
+what it lights, so a red evening light set as the sun goes down does not redden the sky twice.
 
 The physical sky follows Sébastien Hillaire's atmosphere model: air that scatters blue
 more than red, haze that glows around the sun, and an ozone layer that keeps twilight

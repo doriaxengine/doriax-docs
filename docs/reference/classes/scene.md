@@ -43,6 +43,8 @@ A `Scene` is the root container for all objects, systems, and resources in a pro
 | [LightState](#lightstate) | [lightState](#lightstate_1) | `AUTO` | C++ \| Lua |
 | float | [globalIlluminationIntensity](#globalilluminationintensity) | `1.0` | C++ \| Lua |
 | Vector3 | [globalIlluminationColor](#globalilluminationcolor) | `(1,1,1)` | C++ \| Lua |
+| float | [skyLightingIntensity](#skylightingintensity) | `1.0` | C++ \| Lua |
+| Vector3 | [skyLightingColor](#skylightingcolor) | `(1,1,1)` | C++ \| Lua |
 | float | [ambientLight2DIntensity](#ambientlight2dintensity) | `1.0` | C++ \| Lua |
 | Vector3 | [ambientLight2DColor](#ambientlight2dcolor) | `(1,1,1)` | C++ \| Lua |
 | [ShadowQuality](#shadowquality) | [shadow2DQuality](#shadow2dquality) | `LOW` | C++ \| Lua |
@@ -110,6 +112,9 @@ A `Scene` is the root container for all objects, systems, and resources in a pro
 | void | [setGlobalIllumination](#setglobalillumination) | C++ \| Lua |
 | float | [getGlobalIlluminationIntensity](#setglobalillumination) | C++ |
 | Vector3 | [getGlobalIlluminationColor](#setglobalillumination) | C++ |
+| void | [setSkyLighting](#setskylighting) | C++ \| Lua |
+| float | [getSkyLightingIntensity](#setskylighting) | C++ |
+| Vector3 | [getSkyLightingColor](#setskylighting) | C++ |
 | void | [setAmbientLight2D](#setambientlight2d) | C++ \| Lua |
 | float | [getAmbientLight2DIntensity](#setambientlight2d) | C++ |
 | Vector3 | [getAmbientLight2DColor](#setambientlight2d) | C++ |
@@ -343,6 +348,18 @@ Part of [setGlobalIllumination](#setglobalillumination). Controls the brightness
 ### globalIlluminationColor
 
 Part of [setGlobalIllumination](#setglobalillumination). Controls the tint of the ambient light (linear color, [0,1] per channel).
+
+---
+
+### skyLightingIntensity
+
+Part of [setSkyLighting](#setskylighting). Scales the ambient light and reflections the sky gives to meshes, and the light inside water.
+
+---
+
+### skyLightingColor
+
+Part of [setSkyLighting](#setskylighting). Tints the ambient light and reflections the sky gives to meshes, and the light inside water, as the sRGB color the Properties picker shows.
 
 ---
 
@@ -975,6 +992,28 @@ Sets the ambient (global illumination) light for the scene. Intensity scales bri
 
     ```lua
     scene:setGlobalIllumination(0.3, Vector3(1.0, 0.95, 0.9))
+    ```
+
+---
+
+### setSkyLighting
+
+* `void setSkyLighting(float intensity, Vector3 color)`
+* `void setSkyLighting(float intensity)`
+* `void setSkyLighting(Vector3 color)`
+
+Scales and tints the light a [sky](skybox.md) gives through [image-based lighting](../../manual/rendering-pipeline.md#image-based-lighting-ibl): the diffuse fill and the reflections of meshes, and the light inside water. The sky as drawn, the sky that water mirrors and the color the fog takes with Sky Blend stay as they are, so it suits an eye that opens up at dusk or a camera's white balance indoors. Reflection probes keep their own intensity. The defaults, intensity 1 and white, leave the lighting as the sky gives it.
+
+=== "C++"
+
+    ```cpp
+    scene.setSkyLighting(1.4f, Vector3(1.0f, 0.97f, 0.9f));
+    ```
+
+=== "Lua"
+
+    ```lua
+    scene:setSkyLighting(1.4, Vector3(1.0, 0.97, 0.9))
     ```
 
 ---

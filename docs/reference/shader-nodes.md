@@ -323,12 +323,13 @@ The cube map direction, in the sky's own space.
 
 `input/skySun` · any stage · sky
 
-The strongest directional light: the direction toward it, in the sky's own space, and its color times intensity, black without one.
+The strongest directional light: the direction toward it, in the sky's own space, its color times intensity, black without one, and its intensity alone.
 
 | Output | Type |
 | --- | --- |
 | Direction (`direction`) | vec3 |
 | Color (`color`) | vec3 |
+| Intensity (`intensity`) | float |
 
 ### Underwater
 
