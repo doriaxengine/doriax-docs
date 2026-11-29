@@ -403,7 +403,7 @@ You can preview a transition without running the game — see
 ### Blending clips by a value
 
 A walk and a run can play together, weighted by how fast the character goes. A weight set
-while a clip is not running is the weight it starts at, so start both at `0` and set the
+while a clip is stopped is the weight it starts at, so start both at `0` and set the
 weights every frame. Started in the same frame, two cycles stay in step while their speeds
 keep the ratio of their lengths: give both the same number of cycles a second.
 
