@@ -78,13 +78,14 @@ one the engine's built-in shader. Terrain builds its vertices in its own shader 
 shader file. See [Custom Shaders](../editor/custom-shaders.md) for
 the editor side.
 
-Projects from v0.8.5 gave a component or a scene default a fork, a copy of the engine's
-shaders named under `customShader` and `customDepthShader` or by a path without extension,
-and a mesh its wind or see-through under `vertexOffsetShader` and `coverageShader`. These are
-no longer read: when a scene loads, the editor names each one in a warning in the Output
-window, with the engine file that replaces a single effect, such as `shaders/wind.glsl`; a
-mesh with both effects needs one file with both hooks. Saving the scene drops them, and an
-export saves every scene, so port a fork to a shader file first.
+Projects from v0.8.5 gave a component, a scene default or a post-process pass a fork, a copy
+of the engine's shaders named under `customShader`, `customDepthShader` and
+`customUnderwaterShader` or by a path without extension, and a mesh its wind or see-through
+under `vertexOffsetShader` and `coverageShader`. These are no longer read: when a scene loads,
+the editor names each one in a warning in the Output window, with the engine file that
+replaces one of the engine's effects, such as `shaders/wind.glsl`; a mesh with both effects
+needs one file with both hooks. Saving the scene drops them, and an export saves every scene,
+as does stopping Play when it found new shader keys, so port a fork to a shader file first.
 
 ## Mesh hooks
 
