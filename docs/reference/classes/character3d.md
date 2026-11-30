@@ -153,17 +153,19 @@ the character at the next step.
 
 ### maxSlopeAngle
 
-The steepest ground, in degrees, that the character walks on. Steeper ground reports
-`ON_STEEP_GROUND`: the character slides down it and walking into it does not climb it.
+The steepest ground that the character walks on, in degrees, or radians when
+[Engine::useDegrees](engine.md#usedegrees) is off. Steeper ground reports `ON_STEEP_GROUND`: the
+character slides down it and walking into it does not climb it.
 
 ---
 
 ### supportAngle
 
-How far up the rounded bottom of the capsule, in degrees from its lowest point, a contact still
-holds the character up. It places what Jolt Physics calls the supporting volume: above it, what
-the capsule touches can block the character but never carries it. The default `90` reaches the
-middle of the lower sphere.
+How far up the rounded bottom of the capsule, as an angle from its lowest point, a contact still
+holds the character up. Like `maxSlopeAngle`, it is in degrees or radians as
+[Engine::useDegrees](engine.md#usedegrees) says. It places what Jolt Physics calls the supporting
+volume: above it, what the capsule touches can block the character but never carries it. The
+default `90` degrees reaches the middle of the lower sphere.
 
 It limits how far over an edge the character can stand. The further its feet are past the edge,
 the higher up the rounded bottom the edge touches, and above this angle the edge no longer holds

@@ -41,3 +41,7 @@ every fixed step. The others are used when the character is built: set `needRelo
 [Character3D::load](character3d.md#load), after changing them. The [Character3D](character3d.md)
 setters for `maxSlopeAngle`, `supportAngle`, `mass` and `maxStrength` change the running
 character too.
+
+`maxSlopeAngle` and `supportAngle` are always in degrees here, also when
+[Engine::useDegrees](engine.md#usedegrees) is off. The [Character3D](character3d.md) properties
+take the engine's angle unit.
