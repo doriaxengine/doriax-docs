@@ -63,6 +63,8 @@ component to an entity that has none.
 | bool | [tethers](#tethers) | `true` | C++ \| Lua |
 | float | [maxDistance](#maxdistance-backstopdistance) | `0` | C++ \| Lua |
 | float | [backstopDistance](#maxdistance-backstopdistance) | `0` | C++ \| Lua |
+| uint16_t | [categoryBitsFilter](#categorybitsfilter-maskbitsfilter) | `1` | C++ \| Lua |
+| uint16_t | [maskBitsFilter](#categorybitsfilter-maskbitsfilter) | `0xFFFF` | C++ \| Lua |
 
 ### Methods
 
@@ -74,6 +76,7 @@ component to an entity that has none.
 | bool | [isVertexPinned](#pins) | C++ \| Lua |
 | void | [setVertexPinned](#pins) | C++ \| Lua |
 | void | [applyImpulse](#applyimpulse) | C++ \| Lua |
+| void | [setBitsFilter](#categorybitsfilter-maskbitsfilter) | C++ \| Lua |
 | bool | isActive | C++ \| Lua |
 | void | activate | C++ \| Lua |
 | void | [load](#load) | C++ \| Lua |
@@ -119,6 +122,16 @@ closed, such as a plane, ignores it. Changes apply at once.
 `damping` slows every vertex down, which settles a swinging cloth sooner. `friction` and
 `restitution` are those of the contacts with other bodies. All three apply at once, as do
 `gravityFactor` and `vertexRadius`.
+
+---
+
+### categoryBitsFilter / maskBitsFilter
+
+* `void setBitsFilter(uint16_t category, uint16_t mask)`
+
+Collision filtering bitmasks, as those of a [Body3D](body3d.md#categorybitsfilter-maskbitsfilter):
+a collision occurs only when `(a.category & b.mask) != 0` on both sides, and a ray cast takes
+the same bits. They are kept by the component, so a rebuild does not lose them.
 
 ---
 
@@ -205,6 +218,8 @@ system calls it on its own when the component, the mesh or the entity's scale ch
 - Soft bodies collide with bodies and ragdolls, but not with each other, and they send no
   contact events. A [Character3D](character3d.md) walks through them while its inner body
   pushes them aside, except the cloth on its own model.
+- The ragdoll of the model a cloth is on pushes that cloth without being pushed back, as cloth
+  colliders work in Unity and Unreal.
 - A scale change rebuilds the soft body, and a zero scale waits for one that is not; moving or
   rotating the entity carries its pins, or, without pins, moves the whole soft body.
 - In the editor, the soft body only runs while playing. Stopping gives the mesh its rest shape

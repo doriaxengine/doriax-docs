@@ -28,6 +28,8 @@ The data a [SoftBody3D](softbody3d.md) is built from. In the editor it is **3D S
 | `tethers` | `true` | C++ \| Lua |
 | `maxDistance` | `0` | C++ \| Lua |
 | `backstopDistance` | `0` | C++ \| Lua |
+| `categoryBits` | `1` | C++ \| Lua |
+| `maskBits` | `0xFFFF` | C++ \| Lua |
 | `pinnedVertices` | `{}` | C++ \| Lua |
 | `needReloadSoftBody` | `true` | C++ \| Lua |
 

@@ -27,6 +27,8 @@ The data a [Ragdoll3D](ragdoll3d.md) is built from. In the editor it is **3D Rag
 | `motorDamping` | `1` | C++ \| Lua |
 | `motorMaxTorque` | `0` | C++ \| Lua |
 | `influence` | `1` | C++ \| Lua |
+| `categoryBits` | `1` | C++ \| Lua |
+| `maskBits` | `0xFFFF` | C++ \| Lua |
 | `needReloadRagdoll` | `true` | C++ \| Lua |
 | `needUpdateMode` | `false` | C++ \| Lua |
 

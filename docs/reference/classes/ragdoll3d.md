@@ -12,9 +12,10 @@ pose against hits. It is built on **Jolt Physics' ragdolls**.
 
 The ragdoll is a [Ragdoll3DComponent](ragdoll3dcomponent.md) on the model entity, added with
 **Add 3D Ragdoll** in the model's right-click menu in the Structure panel or with
-**New component → 3D Ragdoll**. Its parts come from **Generate Parts** in the Properties window,
-or from [generateParts](#generateparts), which fits a capsule around the vertices each bone moves
-the most, as Unreal's Physics Asset tools do. Bones smaller than the minimum size, such as
+**New component → 3D Ragdoll**. On a skinned model it comes with its parts already fitted;
+**Generate Parts** in the Properties window, or [generateParts](#generateparts), fits them
+again: a capsule around the vertices each bone moves the most, as Unreal's Physics Asset tools
+do. Bones smaller than the minimum size, such as
 fingers and toes, join the part of their parent bone. Each part can be adjusted afterwards: its
 bone, shape, size and joint limits.
 
@@ -66,6 +67,8 @@ Get the handle with `Ragdoll3D(scene, entity)`, or with
 | float | friction | `0.5` | C++ \| Lua |
 | float | restitution | `0` | C++ \| Lua |
 | float | gravityFactor | `1` | C++ \| Lua |
+| uint16_t | [categoryBitsFilter](#categorybitsfilter-maskbitsfilter) | `1` | C++ \| Lua |
+| uint16_t | [maskBitsFilter](#categorybitsfilter-maskbitsfilter) | `0xFFFF` | C++ \| Lua |
 | float | [motorFrequency](#motorfrequency-motordamping-motormaxtorque) | `20` | C++ \| Lua |
 | float | [motorDamping](#motorfrequency-motordamping-motormaxtorque) | `1` | C++ \| Lua |
 | float | [motorMaxTorque](#motorfrequency-motordamping-motormaxtorque) | `0` | C++ \| Lua |
@@ -80,6 +83,7 @@ Get the handle with `Ragdoll3D(scene, entity)`, or with
 | bool | [isPartKinematic](#ispartkinematic-setpartkinematic) | C++ \| Lua |
 | void | [setPartKinematic](#ispartkinematic-setpartkinematic) | C++ \| Lua |
 | void | [applyImpulse](#applyimpulse) | C++ \| Lua |
+| void | [setBitsFilter](#categorybitsfilter-maskbitsfilter) | C++ \| Lua |
 | void | setLinearVelocity | C++ \| Lua |
 | Vector3 | [getLinearVelocity](#getposition-getlinearvelocity) | C++ \| Lua |
 | Vector3 | [getPosition](#getposition-getlinearvelocity) | C++ \| Lua |
@@ -131,6 +135,16 @@ weight and the influence of Godot's physical bone simulator.
 
 The mass of the whole ragdoll in kg, shared by the parts by their volume. Changing it rebuilds
 the ragdoll.
+
+---
+
+### categoryBitsFilter / maskBitsFilter
+
+* `void setBitsFilter(uint16_t category, uint16_t mask)`
+
+Collision filtering bitmasks, as those of a [Body3D](body3d.md#categorybitsfilter-maskbitsfilter):
+a collision occurs only when `(a.category & b.mask) != 0` on both sides, and a ray cast takes
+the same bits, which tells hit boxes from the world. They are kept by the component, so a rebuild does not lose them.
 
 ---
 

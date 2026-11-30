@@ -619,10 +619,10 @@ swing twist joint, so a character falls limp when it dies, is thrown by an explo
 its pose while hits push its limbs. Doriax builds it on Jolt Physics' ragdolls.
 
 Right-click the model in the Structure panel and choose **Add 3D Ragdoll**, or use
-**New component → 3D Ragdoll** on it, then press **Generate Parts** in its Properties. Like the
-generation of Unreal's Physics Assets, this fits a capsule around the vertices each bone moves
-the most; bones smaller than the size next to the button, such as fingers and toes, join their
-parent's part. The scene view draws the parts, kinematic ones in amber.
+**New component → 3D Ragdoll** on it. The ragdoll comes with its parts, and **Generate Parts**
+in its Properties fits them again. Like the generation of Unreal's Physics Assets, this fits a
+capsule around the vertices each bone moves the most; bones smaller than the size next to the
+button, such as fingers and toes, join their parent's part. The scene view draws the parts, kinematic ones in amber.
 
 ![The capsules generated for a character's ragdoll, and the 3D Ragdoll properties](../assets/screenshots/physics-ragdoll-parts.png)
 
