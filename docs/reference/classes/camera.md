@@ -251,7 +251,7 @@ Keep it `true` for 3D scenes, where geometry has to occlude by depth. A `Camera`
 * *Setter:* `void setCullMask(uint32_t cullMask)`
 * *Getter:* `uint32_t getCullMask() const`
 
-The [layers](object.md#layers) the camera draws, one bit each, bit 0 being layer 1: it draws an object when they share a bit. The default, `DEFAULT_CULL_MASK` (`0xFFFFF`), draws the 20 layers the editor shows; the 12 above them are reserved, and the editor keeps its own gizmos on one. A [Mirror](mirror.md#cullmask) and a water's [planar reflection](water.md#planarreflection-reflectiondistortion-reflectioncullmask) have masks of their own. See [Render layers](../../manual/rendering-pipeline.md#render-layers).
+The [layers](object.md#layers) the camera draws, one bit each, bit 0 being layer 1: it draws an object when they share a bit. The default, `DEFAULT_CULL_MASK` (`0xFFFFF`), draws the 20 layers the editor shows; the 12 above them are reserved: the editor keeps its own gizmos on one, and an object only on reserved layers casts no shadow and stays out of reflection probes. A [Mirror](mirror.md#cullmask) and a water's [planar reflection](water.md#planarreflection-reflectiondistortion-reflectioncullmask) have masks of their own. See [Render layers](../../manual/rendering-pipeline.md#render-layers).
 
 === "C++"
 
