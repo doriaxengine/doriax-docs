@@ -246,6 +246,14 @@ When `false`, the camera ignores the depth buffer entirely — no depth test, no
 
 Keep it `true` for 3D scenes, where geometry has to occlude by depth. A `Camera` you create defaults to `true`; the canvas camera a scene creates for itself when none is set, and the cameras the editor adds to a 2D scene, have it off, so entity order decides what covers what.
 
+!!! note "Instances and points follow the main camera"
+    Instanced meshes and point clouds share one GPU buffer across every camera, so their
+    batch order is fixed once per frame by the scene's active camera. A render-to-texture
+    camera whose `depthTest` differs from the main camera's reuses that order instead of
+    computing its own.
+
+---
+
 ### cullMask
 
 * *Setter:* `void setCullMask(uint32_t cullMask)`
@@ -264,12 +272,6 @@ The [layers](object.md#layers) the camera draws, one bit each, bit 0 being layer
     ```lua
     minimapCam.cullMask = 1 << 1 -- layer 2 only
     ```
-
-!!! note "Instances and points follow the main camera"
-    Instanced meshes and point clouds share one GPU buffer across every camera, so their
-    batch order is fixed once per frame by the scene's active camera. A render-to-texture
-    camera whose `depthTest` differs from the main camera's reuses that order instead of
-    computing its own.
 
 ## Method details
 
