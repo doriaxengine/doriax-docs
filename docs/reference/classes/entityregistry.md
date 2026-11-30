@@ -11,7 +11,7 @@ Base of [Scene](scene.md). Entity/component CRUD and hierarchy.
 | Name | Description |
 | --- | --- |
 | `createEntity` / `createUserEntity` / `createSystemEntity` | Allocate ids |
-| `destroyEntity` | Remove entity and components |
+| `destroyEntity` | Remove entity and components, its children move up to its parent |
 | `addEntityChild` | Parent/child link |
 | `setEntityName` / `getEntityName` | Debug/editor names |
 | `findEntity` | Look up an existing entity by name |

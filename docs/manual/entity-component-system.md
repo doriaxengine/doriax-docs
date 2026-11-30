@@ -66,7 +66,7 @@ Important registry methods:
 | `createEntity()` | Create from the scene's default entity pool |
 | `createUserEntity()` | Create a user entity, starting at `EntityManager::firstUserEntity()` |
 | `createSystemEntity()` | Create a system entity from the reserved system range |
-| `destroyEntity(entity)` | Destroy an entity and remove its components |
+| `destroyEntity(entity)` | Destroy an entity and remove its components. Its children move up to its parent |
 | `addComponent<T>(entity)` | Default-construct a component directly in ECS storage |
 | `addComponent(entity, value)` | Attach configured component data; the type is deduced |
 | `removeComponent<T>(entity)` | Remove component data |

@@ -32,4 +32,4 @@ Position, rotation, and scale of an entity, plus the world values and matrices t
 | `cylindricalBillboard` | C++ \| Lua |
 | `needUpdate` | C++ \| Lua |
 
-Set `needUpdate` after writing `position`, `rotation`, `scale`, or `billboardRotation`. A hidden entity hides its children too, while each child keeps its own `visible` flag. `visibleInHierarchy` combines the flags of the entity and its ancestors and is refreshed by the render system on each update. Reparent with [`addChild`](object.md#addchild).
+Set `needUpdate` after writing `position`, `rotation`, `scale`, or `billboardRotation`. A hidden entity hides its children too, while each child keeps its own `visible` flag. `visibleInHierarchy` combines the flags of the entity and its ancestors and is refreshed by the render system on each update. Reparent with [`addChild`](object.md#addchild), also in C++: writing `parent` directly skips the order that child lookups and transform updates rely on.

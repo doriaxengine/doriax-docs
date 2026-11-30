@@ -248,6 +248,8 @@ Inverse transpose of the model matrix. Used in shaders to correctly transform su
 
 Attaches `child` to this object's transform hierarchy. The child's `position`, `rotation`, and `scale` become relative to this object.
 
+An object cannot become a child of itself or of one of its own descendants, since the hierarchy would loop. Such a call logs an error and leaves the hierarchy as it was.
+
 === "C++"
 
     ```cpp
