@@ -90,11 +90,12 @@ main camera. This is the manual building block behind effects like minimaps and 
 for reflections, prefer the [Mirror component](#mirror-component), which manages its own
 camera.
 
-Each entity's Transform has a **Layers** grid and each camera a **Cull Mask** grid of the 20
-[render layers](../manual/rendering-pipeline.md#render-layers): a camera draws the entities that
-share a lit button with it. A click on a layer of an entity also sets its children, such as the
-parts of a model. Hover a button to see its number and what it does. The scene view always shows
-every layer; a camera's **Preview** and Play use its mask.
+The Transform of an entity that draws something, or has children, has a **Layers** grid, and
+each camera a **Cull Mask** grid, of the 20 [render layers](../manual/rendering-pipeline.md#render-layers):
+a camera draws the entities that share a lit button with it. An entity with no layer set follows
+its parent, and shows those layers dimmed; so do the layers only part of a selection has. Hover a
+button to see its number and what it does. The scene view always shows every layer, while a
+camera's **Preview** and Play use its mask.
 
 Once a camera is in render-to-texture mode, its own properties gain a **Render Target**
 section for setting the framebuffer **Width**, **Height**, and sampling **Filter**
@@ -341,6 +342,7 @@ entry in the Structure create menu, which sets up the wall and component togethe
 | Property | Purpose |
 | --- | --- |
 | **Normal** | The reflecting surface direction in the mesh's local space (default `+Z`, matching a Wall). It is rotated with the entity to form the world mirror plane. |
+| **Cull Mask** | The [render layers](../manual/rendering-pipeline.md#render-layers) the mirror reflects, whatever the camera looking at it draws. |
 
 The reflection camera is created and managed by the engine — there is nothing else to
 wire. If the reflection is clipped on the wrong side, flip the sign of **Normal**. See
@@ -404,6 +406,7 @@ Under the **Shader** and **Underwater Shader** rows, the fields are grouped into
 | | **Receive Shadows** | Shadows of the scene lights darken the glints and the light under the surface. |
 | | **Planar Reflection** | Reflects the scene, not only the sky. Draws the scene a second time at half resolution. |
 | | **Distortion** | *(Planar Reflection)* How much the ripples bend the reflection. |
+| | **Cull Mask** | *(Planar Reflection)* The [render layers](../manual/rendering-pipeline.md#render-layers) the reflection draws. |
 | **Refraction** | **Refraction** | Shows the scene behind the water, bent by the ripples and tinted by the water it crosses. Copies the scene once per frame. |
 | | **Distortion** | *(Refraction)* How much the ripples bend the scene behind the water. |
 | | **Caustics** | *(Refraction)* Brightness of the sunlight patterns on the floor seen through the water, 0 turns them off. Needs Depth Effects. |

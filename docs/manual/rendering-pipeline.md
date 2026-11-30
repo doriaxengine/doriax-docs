@@ -793,11 +793,22 @@ camera that layer and the ground's.
     minimapCam.cullMask = icons | 1 -- the icons and layer 1
     ```
 
-[setLayers](../reference/classes/object.md#layers) also sets the object's children, such as the
-parts of a model. Layers choose only what a camera draws. Shadow maps are shared by every camera,
-so an object a camera leaves out still casts its shadow there; turn off its
-[castShadows](../reference/classes/mesh.md#castshadows-receiveshadows) to remove it. Reflection
-probes capture every layer, and mirrors and water reflections draw with the main camera's mask.
+An object with no [layers](../reference/classes/object.md#layers) of its own follows its
+parent, so the layers of a model or a group reach its parts and children, and a child can still
+set its own.
+
+Layers choose only what a camera draws:
+
+* **Mirrors and water reflections** have a mask of their own
+  ([Mirror.cullMask](../reference/classes/mirror.md#cullmask),
+  [Water.reflectionCullMask](../reference/classes/water.md#planarreflection-reflectiondistortion-reflectioncullmask)),
+  so a first-person body the main camera leaves out still shows in a mirror.
+* **Shadow maps** are shared by every camera: an object a camera leaves out still casts its
+  shadow there. Turn off its [castShadows](../reference/classes/mesh.md#castshadows-receiveshadows)
+  to remove it.
+* **Reflection probes** capture every layer; a mesh stays out with
+  [renderInReflectionProbes](../reference/classes/mesh.md#renderinreflectionprobes).
+* **UI** the scene's camera does not draw takes no pointer, keyboard or gamepad input.
 
 ## Mirrors and planar reflections
 
