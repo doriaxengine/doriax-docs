@@ -202,8 +202,9 @@ system calls it on its own when the component, the mesh or the entity's scale ch
 
 ## Notes
 
-- Soft bodies collide with bodies, characters and ragdolls, but not with each other, and they
-  send no contact events.
+- Soft bodies collide with bodies and ragdolls, but not with each other, and they send no
+  contact events. A [Character3D](character3d.md) walks through them while its inner body
+  pushes them aside, except the cloth on its own model.
 - A scale change rebuilds the soft body, and a zero scale waits for one that is not; moving or
   rotating the entity carries its pins, or, without pins, moves the whole soft body.
 - In the editor, the soft body only runs while playing. Stopping gives the mesh its rest shape

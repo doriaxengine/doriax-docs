@@ -79,7 +79,7 @@ chains are not. It is refused while the world is stepping.
 **3D:** `onContactAdded3D`, `onContactPersisted3D`, `onContactRemoved3D`, `onBodyActivated3D`, `onBodyDeactivated3D`, `shouldCollide3D`
 
 The 3D contact events and `shouldCollide3D` pass a [Collider3D](collider3d.md) for each side, a
-Body3D or a Character3D; the activation events pass a [Body3D](body3d.md).
+Body3D, a Character3D or a ragdoll part; the activation events pass a [Body3D](body3d.md).
 
 === "Lua"
 

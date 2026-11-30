@@ -606,8 +606,9 @@ the vertices with `getVertexPosition`:
     }
     ```
 
-Soft bodies collide with bodies, characters and ragdolls, but only at their vertices, and not
-with other soft bodies; they send no contact events. In the editor they run only while playing,
+Soft bodies collide with bodies and ragdolls, but only at their vertices, and not with other
+soft bodies; they send no contact events. A character walks through cloth while its inner body
+pushes it aside, except the cloth on its own model. In the editor they run only while playing,
 and stopping gives the mesh its rest shape back. See [SoftBody3D](../reference/classes/softbody3d.md)
 for the whole API.
 
@@ -687,7 +688,7 @@ an end event does not come for a body that no longer exists.
 **3D bodies and characters** instead use `onContactAdded3D`,
 `onContactPersisted3D`, and `onContactRemoved3D` (plus `onBodyActivated3D` /
 `onBodyDeactivated3D` for bodies); each side is a
-[Collider3D](../reference/classes/collider3d.md), a Body3D or a Character3D, and each
+[Collider3D](../reference/classes/collider3d.md), a Body3D, a Character3D or a ragdoll part, and each
 added/persisted callback receives a [Contact3D](../reference/classes/contact3d.md) carrying the
 contact normal and points.
 

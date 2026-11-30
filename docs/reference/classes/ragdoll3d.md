@@ -184,7 +184,8 @@ bodies below a bone or Godot's partial simulation.
 * `void applyImpulse(Entity bone, const Vector3& impulse, const Vector3& point)`
 
 With only an impulse, the whole ragdoll takes it, shared by its parts by mass. With a bone, that
-part takes it, at its center of mass or at a world `point`, such as where a ray hit.
+part takes it, at its center of mass or at a world `point`, such as where a ray hit. After a
+mode switch inside a physics callback, the push waits for the switch at the end of the step.
 
 ---
 
