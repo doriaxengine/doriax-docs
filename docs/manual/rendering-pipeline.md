@@ -40,6 +40,10 @@ Each frame, the engine runs the following phases in order:
    `autoTransparency`) is skipped by the GTAO depth pre-pass and the SSR G-buffer;
    shadow maps still render it. A [Water](#water) surface is drawn inside this pass:
    transparencies on the far side of it first, then the water, then the rest.
+   The order is by depth along the camera's view direction, at a mesh's bounds center
+   and at the position of points, so the layers of a parallax background keep their
+   order while the camera moves; a mesh's
+   [sortOffset](../reference/classes/mesh.md#sortoffset) moves it in that order.
 8. **UI pass** — UI entities are rendered in screen-space canvas coordinates, on top of
    the 3D or 2D scene.
 9. **Post-processing** — Screen-space effects run over the finished image: SSR composites

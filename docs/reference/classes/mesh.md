@@ -64,6 +64,7 @@ See [EntityHandle ownership](entityhandle.md#ownership-and-lifetime).
 | bool | castShadowsWithTexture | `false` | C++ \| Lua |
 | bool | [transparent](#transparent-autotransparency) | `false` | C++ \| Lua |
 | bool | [autoTransparency](#transparent-autotransparency) | `true` | C++ \| Lua |
+| float | [sortOffset](#sortoffset) | `0` | C++ \| Lua |
 | string | [shader](#shader) | `""` | C++ \| Lua |
 | float | [vertexOffsetMax](#vertexoffsetmax) | `0` | C++ \| Lua |
 | unsigned int | [maxInstances](#maxinstances) | `100` | C++ \| Lua |
@@ -117,6 +118,8 @@ See [EntityHandle ownership](entityhandle.md#ownership-and-lifetime).
 | bool | [isTransparent](#transparent-autotransparency) | C++ |
 | void | [setAutoTransparency](#transparent-autotransparency) | C++ |
 | bool | [isAutoTransparency](#transparent-autotransparency) | C++ |
+| void | [setSortOffset](#sortoffset) | C++ |
+| float | [getSortOffset](#sortoffset) | C++ |
 | void | [setShader](#shader) | C++ \| Lua |
 | string | [getShader](#shader) | C++ \| Lua |
 | void | [setVertexOffsetMax](#vertexoffsetmax) | C++ |
@@ -320,7 +323,30 @@ show the side of an object facing the mirror — usually the side the key light 
 * *transparent Setter:* `void setTransparent(bool transparent)`
 * *autoTransparency Setter:* `void setAutoTransparency(bool autoTransparency)`
 
-`transparent` marks the mesh for the transparent render pass (sorted back-to-front). `autoTransparency` detects blending from the material (`BLEND`, or `AUTO` when the texture or factor is translucent) and enables the transparent pass automatically. A blended submesh keeps depth testing but disables depth writes in the colour pass so overlapping translucent surfaces composite correctly.
+`transparent` marks the mesh for the transparent render pass (sorted back-to-front, see [sortOffset](#sortoffset)). `autoTransparency` detects blending from the material (`BLEND`, or `AUTO` when the texture or factor is translucent) and enables the transparent pass automatically. A blended submesh keeps depth testing but disables depth writes in the colour pass so overlapping translucent surfaces composite correctly.
+
+---
+
+### sortOffset
+
+* *Setter:* `void setSortOffset(float sortOffset)`
+* *Getter:* `float getSortOffset() const`
+
+Moves a transparent mesh in the draw order, in world units. Transparent meshes draw back to front by the depth of their bounds' center along the camera's view direction, so the layers of a parallax background keep their order while the camera moves along them. A positive offset counts the mesh that much nearer, so it draws over the transparent meshes up to that distance in front of it; a negative one sends it back. Meshes at the same depth keep their scene order.
+
+Use it where the center does not tell the order, such as transparent surfaces that cross each other or a large one around smaller ones. Opaque meshes ignore it, and so do cameras with [transparentSort](camera.md#transparentsort) or [depthTest](camera.md#depthtest) off, which draw in scene order.
+
+=== "C++"
+
+    ```cpp
+    sticker.setSortOffset(0.5f); // over the window it is on
+    ```
+
+=== "Lua"
+
+    ```lua
+    sticker.sortOffset = 0.5 -- over the window it is on
+    ```
 
 ---
 

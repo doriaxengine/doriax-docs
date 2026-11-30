@@ -28,6 +28,7 @@ The data behind a [Mesh](mesh.md) and the objects built on it, such as [Sprite](
 | `renderInReflectionProbes` | C++ \| Lua |
 | `transparent` | C++ \| Lua |
 | `autoTransparency` | C++ \| Lua |
+| `sortOffset` | C++ \| Lua |
 | `lodEnabled` | C++ \| Lua |
 | `lodBias` | C++ \| Lua |
 | `cullingMode` | C++ \| Lua |
