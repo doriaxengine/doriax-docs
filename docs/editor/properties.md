@@ -90,6 +90,12 @@ main camera. This is the manual building block behind effects like minimaps and 
 for reflections, prefer the [Mirror component](#mirror-component), which manages its own
 camera.
 
+Each entity's Transform has a **Layers** grid and each camera a **Cull Mask** grid of the 20
+[render layers](../manual/rendering-pipeline.md#render-layers): a camera draws the entities that
+share a lit button with it. A click on a layer of an entity also sets its children, such as the
+parts of a model. Hover a button to see its number and what it does. The scene view always shows
+every layer; a camera's **Preview** and Play use its mask.
+
 Once a camera is in render-to-texture mode, its own properties gain a **Render Target**
 section for setting the framebuffer **Width**, **Height**, and sampling **Filter**
 (Nearest or Linear). These control the resolution and look of the output texture, are

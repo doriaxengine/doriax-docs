@@ -52,6 +52,7 @@ description: Camera API reference — orthographic and perspective projection, t
 | bool | [renderToTexture](#rendertotexture) | `false` | C++ \| Lua |
 | bool | [transparentSort](#transparentsort) | `true` | C++ \| Lua |
 | bool | [depthTest](#depthtest) | `true` | C++ \| Lua |
+| uint32_t | [cullMask](#cullmask) | `DEFAULT_CULL_MASK` (layers 1 to 20) | C++ \| Lua |
 
 ### Methods
 
@@ -113,6 +114,8 @@ description: Camera API reference — orthographic and perspective projection, t
 | bool | [isTransparentSort](#transparentsort) | C++ |
 | void | [setDepthTest](#depthtest) | C++ |
 | bool | [isDepthTest](#depthtest) | C++ |
+| void | [setCullMask](#cullmask) | C++ |
+| uint32_t | [getCullMask](#cullmask) | C++ |
 | Ray | [screenToRay](#screentoray) | C++ \| Lua |
 | float | [getDistanceFromTarget](#getdistancefromtarget) | C++ \| Lua |
 | void | [updateCamera](#updatecamera) | C++ \| Lua |
@@ -242,6 +245,25 @@ Enables back-to-front depth sorting for transparent objects from this camera's v
 When `false`, the camera ignores the depth buffer entirely — no depth test, no depth write — and composites every renderable in submission order, like a 2D canvas: what is drawn later appears on top, regardless of its distance. Distance sorting is skipped as well, so [transparentSort](#transparentsort) has no effect.
 
 Keep it `true` for 3D scenes, where geometry has to occlude by depth. A `Camera` you create defaults to `true`; the canvas camera a scene creates for itself when none is set, and the cameras the editor adds to a 2D scene, have it off, so entity order decides what covers what.
+
+### cullMask
+
+* *Setter:* `void setCullMask(uint32_t cullMask)`
+* *Getter:* `uint32_t getCullMask() const`
+
+The [layers](object.md#layers) the camera draws, one bit each, bit 0 being layer 1: it draws an object when they share a bit. The default, `DEFAULT_CULL_MASK` (`0xFFFFF`), draws the 20 layers the editor shows; the 12 above them are reserved for the engine. See [Render layers](../../manual/rendering-pipeline.md#render-layers).
+
+=== "C++"
+
+    ```cpp
+    minimapCam.setCullMask(1 << 1); // layer 2 only
+    ```
+
+=== "Lua"
+
+    ```lua
+    minimapCam.cullMask = 1 << 1 -- layer 2 only
+    ```
 
 !!! note "Instances and points follow the main camera"
     Instanced meshes and point clouds share one GPU buffer across every camera, so their

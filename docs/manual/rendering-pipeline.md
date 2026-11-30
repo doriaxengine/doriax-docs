@@ -766,6 +766,39 @@ internal resolution that is then upscaled to the window — for pixel-art render
 GPU performance scaling. That is a scene setting rather than a camera one; see
 [Multiple Resolutions — Fixed resolution](multiple-resolutions.md#fixed-resolution).
 
+### Render layers
+
+Every object is on one or more of 20 render layers, and every camera draws only the layers of its
+cull mask. Objects start on layer 1 and cameras draw all 20, so nothing changes until you set
+them: put the icons of a minimap on a layer the main camera leaves out, and give the minimap
+camera that layer and the ground's.
+
+=== "C++"
+
+    ```cpp
+    const uint32_t icons = 1 << 1; // layer 2
+
+    playerIcon.setLayers(icons);
+    mainCamera.setCullMask(DEFAULT_CULL_MASK & ~icons);
+    minimapCam.setCullMask(icons | 1); // the icons and layer 1
+    ```
+
+=== "Lua"
+
+    ```lua
+    local icons = 1 << 1 -- layer 2
+
+    playerIcon.layers = icons
+    mainCamera.cullMask = 0xFFFFF & ~icons
+    minimapCam.cullMask = icons | 1 -- the icons and layer 1
+    ```
+
+[setLayers](../reference/classes/object.md#layers) also sets the object's children, such as the
+parts of a model. Layers choose only what a camera draws. Shadow maps are shared by every camera,
+so an object a camera leaves out still casts its shadow there; turn off its
+[castShadows](../reference/classes/mesh.md#castshadows-receiveshadows) to remove it. Reflection
+probes capture every layer, and mirrors and water reflections draw with the main camera's mask.
+
 ## Mirrors and planar reflections
 
 A **Mirror** turns a flat surface into a true planar reflection — the kind used for

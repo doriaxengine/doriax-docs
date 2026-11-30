@@ -24,6 +24,7 @@ Position, rotation, and scale of an entity, plus the world values and matrices t
 | `modelMatrix` | C++ \| Lua (read-only) |
 | `visible` | C++ \| Lua |
 | `visibleInHierarchy` | C++ \| Lua (read-only) |
+| `layers` | C++ \| Lua |
 | `parent` | C++ \| Lua (read-only) |
 | `distanceToCamera` | C++ \| Lua (read-only) |
 | `billboardRotation` | C++ \| Lua |
