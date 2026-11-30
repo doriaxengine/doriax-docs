@@ -291,7 +291,7 @@ The [layers](object.md#layers) the camera draws, one bit each, bit 0 being layer
 
 Draw on whole pixels of what the camera draws into: the [fixed resolution](../../manual/multiple-resolutions.md#fixed-resolution) buffer, the view, or the camera's own texture. Only the drawing is rounded; every position keeps its fraction. `snapToPixel` moves the view in whole pixels and `snapTransformsToPixel` draws each entity on whole pixels of the world, a child at a whole number of pixels from its parent; both need an orthographic or UI camera. `snapVerticesToPixel` rounds every vertex, with any camera. All three are off by default. See [Pixel snapping](../../manual/multiple-resolutions.md#pixel-snapping).
 
-With `snapToPixel` the [view and projection matrices](#getviewmatrix-getprojectionmatrix-getviewprojectionmatrix) include the snap.
+With `snapToPixel` the [view and projection matrices](#getviewmatrix-getprojectionmatrix-getviewprojectionmatrix) include the snap. With the scene's [Smooth Scroll](scene.md#fixedresolutionintegerscale-fixedresolutionsmoothscroll), the main camera's are those of the render, a pixel larger on each side; [screenToRay](#screentoray) maps through what is shown either way.
 
 === "C++"
 

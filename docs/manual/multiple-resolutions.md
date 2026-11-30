@@ -113,6 +113,8 @@ Resolution**:
 | Enabled | off | Renders the main camera at the fixed size and upscales to the view rect. |
 | Width / Height | 640 × 360 | The internal render resolution in pixels. |
 | Filter | Nearest | How the image is sampled during the upscale: **Nearest** keeps hard pixel edges (pixel-art look), **Linear** interpolates smoothly. |
+| Integer Scale | off | Upscales by whole multiples only, with bars in the background color. See [Integer scale](#integer-scale). |
+| Smooth Scroll | off | A 2D main camera draws on whole pixels while the upscale keeps it moving below a pixel. See [Smooth scroll](#smooth-scroll). |
 
 The same settings are available from code:
 
@@ -122,6 +124,7 @@ The same settings are available from code:
     scene.fixedResolutionEnabled = true
     scene:setFixedResolutionSize(320, 180)
     scene.fixedResolutionFilter = TextureFilter.NEAREST
+    scene.fixedResolutionIntegerScale = true
     ```
 
 === "C++"
@@ -130,6 +133,7 @@ The same settings are available from code:
     scene.setFixedResolutionEnabled(true);
     scene.setFixedResolutionSize(320, 180);
     scene.setFixedResolutionFilter(TextureFilter::NEAREST);
+    scene.setFixedResolutionIntegerScale(true);
     ```
 
 ### How it interacts with canvas scaling
@@ -201,14 +205,34 @@ Toggling `fixedResolutionEnabled` at runtime also works, but is heavier than a s
 change: the engine rebuilds render pipelines for the scene's objects, which can cause
 a brief hitch. Prefer leaving it enabled and adjusting the size instead.
 
+### Integer scale
+
+With a nearest upscale, a 320×180 image on a 1366×768 window gets art pixels four and
+five screen pixels wide, and the difference shows as a ripple whenever the camera
+scrolls. **Integer Scale** upscales by the largest whole multiple that fits (4×, so
+1280×720, in that window) and fills the rest with the scene background color. The view
+rect follows it, so input and the scenes layered on top stay aligned with the image. A
+window smaller than the fixed resolution falls back to the regular fit.
+
+### Smooth scroll
+
+A camera [snapped to pixels](#pixel-snapping) at 320×180 shown at 6× moves in steps of
+six screen pixels, which shows when it follows a player smoothly. With **Smooth Scroll**
+the main camera renders snapped, with one more pixel on each side, and the upscale
+shifts the image back by what the snapping took away, in whole screen pixels. The art
+keeps its grid while the view moves as smoothly as the screen allows. It needs a 2D
+(orthographic or UI) main camera, and snaps that camera even when its **View** snap is
+off.
+
 !!! tip "Pixel-art checklist"
     - Fixed resolution at your sprite-native size (e.g. 320×180) with **Nearest**
-      filter.
+      filter and **Integer Scale**.
     - Canvas size an integer multiple of it with the same aspect ratio (e.g.
       1280×720).
     - `LETTERBOX` scaling so the framing is identical on every display.
     - **View** and **Transforms** in the camera's **Pixel Snap** group, see
-      [Pixel snapping](#pixel-snapping).
+      [Pixel snapping](#pixel-snapping), and **Smooth Scroll** if the camera follows
+      the player smoothly.
     - HUD and text in a separate UI scene layered on top for full-resolution
       crispness — or inside the fixed-resolution scene if you want the UI pixelated
       too.
@@ -259,7 +283,7 @@ the camera's settings.
 | Goal | Canvas + scaling | Fixed resolution |
 | --- | --- | --- |
 | Standard 2D/3D game, sharp at any size | Design-size canvas, `FITWIDTH`/`LETTERBOX` | Off |
-| Pixel-art / retro | Canvas multiple of the art size, `LETTERBOX` | On, art-native size, Nearest, with [pixel snapping](#pixel-snapping) |
+| Pixel-art / retro | Canvas multiple of the art size, `LETTERBOX` | On, art-native size, Nearest, Integer Scale, with [pixel snapping](#pixel-snapping) |
 | GPU-bound game on weak hardware | Design-size canvas, any mode | On, reduced size (e.g. 70% of 1080p), Linear |
 | Identical framing on all devices | `LETTERBOX` | Optional |
 | Tools / UI applications | `NATIVE` | Off |

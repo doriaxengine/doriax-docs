@@ -99,7 +99,8 @@ camera's **Preview** and Play use its mask.
 
 A camera's **Pixel Snap** group draws what it sees on whole pixels of its target, for pixel
 art: **View** and **Transforms** on an orthographic or UI camera, **Vertices** on every camera.
-See [Pixel snapping](../manual/multiple-resolutions.md#pixel-snapping).
+See [Pixel snapping](../manual/multiple-resolutions.md#pixel-snapping). The scene's **Fixed
+Resolution** group adds **Integer Scale** and **Smooth Scroll**.
 
 Once a camera is in render-to-texture mode, its own properties gain a **Render Target**
 section for setting the framebuffer **Width**, **Height**, and sampling **Filter**
