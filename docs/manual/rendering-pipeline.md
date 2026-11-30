@@ -802,7 +802,8 @@ Layers choose only what a camera draws:
 * **Mirrors and water reflections** have a mask of their own
   ([Mirror.cullMask](../reference/classes/mirror.md#cullmask),
   [Water.reflectionCullMask](../reference/classes/water.md#planarreflection-reflectiondistortion-reflectioncullmask)),
-  so a first-person body the main camera leaves out still shows in a mirror.
+  so a first-person body the main camera leaves out still shows in a mirror. A mirror or water
+  the main camera leaves out renders no reflection, which saves its pass.
 * **Shadow maps** are shared by every camera: an object a camera leaves out still casts its
   shadow there. Turn off its [castShadows](../reference/classes/mesh.md#castshadows-receiveshadows)
   to remove it.
@@ -816,7 +817,9 @@ A **Mirror** turns a flat surface into a true planar reflection — the kind use
 mirrors, still water, and polished floors. It is built on render-to-texture: the engine
 renders the scene a second time from the viewpoint *reflected across the mirror plane*,
 then maps that image back onto the surface. For an animated water surface, use
-[Water](#water) instead, which has a planar reflection option of its own.
+[Water](#water) instead, which has a planar reflection option of its own. While the main
+camera does not draw the mirror, hidden or on a [layer](#render-layers) it leaves out, that
+second pass is skipped.
 
 The simplest way to add one is the **Mirror** entry in the Structure panel's create menu
 (or **Basic shape → Wall** plus a **Mirror** component). This creates an upright
