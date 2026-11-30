@@ -207,16 +207,59 @@ a brief hitch. Prefer leaving it enabled and adjusting the size instead.
     - Canvas size an integer multiple of it with the same aspect ratio (e.g.
       1280×720).
     - `LETTERBOX` scaling so the framing is identical on every display.
+    - **View** and **Transforms** in the camera's **Pixel Snap** group, see
+      [Pixel snapping](#pixel-snapping).
     - HUD and text in a separate UI scene layered on top for full-resolution
       crispness — or inside the fixed-resolution scene if you want the UI pixelated
       too.
+
+## Pixel snapping
+
+Pixel art looks right when every art pixel lands on a whole pixel of the image. Objects
+move by fractions, though: a character walking 30 pixels per second moves half a pixel a
+frame at 60 fps. The result is texels that crawl, objects that wobble a pixel against
+each other, and seams between tiles. A camera can draw on whole pixels of its target
+while every position keeps its fraction, so movement, physics and scripts stay exact. The
+camera's **Pixel Snap** group in the Properties panel has three switches:
+
+| Pixel Snap | What it rounds | What it fixes |
+| --- | --- | --- |
+| **View** (`snapToPixel`) | The camera's view | The world scrolls in whole pixels, so its texels never crawl. |
+| **Transforms** (`snapTransformsToPixel`) | Each entity's position, on a grid fixed in the world | Objects stop wobbling against each other and the background. A child keeps a whole number of pixels from its parent, and a centered sprite of odd size stays sharp. |
+| **Vertices** (`snapVerticesToPixel`) | Every vertex, in the vertex shader | Seams between tiles, and soft edges on rotated or scaled sprites. Objects moving together can still end up a pixel apart. |
+
+The pixel is the one of what the camera draws into: the fixed-resolution buffer when it
+is on, the view otherwise, or the camera's own texture when it renders to one. View and
+Transforms work with 2D (orthographic and UI) cameras. Vertices works with any camera: on
+a perspective one it gives the wobbly look of early 3D consoles, with the small cracks
+where mesh edges meet that came with it.
+
+For pixel art, turn on **View** and **Transforms**, and add **Vertices** for tiles or
+sprites that sit on fractions of a pixel. The instances of an instanced mesh and the
+particles of an emitter move with their entity, so only Vertices reaches them one by
+one. The editor's own view of a scene is not snapped; Play and a camera's preview show
+the camera's settings.
+
+=== "Lua"
+
+    ```lua
+    camera.snapToPixel = true
+    camera.snapTransformsToPixel = true
+    ```
+
+=== "C++"
+
+    ```cpp
+    camera.setSnapToPixel(true);
+    camera.setSnapTransformsToPixel(true);
+    ```
 
 ## Common setups
 
 | Goal | Canvas + scaling | Fixed resolution |
 | --- | --- | --- |
 | Standard 2D/3D game, sharp at any size | Design-size canvas, `FITWIDTH`/`LETTERBOX` | Off |
-| Pixel-art / retro | Canvas multiple of the art size, `LETTERBOX` | On, art-native size, Nearest |
+| Pixel-art / retro | Canvas multiple of the art size, `LETTERBOX` | On, art-native size, Nearest, with [pixel snapping](#pixel-snapping) |
 | GPU-bound game on weak hardware | Design-size canvas, any mode | On, reduced size (e.g. 70% of 1080p), Linear |
 | Identical framing on all devices | `LETTERBOX` | Optional |
 | Tools / UI applications | `NATIVE` | Off |

@@ -53,6 +53,9 @@ description: Camera API reference — orthographic and perspective projection, t
 | bool | [transparentSort](#transparentsort) | `true` | C++ \| Lua |
 | bool | [depthTest](#depthtest) | `true` | C++ \| Lua |
 | uint32_t | [cullMask](#cullmask) | `DEFAULT_CULL_MASK` (layers 1 to 20) | C++ \| Lua |
+| bool | [snapToPixel](#snaptopixel-snaptransformstopixel-snapverticestopixel) | `false` | C++ \| Lua |
+| bool | [snapTransformsToPixel](#snaptopixel-snaptransformstopixel-snapverticestopixel) | `false` | C++ \| Lua |
+| bool | [snapVerticesToPixel](#snaptopixel-snaptransformstopixel-snapverticestopixel) | `false` | C++ \| Lua |
 
 ### Methods
 
@@ -116,6 +119,12 @@ description: Camera API reference — orthographic and perspective projection, t
 | bool | [isDepthTest](#depthtest) | C++ |
 | void | [setCullMask](#cullmask) | C++ |
 | uint32_t | [getCullMask](#cullmask) | C++ |
+| void | [setSnapToPixel](#snaptopixel-snaptransformstopixel-snapverticestopixel) | C++ |
+| bool | [isSnapToPixel](#snaptopixel-snaptransformstopixel-snapverticestopixel) | C++ |
+| void | [setSnapTransformsToPixel](#snaptopixel-snaptransformstopixel-snapverticestopixel) | C++ |
+| bool | [isSnapTransformsToPixel](#snaptopixel-snaptransformstopixel-snapverticestopixel) | C++ |
+| void | [setSnapVerticesToPixel](#snaptopixel-snaptransformstopixel-snapverticestopixel) | C++ |
+| bool | [isSnapVerticesToPixel](#snaptopixel-snaptransformstopixel-snapverticestopixel) | C++ |
 | Ray | [screenToRay](#screentoray) | C++ \| Lua |
 | float | [getDistanceFromTarget](#getdistancefromtarget) | C++ \| Lua |
 | void | [updateCamera](#updatecamera) | C++ \| Lua |
@@ -271,6 +280,31 @@ The [layers](object.md#layers) the camera draws, one bit each, bit 0 being layer
 
     ```lua
     minimapCam.cullMask = 1 << 1 -- layer 2 only
+    ```
+
+---
+
+### snapToPixel, snapTransformsToPixel, snapVerticesToPixel
+
+* *Setters:* `void setSnapToPixel(bool snapToPixel)`, `void setSnapTransformsToPixel(bool snapTransformsToPixel)`, `void setSnapVerticesToPixel(bool snapVerticesToPixel)`
+* *Getters:* `bool isSnapToPixel() const`, `bool isSnapTransformsToPixel() const`, `bool isSnapVerticesToPixel() const`
+
+Draw on whole pixels of what the camera draws into: the [fixed resolution](../../manual/multiple-resolutions.md#fixed-resolution) buffer, the view, or the camera's own texture. Only the drawing is rounded; every position keeps its fraction. `snapToPixel` moves the view in whole pixels and `snapTransformsToPixel` draws each entity on whole pixels of the world, a child at a whole number of pixels from its parent; both need an orthographic or UI camera. `snapVerticesToPixel` rounds every vertex, with any camera. All three are off by default. See [Pixel snapping](../../manual/multiple-resolutions.md#pixel-snapping).
+
+With `snapToPixel` the [view and projection matrices](#getviewmatrix-getprojectionmatrix-getviewprojectionmatrix) include the snap.
+
+=== "C++"
+
+    ```cpp
+    camera.setSnapToPixel(true);
+    camera.setSnapTransformsToPixel(true);
+    ```
+
+=== "Lua"
+
+    ```lua
+    camera.snapToPixel = true
+    camera.snapTransformsToPixel = true
     ```
 
 ## Method details

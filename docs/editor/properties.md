@@ -97,6 +97,10 @@ its parent, and shows those layers dimmed; so do the layers only part of a selec
 button to see its number and what it does. The scene view always shows every layer, while a
 camera's **Preview** and Play use its mask.
 
+A camera's **Pixel Snap** group draws what it sees on whole pixels of its target, for pixel
+art: **View** and **Transforms** on an orthographic or UI camera, **Vertices** on every camera.
+See [Pixel snapping](../manual/multiple-resolutions.md#pixel-snapping).
+
 Once a camera is in render-to-texture mode, its own properties gain a **Render Target**
 section for setting the framebuffer **Width**, **Height**, and sampling **Filter**
 (Nearest or Linear). These control the resolution and look of the output texture, are
