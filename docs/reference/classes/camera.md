@@ -230,7 +230,7 @@ When `true`, the camera renders to an internal [Framebuffer](#setrendertotexture
 * *Setter:* `void setTransparentSort(bool transparentSort)`
 * *Getter:* `bool isTransparentSort() const`
 
-Enables back-to-front depth sorting for transparent objects from this camera's viewpoint, by their depth along the view direction: at a mesh's bounds center and at the position of [Points](points.md). A mesh's [sortOffset](mesh.md#sortoffset) moves it in that order, and objects at the same depth keep their scene order. Disable for orthographic UI cameras where order is determined by hierarchy. It only applies while [depthTest](#depthtest) is on — without a depth buffer the camera already draws in submission order.
+Enables back-to-front depth sorting for transparent objects from this camera's viewpoint, by their depth along the view direction: at a mesh's bounds center, and at the position of billboards and [Points](points.md). A mesh's [sortOffset](mesh.md#sortoffset) moves it in that order, and objects at the same depth keep their scene order. Disable for orthographic UI cameras where order is determined by hierarchy. It only applies while [depthTest](#depthtest) is on — without a depth buffer the camera already draws in submission order.
 
 ---
 

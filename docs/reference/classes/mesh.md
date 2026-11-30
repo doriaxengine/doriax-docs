@@ -332,9 +332,9 @@ show the side of an object facing the mirror — usually the side the key light 
 * *Setter:* `void setSortOffset(float sortOffset)`
 * *Getter:* `float getSortOffset() const`
 
-Moves a transparent mesh in the draw order, in world units. Transparent meshes draw back to front by the depth of their bounds' center along the camera's view direction, so the layers of a parallax background keep their order while the camera moves along them. A positive offset counts the mesh that much nearer, so it draws over the transparent meshes up to that distance in front of it; a negative one sends it back. Meshes at the same depth keep their scene order.
+Moves a mesh of the transparent pass in the draw order, in world units. These meshes draw back to front by the depth of their bounds' center along the camera's view direction (a billboard's position, as it turns around it), so the layers of a parallax background keep their order while the camera moves along them. A positive offset counts the mesh that much nearer, so it draws over the transparent meshes up to that distance in front of it; a negative one sends it back. Meshes at the same depth keep their scene order.
 
-Use it where the center does not tell the order, such as transparent surfaces that cross each other or a large one around smaller ones. Opaque meshes ignore it, and so do cameras with [transparentSort](camera.md#transparentsort) or [depthTest](camera.md#depthtest) off, which draw in scene order.
+Use it where the center does not tell the order, such as transparent surfaces that cross each other or a large one around smaller ones. The transparent pass draws the transparent meshes and the ones whose shader [reads the scene](../../manual/shader-files.md#scene-color-and-depth); other meshes ignore it, and so do cameras with [transparentSort](camera.md#transparentsort) or [depthTest](camera.md#depthtest) off, which draw in scene order.
 
 === "C++"
 

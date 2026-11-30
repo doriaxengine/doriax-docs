@@ -214,7 +214,7 @@ The **Mesh** component exposes rendering flags beyond per-submesh material slots
 | **Detail Levels** | Let this mesh use [simplified meshes](../manual/rendering-pipeline.md#mesh-detail-lod) while the scene's Mesh Detail is on. Turn off to always keep it at full detail. |
 | **Detail Bias** | Scales how far detail is kept: above 1 keeps it longer, below 1 drops it sooner. Shown only while the scene's Mesh Detail is on. |
 | **Render in Probes** | Whether the mesh appears in [Reflection Probe](../reference/classes/reflectionprobe.md) captures. Turn it off so an object wrapped around a probe is not seen in its own reflection. |
-| **Sort Offset** | Shown while **Transparent** is on. Brings the mesh nearer in the transparent draw order, in world units, so a higher value draws it over the others. See [Mesh.sortOffset](../reference/classes/mesh.md#sortoffset). |
+| **Sort Offset** | Shown while **Transparent** is on or the mesh's shader reads the scene. Brings the mesh nearer in the transparent draw order, in world units, so a higher value draws it over the others. See [Mesh.sortOffset](../reference/classes/mesh.md#sortoffset). |
 
 Effects such as wind, see-through or a dissolve are [shader files](custom-shaders.md#the-shader-row)
 given to the mesh's materials; the mesh's **Vertex Offset** section keeps **Max Offset**, the
