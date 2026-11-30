@@ -62,7 +62,7 @@ Pre-allocates GPU buffer space for this many points.
 * *Setter/Getter*: void **setTransparent**(bool) / bool **isTransparent**()
 * *Setter/Getter*: void **setAutoTransparency**(bool) / bool **isAutoTransparency**()
 
-Controls transparency rendering for this points object. See [Mesh](mesh.md#transparent-autotransparency) for details.
+Controls transparency rendering for this points object. See [Mesh](mesh.md#transparent-autotransparency) for details. Transparent points sort back to front by the depth of their position along the camera's view direction; they have no `sortOffset`.
 
 ---
 
