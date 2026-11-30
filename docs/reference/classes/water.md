@@ -70,8 +70,9 @@ keeps the water out of a boat, a cabin, or a cave.
 | float | [specularIntensity](#reflectivity-specularintensity-roughness) | `1.0` | C++ \| Lua |
 | float | [roughness](#reflectivity-specularintensity-roughness) | `0.06` | C++ \| Lua |
 | bool | [receiveShadows](#receiveshadows) | `true` | C++ \| Lua |
-| bool | [planarReflection](#planarreflection-reflectiondistortion) | `false` | C++ \| Lua |
-| float | [reflectionDistortion](#planarreflection-reflectiondistortion) | `0.04` | C++ \| Lua |
+| bool | [planarReflection](#planarreflection-reflectiondistortion-reflectioncullmask) | `false` | C++ \| Lua |
+| float | [reflectionDistortion](#planarreflection-reflectiondistortion-reflectioncullmask) | `0.04` | C++ \| Lua |
+| uint32_t | [reflectionCullMask](#planarreflection-reflectiondistortion-reflectioncullmask) | `DEFAULT_CULL_MASK` | C++ \| Lua |
 | bool | [refraction](#refraction-refractiondistortion) | `true` | C++ \| Lua |
 | float | [refractionDistortion](#refraction-refractiondistortion) | `0.03` | C++ \| Lua |
 | float | [caustics](#caustics-causticsscale) | `0.5` | C++ \| Lua |
@@ -198,7 +199,7 @@ second).
 * *Getters*: **getReflectivity**(), **getSpecularIntensity**(), **getRoughness**()
 
 `reflectivity` scales the reflection (sky, or the scene with
-[planarReflection](#planarreflection-reflectiondistortion)), `specularIntensity` scales
+[planarReflection](#planarreflection-reflectiondistortion-reflectioncullmask)), `specularIntensity` scales
 the sun glints, and `roughness` (`0`–`1`) spreads the highlight: low values give sharp
 glints.
 
@@ -219,16 +220,20 @@ only faintly, because most of its colour is reflected sky.
 
 ---
 
-### planarReflection / reflectionDistortion
+### planarReflection / reflectionDistortion / reflectionCullMask
 
 * *Setter*: void **setPlanarReflection**(bool planarReflection)
 * *Getter*: bool **isPlanarReflection**() const
 * *Setter*: void **setReflectionDistortion**(float reflectionDistortion)
 * *Getter*: float **getReflectionDistortion**() const
+* *Setter*: void **setReflectionCullMask**(uint32_t cullMask)
+* *Getter*: uint32_t **getReflectionCullMask**() const
 
 Reflects the scene, not only the sky, like a [Mirror](mirror.md): the scene is drawn a
 second time, at half resolution, from a camera reflected across the water plane.
-`reflectionDistortion` is how much the ripples bend the reflection.
+`reflectionDistortion` is how much the ripples bend the reflection, and
+`reflectionCullMask` the [layers](object.md#layers) it draws: take some out to make it
+cheaper.
 
 Only the scene's main camera sees the planar reflection; render-to-texture cameras,
 mirrors, and other waters' reflection passes see the water reflect the sky.

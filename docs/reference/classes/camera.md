@@ -52,6 +52,7 @@ description: Camera API reference — orthographic and perspective projection, t
 | bool | [renderToTexture](#rendertotexture) | `false` | C++ \| Lua |
 | bool | [transparentSort](#transparentsort) | `true` | C++ \| Lua |
 | bool | [depthTest](#depthtest) | `true` | C++ \| Lua |
+| uint32_t | [cullMask](#cullmask) | `DEFAULT_CULL_MASK` (layers 1 to 20) | C++ \| Lua |
 
 ### Methods
 
@@ -113,6 +114,8 @@ description: Camera API reference — orthographic and perspective projection, t
 | bool | [isTransparentSort](#transparentsort) | C++ |
 | void | [setDepthTest](#depthtest) | C++ |
 | bool | [isDepthTest](#depthtest) | C++ |
+| void | [setCullMask](#cullmask) | C++ |
+| uint32_t | [getCullMask](#cullmask) | C++ |
 | Ray | [screenToRay](#screentoray) | C++ \| Lua |
 | float | [getDistanceFromTarget](#getdistancefromtarget) | C++ \| Lua |
 | void | [updateCamera](#updatecamera) | C++ \| Lua |
@@ -248,6 +251,27 @@ Keep it `true` for 3D scenes, where geometry has to occlude by depth. A `Camera`
     batch order is fixed once per frame by the scene's active camera. A render-to-texture
     camera whose `depthTest` differs from the main camera's reuses that order instead of
     computing its own.
+
+---
+
+### cullMask
+
+* *Setter:* `void setCullMask(uint32_t cullMask)`
+* *Getter:* `uint32_t getCullMask() const`
+
+The [layers](object.md#layers) the camera draws, one bit each, bit 0 being layer 1: it draws an object when they share a bit. The default, `DEFAULT_CULL_MASK` (`0xFFFFF`), draws the 20 layers the editor shows; the 12 above them are reserved: the editor keeps its own gizmos on one, and an object only on reserved layers casts no shadow and stays out of reflection probes. A [Mirror](mirror.md#cullmask) and a water's [planar reflection](water.md#planarreflection-reflectiondistortion-reflectioncullmask) have masks of their own. See [Render layers](../../manual/rendering-pipeline.md#render-layers).
+
+=== "C++"
+
+    ```cpp
+    minimapCam.setCullMask(1 << 1); // layer 2 only
+    ```
+
+=== "Lua"
+
+    ```lua
+    minimapCam.cullMask = 1 << 1 -- layer 2 only
+    ```
 
 ## Method details
 

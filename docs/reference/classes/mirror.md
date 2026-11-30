@@ -46,6 +46,7 @@ component without replacing the geometry.
 | Type | Name | Default | Langs |
 | --- | --- | --- | --- |
 | [Vector3](vector3.md) | [normal](#normal) | `Vector3(0, 0, 1)` | C++ \| Lua |
+| uint32_t | [cullMask](#cullmask) | `DEFAULT_CULL_MASK` | C++ \| Lua |
 
 ### Methods
 
@@ -53,6 +54,8 @@ component without replacing the geometry.
 | --- | --- | --- |
 | void | [setNormal](#normal) | C++ \| Lua |
 | Vector3 | [getNormal](#normal) | C++ |
+| void | [setCullMask](#cullmask) | C++ |
+| uint32_t | [getCullMask](#cullmask) | C++ |
 | [MirrorComponent](mirrorcomponent.md) | `getMirrorComponent` | Lua |
 
 ---
@@ -76,3 +79,13 @@ surface such as a `createPlane` floor.
     The reflection image is the same whichever way the normal points, but the
     behind-the-mirror clipping depends on its sign. If the reflection is clipped on the
     wrong side, flip the sign of the normal.
+
+### cullMask
+
+* *Setter*: void **setCullMask**(uint32_t cullMask)
+* *Getter*: uint32_t **getCullMask**() const
+
+The [layers](object.md#layers) the mirror reflects, like a camera's
+[cullMask](camera.md#cullmask). It does not follow the camera looking at the mirror, so a
+first-person body the main camera leaves out still shows in the mirror. Take layers out to
+make the reflection cheaper, or to keep the icons of a minimap out of it.

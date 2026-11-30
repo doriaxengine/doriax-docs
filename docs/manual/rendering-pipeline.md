@@ -766,6 +766,50 @@ internal resolution that is then upscaled to the window — for pixel-art render
 GPU performance scaling. That is a scene setting rather than a camera one; see
 [Multiple Resolutions — Fixed resolution](multiple-resolutions.md#fixed-resolution).
 
+### Render layers
+
+Every object is on one or more of 20 render layers, and every camera draws only the layers of its
+cull mask. Objects start on layer 1 and cameras draw all 20, so nothing changes until you set
+them: put the icons of a minimap on a layer the main camera leaves out, and give the minimap
+camera that layer and the ground's.
+
+=== "C++"
+
+    ```cpp
+    const uint32_t icons = 1 << 1; // layer 2
+
+    playerIcon.setLayers(icons);
+    mainCamera.setCullMask(DEFAULT_CULL_MASK & ~icons);
+    minimapCam.setCullMask(icons | 1); // the icons and layer 1
+    ```
+
+=== "Lua"
+
+    ```lua
+    local icons = 1 << 1 -- layer 2
+
+    playerIcon.layers = icons
+    mainCamera.cullMask = 0xFFFFF & ~icons
+    minimapCam.cullMask = icons | 1 -- the icons and layer 1
+    ```
+
+An object with no [layers](../reference/classes/object.md#layers) of its own follows its
+parent, so the layers of a model or a group reach its parts and children, and a child can still
+set its own.
+
+Layers choose only what a camera draws:
+
+* **Mirrors and water reflections** have a mask of their own
+  ([Mirror.cullMask](../reference/classes/mirror.md#cullmask),
+  [Water.reflectionCullMask](../reference/classes/water.md#planarreflection-reflectiondistortion-reflectioncullmask)),
+  so a first-person body the main camera leaves out still shows in a mirror.
+* **Shadow maps** are shared by every camera: an object a camera leaves out still casts its
+  shadow there. Turn off its [castShadows](../reference/classes/mesh.md#castshadows-receiveshadows)
+  to remove it.
+* **Reflection probes** capture every layer; a mesh stays out with
+  [renderInReflectionProbes](../reference/classes/mesh.md#renderinreflectionprobes).
+* **UI** the scene's camera does not draw takes no pointer, keyboard or gamepad input.
+
 ## Mirrors and planar reflections
 
 A **Mirror** turns a flat surface into a true planar reflection — the kind used for

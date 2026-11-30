@@ -41,6 +41,7 @@ The data behind a [Camera](camera.md). In Lua, get it with `camera:getCameraComp
 | `framebufferFilter` | C++ \| Lua |
 | `transparentSort` | C++ \| Lua |
 | `depthTest` | C++ \| Lua |
+| `cullMask` | C++ \| Lua |
 | `useTarget` | C++ \| Lua |
 | `autoResize` | C++ \| Lua |
 | `hasCustomViewMatrix` | C++ \| Lua |

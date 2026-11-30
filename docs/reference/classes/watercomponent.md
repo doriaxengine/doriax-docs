@@ -43,6 +43,7 @@ The data behind [Water](water.md). In Lua, get it with `water:getWaterComponent(
 | `receiveShadows` | C++ \| Lua |
 | `depthEffects` | C++ \| Lua |
 | `planarReflection` | C++ \| Lua |
+| `reflectionCullMask` | C++ \| Lua |
 | `reflectionDistortion` | C++ \| Lua |
 | `refraction` | C++ \| Lua |
 | `refractionDistortion` | C++ \| Lua |

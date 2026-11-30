@@ -38,6 +38,8 @@ description: Object API reference — transform, hierarchy, visibility, billboar
 | Vector3 | [scale](#scale) | `(1,1,1)` | C++ \| Lua |
 | bool | [visible](#visible) | `true` | C++ \| Lua |
 | bool | [visibleInHierarchy](#visibleinhierarchy) | `true` | C++ \| Lua (read-only) |
+| uint32_t | [layers](#layers) | `0` | C++ \| Lua |
+| uint32_t | [layersInHierarchy](#layers) | `1` | C++ \| Lua (read-only) |
 | bool | [billboard](#billboard) | `false` | C++ \| Lua |
 | bool | [fakeBillboard](#fakebillboard) | `false` | C++ \| Lua |
 | bool | [cylindricalBillboard](#cylindricalbillboard) | `false` | C++ \| Lua |
@@ -69,6 +71,9 @@ description: Object API reference — transform, hierarchy, visibility, billboar
 | void | [setVisible](#setvisible) | C++ |
 | bool | [isVisible](#setvisible) | C++ |
 | bool | [isVisibleInHierarchy](#visibleinhierarchy) | C++ |
+| void | [setLayers](#layers) | C++ |
+| uint32_t | [getLayers](#layers) | C++ |
+| uint32_t | [getLayersInHierarchy](#layers) | C++ |
 | void | [setBillboard](#setbillboard) | C++ \| Lua |
 | bool | [isBillboard](#billboard) | C++ |
 | void | [setFakeBillboard](#fakebillboard) | C++ |
@@ -180,6 +185,32 @@ Scenes saved by earlier editors, where showing a parent made all its children vi
 * *Getter:* `bool isVisibleInHierarchy() const`
 
 `true` when the object and all of its ancestors are visible. The render system refreshes it on each update, so right after a `setVisible` call it still holds the previous value.
+
+---
+
+### layers
+
+* *Setter:* `void setLayers(uint32_t layers)`
+* *Getter:* `uint32_t getLayers() const`
+* *layersInHierarchy Getter:* `uint32_t getLayersInHierarchy() const`
+
+The render layers of the object, one bit each, bit 0 being layer 1. A [Camera](camera.md#cullmask) draws the object when its `cullMask` shares a layer with it, so a render-to-texture camera can show only some objects, such as the icons of a minimap.
+
+`0`, the default, follows the parent, and an object with no parent is on layer 1, which every camera draws by default. So setting the layers of a [Model](model.md) or of a group moves its parts and children with it, including the ones added later, while a child with layers of its own keeps them and passes them on. `layersInHierarchy` is the result, the layers the object is drawn on: like [visibleInHierarchy](#visibleinhierarchy), the render system refreshes it on each update.
+
+Layers only choose what each camera draws; see [Render layers](../../manual/rendering-pipeline.md#render-layers) for shadows, reflections, probes and UI input.
+
+=== "C++"
+
+    ```cpp
+    playerIcon.setLayers(1 << 1); // layer 2 only
+    ```
+
+=== "Lua"
+
+    ```lua
+    playerIcon.layers = 1 << 1 -- layer 2 only
+    ```
 
 ---
 
