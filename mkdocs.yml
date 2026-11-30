@@ -181,6 +181,8 @@ nav:
           - Collider3D: 'reference/classes/collider3d.md'
           - Joint2D: 'reference/classes/joint2d.md'
           - Joint3D: 'reference/classes/joint3d.md'
+          - SoftBody3D: 'reference/classes/softbody3d.md'
+          - Ragdoll3D: 'reference/classes/ragdoll3d.md'
       - Actions:
           - Action: 'reference/classes/action.md'
           - Animation: 'reference/classes/animation.md'

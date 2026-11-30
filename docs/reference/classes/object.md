@@ -88,6 +88,10 @@ description: Object API reference — transform, hierarchy, visibility, billboar
 | void | [removeBody3D](#removebody3d) | C++ \| Lua |
 | [Character3D](character3d.md) | [getCharacter3D](#getcharacter3d) | C++ \| Lua |
 | void | [removeCharacter3D](#removecharacter3d) | C++ \| Lua |
+| [SoftBody3D](softbody3d.md) | [getSoftBody3D](#getsoftbody3d) | C++ \| Lua |
+| void | [removeSoftBody3D](#removesoftbody3d) | C++ \| Lua |
+| [Ragdoll3D](ragdoll3d.md) | [getRagdoll3D](#getragdoll3d) | C++ \| Lua |
+| void | [removeRagdoll3D](#removeragdoll3d) | C++ \| Lua |
 | [Ray](ray.md) | [getRay](#getray) | C++ \| Lua |
 | [Transform](transform.md) | `getTransform` | Lua |
 
@@ -449,6 +453,41 @@ Returns the [Character3D](character3d.md) handle for this object. Creates the ch
 * `void removeCharacter3D()`
 
 Destroys the 3D character attached to this object.
+
+---
+
+### getSoftBody3D
+
+* `SoftBody3D getSoftBody3D()`
+
+Returns the [SoftBody3D](softbody3d.md) handle for this object, which makes its mesh soft.
+Creates the soft body component if it does not already exist.
+
+---
+
+### removeSoftBody3D
+
+* `void removeSoftBody3D()`
+
+Destroys the 3D soft body attached to this object and gives its mesh the rest shape back.
+
+---
+
+### getRagdoll3D
+
+* `Ragdoll3D getRagdoll3D()`
+
+Returns the [Ragdoll3D](ragdoll3d.md) handle for this object, a model. Creates the ragdoll
+component if it does not already exist; its parts come from
+[generateParts](ragdoll3d.md#generateparts).
+
+---
+
+### removeRagdoll3D
+
+* `void removeRagdoll3D()`
+
+Destroys the 3D ragdoll attached to this object.
 
 ---
 

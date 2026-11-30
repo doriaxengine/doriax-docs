@@ -68,6 +68,7 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 - [PolygonComponent](classes/polygoncomponent.md)
 - [PositionActionComponent](classes/positionactioncomponent.md)
 - [ProgressbarComponent](classes/progressbarcomponent.md)
+- [Ragdoll3DComponent](classes/ragdoll3dcomponent.md)
 - [ReflectionProbeComponent](classes/reflectionprobecomponent.md)
 - [RotateTracksComponent](classes/rotatetrackscomponent.md)
 - [RotationActionComponent](classes/rotationactioncomponent.md)
@@ -75,6 +76,7 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 - [ScaleTracksComponent](classes/scaletrackscomponent.md)
 - [ScrollbarComponent](classes/scrollbarcomponent.md)
 - [SkyComponent](classes/skycomponent.md)
+- [SoftBody3DComponent](classes/softbody3dcomponent.md)
 - [SoundComponent](classes/soundcomponent.md)
 - [SpriteAnimationComponent](classes/spriteanimationcomponent.md)
 - [SpriteComponent](classes/spritecomponent.md)
@@ -229,6 +231,8 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 - [Joint3D](classes/joint3d.md)
 - [Manifold2D](classes/manifold2d.md)
 - [PhysicsSystem](classes/physicssystem.md)
+- [Ragdoll3D](classes/ragdoll3d.md)
+- [SoftBody3D](classes/softbody3d.md)
 
 ## Scripting
 

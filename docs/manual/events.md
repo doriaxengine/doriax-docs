@@ -335,8 +335,9 @@ speed in points per second, the units of [Body2D](../reference/classes/body2d.md
 | `onContactRemoved3D` | `void(Collider3D, Collider3D, unsigned long, unsigned long)` | Contact ends |
 | `shouldCollide3D` | `bool(Collider3D, Collider3D, Vector3, CollideShapeResult3D)` | Filter pairs before collision |
 
-Each side is a [Collider3D](../reference/classes/collider3d.md): a Body3D or a Character3D. In
-Lua it arrives as the Body3D or the Character3D itself.
+Each side is a [Collider3D](../reference/classes/collider3d.md): a Body3D, a Character3D or a
+ragdoll part. In Lua it arrives as the Body3D or the Character3D itself, and a ragdoll part as
+a Collider3D on its bone. Soft bodies send no contact events.
 
 Unlike the 2D contact events, these run while Jolt is stepping, which limits what they may
 do to the world — see [What a 3D callback may do](physics.md#what-a-3d-callback-may-do).

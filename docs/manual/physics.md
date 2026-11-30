@@ -528,6 +528,151 @@ The [3D Character tutorial](../tutorials/3d-character.md) builds a level with a 
 and a crate and walks a character over it. See [Character3D](../reference/classes/character3d.md)
 for the whole API, crouching with `setShape` included.
 
+## 3D soft bodies
+
+Cloth, flags, curtains and squishy balls are soft bodies: the entity's own mesh, with each
+vertex simulated as a particle and the edges between them keeping their length. Doriax builds
+them on Jolt Physics' soft bodies, as Godot's `SoftBody3D` does, and simulates the mesh in place
+like Unity's `Cloth`: the soft body writes the moved vertices into the mesh every frame.
+
+**Create entity → Physics → Cloth 3D** makes a 2 m sheet of 20 × 20 segments that hangs from
+one edge. To make another mesh soft, right-click it in the Structure panel and choose
+**Add 3D Soft Body**, or use **New component → 3D Soft Body**. The mesh needs enough vertices to
+bend: a **Plane** made with **Create Shape** is one quad unless you give it **Segments**.
+
+![A cloth with its pinned edge, painted with the Paint Pins brush, and the 3D Soft Body properties](../assets/screenshots/physics-softbody-pins.png)
+
+| Property | Default | What it does |
+| --- | --- | --- |
+| **Mass** | `1` | kg, shared by the vertices that are not pinned |
+| **Stiffness** | `1` | `1` keeps the edges at their length, lower stretches like rubber |
+| **Bending** | `0` | How much it resists folding; `0` folds freely like thin cloth |
+| **Pressure** | `0` | Pushes a closed mesh outwards, like the air in a ball |
+| **Damping** / **Friction** / **Restitution** | `0.1` / `0.5` / `0` | Slows the vertices down; the contacts with other bodies |
+| **Gravity Factor** | `1` | Scales the scene's 3D gravity |
+| **Vertex Radius** | `0.01` | Gap the vertices keep from what they touch |
+| **Iterations** | `5` | Solver passes per step: more is stiffer and costs more |
+| **Tethers** | on | Keeps each vertex within its rest distance of the nearest pin |
+| **Max Distance** / **Backstop** | `0` / `0` | How far vertices move from their pins or skin, and behind the skin (`0` is no limit / off) |
+
+### Pinning vertices
+
+Pinned vertices are not simulated: they follow the entity, and the cloth hangs from them. To pin
+them, select the soft body, press **Paint Pins** in its Properties and drag over the mesh in the
+scene view, like Unity's cloth constraint painting or Godot's soft body pins. Every vertex shows
+as a cross, pinned ones in orange; holding Shift unpins them. The brush skips the vertices
+facing away from the camera unless **Backfaces** is on, and each stroke is one step of undo.
+
+Since pins follow the entity, moving it drags the cloth after them: a flag is a child of its
+pole, a curtain the child of a moving door. Without pins, moving the entity moves the whole soft
+body.
+
+### Capes and other skinned cloth
+
+On the mesh of a skinned model, such as a cape node of a character, the pinned vertices follow
+the skin instead, so the cape stays on the shoulders while the rest swings with the animation.
+**Max Distance** keeps every vertex within that distance of where the skin would put it, and
+**Backstop** keeps it from going behind the skinned surface, so the cape does not sink into the
+back. These are the Max Distance and Backstop that Unity and Unreal paint per vertex, here one
+value for the whole mesh. Add the soft body to the cape's own mesh entity, under the model.
+
+### Balls and cushions
+
+A closed mesh with **Pressure** keeps its volume: about `100` holds a 1 kg ball of 1 m round, and
+more inflates it beyond its size. Give it some **Bending**, about `0.5`, so its surface stays
+smooth. A plane ignores pressure.
+
+A script pushes a soft body with `applyImpulse`, on the whole body or on one vertex, and reads
+the vertices with `getVertexPosition`:
+
+=== "Lua"
+
+    ```lua
+    function Flag:onUpdate()
+        if Input.isKeyPressed(Input.KEY_G) then
+            -- a gust on the whole flag
+            SoftBody3D(self.scene, self.entity):applyImpulse(Vector3(0, 0, -3))
+        end
+    end
+    ```
+
+=== "C++"
+
+    ```cpp
+    void Flag::onUpdate(){
+        if (Input::isKeyPressed(D_KEY_G)){
+            SoftBody3D(getScene(), getEntity()).applyImpulse(Vector3(0.0f, 0.0f, -3.0f));
+        }
+    }
+    ```
+
+Soft bodies collide with bodies, characters and ragdolls, but only at their vertices, and not
+with other soft bodies; they send no contact events. In the editor they run only while playing,
+and stopping gives the mesh its rest shape back. See [SoftBody3D](../reference/classes/softbody3d.md)
+for the whole API.
+
+## 3D ragdolls
+
+A ragdoll puts a body on each main bone of a skinned model, joined to its parent's body by a
+swing twist joint, so a character falls limp when it dies, is thrown by an explosion or keeps
+its pose while hits push its limbs. Doriax builds it on Jolt Physics' ragdolls.
+
+Right-click the model in the Structure panel and choose **Add 3D Ragdoll**, or use
+**New component → 3D Ragdoll** on it, then press **Generate Parts** in its Properties. Like the
+generation of Unreal's Physics Assets, this fits a capsule around the vertices each bone moves
+the most; bones smaller than the size next to the button, such as fingers and toes, join their
+parent's part. The scene view draws the parts, kinematic ones in amber.
+
+![The capsules generated for a character's ragdoll, and the 3D Ragdoll properties](../assets/screenshots/physics-ragdoll-parts.png)
+
+Each part can be adjusted afterwards: its bone, shape and size, and the limits of its joint. The
+limits count from the pose the model shows without animation, 45 degrees each by default; tune
+the knees and elbows, which bend one way only.
+
+The **Mode** decides what the bodies do:
+
+| Mode | The bodies | The bones |
+| --- | --- | --- |
+| **Kinematic** | follow the animation and push what they meet, like hit boxes | animated |
+| **Dynamic** | fall limp | follow the bodies |
+| **Powered** | fall, while their joints turn to the animated pose | follow the bodies |
+
+As with Unity's kinematic rigidbodies, a character usually runs **Kinematic** and switches to
+**Dynamic** when it dies, keeping the speed the animation gave its bodies:
+
+=== "Lua"
+
+    ```lua
+    function Enemy:die(hitBone, direction)
+        local ragdoll = Ragdoll3D(self.scene, self.entity)
+        ragdoll.mode = Ragdoll3DMode.DYNAMIC
+        ragdoll:applyImpulse(hitBone, direction * 30)
+    end
+    ```
+
+=== "C++"
+
+    ```cpp
+    void Enemy::die(Entity hitBone, Vector3 direction){
+        Ragdoll3D ragdoll(getScene(), getEntity());
+        ragdoll.setMode(Ragdoll3DMode::DYNAMIC);
+        ragdoll.applyImpulse(hitBone, direction * 30.0f);
+    }
+    ```
+
+The ragdoll writes the bones after the animation, so a clip can keep playing: a **Powered**
+ragdoll turns its joints to that clip's pose with motors, set by **Frequency**, **Damping** and
+**Max Torque**. **Influence** blends the physics pose over the animation, like Unreal's physics
+blend weight. A part marked **Kinematic** follows the animation in every mode: with the pelvis
+kinematic, a powered ragdoll stays up and only its limbs react, as in Unreal's simulation of the
+bodies below a bone.
+
+A part's contacts arrive as a [Collider3D](../reference/classes/collider3d.md) on its bone, for
+which `isRagdoll3D()` is true, and ray casts return the bone. A
+[Character3D](../reference/classes/character3d.md) on the model, or on an entity above it,
+walks through its own parts, and its inner body lets them fall. See
+[Ragdoll3D](../reference/classes/ragdoll3d.md) for the whole API.
+
 ## Contacts and filtering
 
 The physics system exposes contact subscriptions so you can react to collisions in game

@@ -97,17 +97,22 @@ physics bodies, and more — each one is just an entity with the right component
 The **2D** submenu includes **2D Light** and **2D Occluder** for the 2D lighting
 system — see [2D Graphics — 2D lighting](../manual/2d-graphics.md#2d-lighting).
 
-The **Physics** submenu creates joints, empty bodies and a **Character 3D**. An entity's
-right-click menu has **Add Physics Body**, a Body2D or a Body3D by the scene, and in a 3D
-scene **Add 3D Character**. Both add the component to that entity, such as an imported
-model — see [Physics — 3D characters](../manual/physics.md#3d-characters).
+The **Physics** submenu creates joints, empty bodies, a **Character 3D** and a **Cloth 3D**, a
+subdivided sheet hanging from one edge. An entity's right-click menu has **Add Physics Body**,
+a Body2D or a Body3D by the scene, and in a 3D scene **Add 3D Character**,
+**Add 3D Soft Body** for a mesh and **Add 3D Ragdoll** for a skinned model. Each adds the
+component to that entity, such as an imported model — see
+[Physics — 3D characters](../manual/physics.md#3d-characters),
+[3D soft bodies](../manual/physics.md#3d-soft-bodies) and
+[3D ragdolls](../manual/physics.md#3d-ragdolls).
 
 ### Basic shapes
 
 **Basic shape** creates a mesh entity with procedural geometry: Box, Plane, **Wall**,
 Sphere, Cylinder, Capsule, and Torus. A **Plane** lies flat (normal points up, `+Y`); a
 **Wall** stands upright facing the camera (normal points `+Z`) — handy for walls,
-backdrops, and mirror surfaces. You can change a mesh's geometry later from the
+backdrops, and mirror surfaces. A plane is one quad unless **Create Shape** gives it
+**Segments**, which a [soft body](../manual/physics.md#3d-soft-bodies) needs to bend. You can change a mesh's geometry later from the
 **Create Shape** dropdown in [Properties](properties.md), unless the mesh comes from a
 model file.
 

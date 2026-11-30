@@ -1,21 +1,23 @@
 ---
-description: Collider3D API reference — a Body3D or a Character3D, the two sides of the 3D contact events.
+description: Collider3D API reference — a Body3D, a Character3D or a ragdoll part, the two sides of the 3D contact events.
 ---
 
 # Collider3D
 
 ## Description
 
-`Collider3D` is what an entity is in the 3D physics world: a [Body3D](body3d.md) or a
-[Character3D](character3d.md). It is the base class of both, and the type of the two sides of
-the 3D contact events and of `shouldCollide3D`, so one handler serves bodies and characters:
-ask the side what it is, then use its own handle.
+`Collider3D` is what an entity is in the 3D physics world: a [Body3D](body3d.md), a
+[Character3D](character3d.md), or the bone of a [ragdoll](ragdoll3d.md) part. It is the base
+class of the first two, and the type of the two sides of the 3D contact events and of
+`shouldCollide3D`, so one handler serves bodies, characters and ragdolls: ask the side what it
+is, then use its own handle.
 
 An entity with both a Body3D and a Character3D counts as its body. The character's inner body
 is reported to nobody, so a side always matches the component that touched.
 
 In Lua the sides arrive as the Body3D or the Character3D itself, with all of its own
-properties and methods, and `isCharacter3D()` tells them apart.
+properties and methods, and `isCharacter3D()` tells them apart. A ragdoll part arrives as a
+`Collider3D`, and `isRagdoll3D()` tells it apart.
 
 **Inherits:** [EntityHandle](entityhandle.md)
 
@@ -58,8 +60,10 @@ properties and methods, and `isCharacter3D()` tells them apart.
 | --- | --- | --- |
 | bool | [isBody3D](#isbody3d-ischaracter3d) | C++ \| Lua |
 | bool | [isCharacter3D](#isbody3d-ischaracter3d) | C++ \| Lua |
+| bool | [isRagdoll3D](#isragdoll3d-getragdoll3d) | C++ \| Lua |
 | [Body3D](body3d.md) | [getBody3D](#getbody3d-getcharacter3d) | C++ \| Lua |
 | [Character3D](character3d.md) | [getCharacter3D](#getbody3d-getcharacter3d) | C++ \| Lua |
+| [Ragdoll3D](ragdoll3d.md) | [getRagdoll3D](#isragdoll3d-getragdoll3d) | C++ \| Lua |
 | [Object](object.md) | [getAttachedObject](#getattachedobject) | C++ \| Lua |
 
 ## Contact events
@@ -91,9 +95,9 @@ See [What a 3D callback may do](../../manual/physics.md#what-a-3d-callback-may-d
 
 * `Vector3 getPosition()`
 
-Where the body or the character is in the world, as its own `position` reads it. It is
-read-only here: move it through [getBody3D](#getbody3d-getcharacter3d) or
-[getCharacter3D](#getbody3d-getcharacter3d).
+Where the body or the character is in the world, as its own `position` reads it, or the
+ragdoll part's body. It is read-only here: move it through [getBody3D](#getbody3d-getcharacter3d)
+or [getCharacter3D](#getbody3d-getcharacter3d).
 
 ---
 
@@ -125,6 +129,18 @@ The handle of the same entity as a body or as a character. Unlike
 [Object](object.md#getbody3d), neither adds a component, so check
 [isBody3D or isCharacter3D](#isbody3d-ischaracter3d) first: the methods of a handle whose
 component is missing fail.
+
+---
+
+### isRagdoll3D / getRagdoll3D
+
+* `bool isRagdoll3D()`
+* `Ragdoll3D getRagdoll3D()`
+
+A ragdoll part is reported on the entity of its bone. `isRagdoll3D()` is true for a bone whose
+model has a ragdoll, and `getRagdoll3D()` returns that ragdoll, the handle of the model entity.
+The bone itself is this side's entity, for [Ragdoll3D::applyImpulse](ragdoll3d.md#applyimpulse)
+and the part getters.
 
 ---
 

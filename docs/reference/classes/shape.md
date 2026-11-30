@@ -14,7 +14,7 @@ geometry; call it once after constructing the `Shape`.
 
 | Name | Languages | Geometry |
 | --- | --- | --- |
-| `createPlane` | C++ \| Lua | Flat quad in the XZ plane, normal `+Y` (lies down, like a floor) |
+| `createPlane` | C++ \| Lua | Flat quad in the XZ plane, normal `+Y` (lies down, like a floor); an optional fourth argument divides it into segments × segments quads |
 | `createWall` | C++ \| Lua | Upright quad in the XY plane, normal `+Z` (stands up, faces the camera) |
 | `createBox` | C++ \| Lua | Box centred on the origin |
 | `createSphere` | C++ \| Lua | UV sphere |
@@ -25,6 +25,9 @@ geometry; call it once after constructing the `Shape`.
 ```cpp
 Shape floor(&scene);
 floor.createPlane(20.0f, 20.0f);     // width, depth — horizontal
+
+Shape cloth(&scene);
+cloth.createPlane(2.0f, 2.0f, 1, 20); // width, depth, texture tiles, segments — enough to bend
 
 Shape wall(&scene);
 wall.createWall(10.0f, 10.0f);       // width, height — vertical
