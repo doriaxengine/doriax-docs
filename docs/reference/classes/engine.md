@@ -50,6 +50,7 @@ Control engine properties and define defaults used across the whole project. `En
 | static int | [preferredCanvasWidth](#preferredcanvaswidth-preferredcanvasheight) | — | C++ \| Lua |
 | static int | [preferredCanvasHeight](#preferredcanvaswidth-preferredcanvasheight) | — | C++ \| Lua |
 | static Rect | [viewRect](#viewrect) | — | C++ \| Lua |
+| static Vector2 | [integerScaleRenderSize](#integerscalerendersize) | — | C++ \| Lua |
 | static float | [deltatime](#deltatime) | — | C++ \| Lua |
 | static float | [maxDeltatime](#maxdeltatime) | `0.25` | C++ \| Lua |
 | static float | [framerate](#framerate) | — | C++ \| Lua |
@@ -81,6 +82,7 @@ Control engine properties and define defaults used across the whole project. `En
 | static void | [pauseGameEvents](#pausegameevents) | C++ \| Lua |
 | static void | [setCanvasSize](#setcanvassize) | C++ \| Lua |
 | static Rect | [getViewRect](#getviewrect) | C++ |
+| static Vector2 | [getIntegerScaleRenderSize](#getintegerscalerendersize) | C++ |
 | static void | [setMousePosition](#setmouseposition) | C++ \| Lua |
 | static void | [setUpdateTimeMS](#setupdatetimems) | C++ \| Lua |
 | static bool | [isUIEventReceived](#isuieventreceived) | C++ \| Lua |
@@ -301,6 +303,14 @@ The dimensions originally passed to [setCanvasSize](#setcanvassize), unaffected 
 * *Getter:* `static Rect getViewRect()`
 
 Viewport rectangle computed from canvas size, screen size, and scaling mode.
+
+---
+
+### integerScaleRenderSize
+
+* *Getter:* `static Vector2 getIntegerScaleRenderSize()`
+
+The size the main scene's fixed resolution renders at while its [Integer Scale](scene.md#fixedresolutionintegerscale-fixedresolutionsmoothscroll) is on: the typed size, or with `FITWIDTH` and `FITHEIGHT` the one that fills the window. Zero when Integer Scale does not apply. Read-only.
 
 ---
 
@@ -584,6 +594,14 @@ Sets the preferred logical canvas dimensions. The actual [canvasWidth](#canvaswi
 * `static Rect getViewRect()`
 
 Returns the viewport rectangle calculated from canvas size, window size, and scaling mode.
+
+---
+
+### getIntegerScaleRenderSize
+
+* `static Vector2 getIntegerScaleRenderSize()`
+
+Returns the size [Integer Scale](#integerscalerendersize) renders the main scene's fixed resolution at, zero when it does not apply.
 
 ---
 

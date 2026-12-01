@@ -42,6 +42,11 @@ The data behind a [Camera](camera.md). In Lua, get it with `camera:getCameraComp
 | `transparentSort` | C++ \| Lua |
 | `depthTest` | C++ \| Lua |
 | `cullMask` | C++ \| Lua |
+| `snapToPixel` | C++ \| Lua |
+| `snapTransformsToPixel` | C++ \| Lua |
+| `snapVerticesToPixel` | C++ \| Lua |
+| `snapTarget` | C++ (read-only) |
+| `shownView` | C++ (read-only) |
 | `useTarget` | C++ \| Lua |
 | `autoResize` | C++ \| Lua |
 | `hasCustomViewMatrix` | C++ \| Lua |
@@ -50,4 +55,4 @@ The data behind a [Camera](camera.md). In Lua, get it with `camera:getCameraComp
 | `needUpdate` | C++ \| Lua |
 | `shaderParameters` | C++ |
 
-Set `needUpdate` after changing the projection, clip, or target fields. `framebuffer` is the render target used when `renderToTexture` is on. `shaderParameters` holds the camera's saved view [shader parameters](camera.md#shader-parameters) by `Collection.name`.
+Set `needUpdate` after changing the projection, clip, or target fields. `framebuffer` is the render target used when `renderToTexture` is on. `shaderParameters` holds the camera's saved view [shader parameters](camera.md#shader-parameters) by `Collection.name`. The [snap](camera.md#snaptopixel-snaptransformstopixel-snapverticestopixel) fields take effect with `needUpdate` set; the render system keeps `snapTarget` (the target size snapped to) and `shownView` (where a smooth scroll shows the view in the render, as scale and offset).

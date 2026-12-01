@@ -75,6 +75,8 @@ A `Scene` is the root container for all objects, systems, and resources in a pro
 | unsigned int | [fixedResolutionWidth](#fixedresolutionwidth-fixedresolutionheight) | `640` | C++ \| Lua |
 | unsigned int | [fixedResolutionHeight](#fixedresolutionwidth-fixedresolutionheight) | `360` | C++ \| Lua |
 | TextureFilter | [fixedResolutionFilter](#fixedresolutionfilter) | `NEAREST` | C++ \| Lua |
+| bool | [fixedResolutionIntegerScale](#fixedresolutionintegerscale-fixedresolutionsmoothscroll) | `false` | C++ \| Lua |
+| bool | [fixedResolutionSmoothScroll](#fixedresolutionintegerscale-fixedresolutionsmoothscroll) | `false` | C++ \| Lua |
 | string | [defaultMeshShader](#defaultmeshshader) | `""` | C++ \| Lua |
 | string | [defaultUIShader](#defaultuishader) | `""` | C++ \| Lua |
 | string | [defaultSkyShader](#defaultskyshader) | `""` | C++ \| Lua |
@@ -170,6 +172,10 @@ A `Scene` is the root container for all objects, systems, and resources in a pro
 | void | [setFixedResolutionSize](#fixedresolutionwidth-fixedresolutionheight) | C++ \| Lua |
 | void | [setFixedResolutionFilter](#fixedresolutionfilter) | C++ |
 | TextureFilter | [getFixedResolutionFilter](#fixedresolutionfilter) | C++ |
+| void | [setFixedResolutionIntegerScale](#fixedresolutionintegerscale-fixedresolutionsmoothscroll) | C++ |
+| bool | [isFixedResolutionIntegerScale](#fixedresolutionintegerscale-fixedresolutionsmoothscroll) | C++ |
+| void | [setFixedResolutionSmoothScroll](#fixedresolutionintegerscale-fixedresolutionsmoothscroll) | C++ |
+| bool | [isFixedResolutionSmoothScroll](#fixedresolutionintegerscale-fixedresolutionsmoothscroll) | C++ |
 | void | [setDefaultCustomShader](#defaultmeshshader) | C++ |
 | const std::string& | [getDefaultCustomShader](#defaultmeshshader) | C++ |
 | void | [setDefaultShaderUniform](#setdefaultshaderuniform) | C++ \| Lua |
@@ -730,7 +736,7 @@ Renders the main camera into an internal buffer of [fixedResolutionWidth × fixe
 
 ---
 
-### fixedResolutionWidth, fixedResolutionHeight
+### fixedResolutionWidth / fixedResolutionHeight
 
 * *Setters:* `void setFixedResolutionWidth(unsigned int width)`, `void setFixedResolutionHeight(unsigned int height)`, `void setFixedResolutionSize(unsigned int width, unsigned int height)`
 * *Getters:* `unsigned int getFixedResolutionWidth() const`, `unsigned int getFixedResolutionHeight() const`
@@ -745,6 +751,20 @@ The internal render resolution in pixels used when [fixedResolutionEnabled](#fix
 * *Getter:* `TextureFilter getFixedResolutionFilter() const`
 
 Sampling filter used when the fixed-resolution image is upscaled to the view rect: `TextureFilter::NEAREST` (default) keeps hard pixel edges for a pixel-art look; `TextureFilter::LINEAR` interpolates smoothly, which suits fixed resolution used purely as a performance measure.
+
+---
+
+### fixedResolutionIntegerScale / fixedResolutionSmoothScroll
+
+* *Setters:* `void setFixedResolutionIntegerScale(bool integerScale)`, `void setFixedResolutionSmoothScroll(bool smoothScroll)`
+* *Getters:* `bool isFixedResolutionIntegerScale() const`, `bool isFixedResolutionSmoothScroll() const`
+
+With [fixedResolutionEnabled](#fixedresolutionenabled) on. `fixedResolutionIntegerScale` upscales by whole multiples only, so every pixel has the same size. The [scaling mode](engine.md#scalingmode) decides the rest: `FITWIDTH` and `FITHEIGHT` keep that side of the resolution and render more or less of the scene on the other to fill the window, `CROP` covers the window, and the others center the image with bars in the background color. The view rect becomes that image, and [Engine.integerScaleRenderSize](engine.md#integerscalerendersize) gives the size rendered. `fixedResolutionSmoothScroll` renders a 2D main camera on whole pixels, one more on each side, and the upscale shifts the image by what that took away, so the art keeps its grid while scrolling stays smooth. Both are off by default. See [Integer scale](../../manual/multiple-resolutions.md#integer-scale) and [Smooth scroll](../../manual/multiple-resolutions.md#smooth-scroll).
+
+```lua
+scene.fixedResolutionIntegerScale = true
+scene.fixedResolutionSmoothScroll = true
+```
 
 ---
 

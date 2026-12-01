@@ -113,6 +113,8 @@ Resolution**:
 | Enabled | off | Renders the main camera at the fixed size and upscales to the view rect. |
 | Width / Height | 640 × 360 | The internal render resolution in pixels. |
 | Filter | Nearest | How the image is sampled during the upscale: **Nearest** keeps hard pixel edges (pixel-art look), **Linear** interpolates smoothly. |
+| Integer Scale | off | Upscales by whole multiples only, with bars in the background color. See [Integer scale](#integer-scale). |
+| Smooth Scroll | off | A 2D main camera draws on whole pixels while the upscale keeps it moving below a pixel. See [Smooth scroll](#smooth-scroll). |
 
 The same settings are available from code:
 
@@ -122,6 +124,7 @@ The same settings are available from code:
     scene.fixedResolutionEnabled = true
     scene:setFixedResolutionSize(320, 180)
     scene.fixedResolutionFilter = TextureFilter.NEAREST
+    scene.fixedResolutionIntegerScale = true
     ```
 
 === "C++"
@@ -130,6 +133,7 @@ The same settings are available from code:
     scene.setFixedResolutionEnabled(true);
     scene.setFixedResolutionSize(320, 180);
     scene.setFixedResolutionFilter(TextureFilter::NEAREST);
+    scene.setFixedResolutionIntegerScale(true);
     ```
 
 ### How it interacts with canvas scaling
@@ -201,22 +205,103 @@ Toggling `fixedResolutionEnabled` at runtime also works, but is heavier than a s
 change: the engine rebuilds render pipelines for the scene's objects, which can cause
 a brief hitch. Prefer leaving it enabled and adjusting the size instead.
 
+### Integer scale
+
+With a nearest upscale, a 320×180 image on a 1366×768 window gets art pixels four and
+five screen pixels wide, and the difference shows as a ripple whenever the camera
+scrolls. **Integer Scale** only upscales by whole numbers, and the
+[scaling mode](#scaling-modes) keeps deciding what happens to the rest of the window:
+
+| Scaling mode | Scale | Rendered size | On screen |
+| --- | --- | --- | --- |
+| `LETTERBOX`, `STRETCH`, `NATIVE` | The largest that fits both sides | Width × Height | Centered, bars in the background color |
+| `FITWIDTH` | The largest whose width fits | Width × as many whole rows as fit the window | The height is filled, short of less than one scaled pixel; bars left and right |
+| `FITHEIGHT` | The largest whose height fits | As many whole columns as fit the window × Height | The width is filled, short of less than one scaled pixel; bars above and below |
+| `CROP` | The smallest that covers the window | Width × Height | No bars; the edges are cropped evenly |
+
+A 320×180 game in a 1440×900 window shows at 4× as 1280×720 with `LETTERBOX`; with
+`FITWIDTH` it renders 320×225 and shows at 1280×900, 45 more rows of the scene; with
+`FITHEIGHT` it renders 288×180 at 5× and fills the window; with `CROP` it shows at 5×
+with 80 pixels cut from each side. In the fit modes the rendered size follows the
+window, so one side is no longer the one typed in.
+
+The view rect becomes that image, so input and the scenes layered on top stay aligned
+with it, and a canvas that follows the window follows the image instead, keeping pixels
+square. With the other modes, keep the canvas at the fixed resolution's aspect ratio. A
+window too small for one whole multiple keeps the regular fit (`CROP` stays at 1× and
+crops instead), and so does a main camera that renders to a texture.
+
+### Smooth scroll
+
+A camera [snapped to pixels](#pixel-snapping) at 320×180 shown at 6× moves in steps of
+six screen pixels, which shows when it follows a player smoothly. With **Smooth Scroll**
+the main camera renders snapped, with one more pixel on each side, and the upscale
+shifts the image back by what the snapping took away, in whole screen pixels. The art
+keeps its grid while the view moves as smoothly as the screen allows. It needs a 2D
+(orthographic or UI) main camera, and snaps that camera even when its **View** snap is
+off. Post-process passes run on the larger image before the shift, so an effect fixed to
+the screen, such as scanlines, moves with it by up to half a pixel.
+
 !!! tip "Pixel-art checklist"
     - Fixed resolution at your sprite-native size (e.g. 320×180) with **Nearest**
-      filter.
+      filter and **Integer Scale**.
     - Canvas size an integer multiple of it with the same aspect ratio (e.g.
       1280×720).
     - `LETTERBOX` scaling so the framing is identical on every display.
+    - **View** and **Transforms** in the camera's **Pixel Snap** group, see
+      [Pixel snapping](#pixel-snapping), and **Smooth Scroll** if the camera follows
+      the player smoothly.
     - HUD and text in a separate UI scene layered on top for full-resolution
       crispness — or inside the fixed-resolution scene if you want the UI pixelated
       too.
+
+## Pixel snapping
+
+Pixel art looks right when every art pixel lands on a whole pixel of the image. Objects
+move by fractions, though: a character walking 30 pixels per second moves half a pixel a
+frame at 60 fps. The result is texels that crawl, objects that wobble a pixel against
+each other, and seams between tiles. A camera can draw on whole pixels of its target
+while every position keeps its fraction, so movement, physics and scripts stay exact. The
+camera's **Pixel Snap** group in the Properties panel has three switches:
+
+| Pixel Snap | What it rounds | What it fixes |
+| --- | --- | --- |
+| **View** (`snapToPixel`) | The camera's view | The world scrolls in whole pixels, so its texels never crawl. |
+| **Transforms** (`snapTransformsToPixel`) | Each entity's position, on a grid fixed in the world | Objects stop wobbling against each other and the background. A child keeps a whole number of pixels from its parent, and a centered sprite of odd size stays sharp. |
+| **Vertices** (`snapVerticesToPixel`) | Every vertex, in the vertex shader | Seams between tiles, and soft edges on rotated or scaled sprites. Objects moving together can still end up a pixel apart. |
+
+The pixel is the one of what the camera draws into: the fixed-resolution buffer when it
+is on, the view otherwise, or the camera's own texture when it renders to one. View and
+Transforms work with 2D (orthographic and UI) cameras. Vertices works with any camera: on
+a perspective one it gives the wobbly look of early 3D consoles, with the small cracks
+where mesh edges meet that came with it.
+
+For pixel art, turn on **View** and **Transforms**, and add **Vertices** for tiles or
+sprites that sit on fractions of a pixel. The instances of an instanced mesh and the
+particles of an emitter move with their entity, so only Vertices reaches them one by
+one. The editor's own view of a scene is not snapped; Play and a camera's preview show
+the camera's settings.
+
+=== "Lua"
+
+    ```lua
+    camera.snapToPixel = true
+    camera.snapTransformsToPixel = true
+    ```
+
+=== "C++"
+
+    ```cpp
+    camera.setSnapToPixel(true);
+    camera.setSnapTransformsToPixel(true);
+    ```
 
 ## Common setups
 
 | Goal | Canvas + scaling | Fixed resolution |
 | --- | --- | --- |
 | Standard 2D/3D game, sharp at any size | Design-size canvas, `FITWIDTH`/`LETTERBOX` | Off |
-| Pixel-art / retro | Canvas multiple of the art size, `LETTERBOX` | On, art-native size, Nearest |
+| Pixel-art / retro | Canvas multiple of the art size, `LETTERBOX` | On, art-native size, Nearest, Integer Scale, with [pixel snapping](#pixel-snapping) |
 | GPU-bound game on weak hardware | Design-size canvas, any mode | On, reduced size (e.g. 70% of 1080p), Linear |
 | Identical framing on all devices | `LETTERBOX` | Optional |
 | Tools / UI applications | `NATIVE` | Off |
