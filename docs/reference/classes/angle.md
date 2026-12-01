@@ -22,6 +22,7 @@ Because the "default" unit changes depending on the engine configuration, these 
 | static float | [defaultToDeg](#defaulttorad-defaulttodeg) | C++ \| Lua |
 | static float | [radToDeg](#radtodeg-degtorad) | C++ \| Lua |
 | static float | [degToRad](#radtodeg-degtorad) | C++ \| Lua |
+| static float | [wrapRad](#wraprad) | C++ \| Lua |
 
 ## Method details
 
@@ -82,3 +83,12 @@ Direct conversion between radians and degrees, independent of the engine's `useD
     ```lua
     local rad = Angle.degToRad(180)  -- π
     ```
+
+---
+
+### wrapRad
+
+* static float **wrapRad**(float radians)
+
+Brings an angle in radians into -π..π, so two turns that end the same compare the same. An angle
+that is not a number gives `0`.

@@ -26,10 +26,10 @@ name used twice and take only the first bone with it.
 
 The scene view draws each bone as a kite from its joint to its end while its skeleton is
 selected, the entity the chain hangs from or anything under it, or with **Show all bones** in the
-[viewport settings](../editor/scene-view.md#viewport-settings), as a model's bones are. A click
-on a drawn bone selects it; a hidden one lets the click through. Bones are posed like any
-entity, by their rotation, and animated with [rotate tracks](animation.md) in the Animation
-window; sprites parented to bones make a cutout character with nothing else.
+[viewport settings](../editor/scene-view.md#viewport-settings), as a model's bones are, and a
+click on a bone selects it. Bones are posed like any entity, by their rotation, and animated
+with [rotate tracks](animation.md) in the Animation window; sprites parented to bones make a
+cutout character with nothing else.
 
 ### The rest pose
 
@@ -178,14 +178,10 @@ folds at the elbow instead of breaking in two sprites.
    Bones with no rest pose yet take the one they have.
 5. Pose a bone to see the result, and correct it with **Paint Weights**: choose a bone, then
    drag over the points in the scene view to give it more of them, or hold **Shift** to take
-   them away. The points are coloured from blue, not moved by the bone, to red, where the bones
-   put them, and **Space** with a drag pans the view without painting.
+   them away. The points are coloured from blue, not moved by the bone, to red.
 
 A point follows up to four bones, and a skin can use up to 95 of them. The weights are bound to
-the polygon's points, so after changing the points bind the bones again; **Make Grid** clears
-them and ends painting. The weights depend only on the shape of the rig, not its size, so a rig
-in meters weighs as one in pixels. In a [bundle](../editor/bundles.md), a bind or a new
-grid on one instance reaches the others, each keeping its own skeleton.
+the polygon's points, so after changing the points, as **Make Grid** does, bind the bones again.
 
 ## From the MCP server
 
