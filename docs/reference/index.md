@@ -52,6 +52,8 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 - [Joint2DComponent](classes/joint2dcomponent.md)
 - [Joint3DComponent](classes/joint3dcomponent.md)
 - [KeyframeTracksComponent](classes/keyframetrackscomponent.md)
+- [Bone2DComponent](classes/bone2dcomponent.md)
+- [IK2DComponent](classes/ik2dcomponent.md)
 - [Light2DComponent](classes/light2dcomponent.md)
 - [LightComponent](classes/lightcomponent.md)
 - [LinesComponent](classes/linescomponent.md)
@@ -68,6 +70,7 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 - [PolygonComponent](classes/polygoncomponent.md)
 - [PositionActionComponent](classes/positionactioncomponent.md)
 - [ProgressbarComponent](classes/progressbarcomponent.md)
+- [Ragdoll2DComponent](classes/ragdoll2dcomponent.md)
 - [Ragdoll3DComponent](classes/ragdoll3dcomponent.md)
 - [ReflectionProbeComponent](classes/reflectionprobecomponent.md)
 - [RotateTracksComponent](classes/rotatetrackscomponent.md)
@@ -77,6 +80,7 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 - [ScrollbarComponent](classes/scrollbarcomponent.md)
 - [SkyComponent](classes/skycomponent.md)
 - [SoftBody3DComponent](classes/softbody3dcomponent.md)
+- [Skin2DComponent](classes/skin2dcomponent.md)
 - [SoundComponent](classes/soundcomponent.md)
 - [SpriteAnimationComponent](classes/spriteanimationcomponent.md)
 - [SpriteComponent](classes/spritecomponent.md)
@@ -134,6 +138,8 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 ## Objects
 
 - [Bone](classes/bone.md)
+- [Bone2D](classes/bone2d.md)
+- [IK2D](classes/ik2d.md)
 - [Camera](classes/camera.md)
 - [Fog](classes/fog.md)
 - [Light](classes/light.md)
@@ -231,6 +237,7 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 - [Joint3D](classes/joint3d.md)
 - [Manifold2D](classes/manifold2d.md)
 - [PhysicsSystem](classes/physicssystem.md)
+- [Ragdoll2D](classes/ragdoll2d.md)
 - [Ragdoll3D](classes/ragdoll3d.md)
 - [SoftBody3D](classes/softbody3d.md)
 

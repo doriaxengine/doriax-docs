@@ -1,0 +1,181 @@
+---
+description: Ragdoll2D API reference — Box2D bodies on the bones of a 2D skeleton, joined by revolute joints.
+---
+
+# Ragdoll2D
+
+## Description
+
+`Ragdoll2D` puts a Box2D body on the [2D bones](bone2d.md) under an entity, each joined to the
+part of the nearest bone above it by a revolute joint with limits, so a character can fall
+limp, be pushed and hold a pose against hits. See
+[2D Skeletons](../../manual/2d-skeletons.md#2d-ragdolls).
+
+The ragdoll is a [Ragdoll2DComponent](ragdoll2dcomponent.md) on the entity the bones are under,
+added with **New component → 2D Ragdoll**. It comes with a capsule along every named bone;
+**Generate Parts**, or [generateParts](#generateparts), fits them again.
+
+| Mode | The bodies | The bones |
+| --- | --- | --- |
+| `KINEMATIC` | follow the animation, pushing what they meet | animated |
+| `DYNAMIC` | fall limp | follow the bodies |
+| `POWERED` | fall, while their joints spring to the animated pose | follow the bodies |
+
+The bones are written after the animation and the [IK](ik2d.md), so a clip can keep playing
+underneath: it is the pose a `POWERED` ragdoll springs to.
+
+**Inherits:** [EntityHandle](entityhandle.md)
+
+=== "C++"
+
+    ```cpp
+    Ragdoll2D ragdoll(scene, entity);
+
+    // knocked out: falls with the push of the hit
+    ragdoll.setMode(Ragdoll2DMode::DYNAMIC);
+    ragdoll.applyImpulse(head, direction * 20.0f);
+    ```
+
+=== "Lua"
+
+    ```lua
+    local ragdoll = Ragdoll2D(self.scene, self.entity)
+
+    ragdoll.mode = Ragdoll2DMode.DYNAMIC
+    ragdoll:applyImpulse(head, direction * 20)
+    ```
+
+### Properties
+
+| Type | Name | Default | Languages |
+| --- | --- | --- | --- |
+| [Ragdoll2DMode](#ragdoll2dmode) | [mode](#mode) | `DYNAMIC` | C++ \| Lua |
+| float | [mass](#mass) | `70` | C++ \| Lua |
+| float | friction | `0.5` | C++ \| Lua |
+| float | restitution | `0` | C++ \| Lua |
+| float | gravityScale | `1` | C++ \| Lua |
+| uint16_t | [categoryBitsFilter](#categorybitsfilter-maskbitsfilter) | `1` | C++ \| Lua |
+| uint16_t | [maskBitsFilter](#categorybitsfilter-maskbitsfilter) | `0xFFFF` | C++ \| Lua |
+| float | [motorFrequency](#motorfrequency-motordamping-jointfriction) | `8` | C++ \| Lua |
+| float | [motorDamping](#motorfrequency-motordamping-jointfriction) | `1` | C++ \| Lua |
+| float | [jointFriction](#motorfrequency-motordamping-jointfriction) | `0` | C++ \| Lua |
+
+### Methods
+
+| Type | Name | Languages |
+| --- | --- | --- |
+| void | [load](#load) | C++ \| Lua |
+| void | [generateParts](#generateparts) | C++ \| Lua |
+| size_t | getNumParts | C++ \| Lua |
+| Entity | getPartBone | C++ \| Lua |
+| bool | [isPartKinematic](#ispartkinematic-setpartkinematic) | C++ \| Lua |
+| void | [setPartKinematic](#ispartkinematic-setpartkinematic) | C++ \| Lua |
+| void | [applyImpulse](#applyimpulse) | C++ \| Lua |
+| void | [setLinearVelocity](#setlinearvelocity-getlinearvelocity) | C++ \| Lua |
+| Vector2 | [getLinearVelocity](#setlinearvelocity-getlinearvelocity) | C++ \| Lua |
+| Vector2 | [getPosition](#getposition-getrootposition) | C++ \| Lua |
+| Vector2 | [getRootPosition](#getposition-getrootposition) | C++ \| Lua |
+| void | setBitsFilter | C++ \| Lua |
+| [Ragdoll2DComponent](ragdoll2dcomponent.md)& | getRagdoll2DComponent | Lua |
+
+## Enumerations
+
+### Ragdoll2DMode
+
+`KINEMATIC`, `DYNAMIC`, `POWERED`, as in the table above.
+
+### Ragdoll2DShape
+
+`CAPSULE`, `BOX`, `CIRCLE`: the shape of a [part](ragdoll2dcomponent.md#ragdoll2dpart).
+
+## Property details
+
+### mode
+
+* *Setter*: void **setMode**([Ragdoll2DMode](#ragdoll2dmode) mode)
+* *Getter*: [Ragdoll2DMode](#ragdoll2dmode) **getMode**() const
+
+Switched at the next physics step without a rebuild. Bodies let go by a switch from
+`KINEMATIC` keep the speed the animation gave them.
+
+---
+
+### mass
+
+In kg, shared by the parts by their area. A change rebuilds the ragdoll, as do `friction`,
+`restitution` and the filter bits.
+
+---
+
+### categoryBitsFilter / maskBitsFilter
+
+What the parts are and what they collide with, as the bits of a
+[Body2D](body2d.md) shape. The parts of one ragdoll never collide with each other.
+
+---
+
+### motorFrequency / motorDamping / jointFriction
+
+`motorFrequency`, in hertz, and `motorDamping` set how the joints of a `POWERED` ragdoll spring
+to the animated pose: a higher frequency follows it closer. `jointFriction` is the torque, in
+N m, the joints resist turning with in every simulated mode.
+
+---
+
+## Method details
+
+### load
+
+* `void load()`
+
+Builds the bodies now instead of at the next physics step.
+
+---
+
+### generateParts
+
+* `void generateParts()`
+* `void generateParts(float minBoneSize)`
+
+Replaces the parts with a capsule along every named bone under the entity. Bones shorter than
+`minBoneSize`, in points, get none and hang from the part above.
+
+---
+
+### isPartKinematic / setPartKinematic
+
+* `bool isPartKinematic(Entity bone) const`
+* `void setPartKinematic(Entity bone, bool kinematic)`
+
+A kinematic part follows the animation in every mode, as a pelvis that keeps a hit character up.
+
+---
+
+### applyImpulse
+
+* `void applyImpulse(const Vector2& impulse)`
+* `void applyImpulse(Entity bone, const Vector2& impulse)`
+* `void applyImpulse(Entity bone, const Vector2& impulse, const Vector2& point)`
+
+With only an impulse, every part takes it. With a bone, that part takes it, at its center of
+mass or at a world `point`. A push given in `KINEMATIC` mode waits for a mode that simulates,
+so it can be given together with the switch.
+
+---
+
+### setLinearVelocity / getLinearVelocity
+
+* `void setLinearVelocity(const Vector2& linearVelocity)`
+* `Vector2 getLinearVelocity(Entity bone) const`
+
+In points per second, like positions: of every part, or read from the part on a bone.
+
+---
+
+### getPosition / getRootPosition
+
+* `Vector2 getPosition(Entity bone) const`
+* `Vector2 getRootPosition() const`
+
+Where the part on a bone is, or the first part of the ragdoll, the pelvis of a character. The
+entity of the ragdoll does not move with its bodies.

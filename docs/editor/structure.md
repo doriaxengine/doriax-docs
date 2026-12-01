@@ -95,7 +95,9 @@ sound, **mirror**, **reflection probe**, **water**), basic shapes, 2D and UI obj
 physics bodies, and more — each one is just an entity with the right components already attached.
 
 The **2D** submenu includes **2D Light** and **2D Occluder** for the 2D lighting
-system — see [2D Graphics — 2D lighting](../manual/2d-graphics.md#2d-lighting).
+system — see [2D Graphics — 2D lighting](../manual/2d-graphics.md#2d-lighting) — and
+**2D Bone**, which under another bone starts at its end — see
+[2D Skeletons](../manual/2d-skeletons.md).
 
 The **Physics** submenu creates joints, empty bodies, a **Character 3D** and a **Cloth 3D**, a
 subdivided sheet hanging from one edge. An entity's right-click menu has **Add Physics Body**,

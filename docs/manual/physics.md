@@ -674,6 +674,12 @@ which `isRagdoll3D()` is true, and ray casts return the bone. A
 walks through its own parts, and its inner body lets them fall. See
 [Ragdoll3D](../reference/classes/ragdoll3d.md) for the whole API.
 
+## 2D ragdolls
+
+A **2D Ragdoll** puts a Box2D body on the bones of a 2D skeleton, joined by revolute joints
+with limits, with the same **Kinematic**, **Dynamic** and **Powered** modes as the 3D one. See
+[2D Skeletons](2d-skeletons.md#2d-ragdolls) and [Ragdoll2D](../reference/classes/ragdoll2d.md).
+
 ## Contacts and filtering
 
 The physics system exposes contact subscriptions so you can react to collisions in game

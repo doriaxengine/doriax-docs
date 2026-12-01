@@ -1,0 +1,53 @@
+---
+description: IK2D API reference — inverse kinematics of a chain of 2D bones.
+---
+
+# IK2D
+
+## Description
+
+`IK2D` is the handle of an [IK2DComponent](ik2dcomponent.md): on the **last** bone of a chain of
+[2D bones](bone2d.md), it turns that bone and its parents so its end reaches a target entity.
+See [2D Skeletons](../../manual/2d-skeletons.md#inverse-kinematics).
+
+It is solved every frame after the animation, and in the editor too. A chain of two bones is
+solved exactly; other lengths by cyclic coordinate descent. A target out of reach straightens
+the chain towards it.
+
+**Inherits:** [EntityHandle](entityhandle.md)
+
+=== "C++"
+
+    ```cpp
+    IK2D ik(scene, forearm);
+    ik.setTarget(fistTarget);
+    ik.setWeight(1.0f);
+    ```
+
+=== "Lua"
+
+    ```lua
+    local ik = IK2D(self.scene, self.forearm)
+    ik.target = self.fistTarget
+    ik.weight = 1
+    ```
+
+### Properties
+
+| Type | Name | Default | Languages |
+| --- | --- | --- | --- |
+| Entity | target | `NULL_ENTITY` | C++ \| Lua |
+| unsigned int | chainLength | `2` | C++ \| Lua |
+| bool | flip | `false` | C++ \| Lua |
+| float | weight | `1` | C++ \| Lua |
+| unsigned int | iterations | `10` | C++ \| Lua |
+
+`chainLength` counts the bones turned, the one with the component included. `flip` bends a
+chain of two the other way. `weight` goes from `0`, the animated pose, to `1`, the target
+reached. `iterations` is the number of passes over a chain that is not two bones.
+
+### Methods
+
+| Type | Name | Languages |
+| --- | --- | --- |
+| [IK2DComponent](ik2dcomponent.md)& | getIK2DComponent | Lua |

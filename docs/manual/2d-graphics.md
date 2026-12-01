@@ -263,5 +263,6 @@ games), see [Multiple Resolutions](multiple-resolutions.md).
 
 ## Next steps
 
-For 3D rendering, see [3D Graphics](3d-graphics.md). To add interactions, see
-[Physics](physics.md).
+For characters moved by bones, with inverse kinematics, ragdolls and skinned polygons, see
+[2D Skeletons](2d-skeletons.md). For 3D rendering, see [3D Graphics](3d-graphics.md). To add
+interactions, see [Physics](physics.md).
