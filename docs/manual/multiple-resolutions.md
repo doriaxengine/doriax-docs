@@ -209,10 +209,14 @@ a brief hitch. Prefer leaving it enabled and adjusting the size instead.
 
 With a nearest upscale, a 320×180 image on a 1366×768 window gets art pixels four and
 five screen pixels wide, and the difference shows as a ripple whenever the camera
-scrolls. **Integer Scale** upscales by the largest whole multiple that fits (4×, so
-1280×720, in that window) and fills the rest with the scene background color. The view
-rect follows it, so input and the scenes layered on top stay aligned with the image. A
-window smaller than the fixed resolution falls back to the regular fit.
+scrolls. **Integer Scale** upscales by the largest whole multiple that fits in the window
+(4×, so 1280×720, in that window), centered, and fills the rest with the scene background
+color. It takes the place of the scaling mode's fit: the view rect becomes that image, so
+input and the scenes layered on top stay aligned with it, and a canvas that follows the
+window (`FITWIDTH`, `FITHEIGHT`, `NATIVE`) follows the image instead, keeping pixels
+square. With the other modes, keep the canvas at the fixed resolution's aspect ratio. A
+window smaller than the fixed resolution, or a main camera that renders to a texture,
+keeps the regular fit.
 
 ### Smooth scroll
 
@@ -222,7 +226,8 @@ the main camera renders snapped, with one more pixel on each side, and the upsca
 shifts the image back by what the snapping took away, in whole screen pixels. The art
 keeps its grid while the view moves as smoothly as the screen allows. It needs a 2D
 (orthographic or UI) main camera, and snaps that camera even when its **View** snap is
-off.
+off. Post-process passes run on the larger image before the shift, so an effect fixed to
+the screen, such as scanlines, moves with it by up to half a pixel.
 
 !!! tip "Pixel-art checklist"
     - Fixed resolution at your sprite-native size (e.g. 320×180) with **Nearest**
