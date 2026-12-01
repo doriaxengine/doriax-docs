@@ -736,7 +736,7 @@ Renders the main camera into an internal buffer of [fixedResolutionWidth × fixe
 
 ---
 
-### fixedResolutionWidth, fixedResolutionHeight
+### fixedResolutionWidth / fixedResolutionHeight
 
 * *Setters:* `void setFixedResolutionWidth(unsigned int width)`, `void setFixedResolutionHeight(unsigned int height)`, `void setFixedResolutionSize(unsigned int width, unsigned int height)`
 * *Getters:* `unsigned int getFixedResolutionWidth() const`, `unsigned int getFixedResolutionHeight() const`
@@ -754,12 +754,12 @@ Sampling filter used when the fixed-resolution image is upscaled to the view rec
 
 ---
 
-### fixedResolutionIntegerScale, fixedResolutionSmoothScroll
+### fixedResolutionIntegerScale / fixedResolutionSmoothScroll
 
 * *Setters:* `void setFixedResolutionIntegerScale(bool integerScale)`, `void setFixedResolutionSmoothScroll(bool smoothScroll)`
 * *Getters:* `bool isFixedResolutionIntegerScale() const`, `bool isFixedResolutionSmoothScroll() const`
 
-With [fixedResolutionEnabled](#fixedresolutionenabled) on. `fixedResolutionIntegerScale` upscales by whole multiples only, so every pixel has the same size. The [scaling mode](engine.md#scalingmode) decides the rest: `FITWIDTH` and `FITHEIGHT` keep that side of the resolution and render more or less of the scene on the other to fill the window, `CROP` covers the window, and the others center the image with bars in the background color. The view rect becomes that image, and [Engine::getIntegerScaleRenderSize](engine.md#getintegerscalerendersize) gives the size rendered. `fixedResolutionSmoothScroll` renders a 2D main camera on whole pixels, one more on each side, and the upscale shifts the image by what that took away, so the art keeps its grid while scrolling stays smooth. Both are off by default. See [Integer scale](../../manual/multiple-resolutions.md#integer-scale) and [Smooth scroll](../../manual/multiple-resolutions.md#smooth-scroll).
+With [fixedResolutionEnabled](#fixedresolutionenabled) on. `fixedResolutionIntegerScale` upscales by whole multiples only, so every pixel has the same size. The [scaling mode](engine.md#scalingmode) decides the rest: `FITWIDTH` and `FITHEIGHT` keep that side of the resolution and render more or less of the scene on the other to fill the window, `CROP` covers the window, and the others center the image with bars in the background color. The view rect becomes that image, and [Engine.integerScaleRenderSize](engine.md#integerscalerendersize) gives the size rendered. `fixedResolutionSmoothScroll` renders a 2D main camera on whole pixels, one more on each side, and the upscale shifts the image by what that took away, so the art keeps its grid while scrolling stays smooth. Both are off by default. See [Integer scale](../../manual/multiple-resolutions.md#integer-scale) and [Smooth scroll](../../manual/multiple-resolutions.md#smooth-scroll).
 
 ```lua
 scene.fixedResolutionIntegerScale = true

@@ -50,7 +50,7 @@ Control engine properties and define defaults used across the whole project. `En
 | static int | [preferredCanvasWidth](#preferredcanvaswidth-preferredcanvasheight) | — | C++ \| Lua |
 | static int | [preferredCanvasHeight](#preferredcanvaswidth-preferredcanvasheight) | — | C++ \| Lua |
 | static Rect | [viewRect](#viewrect) | — | C++ \| Lua |
-| static Vector2 | [integerScaleRenderSize](#getintegerscalerendersize) | — | C++ \| Lua |
+| static Vector2 | [integerScaleRenderSize](#integerscalerendersize) | — | C++ \| Lua |
 | static float | [deltatime](#deltatime) | — | C++ \| Lua |
 | static float | [maxDeltatime](#maxdeltatime) | `0.25` | C++ \| Lua |
 | static float | [framerate](#framerate) | — | C++ \| Lua |
@@ -303,6 +303,14 @@ The dimensions originally passed to [setCanvasSize](#setcanvassize), unaffected 
 * *Getter:* `static Rect getViewRect()`
 
 Viewport rectangle computed from canvas size, screen size, and scaling mode.
+
+---
+
+### integerScaleRenderSize
+
+* *Getter:* `static Vector2 getIntegerScaleRenderSize()`
+
+The size the main scene's fixed resolution renders at while its [Integer Scale](scene.md#fixedresolutionintegerscale-fixedresolutionsmoothscroll) is on: the typed size, or with `FITWIDTH` and `FITHEIGHT` the one that fills the window. Zero when Integer Scale does not apply. Read-only.
 
 ---
 
@@ -593,7 +601,7 @@ Returns the viewport rectangle calculated from canvas size, window size, and sca
 
 * `static Vector2 getIntegerScaleRenderSize()`
 
-In Lua, the read-only `Engine.integerScaleRenderSize`. The size the main scene's fixed resolution renders at while its [Integer Scale](scene.md#fixedresolutionintegerscale-fixedresolutionsmoothscroll) is on: the typed size, or with `FITWIDTH` and `FITHEIGHT` the one that fills the window. Zero when Integer Scale does not apply.
+Returns the size [Integer Scale](#integerscalerendersize) renders the main scene's fixed resolution at, zero when it does not apply.
 
 ---
 

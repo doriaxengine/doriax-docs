@@ -284,7 +284,7 @@ The [layers](object.md#layers) the camera draws, one bit each, bit 0 being layer
 
 ---
 
-### snapToPixel, snapTransformsToPixel, snapVerticesToPixel
+### snapToPixel / snapTransformsToPixel / snapVerticesToPixel
 
 * *Setters:* `void setSnapToPixel(bool snapToPixel)`, `void setSnapTransformsToPixel(bool snapTransformsToPixel)`, `void setSnapVerticesToPixel(bool snapVerticesToPixel)`
 * *Getters:* `bool isSnapToPixel() const`, `bool isSnapTransformsToPixel() const`, `bool isSnapVerticesToPixel() const`
