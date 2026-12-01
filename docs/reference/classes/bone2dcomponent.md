@@ -18,4 +18,6 @@ Lua, get it with `bone:getBone2DComponent()`.
 | `hasRest` | `false` | C++ \| Lua |
 
 `restPosition`, `restRotation` and `restScale` are the rest pose, in the parent's frame. While
-`hasRest` is false the bone takes the pose of its first update as rest and sets it.
+`hasRest` is false the bone takes the pose it has when the scene starts running as rest, before
+any animation moves it, and sets it. A stopped scene in the editor never sets it, but
+**Bind Bones** does for the bones it binds.

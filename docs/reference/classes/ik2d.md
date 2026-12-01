@@ -12,7 +12,7 @@ See [2D Skeletons](../../manual/2d-skeletons.md#inverse-kinematics).
 
 It is solved every frame after the animation, and in the editor too. A chain of two bones is
 solved exactly; other lengths by cyclic coordinate descent. A target out of reach straightens
-the chain towards it.
+the chain towards it. [Bone2D::getIK2D](bone2d.md#getik2d) adds the component to a bone.
 
 **Inherits:** [EntityHandle](entityhandle.md)
 

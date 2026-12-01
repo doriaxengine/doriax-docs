@@ -110,7 +110,9 @@ In kg, shared by the parts by their area. A change rebuilds the ragdoll, as do `
 ### categoryBitsFilter / maskBitsFilter
 
 What the parts are and what they collide with, as the bits of a
-[Body2D](body2d.md) shape. The parts of one ragdoll never collide with each other.
+[Body2D](body2d.md) shape. The parts of one ragdoll never collide with each other. They raise
+no contact or sensor events, but a 2D ray cast with the 2D body filter hits them and returns
+the bone of the part.
 
 ---
 
@@ -128,7 +130,9 @@ N m, the joints resist turning with in every simulated mode.
 
 * `void load()`
 
-Builds the bodies now instead of at the next physics step.
+Builds the bodies now instead of at the next physics step. Parts changed on a built ragdoll,
+in the editor or from code with `needReloadRagdoll`, build it again with the old bodies
+destroyed.
 
 ---
 
@@ -157,9 +161,10 @@ A kinematic part follows the animation in every mode, as a pelvis that keeps a h
 * `void applyImpulse(Entity bone, const Vector2& impulse)`
 * `void applyImpulse(Entity bone, const Vector2& impulse, const Vector2& point)`
 
-With only an impulse, every part takes it. With a bone, that part takes it, at its center of
-mass or at a world `point`. A push given in `KINEMATIC` mode waits for a mode that simulates,
-so it can be given together with the switch.
+With only an impulse, the parts share it by their mass, so the ragdoll moves as one. With a
+bone, that part takes it, at its center of mass or at a world `point`. A push given in
+`KINEMATIC` mode waits for a mode that simulates, so it can be given together with the switch;
+the latest 64 are kept.
 
 ---
 
@@ -168,7 +173,9 @@ so it can be given together with the switch.
 * `void setLinearVelocity(const Vector2& linearVelocity)`
 * `Vector2 getLinearVelocity(Entity bone) const`
 
-In points per second, like positions: of every part, or read from the part on a bone.
+In points per second, like positions: of every part, or read from the part on a bone. Like
+`gravityScale`, it cannot be set from a physics callback while the world steps, which logs an
+error.
 
 ---
 

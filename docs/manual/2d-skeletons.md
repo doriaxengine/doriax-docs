@@ -31,9 +31,11 @@ character with nothing else.
 
 Every bone keeps a **rest pose**, the position, rotation and scale it has when the skeleton is
 not posed. Skinned polygons bend by how far each bone is from it, and ragdoll joints measure
-their limits from it. A new bone takes its first pose as rest. After reshaping a skeleton,
-select its bones and press **Set Rest Pose** in the 2D Bone properties; **Reset to Rest Pose**
-puts them back. Both act on the selected bones and the ones under them.
+their limits from it. A bone without one takes the pose it has when the scene starts running,
+before any animation moves it, and **Bind Bones** gives one to the bones it binds, so a skin
+bends in the editor as soon as it is bound. The 2D Bone properties say when a bone has none
+yet. After reshaping a skeleton, select its bones and press **Set Rest Pose**; **Reset to Rest
+Pose** puts them back. Both act on the selected bones and the ones under them.
 
 === "Lua"
 
@@ -138,8 +140,15 @@ stays up and only its limbs react. **Friction** under Joints is the torque the j
 turning with, which keeps a limp ragdoll from flopping.
 
 The parts of one ragdoll never collide with each other, and collide with the rest of the world
-by its category and mask bits. They raise no contact events; give a bone a
-[2D body](physics.md#2d-physics) of its own where a hit has to be detected.
+by its category and mask bits, set from code or in the scene file. They raise no contact or
+sensor events. To find what a strike hit, cast a 2D ray with the 2D body filter, which returns
+the bone of the part it meets, or put a kinematic [2D body](physics.md#2d-physics) with sensor
+shapes on an entity under the bone: it follows the bone and reports its contacts.
+
+Parts can be changed while the scene runs: the ragdoll is built again from them on the next
+step. A whole-ragdoll `applyImpulse` is the impulse given, shared by the parts by their mass, so
+the body moves as one. Pushes given in **Kinematic** mode wait for a mode that simulates, the
+latest 64 of them.
 
 ## Skinned polygons
 
@@ -149,10 +158,12 @@ folds at the elbow instead of breaking in two sprites.
 
 1. Add a mesh polygon over the bones and give it its texture. Keep it **outside** the bones,
    under the root entity for example, not as a child of a bone.
-2. Add **New component → 2D Skin** and set **Skeleton** to the root entity of the bones.
+2. Add **New component → 2D Skin** and set **Skeleton** to the root entity of the bones. The
+   skeleton can also be the top bone of a chain: its own turn then bends the polygon too.
 3. A new polygon is a single quad, with nothing to bend. Set the columns and rows and press
    **Make Grid** to replace its points with a grid over its bounds.
 4. Press **Bind Bones**: each point is weighed by the bones nearest to it in their rest pose.
+   Bones with no rest pose yet take the one they have.
 5. Pose a bone to see the result, and correct it with **Paint Weights**: choose a bone, then
    drag over the points in the scene view to give it more of them, or hold **Shift** to take
    them away. The points are coloured from blue, not moved by the bone, to red.
@@ -164,8 +175,8 @@ the polygon's points, so after changing the points bind the bones again.
 
 `create_entity` makes bones with type `bone_2d`, `generate_ragdoll_parts` fits a 2D ragdoll on
 an entity with bones under it, and `bind_skin_2d` binds a mesh polygon to its bones, with a
-grid first when `grid_columns` and `grid_rows` are given. See
-[MCP Server](../editor/mcp-server.md).
+grid first when `grid_columns` and `grid_rows` are given. A bind is one undo step and changes
+nothing when it fails. See [MCP Server](../editor/mcp-server.md).
 
 ## Next steps
 

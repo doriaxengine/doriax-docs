@@ -52,6 +52,8 @@ In the editor it is **2D → 2D Bone** in the Structure panel's Add menu, or
 | Quaternion | [getRestRotation](#getrestposition-getrestrotation-getrestscale) | C++ \| Lua |
 | Vector3 | [getRestScale](#getrestposition-getrestrotation-getrestscale) | C++ \| Lua |
 | Vector3 | [getWorldTip](#getworldtip) | C++ \| Lua |
+| [IK2D](ik2d.md) | [getIK2D](#getik2d) | C++ \| Lua |
+| void | [removeIK2D](#removeik2d) | C++ \| Lua |
 | [Bone2DComponent](bone2dcomponent.md)& | getBone2DComponent | Lua |
 
 ## Property details
@@ -74,7 +76,8 @@ of the bone, and a generated ragdoll part runs along it.
 * `void setRest(Vector3 position, Quaternion rotation, Vector3 scale)`
 
 Sets the rest pose, in the parent's frame: the pose the bone has now, or a given one. A bone
-without a rest pose takes the one it has on its first update.
+without a rest pose takes the one it has when the scene starts running, before any animation
+moves it.
 
 ---
 
@@ -97,3 +100,34 @@ The rest pose, in the parent's frame.
 * `Vector3 getWorldTip() const`
 
 The end of the bone in world space, as of the last update of its transform.
+
+---
+
+### getIK2D
+
+* `IK2D getIK2D()`
+
+Returns the [IK2D](ik2d.md) handle of this bone, the last of its chain. Creates the IK component
+if it does not already exist.
+
+=== "C++"
+
+    ```cpp
+    IK2D ik = Bone2D(scene, forearm).getIK2D();
+    ik.setTarget(fistTarget);
+    ```
+
+=== "Lua"
+
+    ```lua
+    local ik = Bone2D(self.scene, self.forearm):getIK2D()
+    ik.target = self.fistTarget
+    ```
+
+---
+
+### removeIK2D
+
+* `void removeIK2D()`
+
+Removes the IK component, giving the chain back to the animation.

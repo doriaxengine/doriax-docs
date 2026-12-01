@@ -18,8 +18,10 @@ it is **2D Skin** in **New component**. See
 | `bones` | `{}` | C++ \| Lua |
 | `needUpdateSkin` | `true` | C++ \| Lua |
 
-`skeleton` is the entity the bones are under; keep the polygon outside the bones. Set
-`needUpdateSkin` after changing `skeleton` or `bones`, so the polygon is bound again.
+`skeleton` is the entity the bones are under; keep the polygon outside the bones. It can also
+be the top bone of a chain, whose own turn then bends the polygon too, measured from the entity
+above it. Set `needUpdateSkin` after changing `skeleton` or `bones`, so the polygon is bound
+again. [MeshPolygon::bindSkin2D](meshpolygon.md#methods) does both.
 
 `MeshSystem::generateSkin2DBones(scene, entity, skeleton)` returns the bones with the weights
 **Bind Bones** gives, by how near each bone is to each point in the rest pose, and

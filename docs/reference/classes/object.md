@@ -89,6 +89,8 @@ description: Object API reference — transform, hierarchy, visibility, billboar
 | void | [updateTransform](#updatetransform) | C++ \| Lua |
 | [Body2D](body2d.md) | [getBody2D](#getbody2d) | C++ \| Lua |
 | void | [removeBody2D](#removebody2d) | C++ \| Lua |
+| [Ragdoll2D](ragdoll2d.md) | [getRagdoll2D](#getragdoll2d) | C++ \| Lua |
+| void | [removeRagdoll2D](#removeragdoll2d) | C++ \| Lua |
 | [Body3D](body3d.md) | [getBody3D](#getbody3d) | C++ \| Lua |
 | void | [removeBody3D](#removebody3d) | C++ \| Lua |
 | [Character3D](character3d.md) | [getCharacter3D](#getcharacter3d) | C++ \| Lua |
@@ -452,6 +454,40 @@ Returns the [Body2D](body2d.md) physics handle for this object. Creates the body
 * `void removeBody2D()`
 
 Destroys the 2D physics body attached to this object.
+
+---
+
+### getRagdoll2D
+
+* `Ragdoll2D getRagdoll2D()`
+
+Returns the [Ragdoll2D](ragdoll2d.md) handle for this object, the entity its
+[2D bones](bone2d.md) are under. Creates the ragdoll component if it does not already exist;
+its parts come from [generateParts](ragdoll2d.md#generateparts).
+
+=== "C++"
+
+    ```cpp
+    Ragdoll2D ragdoll = fighter.getRagdoll2D();
+    ragdoll.generateParts();
+    ragdoll.setMode(Ragdoll2DMode::KINEMATIC);
+    ```
+
+=== "Lua"
+
+    ```lua
+    local ragdoll = fighter:getRagdoll2D()
+    ragdoll:generateParts()
+    ragdoll.mode = Ragdoll2DMode.KINEMATIC
+    ```
+
+---
+
+### removeRagdoll2D
+
+* `void removeRagdoll2D()`
+
+Destroys the 2D ragdoll attached to this object, and its bodies.
 
 ---
 
