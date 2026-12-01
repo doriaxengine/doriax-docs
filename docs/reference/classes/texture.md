@@ -108,6 +108,11 @@ Whether an image loaded from a file gets its [alpha border](#alphaborder) fixed.
 
 Wrapping mode along the horizontal (U) and vertical (V) texture coordinates.
 
+A new `Texture` repeats. Sprites, tilemaps, UI images and buttons clamp theirs to the edge
+instead: with `REPEAT`, linear filtering blends the opposite edge into the border of a
+scaled image, which shows as a thin line along it. In C++, `Texture(wrapU, wrapV)` starts
+an empty texture with its wrap. Scenes from v0.8.5 keep the wrap they saved.
+
 Filter and wrap modes are part of the GPU texture, so an image used with different
 settings is uploaded once for each combination.
 

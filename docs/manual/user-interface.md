@@ -308,6 +308,9 @@ frame.setPatchMargin(12, 12, 12, 12);  // left, right, top, bottom pixel margins
 frame.setSize(300, 200);
 ```
 
+Images, panels and buttons clamp their textures to the edge, so a scaled image does not
+show its opposite edge along the border, see [Sprites](2d-graphics.md#sprites).
+
 ## Containers
 
 `Container` arranges its children automatically in a vertical stack, horizontal row, or

@@ -116,7 +116,9 @@ button next to the camera button opens the **Texture Settings** popup:
 
 * **Min Filter** / **Mag Filter** — sampling filters for minification and magnification.
   Picking a mipmap variant for Min Filter enables mipmap generation for the texture.
-* **Wrap U** / **Wrap V** — wrapping mode per texture axis.
+* **Wrap U** / **Wrap V** — wrapping mode per texture axis. A new image on a sprite,
+  tilemap, UI image or button gets **Clamp to Edge**, also what the reset arrow restores
+  there; other textures repeat.
 * **Alpha Border** — whether transparent pixels next to visible ones take their color on
   load, so filtering does not draw a dark outline. **Auto** fixes sprites, tilemaps, polygons,
   UI and particles and keeps 3D materials as they are; see
