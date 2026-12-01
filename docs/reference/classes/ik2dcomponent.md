@@ -17,5 +17,4 @@ last bone of the chain.
 | `weight` | `1` | C++ \| Lua |
 | `iterations` | `10` | C++ \| Lua |
 
-All of them are read every frame. At runtime it also keeps `poses`, each chain bone's rotation
-under the IK and the one it solved, to start every frame from the first.
+All of them are read every frame.
