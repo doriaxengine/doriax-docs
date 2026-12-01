@@ -42,9 +42,13 @@ the chain towards it. [Bone2D::getIK2D](bone2d.md#getik2d) adds the component to
 | float | weight | `1` | C++ \| Lua |
 | unsigned int | iterations | `10` | C++ \| Lua |
 
-`chainLength` counts the bones turned, the one with the component included. `flip` bends a
-chain of two the other way. `weight` goes from `0`, the animated pose, to `1`, the target
-reached. `iterations` is the number of passes over a chain that is not two bones.
+`chainLength` counts the bones turned, the one with the component included; the chain stops
+at the first entity that is not a 2D bone. `flip` bends a chain of two the other way. `weight`
+goes from `0`, the pose under the IK, to `1`, the target reached. Each frame starts from that
+pose, the animated one, one set in the editor or by a script, so a partial weight does not creep
+towards the target and the same target gives the same pose; weight `0` and removing the
+component give the pose back. `iterations` is the number of passes over a chain that is not two
+bones.
 
 ### Methods
 

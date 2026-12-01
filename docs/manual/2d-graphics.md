@@ -70,11 +70,11 @@ Common sprite operations include:
 | Register animation frame | `addFrame(name, x, y, width, height)` |
 | Play frame range | `startAnimation(startFrame, endFrame, interval, loop)` |
 
-Sprite and tilemap images clamp to their edge (**Clamp to Edge** for **Wrap U** and **Wrap V**
-in the texture settings). With **Repeat**, linear filtering blends the opposite edge into
-the border, and a scaled sprite shows a thin line along it. A new sprite or tilemap is clamped
-before it has an image, and the scene keeps that, so an image a script sets later with
-`setTexture` clamps too. Sprites in scenes from v0.8.5 keep the **Repeat** they saved: set
+Sprite, tilemap and mesh polygon images clamp to their edge (**Clamp to Edge** for **Wrap U**
+and **Wrap V** in the texture settings). With **Repeat**, linear filtering blends the opposite
+edge into the border, and a scaled sprite shows a thin line along it. A new sprite, tilemap or
+polygon is clamped before it has an image, and the scene keeps that, so an image a script sets
+later with `setTexture` clamps too. Sprites in scenes from v0.8.5 keep the **Repeat** they saved: set
 **Clamp to Edge** if a line shows at an edge.
 
 Unlit sprites that share a texture are drawn together, and a sprite that doesn't change

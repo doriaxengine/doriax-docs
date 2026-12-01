@@ -29,6 +29,10 @@ description: MeshPolygon API reference (C++ and Lua).
 | `removeSkin2D` | C++ \| Lua |
 | `getMeshPolygonComponent` ([MeshPolygonComponent](meshpolygoncomponent.md)) | Lua |
 
+A new `MeshPolygon` clamps its image to the edge, as a sprite does: its texture spans it once,
+and repeat would bleed the opposite edge into the border. `createPolygon()` builds it now, with
+its bone weights when it has a skin.
+
 `bindSkin2D(Entity skeleton)` adds a [Skin2DComponent](skin2dcomponent.md) when there is none
 and binds the polygon to the [2D bones](bone2d.md) under `skeleton`, each point weighed by the
 bones near it in their rest pose, as **Bind Bones** does. `removeSkin2D()` removes it and the

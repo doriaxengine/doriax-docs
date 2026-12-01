@@ -18,14 +18,18 @@ there is no skeleton asset, the hierarchy is the skeleton. A bone points along i
 for its **Length**, and the next bone of a chain usually starts at its end.
 
 In the Structure panel's Add menu choose **2D → 2D Bone**. A bone created under another starts at that
-one's end, so adding bones one under the other draws a chain. Put the first bone under a plain
-entity, the root that ragdolls and skins refer to, and give every bone its own name: parts and
-skins find bones by name.
+one's end, so adding bones one under the other draws a chain, named **Bone**, **Bone 2** and so
+on. Put the first bone under a plain entity, the root that ragdolls and skins refer to, and keep
+every bone's name its own: parts and skins find bones by name. A duplicated chain keeps the
+names under its first bone, so rename those; **Generate Parts** and **Bind Bones** warn about a
+name used twice and take only the first bone with it.
 
-The scene view draws each bone as a kite from its joint to its end, and a click on it selects
-the bone. Bones are posed like any entity, by their rotation, and animated with
-[rotate tracks](animation.md) in the Animation window; sprites parented to bones make a cutout
-character with nothing else.
+The scene view draws each bone as a kite from its joint to its end while its skeleton is
+selected, the entity the chain hangs from or anything under it, or with **Show all bones** in the
+[viewport settings](../editor/scene-view.md#viewport-settings), as a model's bones are. A click
+on a drawn bone selects it; a hidden one lets the click through. Bones are posed like any
+entity, by their rotation, and animated with [rotate tracks](animation.md) in the Animation
+window; sprites parented to bones make a cutout character with nothing else.
 
 ### The rest pose
 
@@ -71,9 +75,12 @@ opponent's head is.
 | **Weight** | `1` reaches the target, `0` gives the pose back to the animation |
 
 IK runs after the animation, so a clip keeps playing underneath and **Weight** blends between
-the two. It also runs in the editor, where dragging the target poses the limb. A target out of
-reach straightens the chain towards it, and a character mirrored with a negative scale keeps
-bending the same way.
+the two. Each frame it starts from the pose under it, the animated one, one set in the editor
+or by a script, so a weight below `1` holds where it is, **Weight** `0` gives that pose back and
+so does removing the component. It also runs in the editor, where dragging the target poses
+the limb. The chain is bones only, never the entity they hang from, so a longer **Chain
+Length** stops at the top bone. A target out of reach straightens the chain towards it, and a
+character mirrored with a negative scale keeps bending the same way.
 
 === "Lua"
 
@@ -108,7 +115,8 @@ under the entity, and **Generate Parts** fits them again, leaving out bones shor
 size next to the button. Each part can then be changed: its bone, its shape (capsule, box or
 circle, in the bone's frame) and the **Lower Angle** and **Upper Angle** its joint allows, in
 degrees from the rest pose. Elbows and knees bend one way only, so give them a limit of `0` on
-one side. The scene view draws the parts of a selected ragdoll.
+one side. The scene view draws the parts of a selected ragdoll, and of every ragdoll with
+**Show all bodies**.
 
 A character usually runs **Kinematic** and switches to **Dynamic** when it is knocked out,
 keeping the speed the animation gave its bodies, with a push where it was hit:
@@ -134,10 +142,14 @@ keeping the speed the animation gave its bodies, with a push where it was hit:
     ```
 
 In **Powered** mode the joints spring to the pose the animation asks for, set by **Motor
-Frequency** and **Motor Damping**, so a hit character staggers and recovers. A part marked
-**Kinematic** follows the animation in every mode: with the pelvis kinematic, a powered ragdoll
-stays up and only its limbs react. **Friction** under Joints is the torque the joints resist
-turning with, which keeps a limp ragdoll from flopping.
+Frequency** and **Motor Damping**, so a hit character staggers and recovers. The pose is the last
+one the animation gave, also after a fall in **Dynamic**, and bones between two parts count in
+it. A part marked **Kinematic** follows the animation in every mode: with the pelvis kinematic,
+a powered ragdoll stays up and only its limbs react. Under a part that falls, a kinematic part
+holds where the animation puts it, so a hand on a ledge stays and the body hangs from it.
+A part switched to kinematic while the ragdoll falls holds where it is until the animation moves
+it. **Friction** under Joints is the torque the joints resist turning with, which keeps a limp
+ragdoll from flopping.
 
 The parts of one ragdoll never collide with each other, and collide with the rest of the world
 by its category and mask bits, set from code or in the scene file. They raise no contact or
@@ -166,10 +178,14 @@ folds at the elbow instead of breaking in two sprites.
    Bones with no rest pose yet take the one they have.
 5. Pose a bone to see the result, and correct it with **Paint Weights**: choose a bone, then
    drag over the points in the scene view to give it more of them, or hold **Shift** to take
-   them away. The points are coloured from blue, not moved by the bone, to red.
+   them away. The points are coloured from blue, not moved by the bone, to red, where the bones
+   put them, and **Space** with a drag pans the view without painting.
 
 A point follows up to four bones, and a skin can use up to 95 of them. The weights are bound to
-the polygon's points, so after changing the points bind the bones again.
+the polygon's points, so after changing the points bind the bones again; **Make Grid** clears
+them and ends painting. The weights depend only on the shape of the rig, not its size, so a rig
+in meters weighs as one in pixels. In a [bundle](../editor/bundles.md), a bind or a new
+grid on one instance reaches the others, each keeping its own skeleton.
 
 ## From the MCP server
 
