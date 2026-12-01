@@ -10,7 +10,8 @@ description: IK2D API reference — inverse kinematics of a chain of 2D bones.
 [2D bones](bone2d.md), it turns that bone and its parents so its end reaches a target entity.
 See [2D Skeletons](../../manual/2d-skeletons.md#inverse-kinematics).
 
-It is solved every frame after the animation, and in the editor too. A chain of two bones is
+It is solved every frame while the scene runs, after the animation; a stopped scene keeps the
+bones' own pose. A chain of two bones is
 solved exactly; other lengths by cyclic coordinate descent. A target out of reach straightens
 the chain towards it. [Bone2D::getIK2D](bone2d.md#getik2d) adds the component to a bone.
 

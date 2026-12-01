@@ -25,7 +25,8 @@ names under its first bone, so rename those; **Generate Parts** and **Bind Bones
 name used twice and take only the first bone with it.
 
 The scene view draws each bone as a kite from its joint to its end while its skeleton is
-selected, the entity the chain hangs from or anything under it, or with **Show all bones** in the
+selected, the entity the chain hangs from or anything under it, a polygon skinned to it or the
+target of one of its IKs, or with **Show all bones** in the
 [viewport settings](../editor/scene-view.md#viewport-settings), as a model's bones are, and a
 click on a bone selects it. Bones are posed like any entity, by their rotation, and animated
 with [rotate tracks](animation.md) in the Animation window; sprites parented to bones make a
@@ -74,13 +75,14 @@ opponent's head is.
 | **Iterations** | Passes over a chain that is not two bones, solved by cyclic coordinate descent |
 | **Weight** | `1` reaches the target, `0` gives the pose back to the animation |
 
-IK runs after the animation, so a clip keeps playing underneath and **Weight** blends between
-the two. Each frame it starts from the pose under it, the animated one, one set in the editor
-or by a script, so a weight below `1` holds where it is, **Weight** `0` gives that pose back and
-so does removing the component. It also runs in the editor, where dragging the target poses
-the limb. The chain is bones only, never the entity they hang from, so a longer **Chain
-Length** stops at the top bone. A target out of reach straightens the chain towards it, and a
-character mirrored with a negative scale keeps bending the same way.
+IK runs while the scene runs, after the animation, so a clip keeps playing underneath and
+**Weight** blends between the two. Each frame it starts from the pose under it, the animated one
+or one a script set, so a weight below `1` holds where it is, **Weight** `0` gives that pose back
+and so does removing the component. A stopped scene keeps the pose you gave the bones, as it
+does with animations and ragdolls; selecting the target shows the skeleton it moves. The chain is
+bones only, never the entity they hang from, so a longer **Chain Length** stops at the top bone.
+A target out of reach straightens the chain towards it, and a character mirrored with a negative
+scale keeps bending the same way.
 
 === "Lua"
 
