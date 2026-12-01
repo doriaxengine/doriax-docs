@@ -215,8 +215,8 @@ scrolls. **Integer Scale** only upscales by whole numbers, and the
 | Scaling mode | Scale | Rendered size | On screen |
 | --- | --- | --- | --- |
 | `LETTERBOX`, `STRETCH`, `NATIVE` | The largest that fits both sides | Width × Height | Centered, bars in the background color |
-| `FITWIDTH` | The largest whose width fits | Width × as many rows as fill the window | The height is filled; bars only left and right |
-| `FITHEIGHT` | The largest whose height fits | As many columns as fill the window × Height | The width is filled; bars only above and below |
+| `FITWIDTH` | The largest whose width fits | Width × as many whole rows as fit the window | The height is filled, short of less than one scaled pixel; bars left and right |
+| `FITHEIGHT` | The largest whose height fits | As many whole columns as fit the window × Height | The width is filled, short of less than one scaled pixel; bars above and below |
 | `CROP` | The smallest that covers the window | Width × Height | No bars; the edges are cropped evenly |
 
 A 320×180 game in a 1440×900 window shows at 4× as 1280×720 with `LETTERBOX`; with
@@ -227,9 +227,9 @@ window, so one side is no longer the one typed in.
 
 The view rect becomes that image, so input and the scenes layered on top stay aligned
 with it, and a canvas that follows the window follows the image instead, keeping pixels
-square. With `LETTERBOX` and `CROP`, keep the canvas at the fixed resolution's aspect
-ratio. A window too small for one whole multiple, or a main camera that renders to a
-texture, keeps the regular fit.
+square. With the other modes, keep the canvas at the fixed resolution's aspect ratio. A
+window too small for one whole multiple keeps the regular fit (`CROP` stays at 1× and
+crops instead), and so does a main camera that renders to a texture.
 
 ### Smooth scroll
 
