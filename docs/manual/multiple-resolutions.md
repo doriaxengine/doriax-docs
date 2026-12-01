@@ -209,14 +209,27 @@ a brief hitch. Prefer leaving it enabled and adjusting the size instead.
 
 With a nearest upscale, a 320×180 image on a 1366×768 window gets art pixels four and
 five screen pixels wide, and the difference shows as a ripple whenever the camera
-scrolls. **Integer Scale** upscales by the largest whole multiple that fits in the window
-(4×, so 1280×720, in that window), centered, and fills the rest with the scene background
-color. It takes the place of the scaling mode's fit: the view rect becomes that image, so
-input and the scenes layered on top stay aligned with it, and a canvas that follows the
-window (`FITWIDTH`, `FITHEIGHT`, `NATIVE`) follows the image instead, keeping pixels
-square. With the other modes, keep the canvas at the fixed resolution's aspect ratio. A
-window smaller than the fixed resolution, or a main camera that renders to a texture,
-keeps the regular fit.
+scrolls. **Integer Scale** only upscales by whole numbers, and the
+[scaling mode](#scaling-modes) keeps deciding what happens to the rest of the window:
+
+| Scaling mode | Scale | Rendered size | On screen |
+| --- | --- | --- | --- |
+| `LETTERBOX`, `STRETCH`, `NATIVE` | The largest that fits both sides | Width × Height | Centered, bars in the background color |
+| `FITWIDTH` | The largest whose width fits | Width × as many rows as fill the window | The height is filled; bars only left and right |
+| `FITHEIGHT` | The largest whose height fits | As many columns as fill the window × Height | The width is filled; bars only above and below |
+| `CROP` | The smallest that covers the window | Width × Height | No bars; the edges are cropped evenly |
+
+A 320×180 game in a 1440×900 window shows at 4× as 1280×720 with `LETTERBOX`; with
+`FITWIDTH` it renders 320×225 and shows at 1280×900, 45 more rows of the scene; with
+`FITHEIGHT` it renders 288×180 at 5× and fills the window; with `CROP` it shows at 5×
+with 80 pixels cut from each side. In the fit modes the rendered size follows the
+window, so one side is no longer the one typed in.
+
+The view rect becomes that image, so input and the scenes layered on top stay aligned
+with it, and a canvas that follows the window follows the image instead, keeping pixels
+square. With `LETTERBOX` and `CROP`, keep the canvas at the fixed resolution's aspect
+ratio. A window too small for one whole multiple, or a main camera that renders to a
+texture, keeps the regular fit.
 
 ### Smooth scroll
 

@@ -81,6 +81,7 @@ Control engine properties and define defaults used across the whole project. `En
 | static void | [pauseGameEvents](#pausegameevents) | C++ \| Lua |
 | static void | [setCanvasSize](#setcanvassize) | C++ \| Lua |
 | static Rect | [getViewRect](#getviewrect) | C++ |
+| static Vector2 | [getIntegerScaleRenderSize](#getintegerscalerendersize) | C++ |
 | static void | [setMousePosition](#setmouseposition) | C++ \| Lua |
 | static void | [setUpdateTimeMS](#setupdatetimems) | C++ \| Lua |
 | static bool | [isUIEventReceived](#isuieventreceived) | C++ \| Lua |
@@ -584,6 +585,14 @@ Sets the preferred logical canvas dimensions. The actual [canvasWidth](#canvaswi
 * `static Rect getViewRect()`
 
 Returns the viewport rectangle calculated from canvas size, window size, and scaling mode.
+
+---
+
+### getIntegerScaleRenderSize
+
+* `static Vector2 getIntegerScaleRenderSize()`
+
+The size the main scene's fixed resolution renders at while its [Integer Scale](scene.md#fixedresolutionintegerscale-fixedresolutionsmoothscroll) is on: the typed size, or with `FITWIDTH` and `FITHEIGHT` the one that fills the window. Zero when Integer Scale does not apply.
 
 ---
 
