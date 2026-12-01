@@ -160,7 +160,7 @@ the bone of the part it meets, or put a kinematic [2D body](physics.md#2d-physic
 shapes on an entity under the bone: it follows the bone and reports its contacts.
 
 Parts can be changed while the scene runs: the ragdoll is built again from them on the next
-step. A whole-ragdoll `applyImpulse` is the impulse given, shared by the parts by their mass, so
+step, as it is when one of its bones is destroyed. A whole-ragdoll `applyImpulse` is the impulse given, shared by the parts by their mass, so
 the body moves as one. Pushes given in **Kinematic** mode wait for a mode that simulates, the
 latest 64 of them.
 

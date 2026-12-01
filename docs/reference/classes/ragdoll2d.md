@@ -95,7 +95,8 @@ underneath: it is the pose a `POWERED` ragdoll springs to.
 * *Setter*: void **setMode**([Ragdoll2DMode](#ragdoll2dmode) mode)
 * *Getter*: [Ragdoll2DMode](#ragdoll2dmode) **getMode**() const
 
-Switched at the next physics step without a rebuild. Bodies let go by a switch from
+Switched without a rebuild, before the frame's animation when set in a script's update, else at
+the next physics step. Bodies let go by a switch from
 `KINEMATIC` keep the speed the animation gave them. A switch to `POWERED`, also from
 `DYNAMIC` after a fall, springs the joints to the last pose the animation gave, as does a change
 of the motor settings.
