@@ -94,7 +94,7 @@ Normalised values in `[0, 1]` defining where each edge of this element is attach
 * *Setter*: void **setAnchorOffsets**(int left, int top, int right, int bottom)
 * Individual setters/getters: **setAnchorOffsetLeft**, **setAnchorOffsetTop**, **setAnchorOffsetRight**, **setAnchorOffsetBottom**
 
-Pixel margins from the anchor points. For a `FULL_LAYOUT` preset with a 10-pixel margin, set all offsets to `10`.
+Pixel distances from the anchor points to the edges of the element. A positive value moves an edge right or down, so a 10-pixel margin inside the parent uses anchor points `(0, 0, 1, 1)` and offsets `(10, 10, -10, -10)`. A preset other than `NONE` sets the offsets itself on every update, so set them only with `anchorPreset` at `NONE`.
 
 ---
 

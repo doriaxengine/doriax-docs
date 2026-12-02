@@ -254,9 +254,13 @@ resize handles.
   element, where its offsets become zero. Hold **Ctrl** to drag without snapping.
 - Dragging an anchor sets **Preset** to **None**.
 
+Moving an element that uses a preset keeps the preset and changes its **Position Offset**.
+Resizing it leaves the placement to the preset, so a centered element grows around its
+center.
+
 **Fit to Rect**, next to **Preset** in the UI Layout section of the Properties panel, moves
-the anchors to the element's edges and sets the offsets to zero without moving the
-element. The element then stretches with its parent.
+the anchors to the element's edges and sets the offsets and the **Position Offset** to zero
+without moving the element. The element then stretches with its parent.
 
 ![A UI scene with a button selected and its anchor gizmo shown](../assets/screenshots/editor-ui.png)
 
