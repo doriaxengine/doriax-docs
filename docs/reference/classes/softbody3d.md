@@ -117,8 +117,8 @@ an empty bag that folds up as soon as it moves; loading one logs a warning, unle
 1 round, and `100 · mass · radius²` keeps any ball as round. Much more inflates it beyond its
 size. A mesh that is not closed, such as a plane, ignores it. Changes apply at once.
 
-In the editor, adding the soft body to a closed mesh sets this pressure for its size and mass,
-with `bendStiffness` `0.5` and `10` [iterations](#iterations).
+In the editor, adding the soft body to a closed mesh that is not skinned sets this pressure for
+its size and mass, with `bendStiffness` `0.5` and `10` [iterations](#iterations).
 
 ---
 

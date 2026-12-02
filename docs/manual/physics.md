@@ -585,7 +585,7 @@ A closed mesh, such as a **Sphere** or a **Box**, keeps its shape with the air i
 it lands, and with no **Bending** either the Output panel warns about it when the scene runs. So
 adding the soft body in the editor to a closed mesh makes a ball: pressure for its size and mass
 (about `100` for a 1 kg sphere of radius 1), **Bending** `0.5` and `10` **Iterations**. One
-added from a script starts as cloth, with no pressure.
+added from a script, or to the mesh of a skinned model, starts as cloth, with no pressure.
 
 That pressure grows with the mass and with the square of the radius, which inflates any ball by
 about 1%. More makes it firmer and inflates it beyond its size; less lets it squash under its
