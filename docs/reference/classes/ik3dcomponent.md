@@ -36,9 +36,10 @@ or looks at.
 
 `chainLength` (Reach) counts the bones turned above `bone`, never the entity with the component
 or anything above it: `2` is a leg or an arm, solved exactly. `pole` bends a chain of two toward
-it, as a point in front of a knee or behind an elbow; without one the chain bends the way its
-pose bends, and a straight one around the middle bone's X axis, so give a straight limb a pole.
-Other lengths take `iterations` passes of FABRIK.
+it, as a point in front of a knee or behind an elbow: a limb bent the other way, or straight,
+bends at its middle joint to that side. Without one the chain bends the way its pose bends, and a
+straight one around the middle bone's X axis, so give a straight limb a pole. Other lengths take
+`iterations` passes of FABRIK and no pole.
 
 `matchRotation` (Reach) gives `bone` the target's world rotation; off, it keeps the world
 rotation it had, so a foot stays level as the leg bends. `axis` (Look At) is the way `bone`

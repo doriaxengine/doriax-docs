@@ -29,9 +29,11 @@ The ragdoll has three modes:
 
 A character that dies usually runs `KINEMATIC`, so its parts are hit boxes that rays and contacts
 find, and switches to `DYNAMIC` when it falls; the bodies keep the speed the animation gave them.
-The bones are written after the animation, so a clip can keep playing underneath: it becomes the
-pose a `POWERED` ragdoll drives to. [influence](#influence) blends the physics pose over the
-animated one.
+The bones are written after the animation and the [IK](ik3d.md), so a clip can keep playing
+underneath: it becomes the pose a `POWERED` ragdoll drives to. Each frame they get that pose
+back before the animation, so a bone no clip keys keeps the one it was given, not the fallen one;
+a switch to `KINEMATIC` keeps the fallen pose. [influence](#influence) blends the physics pose
+over the animated one.
 
 Get the handle with `Ragdoll3D(scene, entity)`, or with
 [getRagdoll3D](object.md#getragdoll3d) of an [Object](object.md).

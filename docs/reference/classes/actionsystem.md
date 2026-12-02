@@ -36,7 +36,8 @@ stops a particle action and clears its particles.
 transforms are updated: world positions of bones already show the clips' pose (networked
 replicas move later in the frame). Bones posed there, also ones a clip keys, are skinned and
 drawn this frame. It runs before the 2D and 3D IK and the ragdolls, so IK targets placed there,
-as feet on the ground, are reached the same frame. Each scene has its own, and while it has subscribers the scene updates its transforms once
+as feet on the ground, are reached the same frame; ragdoll bones show the pose under the physics
+there, and `getPosition` of the ragdoll gives its bodies. Each scene has its own, and while it has subscribers the scene updates its transforms once
 more a frame. A script's subscription is removed with the script, like other events.
 
 === "C++"

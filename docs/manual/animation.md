@@ -524,11 +524,11 @@ a script. The chains are solved while the scene runs, after `onPostAnimation` an
 ragdolls, so a powered ragdoll follows the IK pose; a stopped scene shows the authored pose. In
 the editor, add **3D IK** to the model, **Add Chain**, pick the bone and drop the target entity;
 **Target to Bone** puts the target where the bone is, rotation included, as a start for
-**Match Rotation**. With the model selected, each chain shows its bones and a line to its target
-and pole.
+**Match Rotation**. With the model, a target or a pole selected, each chain shows its bones and
+a line to its target and pole.
 
 Feet on the ground read the clip's foot in `onPostAnimation`, cast down from it and put the
-target on the hit:
+target on the hit. The targets here are root entities, so their position is in world space:
 
 === "Lua"
 
@@ -556,6 +556,10 @@ target on the hit:
     Player::Player(Scene* scene, Entity entity): ScriptBase(scene, entity){
         REGISTER_EVENT(scene->getSystem<ActionSystem>()->onPostAnimation, onPostAnimation);
         Model(scene, entity).getIK3D().addChain("LeftFoot", leftFootTarget);
+    }
+
+    Player::~Player(){
+        UNREGISTER_EVENT(scene->getSystem<ActionSystem>()->onPostAnimation, onPostAnimation);
     }
 
     void Player::onPostAnimation(){
