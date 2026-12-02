@@ -48,7 +48,7 @@ The dialog groups the components into these categories:
 | **Primitives** | Points, Lines, Particles |
 | **Physics** | 2D Physics Body, 3D Physics Body, 2D Joint, 3D Joint, 3D Character, 3D Soft Body, 3D Ragdoll, 2D Ragdoll |
 | **2D Skeleton** | 2D Bone, 2D IK, 2D Skin |
-| **Animation** | Animation, Action, Timed Action, Alpha / Color / Position / Rotation / Scale Action, Bone, Skin, Keyframe Tracks, Morph / Rotate / Scale / Translate Tracks |
+| **Animation** | Animation, Action, Timed Action, Alpha / Color / Position / Rotation / Scale Action, Bone, Skin, 3D IK, Keyframe Tracks, Morph / Rotate / Scale / Translate Tracks |
 | **Sound & Script** | Sound, Script |
 
 ## Editing component fields

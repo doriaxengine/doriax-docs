@@ -159,6 +159,7 @@ nav:
           - Occluder2D: 'reference/classes/occluder2d.md'
           - Bone2D: 'reference/classes/bone2d.md'
           - IK2D: 'reference/classes/ik2d.md'
+          - IK3D: 'reference/classes/ik3d.md'
           - Model: 'reference/classes/model.md'
           - Shape: 'reference/classes/shape.md'
           - Mirror: 'reference/classes/mirror.md'

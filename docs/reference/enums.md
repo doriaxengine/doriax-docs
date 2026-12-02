@@ -31,6 +31,7 @@ types. C++-only enums are noted below. See [Engine](classes/engine.md) for `Scal
 | `Ragdoll3DShape` | Shape of a 3D ragdoll part (`CAPSULE`, `BOX`, `SPHERE`) |
 | `Ragdoll2DMode` | What a 2D ragdoll's bodies do (`KINEMATIC`, `DYNAMIC`, `POWERED`) |
 | `Ragdoll2DShape` | Shape of a 2D ragdoll part (`CAPSULE`, `BOX`, `CIRCLE`) |
+| `IK3DType` | What a 3D IK chain does (`REACH`, `LOOK_AT`) |
 | `AnchorPreset` / `PivotPreset` | UI layout |
 | `EaseType` | Animation easing |
 | `SoundState` / `SoundAttenuation` | Audio |

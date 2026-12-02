@@ -75,8 +75,9 @@ opponent's head is.
 | **Iterations** | Passes over a chain that is not two bones, solved by cyclic coordinate descent |
 | **Weight** | `1` reaches the target, `0` gives the pose back to the animation |
 
-IK runs while the scene runs, after the animation, so a clip keeps playing underneath and
-**Weight** blends between the two. Each frame it starts from the pose under it, the animated one
+IK runs while the scene runs, after the animation and
+[onPostAnimation](animation.md#posing-bones-over-the-clips), where a script places targets from
+the clip's pose, so a clip keeps playing underneath and **Weight** blends between the two. Each frame it starts from the pose under it, the animated one
 or one a script set, so a weight below `1` holds where it is, **Weight** `0` gives that pose back
 and so does removing the component. A stopped scene keeps the pose you gave the bones, as it
 does with animations and ragdolls; selecting the target shows the skeleton it moves. The chain is

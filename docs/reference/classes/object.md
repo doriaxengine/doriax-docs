@@ -87,6 +87,8 @@ description: Object API reference — transform, hierarchy, visibility, billboar
 | Matrix4 | [getModelMatrix](#modelmatrix) | C++ |
 | Matrix4 | [getNormalMatrix](#normalmatrix) | C++ |
 | void | [updateTransform](#updatetransform) | C++ \| Lua |
+| [IK3D](ik3d.md) | [getIK3D](#getik3d) | C++ \| Lua |
+| void | [removeIK3D](#removeik3d) | C++ \| Lua |
 | [Body2D](body2d.md) | [getBody2D](#getbody2d) | C++ \| Lua |
 | void | [removeBody2D](#removebody2d) | C++ \| Lua |
 | [Ragdoll2D](ragdoll2d.md) | [getRagdoll2D](#getragdoll2d) | C++ \| Lua |
@@ -420,6 +422,23 @@ Enables billboard mode. The three-argument overload allows setting `fake` and `c
 * `void updateTransform()`
 
 Forces an immediate recalculation of the world transform. The engine handles this automatically each frame; call only when you need an up-to-date transform outside the normal update order. Writing a transform from `onFixedUpdate` is one such case: the physics step reads the world transform, which is otherwise only refreshed once per frame.
+
+---
+
+### getIK3D
+
+* `IK3D getIK3D()`
+
+Returns the [IK3D](ik3d.md) handle for this object, the chains of the bones under it, a model
+most often. Creates the IK component if it does not already exist.
+
+---
+
+### removeIK3D
+
+* `void removeIK3D()`
+
+Removes the IK component; the bones get the pose under it back next frame.
 
 ---
 

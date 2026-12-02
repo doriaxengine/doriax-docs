@@ -497,10 +497,78 @@ turn the head toward something, or hold a hand on a handle there.
 
 The turn is added to the clip's pose, which the clip sets again every frame. A bone that no
 running clip keys keeps what was set last frame, so give it a rotation from a base of your
-own instead, or the turn adds up. World positions read there show the clips' pose, so
-two-bone IK can aim from them. A bone set there moves its children too; read a child's world
+own instead, or the turn adds up. World positions read there show the clips' pose, before
+[inverse kinematics](#inverse-kinematics) and ragdolls draw over it, so IK targets are placed
+there. A bone set there moves its children too; read a child's world
 position after `Object::updateTransform()` on the chain if the code needs it before the frame
 ends. Networked replicas move later in the frame, so theirs are a frame old there.
+
+### Inverse kinematics
+
+A **3D IK** component (`IK3DComponent`) on a model turns its bones toward target entities, over
+whatever the clips posed: feet on uneven ground, a hand on a door handle, a head following
+something. It holds a list of chains, each ending at a bone by name:
+
+- **Reach** turns the bones above the bone, **Chain Length** of them, so the bone reaches the
+  target. Two is a leg or an arm, solved exactly; a **Pole** entity, a point in front of the
+  knee or behind the elbow, says which way it bends, and without one it bends the way the pose
+  does. Longer chains, a tail or a spine, are solved by FABRIK. The bone keeps the world
+  rotation it had, so a foot stays level as the knee bends, or takes the target's with
+  **Match Rotation**.
+- **Look At** turns the bone so its **Axis**, the way it faces in its own space, points at the
+  target. Rigs differ: Mixamo-style heads often face `(1, 0, 0)` or `(0, 0, 1)`. A neck chain
+  with a lower **Weight** before the head's shares the turn.
+
+**Weight** goes from `0`, the animated pose, to `1`, the target reached; fade it in and out from
+a script. The chains are solved while the scene runs, after `onPostAnimation` and before
+ragdolls, so a powered ragdoll follows the IK pose; a stopped scene shows the authored pose. In
+the editor, add **3D IK** to the model, **Add Chain**, pick the bone and drop the target entity;
+**Target to Bone** puts the target where the bone is, rotation included, as a start for
+**Match Rotation**. With the model selected, each chain shows its bones and a line to its target
+and pole.
+
+Feet on the ground read the clip's foot in `onPostAnimation`, cast down from it and put the
+target on the hit:
+
+=== "Lua"
+
+    ```lua
+    function Player:init()
+        RegisterEvent(self, self.scene:getActionSystem().onPostAnimation, "onPostAnimation")
+        local model = Model(self.scene, self.entity)
+        self.foot = model:getBone("LeftFoot")
+        self.target = Object(self.scene, self.scene:findEntity("LeftFootTarget"))
+        local ik = model:getIK3D()
+        ik:addChain("LeftFoot", self.target.entity)
+    end
+
+    function Player:onPostAnimation()
+        local foot = self.foot:getWorldPosition()
+        -- the ground under the clip's foot, from a raycast
+        local ground = self:groundHeight(foot)
+        self.target.position = Vector3(foot.x, math.max(foot.y, ground + self.ankleHeight), foot.z)
+    end
+    ```
+
+=== "C++"
+
+    ```cpp
+    Player::Player(Scene* scene, Entity entity): ScriptBase(scene, entity){
+        REGISTER_EVENT(scene->getSystem<ActionSystem>()->onPostAnimation, onPostAnimation);
+        Model(scene, entity).getIK3D().addChain("LeftFoot", leftFootTarget);
+    }
+
+    void Player::onPostAnimation(){
+        Vector3 foot = Model(scene, entity).getBone("LeftFoot").getWorldPosition();
+        // the ground under the clip's foot, from a raycast
+        float ground = groundHeight(foot);
+        Object(scene, leftFootTarget).setPosition(foot.x, std::max(foot.y, ground + ankleHeight), foot.z);
+    }
+    ```
+
+The IK works on any hierarchy, not only a model: put the component on the entity the chain is
+under, a robot arm of plain entities for one. See [IK3D](../reference/classes/ik3d.md); 2D bones
+have their own [2D IK](2d-skeletons.md#inverse-kinematics).
 
 ## Keyframe tracks (timeline-authored)
 
@@ -613,5 +681,6 @@ model.setMorphWeight("blink", 1.0f);
 - [SpriteAnimation](../reference/classes/spriteanimation.md)
 - [SpriteAnimationComponent](../reference/classes/spriteanimationcomponent.md)
 - [Animation](../reference/classes/animation.md)
+- [IK3D](../reference/classes/ik3d.md) — 3D inverse kinematics
 - [Particles](../reference/classes/particles.md)
 - [Animation Timeline](../editor/animation.md) — editor authoring

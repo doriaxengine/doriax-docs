@@ -229,7 +229,7 @@ editor inspectors and high-level object wrappers.
 | --- | --- |
 | Core | `Transform`, `ScriptComponent`, `BundleComponent` |
 | 2D | `SpriteComponent`, `SpriteAnimationComponent`, `TilemapComponent`, `PolygonComponent`, `Bone2DComponent`, `IK2DComponent`, `Skin2DComponent` |
-| 3D | `MeshComponent`, `ModelComponent`, `InstancedMeshComponent`, `TerrainComponent`, `BoneComponent`, `SkinComponent` |
+| 3D | `MeshComponent`, `ModelComponent`, `InstancedMeshComponent`, `TerrainComponent`, `BoneComponent`, `SkinComponent`, `IK3DComponent` |
 | Rendering | `CameraComponent`, `LightComponent`, `FogComponent`, `SkyComponent`, `WaterComponent`, `WaterExclusionComponent`, `ParticlesComponent`, `LinesComponent`, `PointsComponent` |
 | Physics | `Body2DComponent`, `Body3DComponent`, `Joint2DComponent`, `Joint3DComponent`, `Character3DComponent`, `SoftBody3DComponent`, `Ragdoll3DComponent`, `Ragdoll2DComponent` |
 | UI | `UIComponent`, `UIContainerComponent`, `UILayoutComponent`, `ButtonComponent`, `TextComponent`, `ImageComponent`, `PanelComponent`, `ScrollbarComponent`, `ProgressbarComponent`, `TextEditComponent` |
