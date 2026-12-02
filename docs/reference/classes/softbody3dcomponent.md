@@ -38,6 +38,10 @@ at every fixed step. The others are used when the soft body is built: set `needR
 or call [SoftBody3D::load](softbody3d.md#load), after changing them. The
 [SoftBody3D](softbody3d.md) setters set the flag themselves.
 
+These defaults are those of cloth. Added in the editor to a closed mesh, the component starts as
+a ball instead, with `pressure`, `bendStiffness` and `iterations` set as
+[pressure](softbody3d.md#pressure) describes.
+
 `pinnedVertices` lists the indices of the welded vertices that follow the entity or its skin,
 in the order [getVertexPosition](softbody3d.md#vertices) numbers them. See
 [SoftBody3D](softbody3d.md) for what each field does.

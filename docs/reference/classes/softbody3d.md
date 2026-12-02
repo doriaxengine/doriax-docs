@@ -110,10 +110,15 @@ Both are read when the soft body is built: changing them rebuilds it.
 
 ### pressure
 
-Pushes a closed mesh outwards, like the air in a ball or a cushion. It is Jolt's pressure
-(`n · R · T`), so its effect grows with the size of the shape and shrinks with its mass. About
-`100` keeps a 1 kg ball of 1 m round; much more inflates it beyond its size. A mesh that is not
-closed, such as a plane, ignores it. Changes apply at once.
+Pushes a closed mesh outwards, like the air in a ball or a cushion. Without it a closed mesh is
+an empty bag that folds up as soon as it moves; loading one logs a warning, unless it has
+[bending](#stiffness-bendstiffness) or follows [pins](#pins) or a skin. It is Jolt's pressure
+(`n · R · T`), so a bigger or heavier shape needs more: about `100` keeps a 1 kg ball of radius
+1 round, and `100 · mass · radius²` keeps any ball as round. Much more inflates it beyond its
+size. A mesh that is not closed, such as a plane, ignores it. Changes apply at once.
+
+In the editor, adding the soft body to a closed mesh sets this pressure for its size and mass,
+with `bendStiffness` `0.5` and `10` [iterations](#iterations).
 
 ---
 
@@ -146,7 +151,8 @@ them.
 ### iterations
 
 How many solver passes the soft body gets each physics step. More keeps it stiffer and more
-stable under load, and costs more. Changing it rebuilds the soft body.
+stable under load, and costs more. A ball with [pressure](#pressure) stays smoother and closer
+to its size with `10`. Changing it rebuilds the soft body.
 
 ---
 

@@ -538,7 +538,9 @@ like Unity's `Cloth`: the soft body writes the moved vertices into the mesh ever
 **Create entity → Physics → Cloth 3D** makes a 2 m sheet of 20 × 20 segments that hangs from
 one edge. To make another mesh soft, right-click it in the Structure panel and choose
 **Add 3D Soft Body**, or use **New component → 3D Soft Body**. The mesh needs enough vertices to
-bend: a **Plane** made with **Create Shape** is one quad unless you give it **Segments**.
+bend: a **Plane** made with **Create Shape** is one quad unless you give it **Segments**. A closed
+mesh, such as a **Sphere**, starts as a ball instead of cloth — see
+[Balls and cushions](#balls-and-cushions).
 
 ![A cloth with its pinned edge, painted with the Paint Pins brush, and the 3D Soft Body properties](../assets/screenshots/physics-softbody-pins.png)
 
@@ -578,9 +580,17 @@ value for the whole mesh. Add the soft body to the cape's own mesh entity, under
 
 ### Balls and cushions
 
-A closed mesh with **Pressure** keeps its volume: about `100` holds a 1 kg ball of 1 m round, and
-more inflates it beyond its size. Give it some **Bending**, about `0.5`, so its surface stays
-smooth. A plane ignores pressure.
+A closed mesh, such as a **Sphere** or a **Box**, keeps its shape with the air inside it, its
+**Pressure**. Without pressure it is an empty bag: it folds up as soon as it moves, even before
+it lands, and with no **Bending** either the Output panel warns about it when the scene runs. So
+adding the soft body in the editor to a closed mesh makes a ball: pressure for its size and mass
+(about `100` for a 1 kg sphere of radius 1), **Bending** `0.5` and `10` **Iterations**. One
+added from a script starts as cloth, with no pressure.
+
+That pressure grows with the mass and with the square of the radius, which inflates any ball by
+about 1%. More makes it firmer and inflates it beyond its size; less lets it squash under its
+own weight. The poles of a **Sphere**, where many thin triangles meet, crease a little; more
+**Iterations** keep them smoother. A plane ignores pressure.
 
 A script pushes a soft body with `applyImpulse`, on the whole body or on one vertex, and reads
 the vertices with `getVertexPosition`:
