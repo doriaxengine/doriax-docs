@@ -510,9 +510,9 @@ whatever the clips posed: feet on uneven ground, a hand on a door handle, a head
 something. It holds a list of chains, each ending at a bone by name:
 
 - **Reach** turns the bones above the bone, **Chain Length** of them, so the bone reaches the
-  target. Two is a leg or an arm, solved exactly; a **Pole** entity, a point in front of the
-  knee or behind the elbow, says which way it bends, and without one it bends the way the pose
-  does. Longer chains, a tail or a spine, are solved by FABRIK. The bone keeps the world
+  target. Two is a leg or an arm, solved exactly: it bends the way the pose does, and a
+  **Pole** entity, a point in front of the knee or behind the elbow, turns it so the knee or
+  elbow faces that point; a straight limb bends toward it. Longer chains, a tail or a spine, are solved by FABRIK. The bone keeps the world
   rotation it had, so a foot stays level as the knee bends, or takes the target's with
   **Match Rotation**.
 - **Look At** turns the bone so its **Axis**, the way it faces in its own space, points at the
