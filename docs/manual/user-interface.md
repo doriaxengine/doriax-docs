@@ -147,6 +147,9 @@ widget.anchorPointTop    = 0.0
 widget.anchorPointBottom = 0.5
 ```
 
+In the editor you can also drag the anchors in the Scene View, or place them on the
+element's edges with **Fit to Rect**. See [UI scene editing](../editor/scene-view.md#ui-scene-editing).
+
 ## Building UI in code
 
 In Lua, `anchorPreset` and a widget's text/label are **properties**; parenting is done by

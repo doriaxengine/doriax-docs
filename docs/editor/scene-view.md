@@ -32,8 +32,7 @@ Select a gizmo mode from the toolbar or with the keyboard:
 | **Translate** | W | Move selected entities along axes or planes |
 | **Rotate** | E | Rotate selected 3D entities |
 | **Scale** | R | Resize entities uniformly or per axis |
-| **Object2D** | — | Manipulate 2D objects in canvas space (position and size) |
-| **Anchor** | — | Edit UI anchor points and layout bounds |
+| **Object2D** | — | Manipulate 2D objects in canvas space (position and size) and [UI anchors](#ui-scene-editing) |
 
 Hold **Ctrl** while transforming to snap to the configured grid interval. Hold **Alt**
 to move in world space instead of local space.
@@ -241,9 +240,23 @@ Keyframe *times* and per-segment easing are edited in the **Properties** window;
 
 ## UI scene editing
 
-UI scenes display the canvas in screen-space overlay mode. Anchor gizmos show the
-layout boundaries of UI elements. Drag anchors directly to reposition or stretch
-widgets relative to their parent.
+UI scenes display the canvas in screen-space overlay mode. When the selected element uses
+anchors, the Object2D gizmo shows four small arrows at its anchor points, next to the
+resize handles.
+
+- Drag an arrow to move that anchor. The element stays where it is and its offsets
+  change to keep it there.
+- Hold **Shift** while dragging to move the element's corner along with the anchor, which
+  resizes the element.
+- When all four anchors meet at one point, drag the middle of that point to move them
+  together.
+- Anchors snap to the edges and center of the parent, and to the edges and center of the
+  element, where its offsets become zero. Hold **Ctrl** to drag without snapping.
+- Dragging an anchor sets **Preset** to **None**.
+
+**Fit to Rect**, next to **Preset** in the UI Layout section of the Properties panel, moves
+the anchors to the element's edges and sets the offsets to zero without moving the
+element. The element then stretches with its parent.
 
 ![A UI scene with a button selected and its anchor gizmo shown](../assets/screenshots/editor-ui.png)
 
