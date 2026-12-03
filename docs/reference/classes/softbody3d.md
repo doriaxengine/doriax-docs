@@ -178,7 +178,9 @@ whole mesh. With the solver's edges pulling on them too, vertices can end up to 
 
 A pinned vertex is not simulated: it follows the entity, or the skin on a skinned mesh, and the
 cloth hangs from it. The pinned vertices are the `pinnedVertices` of the
-[SoftBody3DComponent](softbody3dcomponent.md), the indices of the welded vertices.
+[SoftBody3DComponent](softbody3dcomponent.md), the indices of the welded vertices. A skinned
+mesh with no pins, `maxDistance` or `backstopDistance` falls off its skin, and loading it logs a
+warning.
 
 In the editor, **Paint Pins** in the soft body's Properties shows every vertex in the scene view
 and pins the ones the brush passes over; hold Shift to unpin them. The brush skips the vertices

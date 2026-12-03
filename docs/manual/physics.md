@@ -576,7 +576,9 @@ the skin instead, so the cape stays on the shoulders while the rest swings with 
 **Max Distance** keeps every vertex within that distance of where the skin would put it, and
 **Backstop** keeps it from going behind the skinned surface, so the cape does not sink into the
 back. These are the Max Distance and Backstop that Unity and Unreal paint per vertex, here one
-value for the whole mesh. Add the soft body to the cape's own mesh entity, under the model.
+value for the whole mesh. Add the soft body to the cape's own mesh entity, under the model. With no
+pins and no **Max Distance** nothing holds the cloth to the skin: it falls off, and the Output
+panel warns about it when the scene runs.
 
 ### Balls and cushions
 
