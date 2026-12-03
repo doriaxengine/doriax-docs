@@ -25,10 +25,8 @@ User entities start at id 1001; system entities use 1–1000.
 
 ### findEntity
 
-```
-Entity findEntity(name)
-Entity findEntity(name, parent)
-```
+* Entity **findEntity**(const std::string& name) const
+* Entity **findEntity**(const std::string& name, Entity parent) const
 
 Returns the first entity whose name (as shown in the editor Structure panel) matches
 `name`, or `NULL_ENTITY` when there is no match. The two-argument form restricts the
@@ -59,7 +57,7 @@ parent's branch. Cache the result in `init()` rather than calling it every frame
 
 ### findScript
 
-* T\* **findScript**&lt;T&gt;(Entity entity)
+* T\* **findScript**&lt;T&gt;(Entity entity) const
 * *Lua:* `scene:findScript(entity, name)`
 
 Returns the script attached to `entity`: in C++ the instance of the script class `T`, in Lua
@@ -75,6 +73,7 @@ without a lookup.
 
     ```cpp
     void Player::onContactAdded(Collider3D colliderA, Collider3D colliderB, Contact3D contact){
+        if (colliderA.getEntity() != entity && colliderB.getEntity() != entity) return;
         Collider3D other = (colliderA.getEntity() == entity) ? colliderB : colliderA;
         if (Coin* coin = scene->findScript<Coin>(other.getEntity())){
             coin->collect();
@@ -86,6 +85,7 @@ without a lookup.
 
     ```lua
     function Player:onContactAdded(colliderA, colliderB, contact)
+        if colliderA.entity ~= self.entity and colliderB.entity ~= self.entity then return end
         local other = colliderA.entity == self.entity and colliderB or colliderA
         local coin = self.scene:findScript(other.entity, "Coin")
         if coin then
@@ -95,7 +95,8 @@ without a lookup.
     ```
 
 The C++ form finds C++ scripts of exactly class `T`, not of a class derived from it. The Lua
-form finds Lua scripts only.
+form finds Lua scripts only. A [logic graph](../../editor/logic-graphs.md#lua-or-c) built as C++ is a
+C++ script: `findScript<ClassName>` finds it, the Lua form does not.
 
 C++ scripts are created one after another, so a constructor only finds the scripts created
 before it: call `findScript` from an event such as `onSceneLoaded` or `onUpdate`. Lua scripts

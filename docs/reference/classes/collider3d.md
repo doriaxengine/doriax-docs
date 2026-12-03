@@ -25,6 +25,7 @@ properties and methods, and `isCharacter3D()` tells them apart. A ragdoll part a
 
     ```cpp
     void Spring::onContactAdded(Collider3D colliderA, Collider3D colliderB, Contact3D contact){
+        if (colliderA.getEntity() != entity && colliderB.getEntity() != entity) return;
         Collider3D other = (colliderA.getEntity() == entity) ? colliderB : colliderA;
         if (other.isCharacter3D()){
             other.getCharacter3D().jump(8.0f);
@@ -38,6 +39,7 @@ properties and methods, and `isCharacter3D()` tells them apart. A ragdoll part a
 
     ```lua
     function Spring:onContactAdded(colliderA, colliderB, contact)
+        if colliderA.entity ~= self.entity and colliderB.entity ~= self.entity then return end
         local other = colliderA.entity == self.entity and colliderB or colliderA
         if other:isCharacter3D() then
             other:jump(8)

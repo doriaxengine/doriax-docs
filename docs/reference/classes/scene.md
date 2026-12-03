@@ -199,7 +199,8 @@ A `Scene` is the root container for all objects, systems, and resources in a pro
 | void | [removeSubscriptionsByTag](#removesubscriptionsbytag) | C++ |
 
 Entity and hierarchy methods — `createEntity`, `destroyEntity`, `setEntityName` /
-`getEntityName`, [`findEntity`](entityregistry.md#findentity), `addEntityChild`,
+`getEntityName`, [`findEntity`](entityregistry.md#findentity),
+[`findScript`](entityregistry.md#findscript), `addEntityChild`,
 `getEntityList` — are inherited from [EntityRegistry](entityregistry.md).
 
 ## Enumerations

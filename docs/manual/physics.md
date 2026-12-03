@@ -260,6 +260,7 @@ the Character3D or the Body3D.
 
     ```cpp
     void Checkpoint::onContactAdded(Collider3D colliderA, Collider3D colliderB, Contact3D contact){
+        if (colliderA.getEntity() != entity && colliderB.getEntity() != entity) return;
         Collider3D other = (colliderA.getEntity() == entity) ? colliderB : colliderA;
         if (contact.isSensor() && other.isCharacter3D()){
             reached = true;
@@ -271,6 +272,7 @@ the Character3D or the Body3D.
 
     ```lua
     function Checkpoint:onContactAdded(colliderA, colliderB, contact)
+        if colliderA.entity ~= self.entity and colliderB.entity ~= self.entity then return end
         local other = colliderA.entity == self.entity and colliderB or colliderA
         if contact.sensor and other:isCharacter3D() then
             self.reached = true
