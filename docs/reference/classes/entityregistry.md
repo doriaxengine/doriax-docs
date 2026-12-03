@@ -15,12 +15,15 @@ Base of [Scene](scene.md). Entity/component CRUD and hierarchy.
 | `addEntityChild` | Parent/child link |
 | `setEntityName` / `getEntityName` | Debug/editor names |
 | `findEntity` | Look up an existing entity by name |
+| `findScript` | The script of an entity, by class or Lua name |
 | `findComponent` / `addComponent` / `removeComponent` | ECS data access |
 | `getEntityList` | All entity ids |
 
 User entities start at id 1001; system entities use 1–1000.
 
-## findEntity
+## Method details
+
+### findEntity
 
 ```
 Entity findEntity(name)
@@ -51,3 +54,49 @@ end
 
 Without a parent the name lookup is linear over the entity list; with one it reads only that
 parent's branch. Cache the result in `init()` rather than calling it every frame.
+
+---
+
+### findScript
+
+* T\* **findScript**&lt;T&gt;(Entity entity)
+* *Lua:* `scene:findScript(entity, name)`
+
+Returns the script attached to `entity`: in C++ the instance of the script class `T`, in Lua
+the table of the Lua script `name` (its file name without `.lua`). It returns `nullptr` in C++
+and `nil` in Lua when the entity has no such script.
+
+Use it for entities you only learn about at runtime, such as the other side of a contact, a
+ray hit, a spawned bundle or a [findEntity](#findentity) result. For a link known in the
+editor, an [entity reference property](../../manual/script-properties.md) does the same
+without a lookup.
+
+=== "C++"
+
+    ```cpp
+    void Player::onContactAdded(Collider3D colliderA, Collider3D colliderB, Contact3D contact){
+        Collider3D other = (colliderA.getEntity() == entity) ? colliderB : colliderA;
+        if (Coin* coin = scene->findScript<Coin>(other.getEntity())){
+            coin->collect();
+        }
+    }
+    ```
+
+=== "Lua"
+
+    ```lua
+    function Player:onContactAdded(colliderA, colliderB, contact)
+        local other = colliderA.entity == self.entity and colliderB or colliderA
+        local coin = self.scene:findScript(other.entity, "Coin")
+        if coin then
+            coin:collect()
+        end
+    end
+    ```
+
+The C++ form finds C++ scripts of exactly class `T`, not of a class derived from it. The Lua
+form finds Lua scripts only.
+
+C++ scripts are created one after another, so a constructor only finds the scripts created
+before it: call `findScript` from an event such as `onSceneLoaded` or `onUpdate`. Lua scripts
+all exist before any `init()` runs, so `init()` can use it.

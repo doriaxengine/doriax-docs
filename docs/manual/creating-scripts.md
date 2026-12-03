@@ -320,6 +320,32 @@ function MyScript:init()
 end
 ```
 
+### Another entity's script
+
+To call into the script of another entity, such as the coin the player touched or the enemy a
+ray hit, get it with [`findScript`](../reference/classes/entityregistry.md#findscript). C++
+asks for the script class and Lua for the script name:
+
+=== "C++"
+
+    ```cpp
+    if (Coin* coin = scene->findScript<Coin>(otherEntity)){
+        coin->collect();
+    }
+    ```
+
+=== "Lua"
+
+    ```lua
+    local coin = self.scene:findScript(otherEntity, "Coin")
+    if coin then
+        coin:collect()
+    end
+    ```
+
+It returns `nullptr` (C++) or `nil` (Lua) when the entity has no such script. In C++, call it
+from events rather than from the constructor, which runs before the scripts created after it.
+
 ### Wrap vs. create: the constructor that bites people
 
 Every object handle has two constructors:
