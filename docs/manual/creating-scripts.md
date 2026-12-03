@@ -509,8 +509,8 @@ void ScoreTracker::onUpdate() {
 ## C++ script lifetime
 
 A C++ script is constructed when its scene starts or when
-[`createBundle`](../reference/classes/bundlemanager.md#createbundle) spawns its bundle, and
-deleted when the scene unloads or
+[`createBundle`](../reference/classes/bundlemanager.md#createbundle) spawns its bundle, unless
+its entry is disabled, and deleted when the scene unloads or
 [`destroyBundle`](../reference/classes/bundlemanager.md#destroybundle) removes the instance.
 A script that destroys its own bundle is therefore deleted during that call: return right
 after it without touching a member.

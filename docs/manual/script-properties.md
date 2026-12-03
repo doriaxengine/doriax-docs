@@ -91,7 +91,9 @@ Type memberName = defaultValue;
 Pointer properties store an `EntityReference` `{ entity, sceneId }` in serialized data,
 **not** a raw C++ pointer. At runtime:
 
-- **C++** — resolved when the script instance is created.
+- **C++** — resolved when the script instance is created, to the target's script of that
+  class or a wrapper of that type (`Object`, `Mesh`, etc.). A script class the target does
+  not run, such as a disabled one, leaves the pointer `nullptr`.
 - **Lua** — Pass 2 of `initializeLuaScripts` resolves to a Lua script instance (if the
   target has a matching enabled script) or a typed wrapper (`Object`, `Mesh`, etc.).
 
