@@ -110,8 +110,8 @@ See [EntityHandle ownership](entityhandle.md#ownership-and-lifetime).
 | bool | [isLodEnabled](#lodenabled-lodbias) | C++ |
 | void | [setLodBias](#lodenabled-lodbias) | C++ |
 | float | [getLodBias](#lodenabled-lodbias) | C++ |
-| void | [setShadowsBillboard](#shadowsbillboard) | C++ \| Lua |
-| bool | [isShadowsBillboard](#shadowsbillboard) | C++ \| Lua |
+| void | [setShadowsBillboard](#shadowsbillboard) | C++ |
+| bool | [isShadowsBillboard](#shadowsbillboard) | C++ |
 | void | setCastShadowsWithTexture | C++ \| Lua |
 | bool | isCastShadowsWithTexture | C++ \| Lua |
 | void | [setTransparent](#transparent-autotransparency) | C++ |
@@ -261,6 +261,8 @@ Shadow participation flags. Enabling both adds depth-map cost; disable on distan
 Where the shadow of a [billboard](object.md#billboard) faces. On by default: the shadow turns to the light, so it keeps the billboard's full shape from any view. Off, the billboard casts the shadow of what the main camera draws, so a character sprite's shadow turns with the camera.
 
 A shadow that turns with the camera thins to a line when the camera looks across the light. Shadow maps are made for the main camera, so other cameras and mirrors show that same shadow. [Instanced billboards](#instancedbillboard-instancedcylindricalbillboard) always cast the shadow of their turned instances.
+
+A one-sided mesh casts only from its front, so with the light behind a billboard that faces the camera its shadow is gone: turn off [faceCulling](#faceculling) to keep it. Sprites draw both sides already.
 
 === "C++"
 
