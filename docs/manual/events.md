@@ -74,7 +74,7 @@ subscribers goes to the handler that was installed before, such as the editor's
 | `onDraw` | `void()` | Every drawn frame, before the scenes are drawn |
 | `onUpdate` | `void()` | Variable-step gameplay update |
 | `onFixedUpdate` | `void()` | Fixed-step simulation update |
-| `onPostUpdate` | `void()` | Work after regular update |
+| `onPostUpdate` | `void()` | After the update and the animations, drawn in the same frame (camera follow) |
 | `onPause` / `onResume` | `void()` | App/game pause and resume |
 | `onShutdown` | `void()` | Runtime shutdown |
 | `onSceneLoaded` | `void()` | A scene loaded by `SceneManager` finished loading, before its loading scene closes |

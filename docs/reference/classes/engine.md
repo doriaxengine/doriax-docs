@@ -806,7 +806,7 @@ Called at a fixed interval defined by [updateTime](#updatetime). Use for physics
 * `static FunctionSubscribe<void()> onPostUpdate`
 * Callback: `void()`
 
-Called after the regular update and fixed-update passes each frame. Useful for late-stage logic such as camera follow that must run after all objects have moved.
+Called each frame after the regular and fixed-step updates and the animations, before the scenes are drawn. World positions and camera views read here are this frame's, and a camera or object moved here is drawn in the same frame, so it suits late-stage logic such as a camera that follows an animated character.
 
 ---
 
