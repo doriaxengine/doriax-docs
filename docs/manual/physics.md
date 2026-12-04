@@ -429,7 +429,8 @@ The simulation advances in fixed steps, 60 per second by default, while frames c
 fast as the display allows. So that a body does not jump once per step and stand still
 in between, its transform is **interpolated**: every frame it is drawn between the body's
 poses at the last two steps. The transform then trails the body by less than one step.
-A [3D character](#3d-characters) is drawn the same way.
+A [3D character](#3d-characters) and the bones of a [3D ragdoll](#3d-ragdolls) are drawn the
+same way.
 
 - Gameplay logic reads the body: `Body2D`/`Body3D` `getPosition` and `getRotation`.
 - Whatever follows the body on screen, such as a camera, reads the transform

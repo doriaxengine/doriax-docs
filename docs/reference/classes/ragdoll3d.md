@@ -222,9 +222,8 @@ in Lua).
 * `Vector3 getRootPosition()`
 
 The body of the first part, the pelvis of a character, as of the last fixed step: where to stand
-it up after a fall. A camera that follows the ragdoll reads the bone of that part instead,
-`Object(self.scene, ragdoll:getPartBone(0)):getWorldPosition()` in Lua, which is drawn
-[between steps](../../manual/physics.md#smooth-motion-between-steps).
+it up after a fall. A camera that follows the ragdoll reads the world position of that part's
+bone instead, which is drawn [between steps](../../manual/physics.md#smooth-motion-between-steps).
 
 ---
 
