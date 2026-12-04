@@ -203,6 +203,12 @@ bilinear taps along each axis, so a 3×3 / 5×5 / 7×7 filter costs about a quar
 naïve tap count while matching the same weighted result. Point lights keep a packed
 colour depth map and stay hard-edged at `NONE`.
 
+A [billboard](../reference/classes/object.md#billboard) casts its shadow turned to the
+light, so the shadow keeps the billboard's full shape from any view. Turn off its
+[shadowsBillboard](../reference/classes/mesh.md#shadowsbillboard) (**Shadow Faces Light**
+in the editor) to cast the shadow of the billboard as the main camera draws it, as Godot
+does: a character sprite's shadow then turns with the camera.
+
 ## 2D lighting and shadows
 
 2D scenes use a **dedicated forward light path** instead of the PBR model: each

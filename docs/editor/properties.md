@@ -227,6 +227,7 @@ The **Mesh** component exposes rendering flags beyond per-submesh material slots
 | **Receive IBL** | When enabled, the mesh is lit with image-based lighting (diffuse irradiance + specular reflections) in addition to punctual lights — from the scene's Sky environment, from a [Reflection Probe](../reference/classes/reflectionprobe.md) covering it, or both. Sky lighting requires a Sky entity with a cubemap texture. |
 | **Receive Lights** | Master switch for dynamic lighting (must be on for IBL to apply). Turn it off for an unlit mesh that shows its colours as they are, like a glow or a light beam. |
 | **Cast / Receive Shadows** | Shadow map participation. |
+| **Shadow Faces Light** | Shown for a billboard that casts shadows. On, its shadow turns to the light and keeps its full shape; off, the billboard casts the shadow the main camera sees, turning with the camera. See [Mesh.shadowsBillboard](../reference/classes/mesh.md#shadowsbillboard). |
 | **Detail Levels** | Let this mesh use [simplified meshes](../manual/rendering-pipeline.md#mesh-detail-lod) while the scene's Mesh Detail is on. Turn off to always keep it at full detail. |
 | **Detail Bias** | Scales how far detail is kept: above 1 keeps it longer, below 1 drops it sooner. Shown only while the scene's Mesh Detail is on. |
 | **Render in Probes** | Whether the mesh appears in [Reflection Probe](../reference/classes/reflectionprobe.md) captures. Turn it off so an object wrapped around a probe is not seen in its own reflection. |

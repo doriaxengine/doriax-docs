@@ -223,7 +223,7 @@ Layers only choose what each camera draws; see [Render layers](../../manual/rend
 * *Setter:* `void setBillboard(bool billboard)`
 * *Getter:* `bool isBillboard() const`
 
-When `true`, the object's orientation is overridden each frame so it always faces the active camera. Position and scale are unaffected.
+When `true`, the object's orientation is overridden each frame so it always faces the active camera. Position and scale are unaffected. Its shadow faces the light unless [Mesh.shadowsBillboard](mesh.md#shadowsbillboard) is off.
 
 ---
 

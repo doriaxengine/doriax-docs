@@ -59,7 +59,7 @@ See [EntityHandle ownership](entityhandle.md#ownership-and-lifetime).
 | bool | [receiveShadows](#castshadows-receiveshadows) | `true` | C++ \| Lua |
 | bool | [lodEnabled](#lodenabled-lodbias) | `true` | C++ \| Lua |
 | float | [lodBias](#lodenabled-lodbias) | `1.0` | C++ \| Lua |
-| bool | shadowsBillboard | `true` | C++ \| Lua |
+| bool | [shadowsBillboard](#shadowsbillboard) | `true` | C++ \| Lua |
 | bool | [renderInReflectionProbes](#renderinreflectionprobes) | `true` | C++ \| Lua |
 | bool | castShadowsWithTexture | `false` | C++ \| Lua |
 | bool | [transparent](#transparent-autotransparency) | `false` | C++ \| Lua |
@@ -110,8 +110,8 @@ See [EntityHandle ownership](entityhandle.md#ownership-and-lifetime).
 | bool | [isLodEnabled](#lodenabled-lodbias) | C++ |
 | void | [setLodBias](#lodenabled-lodbias) | C++ |
 | float | [getLodBias](#lodenabled-lodbias) | C++ |
-| void | setShadowsBillboard | C++ \| Lua |
-| bool | isShadowsBillboard | C++ \| Lua |
+| void | [setShadowsBillboard](#shadowsbillboard) | C++ \| Lua |
+| bool | [isShadowsBillboard](#shadowsbillboard) | C++ \| Lua |
 | void | setCastShadowsWithTexture | C++ \| Lua |
 | bool | isCastShadowsWithTexture | C++ \| Lua |
 | void | [setTransparent](#transparent-autotransparency) | C++ |
@@ -250,6 +250,31 @@ Sprites, tilemaps, and mesh polygons always draw both sides, so they also show u
 * *Getter:* `bool isCastShadows() const` / `bool isReceiveShadows() const`
 
 Shadow participation flags. Enabling both adds depth-map cost; disable on distant or small objects for performance.
+
+---
+
+### shadowsBillboard
+
+* *Setter:* `void setShadowsBillboard(bool shadowsBillboard)`
+* *Getter:* `bool isShadowsBillboard() const`
+
+Where the shadow of a [billboard](object.md#billboard) faces. On by default: the shadow turns to the light, so it keeps the billboard's full shape from any view. Off, the billboard casts the shadow of what the main camera draws, so a character sprite's shadow turns with the camera.
+
+A shadow that turns with the camera thins to a line when the camera looks across the light. Shadow maps are made for the main camera, so other cameras and mirrors show that same shadow. [Instanced billboards](#instancedbillboard-instancedcylindricalbillboard) always cast the shadow of their turned instances.
+
+=== "C++"
+
+    ```cpp
+    hero.setBillboard(true, false, true); // cylindrical
+    hero.setShadowsBillboard(false);      // the shadow turns with the camera
+    ```
+
+=== "Lua"
+
+    ```lua
+    hero:setBillboard(true, false, true)
+    hero.shadowsBillboard = false
+    ```
 
 ---
 
@@ -417,10 +442,7 @@ Slots in the GPU instance buffer, `100` by default. Drawing clamps to it, but [a
 * *Setter:* `void setInstancedBillboard(bool billboard, bool cylindrical)`
 * *Getters:* `bool isInstancedBillboard() const`, `bool isInstancedCylindricalBillboard() const`
 
-Turns every instance to face the camera, the per-instance counterpart of [Object.billboard](object.md#billboard). Both default to `false`, and `instancedCylindricalBillboard` only matters while `instancedBillboard` is on. The setters create the instanced mesh if it does not exist yet.
-
-!!! warning "Cylindrical is not Y-only yet"
-    The instanced path builds its rotation from the inverse view matrix whichever flag is set, so instanced cylindrical facing currently matches the spherical one. [Object.cylindricalBillboard](object.md#billboard) does constrain to Y.
+Turns every instance to face the camera, the per-instance counterpart of [Object.billboard](object.md#billboard). All instances take the camera's rotation, and with `instancedCylindricalBillboard` they stay upright, turning only around Y. Both default to `false`, and `instancedCylindricalBillboard` only matters while `instancedBillboard` is on. The setters create the instanced mesh if it does not exist yet.
 
 === "C++"
 
