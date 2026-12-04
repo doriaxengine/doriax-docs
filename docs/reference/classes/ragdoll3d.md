@@ -210,7 +210,10 @@ mode switch inside a physics callback, the push waits for the switch at the end 
 * `Vector3 getPosition(Entity bone)`
 * `Vector3 getLinearVelocity(Entity bone)`
 
-The body of a part, where its bone is.
+The body of a part, where its bone is, as of the last fixed step. The bone is drawn
+[between steps](../../manual/physics.md#smooth-motion-between-steps), so a camera that follows a part
+reads `Object(scene, bone).getWorldPosition()` instead (`Object(self.scene, bone):getWorldPosition()`
+in Lua).
 
 ---
 
@@ -218,7 +221,10 @@ The body of a part, where its bone is.
 
 * `Vector3 getRootPosition()`
 
-The body of the first part, the pelvis of a character: where to stand it up after a fall.
+The body of the first part, the pelvis of a character, as of the last fixed step: where to stand
+it up after a fall. A camera that follows the ragdoll reads the bone of that part instead,
+`Object(self.scene, ragdoll:getPartBone(0)):getWorldPosition()` in Lua, which is drawn
+[between steps](../../manual/physics.md#smooth-motion-between-steps).
 
 ---
 
