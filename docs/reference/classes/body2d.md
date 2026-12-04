@@ -145,7 +145,7 @@ Sets the body simulation mode. See [BodyType](#bodytype). Must be set before cal
 * *Setters:* `void setPosition(Vector2)` / `void setAngle(float angle)`
 * *Getters:* `Vector2 getPosition() const` / `float getAngle() const`
 
-The body's own pose in **world space**, read from and written straight to the simulation, and the only way to place a body from `onFixedUpdate`. Setting either also updates the entity [Object](object.md) transform so rendering follows and the next step does not undo the move. Both wake the body. Box2D owns only X and Y, so the Transform's Z is left untouched.
+The body's own pose in **world space** as of the last fixed step, read from and written straight to the simulation, and the only way to place a body from `onFixedUpdate`. The entity is drawn [between steps](../../manual/physics.md#smooth-motion-between-steps), so a camera that follows the body reads `getAttachedObject().getWorldPosition()` instead (`body:getAttachedObject():getWorldPosition()` in Lua). Setting either also updates the entity [Object](object.md) transform so rendering follows and the next step does not undo the move. Both wake the body. Box2D owns only X and Y, so the Transform's Z is left untouched.
 
 Use these for teleports — respawns, checkpoints, portals. For continuous movement prefer [linearVelocity](#linearvelocity) or [applyForce](#applyforce), which let the solver resolve collisions instead of pushing bodies through walls.
 

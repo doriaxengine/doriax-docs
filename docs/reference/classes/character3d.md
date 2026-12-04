@@ -141,10 +141,13 @@ sets how much of it stays.
 * *Setter:* `void setPosition(Vector3)`
 * *Getter:* `Vector3 getPosition() const`
 
-The feet of the character, in world space. Setting it teleports the character and the entity's
-transform at once and finds its contacts again, so `isOnGround` is right before the next step.
-Called from a physics callback, such as a sensor's `onContactAdded3D`, the teleport waits for
-the next step.
+The feet of the character, in world space, as of the last fixed step. The entity is drawn
+[between steps](../../manual/physics.md#smooth-motion-between-steps), so a camera that follows
+the character reads `getAttachedObject().getWorldPosition()` instead
+(`character:getAttachedObject():getWorldPosition()` in Lua). Setting it teleports the character
+and the entity's transform at once and finds its contacts again, so `isOnGround` is right before
+the next step. Called from a physics callback, such as a sensor's `onContactAdded3D`, the
+teleport waits for the next step.
 
 Moving the entity's [Object](object.md) transform from a script or an animation also teleports
 the character at the next step.

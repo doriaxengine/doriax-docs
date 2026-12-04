@@ -97,9 +97,12 @@ See [What a 3D callback may do](../../manual/physics.md#what-a-3d-callback-may-d
 
 * `Vector3 getPosition()`
 
-Where the body or the character is in the world, as its own `position` reads it, or the
-ragdoll part's body. It is read-only here: move it through [getBody3D](#getbody3d-getcharacter3d)
-or [getCharacter3D](#getbody3d-getcharacter3d).
+Where the body or the character is in the world as of the last fixed step, as its own `position`
+reads it, or the ragdoll part's body. The entity is drawn
+[between steps](../../manual/physics.md#smooth-motion-between-steps), so a camera that follows it
+reads `getAttachedObject().getWorldPosition()` instead
+(`collider:getAttachedObject():getWorldPosition()` in Lua). It is read-only here: move it
+through [getBody3D](#getbody3d-getcharacter3d) or [getCharacter3D](#getbody3d-getcharacter3d).
 
 ---
 
