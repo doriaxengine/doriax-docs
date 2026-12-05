@@ -156,6 +156,11 @@ reserve mesh shapes for static world geometry.
 | Mesh | Static level collision |
 | Height field | Terrain collision |
 
+Each scene's 3D world holds up to 10,240 bodies, with up to 20,480 pairs of them in contact in
+one step. Past that, Jolt ignores the extra contacts and the log warns; see
+[Engine capacity macros](../reference/build-options.md#engine-capacity-macros) to raise the
+limits.
+
 A mesh shape's **Build Quality** favors faster collision queries by default; **Favor Build
 Speed** makes a large mesh load sooner, at a cost on every query against it. A height field's
 **Bits Per Sample** (8 by default, up to 16) sets how precisely it stores each height: more
