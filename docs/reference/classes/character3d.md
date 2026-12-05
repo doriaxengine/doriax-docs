@@ -65,6 +65,8 @@ rotation stays where scripts put it.
 | float | [gravityFactor](#gravityfactor) | `1` | C++ \| Lua |
 | float | [airControl](#aircontrol) | `1` | C++ \| Lua |
 | bool | [kinematic](#kinematic) | `false` | C++ \| Lua |
+| uint16_t | [categoryBitsFilter](#categorybitsfilter-maskbitsfilter) | `1` | C++ \| Lua |
+| uint16_t | [maskBitsFilter](#categorybitsfilter-maskbitsfilter) | `0xFFFF` | C++ \| Lua |
 
 ### Methods
 
@@ -83,6 +85,7 @@ rotation stays where scripts put it.
 | float | getHeight | C++ \| Lua |
 | float | getRadius | C++ \| Lua |
 | void | [load](#load) | C++ \| Lua |
+| void | [setBitsFilter](#categorybitsfilter-maskbitsfilter) | C++ \| Lua |
 | Object | [getAttachedObject](collider3d.md#getattachedobject) | C++ \| Lua |
 | JPH::CharacterVirtual* | getJoltCharacter | C++ |
 | [Character3DComponent](character3dcomponent.md) | getCharacter3DComponent | Lua |
@@ -226,6 +229,42 @@ where its Transform is and follows it when a script or an animation moves the en
 its inner body still blocks other bodies. On a multiplayer client the engine sets it for
 the characters that [follow the server](../../manual/multiplayer.md#entity-physics).
 
+---
+
+### categoryBitsFilter / maskBitsFilter
+
+* *Setter:* `void setCategoryBitsFilter(uint16_t)`, `void setMaskBitsFilter(uint16_t)`
+* *Getter:* `uint16_t getCategoryBitsFilter() const`, `uint16_t getMaskBitsFilter() const`
+* `void setBitsFilter(uint16_t category, uint16_t mask)` sets both.
+
+What the character is and what it collides with, as for
+[Body3D](body3d.md#categorybitsfilter-maskbitsfilter): two collide only when each one's category
+shares a bit with the other's mask. The test covers everything the character meets: the bodies
+it walks into and stands on, ragdolls, soft bodies and other characters. Its inner body takes
+the same bits, so dynamic bodies, sensors and [ray](ray.md) masks treat it the same way. In the
+editor they are the **Category** and **Mask** rows under **Collision** in the 3D Character's
+properties. A change takes effect at the next fixed step.
+
+Characters of a team pass through each other when they share a category bit that their masks
+leave out. They still collide with the world, which stays in category `1`, and with everyone
+else:
+
+=== "C++"
+
+    ```cpp
+    // the team on bit 2, colliding with every category but its own
+    character.setBitsFilter(0x0002, 0xFFFF & ~0x0002);
+    ```
+
+=== "Lua"
+
+    ```lua
+    character:setBitsFilter(0x0002, 0xFFFD)
+    ```
+
+Leaving one side out is enough: a character whose mask leaves out a crate's category walks
+through the crate, and the crate falls through the character.
+
 ## Method details
 
 ### jump
@@ -318,7 +357,8 @@ capsule. Rays and sensors find the character through it: a ray from
 [Ray](ray.md)`::intersects` returns the character's entity, and a sensor's
 `onContactAdded3D` receives it. An entity that also has a Body3D counts as its body, and its
 inner body is reported to nobody. `onBodyActivated3D` and `onBodyDeactivated3D` are for
-Body3D only and skip it. Characters block each other directly, without a contact event, and
-do not collide with each other's inner bodies.
+Body3D only and skip it. Characters push each other directly, without a contact event, and
+do not collide with each other's inner bodies; a kinematic character is not pushed, it blocks.
+[Collision bits](#categorybitsfilter-maskbitsfilter) let characters pass through each other.
 
 Sensors never block the character.

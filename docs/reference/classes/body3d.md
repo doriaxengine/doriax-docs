@@ -54,7 +54,7 @@ description: Body3D API reference — 3D physics body powered by Jolt Physics, s
 | bool | allowSleeping | `true` | C++ \| Lua |
 | bool | [sensor](#sensor) | `false` | C++ \| Lua |
 | bool | [collideKinematicVsNonDynamic](#collidekinematicvsnondynamic) | `false` | C++ \| Lua |
-| uint16_t | [categoryBitsFilter](#categorybitsfilter-maskbitsfilter) | `0xFFFF` | C++ \| Lua |
+| uint16_t | [categoryBitsFilter](#categorybitsfilter-maskbitsfilter) | `1` | C++ \| Lua |
 | uint16_t | [maskBitsFilter](#categorybitsfilter-maskbitsfilter) | `0xFFFF` | C++ \| Lua |
 | uint32_t | [collisionGroupID](#collisiongroupid) | `0` | C++ \| Lua |
 
@@ -358,7 +358,33 @@ When `true`, this kinematic body generates collision reports against static and 
 
 ### categoryBitsFilter / maskBitsFilter
 
-Collision layer filtering bitmasks. A collision occurs only when `(a.category & b.mask) != 0`.
+* *Setter:* `void setCategoryBitsFilter(uint16_t)`, `void setMaskBitsFilter(uint16_t)`
+* *Getter:* `uint16_t getCategoryBitsFilter() const`, `uint16_t getMaskBitsFilter() const`
+* `void setBitsFilter(uint16_t category, uint16_t mask)` sets both.
+
+What the body is and what it collides with. Two bodies collide only when each one's category
+shares a bit with the other's mask: `(a.category & b.mask) != 0 && (b.category & a.mask) != 0`.
+The same test runs against [characters](character3d.md#categorybitsfilter-maskbitsfilter),
+ragdolls and soft bodies, and a [ray](ray.md) with category and mask bits uses it too. By
+default every body is in category `1` and collides with all of them.
+
+The bits are stored on the [Body3DComponent](body3dcomponent.md), like [sensor](#sensor): they
+can be set before `load()`, a rebuilt body keeps them, and they are saved with the scene. In the
+editor they are the **Category** and **Mask** rows under **Collision** in the Body3D component.
+Set from a physics callback, they take effect at the next fixed step.
+
+=== "C++"
+
+    ```cpp
+    // a door only the player (category 2) goes through
+    door.getBody3D().setMaskBitsFilter(0xFFFF & ~0x0002);
+    ```
+
+=== "Lua"
+
+    ```lua
+    door:getBody3D().maskBitsFilter = 0xFFFD
+    ```
 
 ---
 

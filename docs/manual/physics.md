@@ -484,6 +484,7 @@ offset. The editor draws it, with an amber ring at the **Step Up** height.
 | **Mass** / **Max Strength** | `70` / `100` | Weight on what it stands on (kg), force it pushes bodies with (N) |
 | **Padding** | `0.02` | Gap it keeps from what it touches |
 | **Inner Body** | on | A kinematic body in the capsule, so rays and sensors find it |
+| **Category** / **Mask** | `1` / all | What it is and what it collides with, see [Contacts and filtering](#contacts-and-filtering) |
 
 A script sets where it walks and when it jumps; the physics system does the rest every
 fixed step: gravity, sliding along walls, steps, ramps, moving platforms and pushing
@@ -527,6 +528,23 @@ reads, not a pose. To teleport, set `position` on the character or move the enti
 apart. `getGroundNormal()`, `getGroundVelocity()` and `getGroundEntity()` describe what it
 stands on — a moving platform, a crate, another character. Read them after the step, in
 `onUpdate`, to choose animations or allow a jump.
+
+Characters push each other. Players of the same team, or a crowd of NPCs, pass through each
+other instead when they share a category bit that their masks leave out (cell 2 on in
+**Category** and off in **Mask**, under **Collision**). They still walk on the ground and push
+everyone else:
+
+=== "Lua"
+
+    ```lua
+    character:setBitsFilter(0x0002, 0xFFFD) -- category 2, every mask bit but 2
+    ```
+
+=== "C++"
+
+    ```cpp
+    character.setBitsFilter(0x0002, 0xFFFF & ~0x0002);
+    ```
 
 The [3D Character tutorial](../tutorials/3d-character.md) builds a level with a ramp, stairs
 and a crate and walks a character over it. See [Character3D](../reference/classes/character3d.md)
@@ -715,9 +733,17 @@ an end event does not come for a body that no longer exists.
 added/persisted callback receives a [Contact3D](../reference/classes/contact3d.md) carrying the
 contact normal and points.
 
-Collision filters use category and mask bits. Put broad gameplay groups into category
-bits, such as player, enemy, world, projectile, and trigger. Use masks to decide which
-groups interact.
+Collision filters use category and mask bits: what something is and what it collides with.
+Two collide only when each one's category shares a bit with the other's mask, so either side
+can leave the other out. Put broad gameplay groups into category bits, such as player, enemy,
+world, projectile, and trigger, and use masks to decide which groups interact. Everything starts
+in category 1 with a full mask. In the editor, Body3D and 3D Character have **Category** and
+**Mask** grids under **Collision**, one cell per bit, saved with the scene; from code they are
+`setBitsFilter`, `categoryBitsFilter` and `maskBitsFilter` on
+[Body3D](../reference/classes/body3d.md#categorybitsfilter-maskbitsfilter),
+[Character3D](../reference/classes/character3d.md#categorybitsfilter-maskbitsfilter),
+ragdolls, soft bodies and 2D shapes. Unlike Godot's layers, where one mask taking the other's
+layer is enough, both masks must agree.
 
 ### What a 3D callback may do
 
