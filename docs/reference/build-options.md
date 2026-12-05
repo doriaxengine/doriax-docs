@@ -195,19 +195,21 @@ every build:
 | `MAX_MORPHTARGETS` | 8 | Morph targets per mesh, fewer when they carry normals or tangents (see [GLTF limits](../manual/3d-graphics.md#gltf-compatibility-and-limits)) |
 | `MAX_TEXT_FONTS` | 4 | Font slots per text, the main font and three fallbacks |
 | `MAX_BROADPHASELAYER_3D` | 6 | 3D broad-phase layers |
-| `MAX_BODIES_3D` | 10240 | 3D bodies in one scene, soft bodies and ragdoll parts included |
+| `MAX_BODIES_3D` | 10240 | 3D bodies in one scene, soft bodies, ragdoll parts and the inner bodies of 3D characters included |
 | `MAX_BODY_PAIRS_3D` | 65536 | Pairs of 3D bodies whose bounds touch in one step |
 | `MAX_CONTACT_CONSTRAINTS_3D` | 20480 | Pairs of 3D bodies in contact in one step |
 | `MAX_TERRAINGRID` | 16 | Root nodes per terrain, so `rootGridSize` goes up to 4 |
 | `MAX_CONTAINER_BOXES` | 30 | Children laid out by one UI container |
 | `MAX_WATER_EXCLUSIONS` | 8 | Water exclusions per water draw, the ones nearest the camera |
 
-Past `MAX_BODIES_3D` a new 3D body is not created and the log says so. Past the two pair
-limits, Jolt ignores the extra contacts of that step and bodies sink into each other; the
-log warns the first time in each run. At these values a scene's 3D world reserves about 12 MB,
-most of it untouched until bodies meet. It is made at the scene's first 3D body, character,
-ragdoll or 3D ray cast, so 2D and UI scenes reserve nothing. Raise them with a compiler define,
-as for `MAX_BONES`.
+Past `MAX_BODIES_3D` a new 3D body, or a 3D character's inner body, is not created and the log
+says so. Past the two pair limits, Jolt ignores the extra contacts of that step and bodies sink
+into each other; the log warns the first time in each run. At these values a scene's 3D world
+reserves about 12 MB, most of it untouched until bodies meet. It is made at the scene's first 3D
+body, soft body, character or ragdoll, so 2D and UI scenes reserve nothing; a 3D ray cast before
+that hits nothing. These three have no project setting: raise them with a compiler define, as
+`-DMAX_BODIES_3D=20480` in a standalone engine build, or an `add_definitions` line in an exported
+CMake project, which the next export writes again.
 
 The light and shadow limits are listed under
 [Shadow maps](../manual/rendering-pipeline.md#shadow-maps) and

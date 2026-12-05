@@ -147,8 +147,8 @@ the ragdoll.
 Collision filtering bitmasks, as those of a [Body3D](body3d.md#categorybitsfilter-maskbitsfilter):
 a collision occurs only when `(a.category & b.mask) != 0` on both sides, and a ray cast takes
 the same bits, which tells hit boxes from the world. They are kept by the component, so a rebuild does not lose them.
-In the editor they are the **Category** and **Mask** rows under **Collision**. The ragdoll of a
-[character](character3d.md#categorybitsfilter-maskbitsfilter) takes the character's bits, or
+In the editor they are the **Category** and **Mask** rows under **Collision**. Give the ragdoll of a
+[character](character3d.md#categorybitsfilter-maskbitsfilter) the character's bits, or
 teammates that pass through each other still bump into its parts.
 
 ---

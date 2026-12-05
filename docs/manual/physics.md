@@ -540,7 +540,7 @@ stands on — a moving platform, a crate, another character. Read them after the
 Characters push each other. Players of the same team, or a crowd of NPCs, pass through each
 other instead when they share a category bit that their masks leave out (cell 2 on in
 **Category** and off in **Mask**, under **Collision**). They still walk on the ground and push
-everyone else. A ragdoll or a cape on them takes the same bits:
+everyone else. A ragdoll or a cape on them needs the same bits, set on its own component:
 
 === "Lua"
 

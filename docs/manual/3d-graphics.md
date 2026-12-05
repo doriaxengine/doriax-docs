@@ -37,8 +37,9 @@ don't carry it. The editor grows that array for larger skins; export then raises
 `MAX_BONES` in the generated CMake project to cover the largest skin in your scenes
 (never below 96).
 A model loaded only at runtime that exceeds the exported capacity is rejected and the
-loader writes an error to the log. Raise `MAX_BONES` yourself in a standalone engine
-build if you spawn such models from code. See the
+loader writes an error to the log. If you spawn such models from code, raise **Bones per
+Skin** in [Project Settings → Build → Capacities](../editor/project-settings.md#capacities),
+or pass `MAX_BONES` in a standalone engine build. See the
 [Model reference](../reference/classes/model.md#gltf-import-support-and-limits) and
 [Build Options — Engine capacity macros](../reference/build-options.md#engine-capacity-macros).
 
