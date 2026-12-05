@@ -85,7 +85,8 @@ density, friction, restitution, rolling resistance, a tangent speed for conveyor
 sensor state, and collision filtering. In exported games
 a body holds at most `MAX_SHAPES_2D` shapes and a shape at most `MAX_SHAPE_POINTS_2D`
 points. They default to 4 and 8, and the export raises them when your scenes or bundles
-use more.
+use more. For bodies a script builds with more, raise them in
+[Project Settings → Build → Capacities](../editor/project-settings.md#capacities).
 
 | Shape | Use it for |
 | --- | --- |
@@ -159,7 +160,9 @@ reserve mesh shapes for static world geometry.
 Each scene's 3D world holds up to 10,240 bodies, with up to 20,480 pairs of them in contact in
 one step. Past that, Jolt ignores the extra contacts and the log warns; see
 [Engine capacity macros](../reference/build-options.md#engine-capacity-macros) to raise the
-limits.
+limits. In exported games a body holds at most `MAX_SHAPES_3D` shapes, 4 by default and
+raised by the export when your scenes or bundles use more; for bodies a script builds with
+more, raise it in [Project Settings → Build → Capacities](../editor/project-settings.md#capacities).
 
 A mesh shape's **Build Quality** favors faster collision queries by default; **Favor Build
 Speed** makes a large mesh load sooner, at a cost on every query against it. A height field's

@@ -177,14 +177,14 @@ is right even in a [command line](../editor/command-line.md) export that never l
 meshes without a skin don't carry it. Skinned shaders bind those matrices
 through a storage buffer or a bone texture and do not embed this count. The editor can
 load skins larger than 96; export writes the raised value so the standalone build
-matches. If you load a larger skin only from code, edit the generated
-`add_definitions("-DMAX_BONES=N")` line in the exported CMakeLists, or `MAX_BONES` in the
-project-level **Preprocessor Macros** of the exported Xcode workspace (or pass the same
-compiler define in a standalone engine build). The engine and the game must be built with
-the same value.
+matches.
 
-Export only sees what the scenes and bundles hold. Content a script builds at runtime, like
-a body it gives six shapes, needs its macro raised the same way.
+Export only sees what the scenes and bundles hold, while Play grows these arrays as needed.
+Content a script builds at runtime, like a skin it loads or a body it gives six shapes, needs
+its capacity raised in [Project Settings → Build → Capacities](../editor/project-settings.md#capacities)
+(`capacities` in `project.yaml`); export takes the larger of that and what it measured, in
+the CMake project and the Xcode workspace alike. In a standalone engine build, pass the
+compiler define instead. The engine and the game must be built with the same value.
 
 Export measures only the macros above. These other limits keep their engine values in
 every build:

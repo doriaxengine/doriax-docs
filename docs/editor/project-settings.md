@@ -138,6 +138,9 @@ The native resource pack has runtime restrictions — packed entries are read th
 
 ![The Build tab of Project Settings](../assets/screenshots/project-settings-build.png)
 
+The tab has two sections: **General**, open by default, holds the settings below, and
+**Capacities** is described [further down](#capacities).
+
 | Setting | Default | Effect |
 | --- | --- | --- |
 | **2D Physics** | On | Builds Box2D into exported games |
@@ -173,6 +176,39 @@ the exported game runs without those bodies and joints. A C++ script that includ
 that must build either way can test `DORIAX_PHYSICS_2D` and `DORIAX_PHYSICS_3D`, which are
 only defined for an enabled backend. For picking and line-of-sight without any physics, cast against mesh
 bounds with [`RayFilter::BOUNDS`](../reference/classes/ray.md#rayfilter).
+
+### Capacities
+
+![The Capacities section of the Build tab](../assets/screenshots/project-settings-capacities.png)
+
+Components keep some of their data in fixed arrays in exported games: the shapes of a body,
+the submeshes of a mesh, the frames of a sprite, the bones of a skin. Play grows them as
+needed, but the export sizes them from what the scenes and bundles hold, at least the
+engine defaults. Content a script makes at runtime is not in any scene, so a body a script
+gives six shapes works in Play and loses two of them in the exported game, which logs that
+it cannot add more than 4 shapes.
+
+This section, closed by default, sets the least each array gets in an export. Each row
+starts at the engine default; raise the one your scripts need, and the export takes the
+larger of it and what it measured. The (?) beside each row names the macro it sets, listed
+under [Engine capacity macros](../reference/build-options.md#engine-capacity-macros).
+
+| Setting | Engine default | Macro |
+| --- | --- | --- |
+| **Submeshes per Mesh** | 4 | `MAX_SUBMESHES` |
+| **Tilemap Rects** | 64 | `MAX_TILEMAP_TILESRECT` |
+| **Tiles per Tilemap** | 512 | `MAX_TILEMAP_TILES` |
+| **Sprite Frames** | 32 | `MAX_SPRITE_FRAMES` |
+| **External Buffers** | 20 | `MAX_EXTERNAL_BUFFERS` |
+| **Bones per Skin** | 96 | `MAX_BONES` |
+| **Shapes per 2D Body** | 4 | `MAX_SHAPES_2D` |
+| **Points per 2D Shape** | 8 | `MAX_SHAPE_POINTS_2D` |
+| **Shapes per 3D Body** | 4 | `MAX_SHAPES_3D` |
+| **Vertices per 3D Shape** | 64 | `MAX_SHAPE_VERTICES_3D` |
+| **Indices per 3D Shape** | 192 | `MAX_SHAPE_INDICES_3D` |
+
+A larger array costs memory in every component that has one, used or not, so raise only
+what a script needs.
 
 ## Platforms
 
@@ -337,6 +373,7 @@ file.
 | --- | --- |
 | Top level | `name`, `canvasWidth`, `scalingMode`, `vsync`, `windowMode`, `windowTitle`, `windowIcon`, `assetsDir`, `luaDir`, `scriptDirs`, `cxxStandard`, `physics2D`, `physics3D`, `packNativeResources`, … |
 | `application` | `name`, `identifier`, `version`, `build` |
+| `capacities` | The [Capacities](#capacities) raised above the engine defaults, as `maxShapes3D: 6` |
 | `web`, `linux`, `windows`, `macos`, `ios`, `android` | That platform's overrides only |
 | `export` | Shader overrides and the graphic backends picked in the [Export Window](export.md) |
 
