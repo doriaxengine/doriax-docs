@@ -208,8 +208,9 @@ into each other; the log warns the first time in each run. At these values a sce
 reserves about 12 MB, most of it untouched until bodies meet. It is made at the scene's first 3D
 body, soft body, character or ragdoll, so 2D and UI scenes reserve nothing; a 3D ray cast before
 that hits nothing. These three have no project setting: raise them with a compiler define, as
-`-DMAX_BODIES_3D=20480` in a standalone engine build, or an `add_definitions` line in an exported
-CMake project, which the next export writes again.
+`-DMAX_BODIES_3D=20480` in a standalone engine build, an `add_definitions` line in an exported
+CMake project, or the project-level **Preprocessor Macros** of an exported Xcode workspace. The
+next export writes those projects again, so add it after each one.
 
 The light and shadow limits are listed under
 [Shadow maps](../manual/rendering-pipeline.md#shadow-maps) and
