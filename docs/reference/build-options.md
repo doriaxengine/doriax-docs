@@ -204,8 +204,10 @@ every build:
 
 Past `MAX_BODIES_3D` a new 3D body is not created and the log says so. Past the two pair
 limits, Jolt ignores the extra contacts of that step and bodies sink into each other; the
-log warns the first time. At these values each scene's 3D world reserves about 12 MB, most of
-it untouched until bodies meet. Raise them with a compiler define, as for `MAX_BONES`.
+log warns the first time in each run. At these values a scene's 3D world reserves about 12 MB,
+most of it untouched until bodies meet. It is made at the scene's first 3D body, character,
+ragdoll or 3D ray cast, so 2D and UI scenes reserve nothing. Raise them with a compiler define,
+as for `MAX_BONES`.
 
 The light and shadow limits are listed under
 [Shadow maps](../manual/rendering-pipeline.md#shadow-maps) and
