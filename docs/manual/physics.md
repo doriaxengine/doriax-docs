@@ -532,7 +532,7 @@ stands on — a moving platform, a crate, another character. Read them after the
 Characters push each other. Players of the same team, or a crowd of NPCs, pass through each
 other instead when they share a category bit that their masks leave out (cell 2 on in
 **Category** and off in **Mask**, under **Collision**). They still walk on the ground and push
-everyone else:
+everyone else. A ragdoll or a cape on them takes the same bits:
 
 === "Lua"
 
@@ -737,9 +737,10 @@ Collision filters use category and mask bits: what something is and what it coll
 Two collide only when each one's category shares a bit with the other's mask, so either side
 can leave the other out. Put broad gameplay groups into category bits, such as player, enemy,
 world, projectile, and trigger, and use masks to decide which groups interact. Everything starts
-in category 1 with a full mask. In the editor, Body3D and 3D Character have **Category** and
-**Mask** grids under **Collision**, one cell per bit, saved with the scene; from code they are
-`setBitsFilter`, `categoryBitsFilter` and `maskBitsFilter` on
+in category 1 with a full mask. In the editor, Body3D, 3D Character, Ragdoll3D and SoftBody3D
+have **Category** and **Mask** grids under **Collision**, one cell per bit, saved with the scene.
+A change wakes the bodies around, so what rested on something that now leaves it out falls.
+From code they are `setBitsFilter`, `categoryBitsFilter` and `maskBitsFilter` on
 [Body3D](../reference/classes/body3d.md#categorybitsfilter-maskbitsfilter),
 [Character3D](../reference/classes/character3d.md#categorybitsfilter-maskbitsfilter),
 ragdolls, soft bodies and 2D shapes. Unlike Godot's layers, where one mask taking the other's

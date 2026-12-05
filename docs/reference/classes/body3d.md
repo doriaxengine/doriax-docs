@@ -371,7 +371,8 @@ default every body is in category `1` and collides with all of them.
 The bits are stored on the [Body3DComponent](body3dcomponent.md), like [sensor](#sensor): they
 can be set before `load()`, a rebuilt body keeps them, and they are saved with the scene. In the
 editor they are the **Category** and **Mask** rows under **Collision** in the Body3D component.
-Set from a physics callback, they take effect at the next fixed step.
+Set from a physics callback, they take effect at the next fixed step. A change wakes what rests
+on or against the body, so a crate on a floor that now leaves it out falls.
 
 === "C++"
 

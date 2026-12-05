@@ -136,7 +136,8 @@ its size and mass, with `bendStiffness` `0.5` and `10` [iterations](#iterations)
 
 Collision filtering bitmasks, as those of a [Body3D](body3d.md#categorybitsfilter-maskbitsfilter):
 a collision occurs only when `(a.category & b.mask) != 0` on both sides, and a ray cast takes
-the same bits. They are kept by the component, so a rebuild does not lose them.
+the same bits. They are kept by the component, so a rebuild does not lose them. In the editor
+they are the **Category** and **Mask** rows under **Collision**.
 
 ---
 

@@ -243,7 +243,9 @@ shares a bit with the other's mask. The test covers everything the character mee
 it walks into and stands on, ragdolls, soft bodies and other characters. Its inner body takes
 the same bits, so dynamic bodies, sensors and [ray](ray.md) masks treat it the same way. In the
 editor they are the **Category** and **Mask** rows under **Collision** in the 3D Character's
-properties. A change takes effect at the next fixed step.
+properties. A change finds the character's ground again at once, so standing on something it now
+leaves out, it falls from the next fixed step. A ragdoll or a cape on the character takes the
+same bits, or the others still bump into it.
 
 Characters of a team pass through each other when they share a category bit that their masks
 leave out. They still collide with the world, which stays in category `1`, and with everyone
