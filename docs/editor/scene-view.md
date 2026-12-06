@@ -314,10 +314,13 @@ playing.
 
 The **display** button after the phone button sets the proportion of the play view, to
 check the game on other screens without resizing the editor. Pick a landscape or
-portrait preset, or drag the **Custom** fields to any width and height. While the scene
-plays, the viewport shrinks to the largest area of that proportion that fits the panel,
-with black bars around it, and the game gets that area as its window. The cursor of a
-[captured](../manual/input.md) game stays inside it too.
+portrait preset, or set the **Custom** fields to any width and height: drag them, or
+double-click to type. A screen's size in pixels, such as 1920 and 1080, works as well as
+a ratio; only the proportion counts. While the scene plays, the viewport shrinks to the
+largest area of that proportion that fits the panel, with black bars around it, and the
+game gets that area as its window. The cursor of a
+[captured](../manual/input.md#cursor-visibility-locking-and-positioning) game stays
+inside it too.
 
 The button shows the ratio in use, and **Free** goes back to filling the panel. The
 ratio also applies in [full screen](#full-screen) and while you
@@ -354,8 +357,9 @@ enlarged the viewport. It fills the editor window, not the monitor, so maximize 
 editor first for the biggest view.
 
 **Escape** still goes to the game, so press **F11** again to leave; a hint at the top
-reminds you for a few seconds. With the mouse, move the pointer to the top edge: a small
-bar comes down with **Pause** (or **Resume**), **Stop** and **Exit full screen**, and
-hides again when the pointer moves away. The bar stays out of the way while the game has
-the cursor [captured](../manual/input.md), so use the keys there. **Stop** also leaves
-full screen.
+reminds you for a few seconds. With the mouse, move the pointer to the top edge, or past
+it into the window's title bar: a small bar comes down with **Pause** (or **Resume**),
+**Stop** and **Exit full screen**, and hides again when the pointer moves away. The bar
+stays out of the way while the game has the cursor
+[captured](../manual/input.md#cursor-visibility-locking-and-positioning), so use the keys
+there. **Stop** also leaves full screen.

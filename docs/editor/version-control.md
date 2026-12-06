@@ -34,7 +34,7 @@ machine-specific — the shader cache, the engine library — come from
 
 | Path | Holds |
 | --- | --- |
-| `user/workspace.yaml` | Your open tabs and their order, the selected scene, each scene's editor camera and viewport guides, the terrain brush |
+| `user/workspace.yaml` | Your open tabs and their order, the selected scene, each scene's editor camera and viewport guides, the terrain brush, [touch simulation](scene-view.md#touch-simulation) and the play view's [aspect ratio](scene-view.md#aspect-ratio) |
 | `user/build.yaml` | The compiler kit, build jobs and export folders for this machine |
 | `user/rundata/` | Whatever the game writes through `data://` while you Play, so a playtest never dirties the working tree |
 | `LocalPaths.cmake` | The machine-specific paths `CMakeLists.txt` includes |

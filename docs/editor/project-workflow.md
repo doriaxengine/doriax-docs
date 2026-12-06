@@ -189,7 +189,7 @@ whether they travel with the project:
 | **[Editor settings](editor-settings.md)** | Edit → Editor Settings | `settings.yaml`, with API keys and the MCP token in `ai_keys.dat` | Compiler kit, CMake and Emscripten paths, default export directory, editor VSync, UI scale, AI Chat keys and limits, the [MCP server](mcp-server.md) |
 | **Export settings** | File → Export Project | `project.yaml` (`export`) and the project's `.doriax/user/build.yaml` | Shader overrides and graphic backends in the project; output directories per machine |
 | **Machine settings** | — | `.doriax/user/build.yaml` | The compiler kit, build jobs and export folders chosen for *this* project on *this* machine |
-| **Editor workspace** | — | `.doriax/user/workspace.yaml` | Open tabs and their order, the selected scene, each scene's editor camera and viewport guides, the terrain brush |
+| **Editor workspace** | — | `.doriax/user/workspace.yaml` | Open tabs and their order, the selected scene, each scene's editor camera and viewport guides, the terrain brush, [touch simulation](scene-view.md#touch-simulation) and the play view's [aspect ratio](scene-view.md#aspect-ratio) |
 | **Window and layout state** | — | `settings.yaml` | Window size, maximized state, recent projects, panel visibility, Resources Browser preferences |
 
 Two dividing lines run through that table. The first is the machine: a compiler path, an
