@@ -77,6 +77,7 @@ cmake --build build --config Debug
 | `DORIAX_CXX_STANDARD` | `17` | C++ standard for the engine and the game target. Accepts `17`, `20` or `23` only — configuration fails on any other value. |
 | `DORIAX_PHYSICS_2D` | `ON` | Build and link Box2D. `OFF` leaves out 2D bodies, joints and their Lua API. When on, the engine target also defines the `DORIAX_PHYSICS_2D` macro for the game. |
 | `DORIAX_PHYSICS_3D` | `ON` | Build and link Jolt. `OFF` leaves out 3D bodies, joints and their Lua API. When on, the engine target also defines the `DORIAX_PHYSICS_3D` macro for the game. |
+| `DORIAX_PHYSICS_3D_SSE4` | `ON` | Build Jolt with SSE 4.1 and 4.2 instructions on 64-bit x86 (Windows, Linux, Android x86_64). Every 64-bit x86 processor since about 2009 has them; `OFF` keeps Jolt on plain SSE2 for older ones. Other processors and Xcode builds ignore it. |
 | `DORIAX_HEADLESS` | `OFF` | Linux only: build a [dedicated server](../manual/multiplayer.md#dedicated-server) that opens no window, draws nothing and plays no sound. |
 | `DORIAX_ADMOB` | `ON` | iOS only: link Google Mobile Ads and compile the AdMob adapter, defining the `DORIAX_ADMOB` macro. `OFF` leaves [`AdMob`](classes/admob.md) unavailable. |
 | `DORIAX_STOREKIT` | `ON` | iOS only: compile the StoreKit 2 adapter, a Swift source that needs Swift 6.1 (Xcode 16.3 or later), defining the `DORIAX_STOREKIT` macro. `OFF` leaves [`InAppPurchase`](classes/inapppurchase.md) unavailable on iOS. |

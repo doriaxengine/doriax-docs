@@ -39,7 +39,7 @@ Linked materials reload when the file changes on disk. See
 | Type | Name | Default | Langs |
 | --- | --- | --- | --- |
 | Vector4 | [baseColorFactor](#basecolorfactor) | `(1,1,1,1)` | C++ \| Lua (read-only) |
-| float | [metallicFactor](#metallicfactor-roughnessfactor) | `1.0` | C++ \| Lua (read-only) |
+| float | [metallicFactor](#metallicfactor-roughnessfactor) | `0.0` | C++ \| Lua (read-only) |
 | float | [roughnessFactor](#metallicfactor-roughnessfactor) | `1.0` | C++ \| Lua (read-only) |
 | MaterialAlphaMode | [alphaMode](#alphamode-alphacutoff) | `AUTO` | C++ \| Lua (read-only) |
 | float | [alphaCutoff](#alphamode-alphacutoff) | `0.5` | C++ \| Lua (read-only) |
@@ -116,6 +116,8 @@ Controls the PBR metallic-roughness workflow:
 
 * **metallicFactor** (`0.0`–`1.0`) — `1.0` is a fully metallic surface (like polished steel), `0.0` is dielectric (like plastic or wood). Multiplied with the blue channel of `metallicRoughnessTexture`.
 * **roughnessFactor** (`0.0`–`1.0`) — `0.0` is a mirror-like glossy surface, `1.0` is fully diffuse. Multiplied with the green channel of `metallicRoughnessTexture`.
+
+A new material is matte: `metallicFactor` `0.0` and `roughnessFactor` `1.0`. A glTF model that does not set them gets glTF's own default, `1.0` for both. Since `metallicFactor` multiplies the texture, raise it to `1.0` when you add a `metallicRoughnessTexture` to a material you made.
 
 ---
 
