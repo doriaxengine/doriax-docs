@@ -112,12 +112,12 @@ Editor-created materials default to `AUTO` for compatibility with older projects
 
 ### metallicFactor / roughnessFactor
 
-Controls the PBR metallic-roughness workflow:
+Control the PBR metallic-roughness workflow, each multiplying its channel of `metallicRoughnessTexture`. A new material is matte, with `metallicFactor` `0.0` and `roughnessFactor` `1.0`; glTF models keep the file's values, or glTF's default of `1.0` for both.
 
 * **metallicFactor** (`0.0`–`1.0`) — `1.0` is a fully metallic surface (like polished steel), `0.0` is dielectric (like plastic or wood). Multiplied with the blue channel of `metallicRoughnessTexture`.
 * **roughnessFactor** (`0.0`–`1.0`) — `0.0` is a mirror-like glossy surface, `1.0` is fully diffuse. Multiplied with the green channel of `metallicRoughnessTexture`.
 
-A new material is matte: `metallicFactor` `0.0` and `roughnessFactor` `1.0`. A glTF model that does not set them gets glTF's own default, `1.0` for both. Since `metallicFactor` multiplies the texture, raise it to `1.0` when you add a `metallicRoughnessTexture` to a material you made.
+Since `metallicFactor` multiplies the texture, raise it to `1.0` when you add a `metallicRoughnessTexture` with a metallic map to a material you made.
 
 ---
 
@@ -170,9 +170,7 @@ A [Texture](texture.md) whose RGB channels are multiplied with `emissiveFactor` 
 
 ### metallicRoughnessTexture
 
-A [Texture](texture.md) encoding metallic information in the **blue channel** and roughness in the **green channel** (following the glTF 2.0 specification). The red channel is unused.
-
-Each channel is multiplied by its factor. A new material has `metallicFactor` `0.0`, so it hides the blue channel: set `metallicFactor` to `1.0` when the texture holds a metallic map. Models loaded from glTF keep the file's factors.
+A [Texture](texture.md) encoding metallic information in the **blue channel** and roughness in the **green channel** (following the glTF 2.0 specification), each multiplied by its factor; the red channel is unused. A new material has `metallicFactor` `0.0`, which hides the blue channel: set `metallicFactor` to `1.0` when the texture holds a metallic map.
 
 ---
 
