@@ -315,7 +315,7 @@ playing.
 The **display** button after the phone button sets the proportion of the play view, to
 check the game on other screens without resizing the editor. Pick a landscape or
 portrait preset, or set the **Custom** fields to any width and height: drag them, or
-double-click to type. A screen's size in pixels, such as 1920 and 1080, works as well as
+click to type. A screen's size in pixels, such as 1920 and 1080, works as well as
 a ratio; only the proportion counts. While the scene plays, the viewport shrinks to the
 largest area of that proportion that fits the panel, with black bars around it, and the
 game gets that area as its window. The cursor of a
