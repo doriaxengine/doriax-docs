@@ -260,10 +260,6 @@ colour, textures, metallic, and roughness controls:
 | **Mask** | Cut out pixels below **Alpha Cutoff**; useful for leaves, hair cards, fences, and similarly sharp-edged transparency. |
 | **Blend** | Render smooth or partial transparency through the transparent pass. Depth testing stays on; depth writes are off in the colour pass. |
 
-**Metallic Factor** and **Roughness Factor** multiply the blue and green channels of
-**Met. Roug. Texture**. A new material starts matte, with **Metallic Factor** at `0`:
-raise it to `1` when that texture has a metallic map, or the map's metal stays hidden.
-
 **Alpha Cutoff** ranges from `0` to `1`, defaults to `0.5`, and only affects **Mask**.
 Masked cutouts use the same threshold in the visible surface, shadows, depth, and SSR
 G-buffer.
@@ -278,6 +274,10 @@ For explicit **Opaque**, **Mask**, and **Blend** modes, the engine derives **Tex
 Shadow** from the alpha mode: it is enabled for Mask and disabled for the other two.
 The separate **Texture Shadow** checkbox remains meaningful in **Auto** mode for legacy
 materials and sprites.
+
+**Metallic Factor** and **Roughness Factor** multiply the blue and green channels of
+**Met. Roug. Texture**. A new material starts matte, with **Metallic Factor** at `0`:
+raise it to `1` when that texture has a metallic map, or the map's metal stays hidden.
 
 ### Linking material files
 
