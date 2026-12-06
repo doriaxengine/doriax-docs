@@ -310,6 +310,21 @@ so there is no hover, right click, or scroll. The keyboard still works. The sett
 saved per user in `.doriax/user/workspace.yaml` and can only be changed while nothing is
 playing.
 
+### Aspect ratio
+
+The **display** button after the phone button sets the proportion of the play view, to
+check the game on other screens without resizing the editor. Pick a landscape or
+portrait preset, or drag the **Custom** fields to any width and height. While the scene
+plays, the viewport shrinks to the largest area of that proportion that fits the panel,
+with black bars around it, and the game gets that area as its window. The cursor of a
+[captured](../manual/input.md) game stays inside it too.
+
+The button shows the ratio in use, and **Free** goes back to filling the panel. The
+ratio also applies in [full screen](#full-screen) and while you
+[look through a camera](#viewport-camera-vs-game-camera); the editing view always fills the
+panel. It can be changed while the scene plays, which the game sees as a window resize.
+The setting is saved per user in `.doriax/user/workspace.yaml`.
+
 ### Detached camera
 
 The **camera** button next to **Stop** (or **F8**, or **Scene → Detach Camera**) switches
@@ -339,4 +354,8 @@ enlarged the viewport. It fills the editor window, not the monitor, so maximize 
 editor first for the biggest view.
 
 **Escape** still goes to the game, so press **F11** again to leave; a hint at the top
-reminds you for a few seconds. **Stop** also leaves full screen.
+reminds you for a few seconds. With the mouse, move the pointer to the top edge: a small
+bar comes down with **Pause** (or **Resume**), **Stop** and **Exit full screen**, and
+hides again when the pointer moves away. The bar stays out of the way while the game has
+the cursor [captured](../manual/input.md), so use the keys there. **Stop** also leaves
+full screen.
