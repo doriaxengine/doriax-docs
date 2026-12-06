@@ -148,10 +148,10 @@ compile after two fixes, and tells you why.
 - While a project is loading, calls wait. While a scene is saving, calls that change the
   project wait as well, and read-only ones still run. After a scene type change, every
   call waits for the next frame, when the scene has its new type. While a scene starts
-  playing, which includes building its C++ scripts, every call but `control_play_mode`
-  waits until the scene runs or fails to start: `read_output_log` right after a start shows
-  the build result, and a stop can still cancel the build. A call still waiting after two
-  minutes fails, and the agent is told to try again.
+  playing, which includes building its C++ scripts, or stops, every call but a stop waits
+  for it to end: `read_output_log` right after a start shows the build result, a start
+  right after a stop plays again, and a stop can still cancel a build. A call still waiting
+  after two minutes fails, and the agent is told to try again.
 - A call the client gives up on before it starts, for example when you cancel it, is
   dropped. One already running is asked to stop early where the action supports it, as an
   export or an asset download does.
@@ -203,7 +203,7 @@ first:
 
 | Refused while | Resolved by |
 | --- | --- |
-| A scene is playing, saving or loading | Stopping play mode (`control_play_mode`), or retrying once the save or load ends |
+| A scene is playing | Stopping play mode (`control_play_mode`) |
 | A scene has unsaved changes | Saving it with `save_scene`, with a `path` if it has no file yet |
 | A script in the Code Editor has unsaved edits | You saving or discarding them; the agent cannot |
 | The project is temporary and holds work: a saved or changed scene | Moving it out of the temp folder with `save_project` and a `path` |
