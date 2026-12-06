@@ -32,6 +32,9 @@ Leave `DORIAX_PHYSICS_2D` and `DORIAX_PHYSICS_3D` on for the editor: it authors 
 component, and Play links against its engine library, so the editor needs both backends.
 They are meant for runtime builds.
 
+`DORIAX_PHYSICS_3D_SSE4` applies to the editor too; see [SSE 4.2 on x86](#sse-42-on-x86).
+C++ script plugins are built with the same instruction set as the editor that loads them.
+
 On Windows the build also provides `doriax-editor-cmd`, the same editor linked as a
 console application for automation and terminal output. It is excluded from the default
 build, so request it by name:
@@ -63,6 +66,28 @@ cmake --build build --config Debug
 | `DORIAX_SHARED` | Build the engine as a shared library when enabled |
 | `ENABLE_OPT` | Enable SPIR-V optimizer support when available |
 | `EMSCRIPTEN_THREAD_SUPPORT` | Enable pthread support for Emscripten builds |
+| `DORIAX_PHYSICS_3D_SSE4` | On by default: build Jolt with SSE 4.1 and 4.2 instructions on 64-bit x86. See [SSE 4.2 on x86](#sse-42-on-x86) |
+
+### SSE 4.2 on x86
+
+`DORIAX_PHYSICS_3D_SSE4` decides the instruction set of Jolt, the 3D physics library, on
+64-bit x86. It applies to the editor build and to runtime builds alike; exported projects
+keep the default unless you pass it at configure time, for example
+`python3 doriax.py -D DORIAX_PHYSICS_3D_SSE4=OFF`.
+
+With GCC and Clang (Linux, FreeBSD, MinGW, Android, a macOS build for Intel alone), the
+flags reach the whole engine, the editor and the game, because they link Jolt publicly:
+the compiler may use SSE 4.2 and `POPCNT` anywhere in them. With MSVC only Jolt's own code
+uses those instructions. Either way the binaries need a processor that has them: Intel
+since Nehalem (2008), AMD since Bulldozer (2011) and Jaguar (2013), Intel Atom since
+Silvermont (2013).
+
+`OFF` builds Jolt for SSE2 and stops Doriax from asking for more, but it does not take away
+what the compiler already targets: Android x86_64 always has SSE 4.2 and `POPCNT`, which
+its ABI requires, and so does a toolchain set to `x86-64-v2` or above.
+
+Universal macOS builds (x86_64 and arm64 together), Xcode builds, ARM, the web and 32-bit
+x86 ignore the option.
 
 ## Runtime project options
 
@@ -77,7 +102,6 @@ cmake --build build --config Debug
 | `DORIAX_CXX_STANDARD` | `17` | C++ standard for the engine and the game target. Accepts `17`, `20` or `23` only — configuration fails on any other value. |
 | `DORIAX_PHYSICS_2D` | `ON` | Build and link Box2D. `OFF` leaves out 2D bodies, joints and their Lua API. When on, the engine target also defines the `DORIAX_PHYSICS_2D` macro for the game. |
 | `DORIAX_PHYSICS_3D` | `ON` | Build and link Jolt. `OFF` leaves out 3D bodies, joints and their Lua API. When on, the engine target also defines the `DORIAX_PHYSICS_3D` macro for the game. |
-| `DORIAX_PHYSICS_3D_SSE4` | `ON` | Build Jolt with SSE 4.1 and 4.2 instructions on 64-bit x86 (Windows, Linux, Android x86_64). Every 64-bit x86 processor since about 2009 has them; `OFF` keeps Jolt on plain SSE2 for older ones. Other processors and Xcode builds ignore it. |
 | `DORIAX_HEADLESS` | `OFF` | Linux only: build a [dedicated server](../manual/multiplayer.md#dedicated-server) that opens no window, draws nothing and plays no sound. |
 | `DORIAX_ADMOB` | `ON` | iOS only: link Google Mobile Ads and compile the AdMob adapter, defining the `DORIAX_ADMOB` macro. `OFF` leaves [`AdMob`](classes/admob.md) unavailable. |
 | `DORIAX_STOREKIT` | `ON` | iOS only: compile the StoreKit 2 adapter, a Swift source that needs Swift 6.1 (Xcode 16.3 or later), defining the `DORIAX_STOREKIT` macro. `OFF` leaves [`InAppPurchase`](classes/inapppurchase.md) unavailable on iOS. |
