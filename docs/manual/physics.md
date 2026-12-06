@@ -746,7 +746,8 @@ Two collide only when each one's category shares a bit with the other's mask, so
 can leave the other out. Put broad gameplay groups into category bits, such as player, enemy,
 world, projectile, and trigger, and use masks to decide which groups interact. Everything starts
 in category 1 with a full mask. In the editor, Body3D, 3D Character, Ragdoll3D and SoftBody3D
-have **Category** and **Mask** grids under **Collision**, one cell per bit, saved with the scene.
+have **Category** and **Mask** grids under **Collision**, and each Body2D shape has its own pair
+below its events, one cell per bit, saved with the scene.
 A change wakes the bodies around, so what rested on something that now leaves it out falls.
 From code they are `setBitsFilter`, `categoryBitsFilter` and `maskBitsFilter` on
 [Body3D](../reference/classes/body3d.md#categorybitsfilter-maskbitsfilter),
