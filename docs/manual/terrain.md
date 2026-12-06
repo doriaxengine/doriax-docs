@@ -95,6 +95,9 @@ with a simpler mesh can take over where the detailed one ends. **Cast shadows** 
 turn it off on grass-scale scatter so the foliage still draws in the colour pass but
 skips the extra shadow geometry. **Wind sway** bends the instances toward the scene
 [wind](rendering-pipeline.md#wind), the tips by that much in 10 m/s, the base still.
+**Shader** gives the instances a mesh [shader file](shader-files.md) of their own, for
+grass that parts round a character or is lit from above; the layer passes its wind sway to
+the file's `windSway` and `windSwayHeight` parameters.
 
 Foliage entities belong to the engine, not to the authored scene: they are not listed in
 the editor's Structure panel and clicking one selects its terrain.

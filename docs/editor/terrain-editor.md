@@ -137,6 +137,8 @@ Add a layer, pick its **mesh** (a model file), create its **Density map**, then 
 | **Draw distance** | Visibility distance in world units; instances fade in over the last quarter of it |
 | **Min distance** | Instances nearer than this are skipped. A copy of the layer with a simpler mesh, a min distance near this layer's draw distance and a longer draw distance becomes its far detail level |
 | **Cast shadows** | Put this layer into the shadow cascades. Turn off for grass-scale scatter so it still draws in the colour pass without the extra shadow geometry |
+| **Wind sway** | How far the tips bend in 10 m/s of the scene wind; 0 keeps them still |
+| **Shader** | A mesh [shader file](custom-shaders.md) the instances draw with. Without one, a layer that sways uses the engine's `shaders/wind.glsl` |
 | **Seed** | Change it to reshuffle instance positions |
 
 Foliage entities are created by the engine, not authored: they never appear in the

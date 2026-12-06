@@ -71,11 +71,12 @@ shader file can call the engine's helpers and share code with other files of the
 | Meshes, models, sprites, tilemaps | The material, so each submesh has its own | `shader`, `shaderUniforms`, `shaderTextures` |
 | UI, Points, Lines, Sky, Water | The component | `shader`, `shaderUniforms`, `shaderTextures` |
 | A post-process pass | The pass | `shader`, `uniforms`, `textures` |
+| A terrain's foliage layer | The layer, for all its instances | `shader` |
 | Everything of a type in a scene | The scene's default shader of that type | as above |
 
 A component without a shader of its own uses the scene default of its type, and without
 one the engine's built-in shader. Terrain builds its vertices in its own shader and takes no
-shader file. See [Custom Shaders](../editor/custom-shaders.md) for
+shader file, though its foliage layers do. See [Custom Shaders](../editor/custom-shaders.md) for
 the editor side.
 
 Projects from v0.8.5 gave a component, a scene default or a post-process pass a fork, a copy
@@ -503,7 +504,8 @@ with its origin at its base keeps its foot still. The engine adds the meters of 
 past to `Wind.travel` each update, which moves the gusts at the wind's speed without a
 jump when it changes. Set the mesh's Max Offset to about `windSway × 2.5` for winds up to
 15 m/s, or `windSway × 4` up to 20 m/s. Terrain [foliage layers](terrain.md) keep their
-**Wind Sway** control: it runs this file on the layer's instances.
+**Wind Sway** control: it runs this file on the layer's instances, or sets these two
+parameters on the layer's own **Shader**.
 
 ```cpp
 scene->setShaderParameter("Wind", "velocity", Vector3(5.0f, 0.0f, -2.0f));
