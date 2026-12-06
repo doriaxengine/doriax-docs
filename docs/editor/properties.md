@@ -67,6 +67,10 @@ Most fields are edited with the mouse or keyboard directly in the panel:
 | Entity references | Drag an entity from the Structure panel |
 | Enumerations | Drop-down selection |
 
+Number fields show only the decimals a value needs, up to three in most of them: `0.026`,
+`1.5`, `1280`. While you drag a field it shows all of them, so the digits keep their place.
+A value typed with more decimals is kept as typed, and shown rounded.
+
 A typed number can also be a math expression, such as `288*3` or `(10+5)/2`. Number fields
 accept `+`, `-`, `*`, `/`, and parentheses, and integer fields round the result. The value
 is applied when you press **Enter** or **Tab**, or click somewhere else, and **Esc** cancels
