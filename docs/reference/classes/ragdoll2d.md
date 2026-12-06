@@ -113,7 +113,8 @@ In kg, shared by the parts by their area. A change rebuilds the ragdoll, as do `
 ### categoryBitsFilter / maskBitsFilter
 
 What the parts are and what they collide with, as the bits of a
-[Body2D](body2d.md) shape. The parts of one ragdoll never collide with each other. They raise
+[Body2D](body2d.md#setbitsfilter) shape. In the editor they are the **Category** and **Mask**
+rows under **Collision**. The parts of one ragdoll never collide with each other. They raise
 no contact or sensor events, but a 2D ray cast with the 2D body filter hits them and returns
 the bone of the part.
 

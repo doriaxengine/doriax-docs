@@ -745,15 +745,15 @@ Collision filters use category and mask bits: what something is and what it coll
 Two collide only when each one's category shares a bit with the other's mask, so either side
 can leave the other out. Put broad gameplay groups into category bits, such as player, enemy,
 world, projectile, and trigger, and use masks to decide which groups interact. Everything starts
-in category 1 with a full mask. In the editor, Body3D, 3D Character, Ragdoll3D and SoftBody3D
-have **Category** and **Mask** grids under **Collision**, and each Body2D shape has its own pair
-below its events, one cell per bit, saved with the scene.
+in category 1 with a full mask. In the editor, Body3D, 3D Character, Ragdoll2D, Ragdoll3D and
+SoftBody3D have **Category** and **Mask** grids under **Collision**, and each Body2D shape has its
+own pair at the end of its settings, one cell per bit, saved with the scene.
 A change wakes the bodies around, so what rested on something that now leaves it out falls.
 From code they are `setBitsFilter`, `categoryBitsFilter` and `maskBitsFilter` on
 [Body3D](../reference/classes/body3d.md#categorybitsfilter-maskbitsfilter),
 [Character3D](../reference/classes/character3d.md#categorybitsfilter-maskbitsfilter),
-ragdolls, soft bodies and 2D shapes. Unlike Godot's layers, where one mask taking the other's
-layer is enough, both masks must agree.
+ragdolls, soft bodies and [2D shapes](../reference/classes/body2d.md#setbitsfilter). Unlike
+Godot's layers, where one mask taking the other's layer is enough, both masks must agree.
 
 ### What a 3D callback may do
 

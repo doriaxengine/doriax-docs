@@ -496,6 +496,10 @@ Hit, contact and pre-solve events are off by default, both in code and in the sh
 
 Configures collision filtering using bitmasks. A body collides with another only if `(a.category & b.mask) != 0` and `(b.category & a.mask) != 0`.
 
+Each shape keeps its own bits, saved with the scene; without a shape index they go to the first
+shape. In the editor they are the **Category** and **Mask** rows at the end of each shape in the
+Body2D component. A chain shape gives them to all its segments.
+
 === "C++"
 
     ```cpp
