@@ -284,6 +284,12 @@ cleared so they cannot overwrite the restored texture rectangles after Stop.
 Use play mode for fast local iteration; export to a real build for platform-specific
 testing.
 
+A game that [captures the mouse](../manual/input.md#cursor-visibility-locking-and-positioning)
+keeps the hidden cursor inside the viewport, so a click can't reach another panel, and
+mouse-look keeps turning past the edge. If the viewport or the editor window loses focus,
+for example with Alt-Tab, the cursor is released; click the viewport to capture it again.
+That click doesn't reach the game, and mouse-look resumes without a jump.
+
 Play mode follows **Project → Project Settings → VSync**. With VSync disabled, the
 editor render loop is uncapped while a scene is running; after you stop, frames follow
 **Editor Settings → Editor VSync** instead. See [Project Workflow — VSync](project-workflow.md#vsync)
