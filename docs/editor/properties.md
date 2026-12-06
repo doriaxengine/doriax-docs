@@ -123,6 +123,8 @@ button next to the camera button opens the **Texture Settings** popup:
 
 * **Min Filter** / **Mag Filter** — sampling filters for minification and magnification.
   Picking a mipmap variant for Min Filter enables mipmap generation for the texture.
+  **Linear Mipmap Anisotropic** also keeps a surface sharp at low angles, with the samples
+  of the project's [Anisotropic Filtering](project-settings.md#canvas) setting.
 * **Wrap U** / **Wrap V** — wrapping mode per texture axis. A new image on a sprite,
   tilemap, mesh polygon, UI image or button gets **Clamp to Edge**, also what the reset arrow
   restores there; other textures repeat. With several entities selected, each one resets to its

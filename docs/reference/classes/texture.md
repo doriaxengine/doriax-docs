@@ -62,6 +62,7 @@ Filtering modes applied when the texture is sampled at a scale different from it
 * **NEAREST_MIPMAP_LINEAR** — Nearest-neighbour, with linear interpolation between mipmap levels.
 * **LINEAR_MIPMAP_NEAREST** — Bilinear within the nearest mipmap level.
 * **LINEAR_MIPMAP_LINEAR** — Trilinear filtering (bilinear + mipmap interpolation). Best quality for 3D surfaces.
+* **LINEAR_MIPMAP_ANISOTROPIC** — Trilinear filtering with anisotropic sampling, which keeps a surface seen at a low angle, such as the ground, sharp into the distance. The number of samples is [Engine.maxAnisotropy](engine.md#maxanisotropy), and with it at 1 this is the same as `LINEAR_MIPMAP_LINEAR`. It needs a `LINEAR` magnification filter.
 
 ---
 

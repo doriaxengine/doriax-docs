@@ -38,6 +38,7 @@ Control engine properties and define defaults used across the whole project. `En
 | --- | --- | --- | --- |
 | static [Scaling](#scaling) | [scalingMode](#scalingmode) | `FITWIDTH` | C++ \| Lua |
 | static [TextureStrategy](#texturestrategy) | [textureStrategy](#texturestrategy_1) | `NONE` | C++ \| Lua |
+| static unsigned int | [maxAnisotropy](#maxanisotropy) | `4` | C++ \| Lua |
 | static bool | [callMouseInTouchEvent](#callmouseintouchevent) | `false` | C++ \| Lua |
 | static bool | [callTouchInMouseEvent](#calltouchinmouseevent) | `false` | C++ \| Lua |
 | static bool | [useDegrees](#usedegrees) | `true` | C++ \| Lua |
@@ -217,6 +218,15 @@ Controls how the logical canvas is mapped to the physical window. See [Scaling](
 * *Getter:* `static TextureStrategy getTextureStrategy()`
 
 Controls automatic resizing of non-power-of-two textures on hardware that requires it. It applies to textures loaded after it is set.
+
+---
+
+### maxAnisotropy
+
+* *Setter:* `static void setMaxAnisotropy(unsigned int maxAnisotropy)`
+* *Getter:* `static unsigned int getMaxAnisotropy()`
+
+Samples taken by textures whose minification filter is [LINEAR_MIPMAP_ANISOTROPIC](texture.md#texturefilter), from 1 (off, plain trilinear) to 16. More samples keep surfaces seen at a low angle sharp and cost GPU time; a device that supports fewer uses its own limit. It applies to textures loaded after it is set, so set it before the first scene loads. Exports set it from the project's **Anisotropic Filtering** setting.
 
 ---
 

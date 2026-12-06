@@ -48,6 +48,14 @@ Three things shape how the layers meet on screen:
 - **Distance tile break.** Past a few tiles of distance a second, coarser tiling rate fades
   in and mixes with the first, breaking up the repeating pattern of tiled ground.
 
+Terrain maps are tiled many times and seen at low angles, so a map left at the default
+**Linear** filter is sampled as **Linear Mipmap Anisotropic**: mipmaps stop the grain of
+distant ground, and anisotropic sampling keeps it from blurring. This covers the layers,
+which share the filter of the first layer's color texture, and the maps of the terrain's
+own material. The sample count is the project's
+[Anisotropic Filtering](../editor/project-settings.md#canvas) setting; pick another mipmap
+filter or **Nearest** on a texture to opt out.
+
 ## PBR layers
 
 A layer starts as a **color layer**: it blends its texture over the base and leaves every

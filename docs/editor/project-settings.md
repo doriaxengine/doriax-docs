@@ -84,6 +84,7 @@ type and reshapes the value at export:
 | **Canvas Width / Height** | The design resolution the scene is authored against |
 | **Scaling Mode** | How that canvas maps to the real screen. A live preview under the dropdown shows the result |
 | **Texture Strategy** | Whether non-power-of-two textures are padded (Fit), scaled (Resize) or kept as they are (None, the default). Only very old GPUs need the first two. The editor applies a change when the project is reopened |
+| **Anisotropic Filtering** | Samples taken by textures with the **Linear Mipmap Anisotropic** filter, which terrain maps use by default: Off, 2x, 4x (the default), 8x or 16x. More keeps the ground sharp at low angles and costs GPU time. The editor applies a change when the project is reopened |
 
 See [Multiple Resolutions](../manual/multiple-resolutions.md) for what each scaling mode
 does at runtime.
