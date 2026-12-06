@@ -75,7 +75,8 @@ shader file can call the engine's helpers and share code with other files of the
 | Everything of a type in a scene | The scene's default shader of that type | as above |
 
 A component without a shader of its own uses the scene default of its type, and without
-one the engine's built-in shader. Terrain builds its vertices in its own shader and takes no
+one the engine's built-in shader; a foliage layer without one that sways uses
+`shaders/wind.glsl` instead. Terrain builds its vertices in its own shader and takes no
 shader file, though its foliage layers do. See [Custom Shaders](../editor/custom-shaders.md) for
 the editor side.
 

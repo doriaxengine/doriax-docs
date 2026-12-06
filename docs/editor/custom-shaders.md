@@ -25,14 +25,14 @@ window:
 
 | Draws | Where the row is |
 | --- | --- |
-| Meshes, models, sprites, tilemaps | In each material, with its maps: every submesh has its own shader. Terrain takes none |
+| Meshes, models, sprites, tilemaps | In each material, with its maps: every submesh has its own shader. Terrain takes none, though each of its foliage layers has a row in the [Terrain Editor](terrain-editor.md#foliage) |
 | UI (Image, Text, Polygon and the like), Points, Lines, Sky, Water | In the component |
 | A post-process pass | In the pass, see [Post-process passes](#post-process-passes) |
 | Everything of a type in a scene | In the scene's [Default Shaders](#scene-default-shaders) |
 
 | Control | Action |
 | --- | --- |
-| Label | The shader's path, *(built-in)* for one of the engine's, *(scene default)* when the slot inherits the scene's, or **None** |
+| Label | The shader's path, *(built-in)* for one of the engine's, *(scene default)* when the slot inherits the scene's, *(wind sway)* for a foliage layer that sways with the engine's wind, or **None** |
 | **New** | Offers **Shader code** or **Shader graph**, of the slot's type, written under `shaders/` and named after the entity. It is assigned and opened in the [Code Editor](code-editor.md) or the [graph window](shader-graphs.md). Available while the slot is empty |
 | **Engine shaders** | The engine's shader files of the slot's type: for materials the wind, the push, the see-through opening, the height cut and the dissolve; for post-process passes the vignette, film grain, scanlines, chromatic aberration, CRT, VHS and depth of field. See [Shader Files](../manual/shader-files.md#the-engines-shader-files) |
 | **Pick** | Chooses a `.glsl` or `.shader` of the project |

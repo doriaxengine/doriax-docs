@@ -97,7 +97,9 @@ skips the extra shadow geometry. **Wind sway** bends the instances toward the sc
 [wind](rendering-pipeline.md#wind), the tips by that much in 10 m/s, the base still.
 **Shader** gives the instances a mesh [shader file](shader-files.md) of their own, for
 grass that parts round a character or is lit from above; the layer passes its wind sway to
-the file's `windSway` and `windSwayHeight` parameters.
+the file's `windSway` and `windSwayHeight` parameters. A layer has no fields for the file's
+other parameters, which keep their declared defaults (edit the file, or a copy of an engine
+one, to change them), and the offsets of a layer's own shader are not clamped.
 
 Foliage entities belong to the engine, not to the authored scene: they are not listed in
 the editor's Structure panel and clicking one selects its terrain.
