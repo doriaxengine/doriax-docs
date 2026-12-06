@@ -290,6 +290,10 @@ menu, or select the row and press **F2** to edit the name in the
 [Properties window](properties.md#selecting-an-entity). A child scene node keeps its
 name read-only here; open the child scene to rename it.
 
+A new or duplicated entity whose name the scene already has gets a number after it, as
+in `Sprite 2`. A rename is taken as typed, so two entities can share a name; a script
+then tells them apart by their parent, with `findEntity(name, parent)`.
+
 ![An entity's right-click menu, with the Name field at the top](../assets/screenshots/structure-context-menu.png)
 
 ## Drag and drop rules
