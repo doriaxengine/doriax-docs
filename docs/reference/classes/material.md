@@ -172,6 +172,8 @@ A [Texture](texture.md) whose RGB channels are multiplied with `emissiveFactor` 
 
 A [Texture](texture.md) encoding metallic information in the **blue channel** and roughness in the **green channel** (following the glTF 2.0 specification). The red channel is unused.
 
+Each channel is multiplied by its factor. A new material has `metallicFactor` `0.0`, so it hides the blue channel: set `metallicFactor` to `1.0` when the texture holds a metallic map. Models loaded from glTF keep the file's factors.
+
 ---
 
 ### occlusionTexture
