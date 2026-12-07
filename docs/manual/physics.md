@@ -419,6 +419,12 @@ the transform for you, so it works from any callback:
 Entities **without** a physics body have no such restriction — `Object::setPosition`
 works from `onFixedUpdate` as usual.
 
+A transform write reaches the body only in the part it changed. Turning the entity with
+`Object::setRotation`, such as a sprite that tilts with its speed every frame, leaves the
+position to the simulation, so the body keeps moving at its own velocity; moving it with
+`Object::setPosition` leaves its rotation. Box2D does not own Z, so the Z of a `Body2D`
+entity can change at any time, for example to sort sprites by depth.
+
 Prefer velocities and forces over teleporting whenever the motion is continuous.
 Teleporting skips collision detection between the old and new pose, so a body can pass
 straight through walls. Do not scale forces or torques by `Engine::getDeltatime()`: the
@@ -428,8 +434,9 @@ A **kinematic** body is the exception to teleporting: when its transform changes
 the fixed step — an [animation](animation.md#keyframe-tracks-timeline-authored), a moving
 parent, or `Object::setPosition` in `onUpdate` — the body moves there with a velocity over
 the fixed steps of the frame. That velocity carries the bodies standing on a moving
-platform and pushes the ones in its way. To jump a kinematic body somewhere instead, use
-its `setPosition`.
+platform and pushes the ones in its way. Only the changed part is driven: a kinematic body
+turned by its transform keeps the linear velocity a script gave it. To jump a kinematic
+body somewhere instead, use its `setPosition`.
 
 ### Smooth motion between steps
 
