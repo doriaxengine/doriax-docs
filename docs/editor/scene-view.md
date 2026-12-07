@@ -276,8 +276,9 @@ without running the game. Shapes are drawn for the selected entity; turn on
 ## Play mode in the viewport
 
 Press **Play** to run the scene inside the viewport. All input and logic operate
-normally. While the viewport has focus the game gets every key except **F8** and
-**F11**, so a pause menu bound to **Escape** works. When you press **Stop**, the scene is restored to the
+normally. While the viewport has focus the game gets every key except the run keys
+**F5** to **F8** and **F11**, so a pause menu bound to **Escape** works and no editor
+shortcut fires (see [Keyboard shortcuts](index.md#keyboard-shortcuts)). When you press **Stop**, the scene is restored to the
 pre-play snapshot. Entities spawned by scripts during play are removed even if they
 never appeared in the Structure panel. Pending sprite frame selections from play are
 cleared so they cannot overwrite the restored texture rectangles after Stop.

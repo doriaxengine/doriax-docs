@@ -141,8 +141,9 @@ renames the selected file and Ctrl+D duplicates the selected files. They are ign
 typing in a text field, so a shortcut never steals a keystroke from an input.
 
 While a running scene has the keyboard, only the run keys (**F5** to **F8**, **F11**)
-stay with the editor. Every other key goes to the scene alone, so a game can use F1 or
-Ctrl+S itself.
+stay with the editor. Every other key goes to the scene alone, so a game can use F1,
+Ctrl+S, Alt or Ctrl+Tab itself. On macOS the application menu keeps its own keys, such as
+**Command+Q**, **Command+H** and **Command+,**.
 
 ## Detailed pages
 
