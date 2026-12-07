@@ -9,6 +9,9 @@ engine can use for sprite animation, atlas-based rendering, or individual sprite
 sliced, frames are referenced by name or index and do not require the original atlas
 to be split into separate files.
 
+When the art is one image per frame instead, build a [sprite sheet](sprite-sheets.md) from
+the images: the editor packs them and gives the sprite its frames.
+
 ![The Sprite Slicer cutting an enemy sprite sheet into 64 frames](../assets/screenshots/sprite-slicer.png)
 
 ## Opening the Sprite Slicer
@@ -86,7 +89,6 @@ After slicing, use frame names or indices in scripts and components:
 
 ## Tips
 
-- Keep sprite sheets power-of-two in size for best GPU compatibility.
 - Use consistent frame naming conventions (`walk_00` … `walk_07`) so animation ranges
   are easy to specify.
 - A single texture can contain multiple animation sequences — just name them clearly.
@@ -95,6 +97,7 @@ After slicing, use frame names or indices in scripts and components:
 
 ## See also
 
+- [Sprite Sheets](sprite-sheets.md)
 - [Tileset Slicer](tileset-slicer.md)
 - [Sprite](../reference/classes/sprite.md)
 - [SpriteAnimation](../reference/classes/spriteanimation.md)

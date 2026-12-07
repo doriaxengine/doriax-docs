@@ -99,6 +99,8 @@ committed (undoably) when you release the mouse:
 | --- | --- | --- |
 | Model (GLTF/GLB/OBJ/FBX) | 3D | Creates a Model entity at the drop position, named after the file |
 | Image | 2D, on empty space | Creates a **Sprite** entity at the drop point, sized to the image |
+| Several images | 2D, on empty space | Opens **Create Sprite from Images**, which packs them into a [sprite sheet](sprite-sheets.md#creating-a-sprite-from-images) and creates a **Sprite** with a frame for each |
+| Sprite sheet (`.sheet`) | 2D, on empty space | Creates a **Sprite** entity with every frame of the sheet |
 | Image | UI, on empty space | Creates an **Image** widget at the drop point, sized to the image |
 
 While dragging an image over empty space, a half-transparent ghost of the texture

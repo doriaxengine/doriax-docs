@@ -1,0 +1,146 @@
+---
+description: Building sprites and frame animations in Doriax from separate images, which the editor packs into a sprite sheet.
+---
+
+# Sprite Sheets
+
+A **sprite sheet** (`.sheet`) is a list of separate images that the editor packs into one
+texture. A sprite takes its frames from it, one frame for each image, so art that comes as
+one file per frame needs no packing tool and no slicing.
+
+Use the [Sprite Slicer](sprite-slicer.md) instead when the art already is one image with the
+frames on a grid.
+
+Sprites that use the same sheet share one texture, so they also share a draw call when they
+are drawn one after another (see [Sprite batching](../manual/rendering-pipeline.md#sprite-batching)).
+Packing the sprites of a level into one sheet is worth it for that alone.
+
+## Creating a sprite from images
+
+Select the images of the frames in the [Resources Browser](resources.md) and drag them onto
+empty space of a 2D scene. **Create Sprite from Images** asks for:
+
+| Field | Meaning |
+| --- | --- |
+| Sheet path | Where the `.sheet` file is saved, inside the assets directory. It starts as what the image names share: `walk_01.png`, `walk_02.png` give `walk.sheet` |
+| **Create Sprite Animation** | Adds a [Sprite Animation](animation.md#sprite-animation) under the sprite with every frame, set to play when the scene starts |
+| Interval | How long each frame shows, in milliseconds or in frames per second |
+| **Loop** | Whether the animation repeats |
+
+**Create** saves the sheet, packs it, and adds a sprite at the drop point with all the
+frames, showing the first. Frames are ordered by name, with `walk_2` before `walk_10`.
+
+Other ways to the same result:
+
+- Right-click selected images or folders in the Resources Browser and choose **Create
+  Sprite Sheet**, or **New → Sprite Sheet** for an empty one.
+- Drag a `.sheet` file onto empty space of a 2D scene: it becomes a sprite with every frame.
+- Drag a `.sheet` file onto a sprite, or onto its texture in Properties, then add frames
+  with **Add from Sheet**.
+
+## The Sprite Sheet window
+
+Double-click a `.sheet` file to edit it. The window lists the images on the left and shows
+the packed texture on the right, with an outline around each frame.
+
+| Action | How |
+| --- | --- |
+| Add images | Drag images from the Resources Browser onto the list |
+| Add a folder | Drag a folder onto the list. Every image in it is a frame, in file name order, and images added to the folder later join the sheet |
+| Rename a frame | Edit its name. Names are unique in a sheet; a frame starts with its file name, without the extension |
+| Reorder | The arrows of an entry. The order is the order sprites get the frames in |
+| Remove | The trash button. The image file stays in the project |
+
+Every change is saved to the file and packed at once. Undo and redo work while the window,
+or the Resources Browser, has the focus.
+
+PNG, JPG, BMP, TGA, GIF and PSD images can be packed.
+
+### Packing settings
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| **Max Size** | 2048 | Largest width and height of the packed texture. Images that do not fit are an error in the Output window: raise it, or split the sheet |
+| **Padding** | 2 | Empty pixels between frames, so one frame never shows at the edge of another |
+| **Extrude** | 1 | Border pixels of each frame repeated outwards. It keeps a frame that is opaque to its edge, such as a tile, from fading at the edge under linear filtering |
+| **Trim** | on | Leaves the transparent border of each image out of the texture. The frame keeps the size of its image: the sprite draws only the part that is left, in the same place |
+| **Same Frame Size** | on | Every frame takes the size of the largest image, so frames of different sizes are drawn at their own size instead of stretched to the sprite |
+| **Anchor** | Bottom Center | Where a smaller image is placed in the frame with **Same Frame Size** |
+| **Power of Two** | off | Rounds the texture width and height up to powers of two. No backend needs it |
+| **Export Images** | on | Ships the listed images with an [export](export.md#sprite-sheets), next to the packed texture |
+
+A texture filter with mipmaps blends pixels from further away as the sprite gets smaller on
+screen: raise **Padding** for a sprite that uses one.
+
+## Frames in a sprite
+
+A sprite whose texture is a sheet shows **Add from Sheet** in the **Sprite Frames** section
+of the [Properties window](properties.md), in place of **Slicer Tool**. It lists the frames
+of the sheet the sprite does not have yet. A sprite with no frame takes the first one it is
+given, and its size.
+
+The frames of such a sprite belong to the sheet. Their **Name**, **Rect** and **Region**
+are read-only, and follow the sheet by name:
+
+- Packing again, after an image, a setting or the list changed, moves the frames in the
+  texture. Sprites in open scenes update at once, others when their scene is opened or
+  exported. A scene saved afterwards has the new rects in its file.
+- A frame keeps its place in the sprite's list, so the Sprite Animations that use it by
+  index keep showing the same pictures.
+- Frames added to the sheet are not added to its sprites: use **Add from Sheet**.
+- A frame whose image left the sheet is marked **(not in the sheet)** and keeps the rect it
+  had. Remove it from the sprite, or put the image back.
+
+Removing a frame from a sprite also removes it from the Sprite Animations that target the
+sprite, and keeps their other frames pointing at the same pictures.
+
+**Create Animations** adds one Sprite Animation for each run of frames that are named alike:
+`idle_01`, `idle_02`, `walk_01`, `walk_02`, `walk_03` give an `idle` and a `walk` animation.
+From a script, `startAnimation("walk", 100, true)` plays the frames with `walk` in their
+name without any animation entity.
+
+## Where the packed texture is
+
+The packed texture is not a file of the project. The editor keeps it in
+`.doriax/imported/`, beside a table of its frames, and packs it again when the sheet, one of
+its images, or the contents of one of its folders changes. **Reimport** in the context menu
+of a `.sheet` file packs it on demand. Commit the `.sheet` file and the images; a fresh
+clone packs the sheets it needs when their scenes open.
+
+A texture names the packed image by the path of the sheet plus `.png`:
+`characters/hero.sheet` is the texture `characters/hero.sheet.png`. An export puts the image
+at that path, so the same path works in a script:
+
+=== "Lua"
+
+    ```lua
+    hero = Sprite(scene)
+    hero:setTexture("characters/hero.sheet.png")
+    ```
+
+=== "C++"
+
+    ```cpp
+    Sprite hero(&scene);
+    hero.setTexture("characters/hero.sheet.png");
+    ```
+
+A sprite created this way has no frames: the frame table is not exported. Frames come with
+sprites made in the editor, in a scene or in a [bundle](bundles.md) a script instances.
+
+!!! note "Running the project outside the editor"
+    The packed image is found by the editor (Play) and in exports. A build of the project
+    run from its own folder, as from an IDE, does not look in `.doriax/imported/`.
+
+## From agents
+
+`write_sprite_sheet` creates or changes a sheet from image and folder paths and returns its
+frames and the texture path; `add_sprite_sheet_frames` gives a sprite the sheet's texture and
+frames. See [MCP Server](mcp-server.md).
+
+## See also
+
+- [Sprite Slicer](sprite-slicer.md)
+- [Animation Timeline — Sprite animation](animation.md#sprite-animation)
+- [2D Graphics](../manual/2d-graphics.md)
+- [Sprite](../reference/classes/sprite.md)

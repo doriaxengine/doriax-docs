@@ -25,6 +25,7 @@ internal project model.
 | Lua scripts | Runtime resources loaded by the engine's Lua binding |
 | Textures, models, audio, and other assets | Runtime resources copied or packaged for the target |
 | FBX models | Their glTF conversion, shipped as `<name>.fbx.glb` beside the FBX's path (see [FBX models](#fbx-models)) |
+| Sprite sheets | Their packed texture, shipped as `<name>.sheet.png` beside the sheet's path (see [Sprite sheets](#sprite-sheets)) |
 
 Scene and bundle setup therefore runs as compiled code, without parsing the editor's
 YAML scene and bundle files at runtime. Lua and external assets remain resources;
@@ -36,7 +37,7 @@ separate build workflow; use export for distribution.
 
 !!! note "Asset directory contents"
     Files inside the assets directory ship as they are, except FBX models, which ship as
-    their glTF conversion. When that directory is left at
+    their glTF conversion, and sprite sheets, which ship as their packed texture. When that directory is left at
     the project root, that includes the `.scene`, `.bundle`, and `project.yaml` files.
     The game never reads them, so point the assets directory at a dedicated folder to
     keep authoring files out of the build.
@@ -301,6 +302,17 @@ scene, let its models reload, save it, and export again. A changed texture does 
 Export also stops when an FBX cannot be converted, or when an asset already has the path a
 conversion ships as (`hero.fbx.glb` beside `hero.fbx`). A texture that a conversion links
 but that is now missing is reported as a warning, and the model is exported without it.
+
+## Sprite sheets
+
+Export packs every [sprite sheet](sprite-sheets.md) in the assets directory that is missing
+or out of date, and ships its packed texture as `<name>.sheet.png` beside the sheet's path,
+which is the path textures use for it. The `.sheet` file is not exported. The frames of each
+sprite are written into the scene and bundle code, as the rects of that texture.
+
+The images a sheet lists ship too, like any other asset, unless its **Export Images** setting
+is off. With it off, the export stops when a texture in a scene or bundle uses one of those
+images on its own: turn the setting on, or use the sheet's frame instead.
 
 ## Desktop mode
 

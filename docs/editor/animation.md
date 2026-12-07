@@ -192,9 +192,15 @@ targets that sprite. Each entry under **Animation Frames** has a **Sprite Frame*
 index of a frame in the sprite's **Sprite Frames** list, and an **Interval (ms)**, how long
 that frame shows. Its block in the timeline lasts as long as the intervals added together.
 
+**Add Frames** lists the frames of the target sprite with their pictures and appends the
+ones you pick. **All Intervals** sets every interval at once, in milliseconds or in frames
+per second. A sprite made from separate images gets its animation with it, see
+[Sprite Sheets](sprite-sheets.md).
+
 `SpriteAnimation` runs the same action from scripts. Identify a sprite animation by its
 **entity name** (Structure panel) — `SpriteAnimationComponent` has no separate Name
-field. See the [Sprite Slicer](sprite-slicer.md) page for how to prepare a sprite sheet.
+field. See [Sprite Slicer](sprite-slicer.md) and [Sprite Sheets](sprite-sheets.md) for
+how a sprite gets its frames.
 
 ## Skeletal animation
 

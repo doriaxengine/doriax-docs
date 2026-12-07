@@ -238,7 +238,8 @@ Sets both width and height in a single call. Equivalent to calling `setWidth` an
 Restricts rendering to a sub-region of the texture using **UV coordinates**. Divide
 pixel x/width by the texture width and pixel y/height by the texture height.
 This setter applies immediately and cancels any pending frame selection waiting
-for texture dimensions. `getTextureRect()` returns the currently applied UV rectangle.
+for texture dimensions. It fills the whole sprite, also after a trimmed frame.
+`getTextureRect()` returns the currently applied UV rectangle.
 
 === "C++"
 
@@ -261,8 +262,18 @@ for texture dimensions. `getTextureRect()` returns the currently applied UV rect
 * `void addFrame(const std::string& name, float x, float y, float width, float height)`
 * `void addFrame(float x, float y, float width, float height)` *(auto-increment id)*
 * `void addFrame(Rect rect)` *(auto-increment id)*
+* `void addFrame(int id, const std::string& name, Rect rect, Rect region)`
+* `void addFrame(const std::string& name, Rect rect, Rect region)` *(auto-increment id)*
 
 Registers a named frame in the sprite sheet. Frames are used by [setFrame](#setframe) and [startAnimation](#startanimation).
+
+`region` is for a **trimmed** frame, whose rect leaves out the transparent border of the
+picture: it is the part of the sprite the rect fills, as X, Y, width and height from 0 to 1
+measured from the top left. The sprite then draws only that part, with the picture at its
+size and in its place. Without it the frame fills the sprite. A 64 x 64 picture whose
+visible pixels are the 32 x 48 block starting at (16, 16) has the region
+`Rect(0.25, 0.25, 0.5, 0.75)`. [Sprite sheets](../../editor/sprite-sheets.md) made in the
+editor trim their frames this way.
 
 Frame rectangles may use pixels or normalized UVs. If all four rectangle values
 are in `[0, 1]`, the engine treats them as UVs; otherwise it converts them from
