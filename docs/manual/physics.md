@@ -782,12 +782,13 @@ A 3D character's own contacts are different: they arrive once the character has 
 outside the step, so their callbacks may also create bodies and read every side. Only
 `shouldCollide3D` runs while the character moves, and there it can read but not create.
 
-`onBodyActivated3D` and `onBodyDeactivated3D` also come from calls outside the step that
-wake a body or put it to sleep: `activate()`, a velocity or impulse on a sleeping body, a
-joint motor, a 3D character pushing a body or standing on it, or a body being loaded or
-moved. Those are queued and run before the next step, or once the scene has loaded, not
-inside the call. Nothing is held then, so these callbacks can create, remove and wake bodies
-like any script, and an event whose body was removed or rebuilt in between is dropped.
+`onBodyActivated3D` and `onBodyDeactivated3D` are queued instead. A body that wakes or falls
+asleep in the step, or from a call outside it — `activate()`, a velocity or impulse on a
+sleeping body, a joint motor, a 3D character pushing a body or standing on it, or a body
+being loaded or moved — is reported once the step is over and the transforms are updated, or
+once the scene has loaded, never from inside Jolt or the call. Nothing is held then, so these
+callbacks can create, remove and wake bodies like any script, and an event whose body was
+removed or rebuilt in between is dropped.
 
 `preSolve2D` and `shouldCollide2D` run mid-step with the Box2D world locked, so a 2D body
 can only be read there. Moving it, changing its settings, applying a force, casting a 2D
