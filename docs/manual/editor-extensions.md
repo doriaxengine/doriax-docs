@@ -12,7 +12,8 @@ objects in bulk, checking scenes for mistakes, importing a level format, a panel
 shortcuts.
 
 It needs no build tools, works the same on every system the editor runs on, and reloads
-when its scripts are saved.
+when its scripts are saved. It runs only in a project you trust; see
+[Trusting a project](#trusting-a-project).
 
 ## The editor folder
 
@@ -28,6 +29,18 @@ The descriptor needs only the name. The editor runs `editor/main.lua` of each pl
 Lua state of its own, with Lua's standard libraries, `require` finding the other scripts of
 the folder, and two tables of the editor: `Editor` and `UI`. Editor parts never ship with
 the project.
+
+## Trusting a project
+
+With Lua's standard libraries, editor scripts can read and write files and run programs,
+as any program on the computer can. So the editor runs them only in a project you trust.
+When a project with editor parts opens, it asks first, and keeps the answer for that
+project folder in its own `settings.yaml`, never in the project, so a project you download
+can't turn its scripts on by itself.
+
+Until you trust the project, the **Plugins** menu has only **Run Editor Extensions...**,
+which asks again. **Project Settings → Plugins → Editor Extensions** turns them on or off
+later.
 
 ```lua
 -- plugins/LevelTools/editor/main.lua
@@ -54,7 +67,7 @@ end, true)
 
 | Function | What it does |
 | --- | --- |
-| `Editor.addMenuItem(path, callback)` | Adds an item to the **Plugins** menu. `/` in the path makes submenus, like `"Level Tools/Report Scene"` |
+| `Editor.addMenuItem(path, callback)` | Adds an item to the **Plugins** menu. `/` in the path makes submenus, like `"Level Tools/Report Scene"`; each part of the path needs a name |
 | `Editor.addWindow(title, draw, open)` | Adds a dockable window. `draw` runs every frame the window shows, with `UI` functions; `open` shows it from the start. The **Plugins** menu has an item to show or hide it |
 | `Editor.openWindow(title)` / `Editor.closeWindow(title)` | Shows or hides one of the plugin's windows |
 
@@ -66,11 +79,21 @@ opened. Windows that were open stay open across reloads.
 ### UI functions
 
 They work inside a window's `draw` function. Widgets that edit a value take it and return
-the new one, then whether it changed:
+the new one, then whether it changed, so keep the value in a variable that outlives the
+frame:
 
 ```lua
-self.name = UI.inputText("Name", self.name)
-local speed, changed = UI.sliderFloat("Speed", speed, 0, 10)
+local name = "Player"
+local speed = 5
+
+Editor.addWindow("Settings", function()
+    name = UI.inputText("Name", name)
+    local changed
+    speed, changed = UI.sliderFloat("Speed", speed, 0, 10)
+    if changed then
+        print("Speed is now " .. speed)
+    end
+end)
 ```
 
 | Function | Returns |
@@ -106,9 +129,10 @@ end
 ```
 
 It returns the action's data as a table and its message, or nil and the reason it failed.
-Arguments and results are tables of strings, numbers, booleans and lists. While the editor
-saves, builds or starts Play, an action that has to wait returns nil and asks to call
-again later.
+Arguments and results are tables of strings, numbers, booleans and lists. A table with the
+keys 1 to n is a list and any other one has named values; an empty table is an empty list
+where the action takes a list. While the editor saves, builds or starts Play, an action
+that has to wait returns nil and asks to call again later.
 
 `Editor.tools()` lists every action with its `name`, `description`, whether it `changes`
 the project and its `parameters`, as a JSON schema.

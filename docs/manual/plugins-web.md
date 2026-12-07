@@ -71,7 +71,7 @@ console; report the result with an event instead, as `share` does above.
 | Method | When |
 | --- | --- |
 | `onCreate()` | The object was created, before the engine starts |
-| `onPause()` / `onResume()` | The page was hidden or shown again |
+| `onPause()` / `onResume()` | The game paused or resumed: the page was hidden or shown again, or a web portal paused it, like for an ad |
 | `emit(event, ...values)` | Sends an [event](plugins.md#events). Events sent before the engine starts wait for it |
 
 ### Values in JavaScript
@@ -83,6 +83,10 @@ the game as its JSON text, and `undefined` as nil.
 
 A method that throws returns nil and logs the error to the browser console, as does a call
 of a method the class doesn't have.
+
+A plugin whose scripts throw while the page loads is left out, and the error goes to the
+console; the other plugins and the game still start. A syntax error, though, stops every
+script of the export, as in any page, and the game doesn't start: the console says where.
 
 ## What the export writes
 

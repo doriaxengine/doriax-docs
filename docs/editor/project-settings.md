@@ -373,20 +373,25 @@ The **Plugins** tab lists every folder of the project with a `doriax-plugin.yaml
 when the dialog opens, with the parts each one has: Android, iOS, macOS, Web, C++ and
 Editor. Untick a plugin to keep its folder but leave it out of every build and of the
 editor. A plugin whose descriptor has a mistake shows it under its name; exports refuse it
-until it is fixed or unticked. Hover a plugin for its folder.
+until it is fixed or unticked. The **(?)** at the end of a row shows the plugin's folder.
 
 The unticked plugins are saved as `disabledPlugins` in `project.yaml`. See
 [Plugins](../manual/plugins.md).
 
+When a plugin has an `editor` part, the tab also has **Editor Extensions**. Ticked, the
+[Lua of editor parts](../manual/editor-extensions.md#trusting-a-project) runs in the
+editor, with full access to the computer, so tick it only for a project you trust. It is
+saved in the editor's `settings.yaml` for this project folder, not in the project.
+
 ## Where the values are stored
 
-Everything on this dialog is written to `project.yaml`, and only values that differ from
-their default are written — a project that never opens the Platforms tab keeps a clean
+Everything on this dialog except **Editor Extensions** is written to `project.yaml`, and
+only values that differ from their default are written — a project that never opens the Platforms tab keeps a clean
 file.
 
 | Block | Holds |
 | --- | --- |
-| Top level | `name`, `canvasWidth`, `scalingMode`, `vsync`, `windowMode`, `windowTitle`, `windowIcon`, `assetsDir`, `luaDir`, `scriptDirs`, `cxxStandard`, `physics2D`, `physics3D`, `packNativeResources`, … |
+| Top level | `name`, `canvasWidth`, `scalingMode`, `vsync`, `windowMode`, `windowTitle`, `windowIcon`, `assetsDir`, `luaDir`, `scriptDirs`, `cxxStandard`, `physics2D`, `physics3D`, `packNativeResources`, `disabledPlugins`, … |
 | `application` | `name`, `identifier`, `version`, `build` |
 | `capacities` | The [Capacities](#capacities) raised above the engine defaults, as `maxShapes3D: 6` |
 | `web`, `linux`, `windows`, `macos`, `ios`, `android` | That platform's overrides only |

@@ -38,7 +38,7 @@ MyGame/
 | `ios`, `macos` | Objective-C, Swift | The Xcode workspace of Source Code exports | [iOS and macOS Plugins](plugins-apple.md) |
 | `web` | JavaScript | Web exports, and the web builds of Source Code exports | [Web Plugins](plugins-web.md) |
 | `cpp` | C++ | Every build: the editor's Play, Desktop, Web and Source Code exports | [C++ Plugins](plugins-cpp.md) |
-| `editor` | Lua | The editor, while the project is open | [Editor Extensions](editor-extensions.md) |
+| `editor` | Lua | The editor, while a project you trust is open | [Editor Extensions](editor-extensions.md) |
 
 The folder can sit anywhere in the project and have any name; `plugins/<Name>` is only a
 convention. The part folders and the descriptor never ship as assets or Lua files, and a

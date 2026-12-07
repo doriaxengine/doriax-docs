@@ -62,6 +62,9 @@ the start of a frame.
 | static bool | [removePlugin](#addplugin-removeplugin) | C++ |
 | static void | [clearPlugins](#addplugin-removeplugin) | C++ |
 | static [Plugin](#plugin)* | [getPlugin](#getplugin) | C++ |
+| static void | [reset](#reset-pauseplugins-resumeplugins) | C++ |
+| static void | [pausePlugins](#reset-pauseplugins-resumeplugins) | C++ |
+| static void | [resumePlugins](#reset-pauseplugins-resumeplugins) | C++ |
 
 ### Callback events
 
@@ -133,6 +136,19 @@ shuts down.
 
 The C++ plugin of that name, for C++ code to cast to its class and call directly. Null
 when there is none, also for a plugin that answers from a platform part.
+
+---
+
+### reset / pausePlugins / resumePlugins {#reset-pauseplugins-resumeplugins}
+
+* static void **reset**()
+* static void **pausePlugins**()
+* static void **resumePlugins**()
+
+What the engine calls, and the editor's Play: `reset` removes the C++ plugins and drops the
+events not yet delivered, when the app shuts down or Play stops; `pausePlugins` and
+`resumePlugins` call `onPause()` and `onResume()` of the plugins when the app pauses and
+resumes. A game doesn't need them.
 
 ## Events
 

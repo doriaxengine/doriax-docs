@@ -112,7 +112,8 @@ std::string SteamPlugin::playerName() const {
   number of values.
 - **Results** are `void`, `bool`, numbers, `std::string`, `const char*` and `PluginValue`.
 - **Several methods with one name** are overloads: the one whose parameters fit the values
-  best runs, as described in [Values](plugins.md#values).
+  best runs, as described in [Values](plugins.md#values), and one with a fixed list of
+  parameters before one that takes any number.
 
 ```cpp
 addMethod("describe", [](long long value) { return "integer " + std::to_string(value); });
@@ -132,7 +133,7 @@ program.
 | Method | When |
 | --- | --- |
 | `onCreate()` | The class was registered: in Play when it starts, in exports before the first scene loads. `getName()` works from here on |
-| `onPause()` / `onResume()` | The app was paused or resumed, as `Engine::onPause` and `onResume` |
+| `onPause()` / `onResume()` | The app was paused or resumed, as `Engine::onPause` and `onResume`; in the editor, Play was paused or resumed |
 | `onDestroy()` | Play stopped, or the app is closing |
 
 ## Building
@@ -172,6 +173,7 @@ Shared libraries in `cpp/bin/windows`, `cpp/bin/linux` and `cpp/bin/macos` go ne
 the executable of that platform:
 
 - **Play** copies them next to the script library it loads, which looks for them there.
+- **Debug Scene** copies them next to the program it builds.
 - **Desktop exports** copy them next to the executable.
 - **CMake builds of Source Code exports** copy them next to the executable after it
   links, and on Linux and macOS add the executable's folder to its library search path.

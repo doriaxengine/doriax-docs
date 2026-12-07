@@ -65,7 +65,10 @@ ios:
 | `packages` | No | Swift packages: `url` of the repository, the lowest `version` (up to the next major one) and the `products` to link |
 | `plist` | No | `Info.plist` keys: strings, booleans, numbers, lists and maps. A quoted value stays a string. The keys of the app's identity, like `CFBundleIdentifier`, are the export's |
 
-A package two plugins ask for is added once, at the higher version.
+A package two plugins ask for is added once, at the higher version. A list in `plist` adds
+its items to the list the app or another plugin already has, like
+`LSApplicationQueriesSchemes`, `CFBundleURLTypes` or `SKAdNetworkItems`. Any other key two
+plugins set gets the value of the later plugin by name, and the export warns.
 
 ## The plugin class
 
@@ -100,7 +103,10 @@ The class extends `DoriaxPlugin`, which `DoriaxPlugin.h` declares:
 @end
 ```
 
-In Swift, the class needs an Objective-C name, which the descriptor's `class` gives:
+In Swift, the class needs an Objective-C name: `@objc(HapticsPlugin)` gives it one, which
+the descriptor's `class` names. Without it, the class is `Doriax.HapticsPlugin`, after the
+module of the app targets. The methods scripts call need `@objc`, or `@objcMembers` on the
+class:
 
 ```swift
 // plugins/Haptics/ios/HapticsPlugin.swift
@@ -124,7 +130,8 @@ The export writes a bridging header that makes `DoriaxPlugin` visible to Swift c
 ### Methods
 
 Every method the class itself defines can be called, but none of `DoriaxPlugin` or
-`NSObject`. A call matches the first part of a method's selector and its number of
+`NSObject`, and no initializer, like `init` or `initWithName:`; a method like `initSDK`
+that returns no object is an ordinary one. A call matches the first part of a method's selector and its number of
 arguments: `vibrate(0.5, 0.2)` calls `vibrate:duration:` in Objective-C, and the Swift
 `vibrate(_:_:)`, whose selector is `vibrate::`. A Swift method whose first parameter has
 a label gets it in its selector, like `vibrateWithIntensity:`, so give it a `_` or an
@@ -138,6 +145,13 @@ a label gets it in its selector, like `vibrateWithIntensity:`, so give it a `_` 
 | number | `double`, `float`, `CGFloat` | `Double`, `Float` |
 | string | `NSString *` | `String` |
 | any value | `id`, `NSNumber *` | `Any?`, `NSNumber?` |
+
+An object parameter gets the value as an object: an `NSString` for a string, an `NSNumber`
+for a number or a boolean, and nil for nil. Nothing checks the parameter's class, so call a
+method with the values it takes. In Objective-C, a method that uses an `NSNumber` as a
+string throws, which the call logs; Swift doesn't handle Objective-C exceptions, so there
+the app can stop. A Swift `String` parameter gets `""` for nil; take `Any?` where the type
+varies. On Intel Macs `BOOL` is a `char`, so there a `char` parameter takes booleans too.
 
 A method that returns another object reaches the game as its `description`. A method that
 throws an Objective-C exception returns nil, and the error goes to the log.
@@ -164,7 +178,8 @@ For each plugin, a Source Code export:
 1. Copies the `ios` and `macos` folders to `project/plugins/<plugin folder>/ios` and
    `macos`, and adds their files to the targets, in a `plugins` group of the project.
 2. Links the frameworks, libraries and Swift package products, and copies the embedded
-   frameworks into the app in an **Embed Frameworks** phase.
+   frameworks into the app in an **Embed Frameworks** phase. With libraries it links with
+   `-ObjC`, so their classes load by the name `Info.plist` gives.
 3. Writes the plugin classes to the `DoriaxPlugins` entry of each `Info.plist`, which the
    app creates them from, and the plugin's `plist` keys.
 4. Points the target's `SWIFT_OBJC_BRIDGING_HEADER` to
@@ -175,7 +190,10 @@ For each plugin, a Source Code export:
 Capabilities that need entitlements, like Game Center, iCloud or push notifications, are
 turned on in Xcode's **Signing & Capabilities**, as for any app.
 
-The CMake builds of a Source Code export for Apple platforms (`python3 doriax.py -p
-ios-xcode` and the macOS CMake build) compile the Objective-C, C and C++ sources of the
+The builds of a Source Code export through CMake's Xcode generator, `python3 doriax.py -p
+ios-xcode` and `-p macos-xcode` on Metal, compile the Objective-C, C and C++ sources of the
 parts and link their system frameworks; Swift code, bundled frameworks and libraries,
-resources and Swift packages need the Xcode workspace.
+resources and Swift packages need the Xcode workspace. Other macOS builds, like
+`python3 doriax.py -p macos`, make a plain executable without the app the `macos` part goes
+into (see [Building for macOS](../building/macos.md#runtime-project-build)), so they leave
+that part out. The [`cpp` part](plugins-cpp.md) builds in all of them.
