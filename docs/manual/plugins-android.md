@@ -1,23 +1,17 @@
 ---
-description: Add your own Java or Kotlin code, Android libraries, manifest entries and resources to a Doriax Android export with plugin folders, and call them from C++ or Lua with NativePlugin.
+description: The android part of a plugin - Java or Kotlin code, Android libraries, manifest entries and resources that Source Code exports build into the app, called through NativePlugin.
 ---
 
 # Android Plugins
 
-An Android plugin is a folder of your project with Android code the export builds into
-the app: Java or Kotlin classes, libraries, manifest entries and resources. Use one to
+The `android` part of a [plugin](plugins.md) holds Android code a Source Code export builds
+into the app: Java or Kotlin classes, libraries, manifest entries and resources. Use one to
 reach what the engine has no class for, such as an analytics SDK, Play Games Services, the
-share sheet, notifications or the vibrator.
+share sheet, notifications or the vibrator. Scripts call it through
+[`NativePlugin`](../reference/classes/nativeplugin.md), as described in
+[Plugins](plugins.md#calling-a-plugin).
 
-The plugin lives with the project, not in the engine. A Source Code export copies it into
-the generated Android Studio workspace on every export, so nothing in the workspace
-template has to be edited by hand, and the plugin keeps working when Doriax is updated.
-Scripts reach it through the [`NativePlugin`](../reference/classes/nativeplugin.md) class.
-
-## A plugin folder
-
-Any folder of the project that holds a `doriax-plugin.yaml` is a plugin. Its `android`
-folder holds what goes into the Android build:
+## The android folder
 
 ```
 MyGame/
@@ -33,14 +27,7 @@ MyGame/
             └── proguard-rules.pro  ← keep rules for release builds (optional)
 ```
 
-The folder can sit anywhere in the project and have any name; `plugins/<Name>` is only
-a convention. Copying the folder into another project installs the plugin there.
-
-The `android` folder and the descriptor never ship as assets or Lua files. Anything else
-in the plugin folder is ordinary project content, so a plugin can bring a Lua module or
-a C++ script that wraps its calls.
-
-## The descriptor
+## The android section
 
 ```yaml
 # plugins/Vibration/doriax-plugin.yaml
@@ -54,7 +41,6 @@ android:
 
 | Key | Required | Meaning |
 | --- | --- | --- |
-| `name` | Yes | The name scripts call the plugin by. Letters, digits and underscores, starting with a letter, and unique in the project |
 | `android.class` | No | The plugin class, with its package. It extends `Plugin` and is what `NativePlugin` calls. Leave it out for a plugin that only adds libraries, manifest entries or resources |
 | `android.namespace` | No | Java package of the plugin's `R` class. Defaults to `org.doriaxengine.plugins.<name>`, in lower case |
 | `android.minSdk` | No | Lowest Android API level the plugin runs on. The export raises the app's **Min SDK** to it, with a warning |
@@ -112,98 +98,21 @@ This plugin also needs the `VIBRATE` permission, which its own manifest declares
 </manifest>
 ```
 
-## Calling the plugin
+## Values in Java
 
-`NativePlugin.call` takes the plugin name, the method name and the arguments, and returns
-what the method returns:
+| Value | Java parameter or result |
+| --- | --- |
+| nil | `null`, and `void` results |
+| boolean | `boolean` |
+| integer | `int`, `long`, `short`, `byte` |
+| number | `float`, `double` |
+| string | `String` |
 
-=== "C++"
+A call that fails logs why to logcat under the `Doriax` tag: the plugin has no
+`@PluginMethod` with that name taking those values, or the method threw.
 
-    ```cpp
-    #include "NativePlugin.h"
-
-    if (NativePlugin::has("Vibration")) {
-        bool available = NativePlugin::call("Vibration", "hasVibrator").asBool();
-        if (available) NativePlugin::call("Vibration", "vibrate", 200);
-    }
-    ```
-
-=== "Lua"
-
-    ```lua
-    if NativePlugin.has("Vibration") then
-        if NativePlugin.call("Vibration", "hasVibrator") then
-            NativePlugin.call("Vibration", "vibrate", 200)
-        end
-    end
-    ```
-
-`NativePlugin` exists on every platform. Outside an Android export, such as on desktop,
-on the web and in the editor's Play, `has` returns false and `call` returns nil, with one
-warning in the log per plugin name. Check `has` first for code that runs everywhere.
-
-### Values
-
-Arguments and results are booleans, numbers, strings and nil:
-
-| Lua | C++ ([`PluginValue`](../reference/classes/nativeplugin.md#pluginvalue)) | Java parameter or result |
-| --- | --- | --- |
-| `nil` | empty `PluginValue` | `null`, and `void` results |
-| boolean | `bool` | `boolean` |
-| integer | integer types | `int`, `long`, `short`, `byte` |
-| float | `float`, `double` | `float`, `double` |
-| string | `std::string`, `const char*` | `String` |
-
-Numbers convert to the type the Java method declares, so a Lua `200` reaches an `int`
-or a `double` parameter alike. With overloaded methods, the one whose parameters match
-the values most closely is called. For anything richer, like a list of products, pass a
-JSON string.
-
-A call fails, returning nil and logging the reason to logcat under the `Doriax` tag, when
-the plugin has no `@PluginMethod` with that name and those arguments, or when the method
-throws.
-
-## Events
-
-A plugin answers later, or reports what happens on its own, with `emit`. It takes the
-event name and any number of values, from any thread:
-
-```java
-emit("vibrated", milliseconds);
-```
-
-The game receives every plugin's events through `NativePlugin.onEvent`, at the start of
-the next frame and on the engine thread:
-
-=== "C++"
-
-    ```cpp
-    REGISTER_EVENT(NativePlugin::onEvent, onPluginEvent);
-
-    void Game::onPluginEvent(std::string plugin, std::string event, std::vector<PluginValue> values) {
-        if (plugin == "Vibration" && event == "vibrated") {
-            Log::print("Vibrated for %lld ms", values[0].asInteger());
-        }
-    }
-    ```
-
-=== "Lua"
-
-    ```lua
-    RegisterEvent(self, NativePlugin.onEvent, "onPluginEvent")
-
-    function Game:onPluginEvent(plugin, event, values)
-        if plugin == "Vibration" and event == "vibrated" then
-            Log.print("Vibrated for " .. values[1] .. " ms")
-        end
-    end
-    ```
-
-See [Events](events.md#service-events) for the registration helpers.
-
-Events sent while the app starts, such as from `onCreate`, wait for the first frame, so
-scripts of the start scene that subscribe when they start receive them. An event with
-no subscriber at the time it is delivered is dropped.
+`emit(event, values...)` sends an [event](plugins.md#events); a value that is not a
+boolean, number or string goes as its text.
 
 ## Threads
 
@@ -262,12 +171,6 @@ for the running app arrives through `onNewIntent`.
 
 `android/build.gradle` is a reserved name: the export writes that file for the module.
 
-## Leaving a plugin out
-
-**Project Settings → Platforms → Android → Plugins** lists the plugins found in the
-project. Untick one to keep its folder but leave it out of exports. The list also shows
-what is wrong with a plugin the export would refuse, such as a descriptor without a name.
-
 ## What the export writes
 
 For each plugin, a Source Code export:
@@ -283,6 +186,5 @@ Edit the plugin in the project and export again; changes made inside the export 
 overwritten. To work on the Java side with Android Studio's code completion, open the
 exported workspace, edit there, and copy the files back.
 
-!!! note "Android only"
-    Plugins are built by Android exports. The `NativePlugin` class is the same on every
-    platform, so game code written against a plugin still compiles and runs elsewhere.
+The [C++ part](plugins-cpp.md) of a plugin builds into Android apps too, as part of the
+native library; where a plugin has both, its `android` part answers.

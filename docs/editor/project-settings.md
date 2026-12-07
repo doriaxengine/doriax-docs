@@ -12,7 +12,7 @@ what each platform adds on top of that. Every value on this dialog is saved in
 Machine-specific settings — the compiler, the CMake and Emscripten paths, the default
 export folder — are **not** here. They live in [Editor Settings](editor-settings.md).
 
-The dialog is a modal with six tabs and an **OK** / **Cancel** footer: nothing is
+The dialog is a modal with seven tabs and an **OK** / **Cancel** footer: nothing is
 written until you press OK. Settings that differ from their default show a small
 restore arrow next to the label; click it to put the default back. Hover the **(?)**
 marker at the end of a row for the setting's description.
@@ -343,7 +343,6 @@ See [Monetization](../manual/monetization.md) for using both services.
 | **Google AdMob** | Disabled | Compiles in Google Mobile Ads and Google's consent SDK, for the [`AdMob`](../reference/classes/admob.md) class |
 | **AdMob App ID** | Google's sample app | The `com.google.android.gms.ads.APPLICATION_ID` entry of `AndroidManifest.xml`: the app ID from the AdMob console. Left empty, the export uses Google's sample app, which only shows test ads |
 | **Google Play Billing** | Disabled | Compiles in Google Play Billing, for the [`InAppPurchase`](../reference/classes/inapppurchase.md) class |
-| **Plugins** | All enabled | The [Android plugins](../manual/android-plugins.md) found in the project. An unticked one is left out of exports |
 
 The permission list covers the common Android permissions by manifest name. Two
 shortcuts sit above it: **None** clears the list, and **Game Defaults** selects
@@ -365,9 +364,19 @@ the checkboxes. As on iOS, it also warns when **AdMob App ID** holds an ad unit 
 With AdMob on, also declare in the Play Console that the app contains ads and uses the
 advertising ID. See [Monetization](../manual/monetization.md) for using both services.
 
-**Plugins** lists every folder of the project with a `doriax-plugin.yaml`, read when the
-dialog opens. A plugin the export would refuse shows the reason under its name. A plugin
-can also raise Min SDK, which the dialog reports with the services.
+A [plugin](../manual/plugins-android.md) can also raise Min SDK, which the dialog reports
+with the services.
+
+## Plugins
+
+The **Plugins** tab lists every folder of the project with a `doriax-plugin.yaml`, read
+when the dialog opens, with the parts each one has: Android, iOS, macOS, Web, C++ and
+Editor. Untick a plugin to keep its folder but leave it out of every build and of the
+editor. A plugin whose descriptor has a mistake shows it under its name; exports refuse it
+until it is fixed or unticked. Hover a plugin for its folder.
+
+The unticked plugins are saved as `disabledPlugins` in `project.yaml`. See
+[Plugins](../manual/plugins.md).
 
 ## Where the values are stored
 

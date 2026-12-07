@@ -26,6 +26,14 @@ pixels HiDPI screens draw. For full control, supply a **Custom HTML Shell**: any
 file containing a `{{DORIAX_DEFAULT_HTML}}` marker, which the build replaces with the
 page Emscripten generated. See [Web settings](../editor/project-settings.md#web).
 
+## Your own JavaScript
+
+JavaScript of your own, and the `<script>` tags of web SDKs, go in the `web` part of a
+plugin folder of the project. The export runs its scripts before the engine and adds its
+`head.html` to the page; scripts call it through
+[`NativePlugin`](../reference/classes/nativeplugin.md). See
+[Web Plugins](../manual/plugins-web.md).
+
 ## Game portals
 
 To publish on a web game portal, pick it under **Project Settings → Platforms → Web →

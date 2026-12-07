@@ -40,6 +40,11 @@ and the [engine capacity macros](../reference/build-options.md#engine-capacity-m
 [`ProjectBuild.cmake`](../manual/cpp-build-setup.md#customizing-the-build) does not
 apply. The **Doriax macOS** scheme of the same workspace builds the game for macOS.
 
+Objective-C and Swift of your own, with the frameworks, Swift packages, resources and
+`Info.plist` keys it needs, go in the `ios` and `macos` parts of a plugin folder of the
+project, which the export adds to the targets. See
+[iOS and macOS Plugins](../manual/plugins-apple.md).
+
 ## Command-line build
 
 A Source Code export has the workspace under `workspaces/xcode/`, and the engine
