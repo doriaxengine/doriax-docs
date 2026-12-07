@@ -293,7 +293,8 @@ name read-only here; open the child scene to rename it.
 A new or duplicated entity whose name another entity under the same parent already has
 gets a number after it, as in `Sprite 2`. Entities under different parents keep the same
 name, so every character can have its own `Art` child; a script tells them apart by their
-parent, with `findEntity(name, parent)`. A rename is taken as typed.
+parent, with `findEntity(name, parent)`. A 2D bone is numbered among all the bones of its rig,
+which [skins and ragdolls](../manual/2d-skeletons.md) find by name. A rename is taken as typed.
 
 ![An entity's right-click menu, with the Name field at the top](../assets/screenshots/structure-context-menu.png)
 

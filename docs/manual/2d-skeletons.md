@@ -20,9 +20,11 @@ for its **Length**, and the next bone of a chain usually starts at its end.
 In the Structure panel's Add menu choose **2D → 2D Bone**. A bone created under another starts at that
 one's end, so adding bones one under the other draws a chain, named **Bone**, **Bone 2** and so
 on. Put the first bone under a plain entity, the root that ragdolls and skins refer to, and keep
-every bone's name its own: parts and skins find bones by name. A duplicated chain keeps the
-names under its first bone, so rename those; **Generate Parts** and **Bind Bones** warn about a
-name used twice and take only the first bone with it.
+every bone's name its own: parts and skins find bones by name. The editor numbers a new or
+duplicated bone, the bones of a duplicated chain included, so no two bones of one rig share a
+name, while two rigs can both have a **Bone**. A bone renamed by hand to a taken name is kept as
+typed; **Generate Parts** and **Bind Bones** warn about a name used twice and take only the first
+bone with it.
 
 The scene view draws each bone as a kite from its joint to its end while its skeleton is
 selected, the entity the chain hangs from or anything under it, a polygon skinned to it or the
