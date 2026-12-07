@@ -259,7 +259,7 @@ Surface material properties shared across all shapes on this body. Friction `[0,
 * *Setters:* `void setPosition(Vector3)` / `void setRotation(Quaternion)`
 * *Getters:* `Vector3 getPosition() const` / `Quaternion getRotation() const`
 
-The body's own pose in **world space** as of the last fixed step, read from and written straight to the simulation, and the only way to place a body from `onFixedUpdate`. The entity is drawn [between steps](../../manual/physics.md#smooth-motion-between-steps), so a camera that follows the body reads `getAttachedObject().getWorldPosition()` instead (`body:getAttachedObject():getWorldPosition()` in Lua). Setting either also updates the entity [Object](object.md) transform so rendering follows and the next step does not undo the move. Both wake the body.
+The body's own pose in **world space** as of the last fixed step, read from and written straight to the simulation, and the only way to place a body from `onFixedUpdate`. The entity is drawn [between steps](../../manual/physics.md#smooth-motion-between-steps), so a camera that follows the body reads `getAttachedObject().getWorldPosition()` instead (`body:getAttachedObject():getWorldPosition()` in Lua). Setting either also updates the same part of the entity [Object](object.md) transform so rendering follows and the next step does not undo the move. Both wake the body.
 
 Use these for teleports — respawns, checkpoints, portals. For continuous movement prefer [linearVelocity](#linearvelocity-angularvelocity) or [applyForce](#applyforce), which let the solver resolve collisions instead of pushing bodies through walls.
 
