@@ -32,7 +32,8 @@ types. C++-only enums are noted below. See [Engine](classes/engine.md) for `Scal
 | `Ragdoll2DMode` | What a 2D ragdoll's bodies do (`KINEMATIC`, `DYNAMIC`, `POWERED`) |
 | `Ragdoll2DShape` | Shape of a 2D ragdoll part (`CAPSULE`, `BOX`, `CIRCLE`) |
 | `IK3DType` | What a 3D IK chain does (`REACH`, `LOOK_AT`) |
-| `AnchorPreset` / `PivotPreset` | UI layout |
+| `AnchorPreset` / `PivotPreset` | UI layout and the pivot of a sprite (`CUSTOM` takes [Sprite.pivot](classes/sprite.md#pivot)) |
+| `ImageFillDirection` / `ProgressbarFillMode` | The side a cut [Image](classes/image.md#fillamount) keeps, and whether a progress bar's fill [squeezes or is cut](classes/progressbar.md#fillmode) |
 | `EaseType` | Animation easing |
 | `SoundState` / `SoundAttenuation` | Audio |
 | `ActionState` | Action playback |

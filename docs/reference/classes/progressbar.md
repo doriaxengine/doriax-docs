@@ -16,6 +16,7 @@ A UI widget that displays a value in the `[0, 1]` range as a filled bar. The bar
 | Type | Name | Default | Langs |
 | --- | --- | --- | --- |
 | [ProgressbarType](#progressbartype) | [type](#type) | `HORIZONTAL` | C++ \| Lua |
+| [ProgressbarFillMode](#progressbarfillmode) | [fillMode](#fillmode) | `STRETCH` | C++ \| Lua |
 | float | [value](#value) | `0.0` | C++ \| Lua |
 | Vector4 | fillColor | `(1,1,1,1)` | C++ \| Lua |
 | float | fillAlpha | `1.0` | C++ \| Lua |
@@ -37,6 +38,11 @@ A UI widget that displays a value in the `[0, 1]` range as a filled bar. The bar
 * **HORIZONTAL** — Bar fills from left to right.
 * **VERTICAL** — Bar fills from bottom to top.
 
+### ProgressbarFillMode
+
+* **STRETCH** — The fill shrinks to the value and its texture is squeezed with it (default).
+* **CROP** — The fill keeps the bar's size and is cut at the value, so its texture never squeezes.
+
 ---
 
 ## Property details
@@ -47,6 +53,18 @@ A UI widget that displays a value in the `[0, 1]` range as a filled bar. The bar
 * *Getter*: [ProgressbarType](#progressbartype) **getType**() const
 
 Direction of growth.
+
+---
+
+### fillMode
+
+* *Setter*: void **setFillMode**([ProgressbarFillMode](#progressbarfillmode) fillMode)
+* *Getter*: [ProgressbarFillMode](#progressbarfillmode) **getFillMode**() const
+
+How the fill follows the value. `STRETCH` resizes the fill image, which suits a plain
+colour or a nine-patch. `CROP` keeps the fill at full size and sets its
+[fillAmount](image.md#fillamount) to the value instead, for a fill drawn as one picture
+(strokes, a gradient, a pattern) that must not squash as the bar empties.
 
 ---
 

@@ -27,6 +27,8 @@ All UI elements also expose a rich set of pointer/focus callback events (inherit
 | unsigned int | [patchMarginTop](#patchmargin) | `0` | C++ \| Lua |
 | unsigned int | [patchMarginBottom](#patchmargin) | `0` | C++ \| Lua |
 | float | [textureScaleFactor](#texturescalefactor) | `0.0` | C++ \| Lua |
+| float | [fillAmount](#fillamount) | `1.0` | C++ \| Lua |
+| [ImageFillDirection](#imagefilldirection) | [fillDirection](#fillamount) | `LEFT_TO_RIGHT` | C++ \| Lua |
 | string | [shader](#shader) | `""` | C++ \| Lua |
 
 ### Methods
@@ -130,6 +132,48 @@ An image clips its child elements to its rectangle inside these margins, except 
 * *Getter*: float **getTextureScaleFactor**() const
 
 Insets the UV rectangle by this many texels on every side, `0.0` by default. A small value such as `0.5` pulls the sampled area away from the edges of a packed atlas cell, hiding the neighbouring pixels that bilinear filtering would otherwise bleed in.
+
+---
+
+### fillAmount
+
+* *Setter*: void **setFillAmount**(float fillAmount)
+* *Getter*: float **getFillAmount**() const
+* *Setter*: void **setFillDirection**([ImageFillDirection](#imagefilldirection) fillDirection)
+* *Getter*: [ImageFillDirection](#imagefilldirection) **getFillDirection**() const
+
+The share of the image that is drawn, from `0.0` (nothing) to `1.0` (all of it, the
+default). The rest is cut off: the texture keeps its scale instead of being squeezed into
+the smaller rectangle, so a hand-drawn health bar keeps its strokes as it empties.
+`fillDirection` says which side stays. Nine-patch margins are cut the same way, so a
+rounded end only shows once the fill reaches it.
+
+=== "C++"
+    ```cpp
+    Image health(&scene);
+    health.setTexture("ui/health_fill.png");
+    health.setFillAmount(0.4f);
+    ```
+
+=== "Lua"
+    ```lua
+    local health = Image(scene)
+    health:setTexture("ui/health_fill.png")
+    health.fillAmount = 0.4
+    ```
+
+A [Progressbar](progressbar.md#fillmode) with the `CROP` fill mode sets these on its fill.
+
+---
+
+## Enumerations
+
+### ImageFillDirection
+
+* **LEFT_TO_RIGHT** — Keeps the left side (default).
+* **RIGHT_TO_LEFT** — Keeps the right side.
+* **TOP_TO_BOTTOM** — Keeps the top.
+* **BOTTOM_TO_TOP** — Keeps the bottom.
 
 ---
 

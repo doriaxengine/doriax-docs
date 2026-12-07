@@ -314,6 +314,21 @@ frame.setSize(300, 200);
 Images, panels and buttons clamp their textures to the edge, so a scaled image does not
 show its opposite edge along the border, see [Sprites](2d-graphics.md#sprites).
 
+## Cutting an image
+
+[`fillAmount`](../reference/classes/image.md#fillamount) draws only part of an image, from
+`0` to `1`, and `fillDirection` picks the side that stays. The texture is cut, not
+squeezed, which suits health bars, cooldowns and timers drawn as one picture. A
+[`Progressbar`](../reference/classes/progressbar.md#fillmode) does it for its fill with the
+**Crop** fill mode, so `value` cuts the fill texture instead of shrinking it:
+
+```cpp
+Progressbar health(&scene);
+health.setFillTexture("ui/health_fill.png");
+health.setFillMode(ProgressbarFillMode::CROP);
+health.setValue(0.4f);
+```
+
 ## Containers
 
 `Container` arranges its children automatically in a vertical stack, horizontal row, or

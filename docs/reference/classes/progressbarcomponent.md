@@ -16,6 +16,7 @@ description: ProgressbarComponent API reference (C++ and Lua).
 | --- | --- |
 | `fill` | C++ \| Lua (read-only) |
 | `type` | C++ \| Lua |
+| `fillMode` | C++ \| Lua |
 | `value` | C++ \| Lua |
 | `fillMarginLeft` | C++ \| Lua |
 | `fillMarginRight` | C++ \| Lua |

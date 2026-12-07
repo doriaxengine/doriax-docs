@@ -19,6 +19,9 @@ The nine-patch settings of an [Image](image.md). In Lua, get it with `image:getI
 | `patchMarginTop` | C++ \| Lua |
 | `patchMarginBottom` | C++ \| Lua |
 | `textureScaleFactor` | C++ \| Lua |
+| `fillAmount` | C++ \| Lua |
+| `fillDirection` | C++ \| Lua |
 | `needUpdatePatches` | C++ \| Lua |
 
-Set `needUpdatePatches` after changing the margins or `textureScaleFactor`.
+Set `needUpdatePatches` after changing the margins, `textureScaleFactor`, `fillAmount` or
+`fillDirection`. See [Image.fillAmount](image.md#fillamount).
