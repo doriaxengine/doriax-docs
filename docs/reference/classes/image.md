@@ -143,7 +143,7 @@ Insets the UV rectangle by this many texels on every side, `0.0` by default. A s
 * *Getter*: [ImageFillDirection](#imagefilldirection) **getFillDirection**() const
 
 The share of the image that is drawn, from `0.0` (nothing) to `1.0` (all of it, the
-default). The rest is cut off: the texture keeps its scale instead of being squeezed into
+default); a value set past either end is kept at that end. The rest is cut off: the texture keeps its scale instead of being squeezed into
 the smaller rectangle, so a hand-drawn health bar keeps its strokes as it empties.
 `fillDirection` says which side stays. Nine-patch margins are cut the same way, so a
 rounded end only shows once the fill reaches it.
