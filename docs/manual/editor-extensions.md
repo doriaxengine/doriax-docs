@@ -71,10 +71,10 @@ end, true)
 | `Editor.addWindow(title, draw, open)` | Adds a dockable window. `draw` runs every frame the window shows, with `UI` functions; `open` shows it from the start. The **Plugins** menu has an item to show or hide it |
 | `Editor.openWindow(title)` / `Editor.closeWindow(title)` | Shows or hides one of the plugin's windows |
 
-The **Plugins** menu appears while a plugin with an `editor` part is loaded. Its **Reload
-Editor Scripts** item runs every `main.lua` again; a saved script reloads its own plugin
-by itself, and **Project → Reload Plugins** also finds plugins added since the project
-opened. Windows that were open stay open across reloads.
+The **Plugins** menu appears while a plugin has an item or a window in it. A saved script
+reloads its own plugin by itself, and **Project → Reload Plugins** runs every `main.lua`
+again and finds plugins added since the project opened. Windows that were open stay open
+across reloads.
 
 ### UI functions
 

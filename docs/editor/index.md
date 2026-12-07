@@ -37,7 +37,7 @@ The editor window is divided into a set of resizable panels:
 | **View** | Show or hide each panel, Detachable Windows, Reset Layout |
 | **Project** | [Project Settings](project-settings.md), Manage Scenes, Bundles, Reload Plugins, Empty Project Trash |
 | **Scene** | New Scene (3D / 2D / UI), Run, [Debug](code-editor.md#debugging-scripts), Pause, Resume, Stop, [Detach Camera](scene-view.md#detached-camera), [Full Screen](scene-view.md#full-screen), Remove Scene from Project |
-| **Plugins** | What the [editor extensions](../manual/editor-extensions.md) of the project add, and Reload Editor Scripts. Shown while a plugin with an `editor` part is loaded |
+| **Plugins** | What the [editor extensions](../manual/editor-extensions.md) of the project add. Shown while one has an item or a window in it |
 | **Help** | Documentation (**F1**), Keyboard Shortcuts, Report an Issue, About Doriax |
 
 ![The View menu toggles each panel](../assets/screenshots/menu-view.png)
