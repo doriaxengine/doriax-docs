@@ -768,8 +768,16 @@ Godot's layers, where one mask taking the other's layer is enough, both masks mu
 which Box2D queues and the engine dispatches once the step is over (`preSolve2D` and
 `shouldCollide2D` are the 2D exceptions: they are filter hooks called mid-step).
 They run on Jolt's worker threads, but only one callback runs at a time, so callbacks can
-share script state without locks. Reading and moving bodies is fine there — velocities,
-positions, ray casts — but the broad phase is locked for the duration, so a body or joint cannot be **created**
+share script state without locks.
+
+Read bodies there — positions, velocities, contact points, ray casts — but do not change
+them. Jolt's other threads are still working on the same bodies, so setting a velocity,
+position or rotation, applying a force or impulse, or calling `activate()` or `deactivate()`
+races with the step. The engine does not refuse these calls, so record what happened and
+make the change in `onFixedUpdate`. Collision bits, a 3D character's `position` and joint
+motors are the exceptions: set from a callback, they wait for the next step on their own.
+
+The broad phase is locked for the duration too, so a body or joint cannot be **created**
 from a callback: the call is refused and logged, and the next update retries it. Teardown
 is queued instead of refused, so removing a `Body3DComponent` from a callback still
 destroys its body, just after the step finishes.

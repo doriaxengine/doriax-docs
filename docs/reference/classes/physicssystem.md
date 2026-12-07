@@ -115,8 +115,12 @@ See [Events](../../manual/events.md). Use `onFixedUpdate` for forces.
 
 3D events fire while Jolt is stepping, on a thread that already holds the body locks:
 
-* Reading and moving bodies is fine — velocity, position, ray casts. The engine uses
-  Jolt's lock-free interfaces for the whole step.
+* Reading bodies is fine — velocity, position, ray casts. The engine uses Jolt's lock-free
+  interfaces for the whole step.
+* Changing a body is not. A velocity, position, rotation, force, impulse, `activate()` or
+  `deactivate()` races with Jolt's other threads, and the call is not refused: do it in
+  `onFixedUpdate`. Collision bits, a 3D character's `position` and joint motors wait for
+  the next step on their own.
 * `onContactRemoved3D` is the exception: Jolt holds both bodies there, so its sides only
   tell which entities parted. Reading their position or velocity trips a Jolt assertion in
   debug builds.
