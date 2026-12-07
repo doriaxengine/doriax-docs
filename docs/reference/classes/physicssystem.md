@@ -124,5 +124,9 @@ See [Events](../../manual/events.md). Use `onFixedUpdate` for forces.
 * Destroying one is **queued** and applied when the step ends, so removing a
   `Body3DComponent` from a callback tears its body down properly.
 
+`onBodyActivated3D` and `onBodyDeactivated3D` are queued instead and run once the step is
+over, and a 3D character's contacts once it has moved, so none of these limits apply to
+them. See [What a 3D callback may do](../../manual/physics.md#what-a-3d-callback-may-do).
+
 Anything else belongs in `onUpdate` or `onFixedUpdate`. Check `steppingWorld3D` when a
 helper can be called from both places.
