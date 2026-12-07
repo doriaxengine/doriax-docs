@@ -21,6 +21,7 @@ The data behind a [Sprite](sprite.md). In Lua, get it with `sprite:getSpriteComp
 | `textureScaleFactor` | C++ \| Lua |
 | `numFramesRect` | C++ \| Lua (read-only) |
 | `pivotPreset` | C++ \| Lua |
+| `pivot` | C++ \| Lua |
 | `needUpdateSprite` | C++ \| Lua |
 | `needUpdateBatch` | C++ \| Lua |
 

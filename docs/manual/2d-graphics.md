@@ -66,7 +66,7 @@ Common sprite operations include:
 | --- | --- |
 | Set size | `setSize(width, height)` |
 | Set texture region | `setTextureRect(rect)` |
-| Choose pivot | `setPivotPreset(preset)` |
+| Choose pivot | `setPivotPreset(preset)`, or `setPivot(x, y)` for any point |
 | Register animation frame | `addFrame(name, x, y, width, height)` |
 | Play frame range | `startAnimation(startFrame, endFrame, interval, loop)` |
 

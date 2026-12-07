@@ -39,7 +39,8 @@ description: Sprite API reference — 2D images, texture atlas frames, pivot, an
 | bool | [flipY](#flipy) | `false` | C++ \| Lua |
 | float | [textureScaleFactor](#texturescalefactor) | `0.0` | C++ \| Lua |
 | Rect | [textureRect](#texturerect) | full texture | C++ \| Lua |
-| [PivotPreset](#pivotpreset) | [pivotPreset](#pivotpreset_1) | `CENTER` | C++ \| Lua |
+| [PivotPreset](#pivotpreset) | [pivotPreset](#pivotpreset_1) | `BOTTOM_LEFT` | C++ \| Lua |
+| Vector2 | [pivot](#pivot) | `(0, 0)` | C++ \| Lua |
 
 ### Methods
 
@@ -61,6 +62,8 @@ description: Sprite API reference — 2D images, texture atlas frames, pivot, an
 | Rect | getTextureRect | C++ \| Lua |
 | void | setPivotPreset | C++ \| Lua |
 | PivotPreset | getPivotPreset | C++ \| Lua |
+| void | [setPivot](#pivot) | C++ \| Lua |
+| Vector2 | getPivot | C++ \| Lua |
 | void | [addFrame](#addframe) | C++ \| Lua |
 | void | [removeFrame](#removeframe) | C++ \| Lua |
 | void | [setFrame](#setframe) | C++ \| Lua |
@@ -76,15 +79,16 @@ description: Sprite API reference — 2D images, texture atlas frames, pivot, an
 
 Controls the origin point used for position and rotation.
 
-* **CENTER** — Origin at the geometric center of the sprite (default).
+* **CENTER** — Origin at the geometric center of the sprite.
 * **TOP_LEFT** — Origin at the top-left corner.
 * **TOP_CENTER** — Origin at the top-center.
 * **TOP_RIGHT** — Origin at the top-right corner.
-* **CENTER_LEFT** — Origin at the center-left edge.
-* **CENTER_RIGHT** — Origin at the center-right edge.
-* **BOTTOM_LEFT** — Origin at the bottom-left corner.
+* **LEFT_CENTER** — Origin at the center-left edge.
+* **RIGHT_CENTER** — Origin at the center-right edge.
+* **BOTTOM_LEFT** — Origin at the bottom-left corner (default).
 * **BOTTOM_CENTER** — Origin at the bottom-center.
 * **BOTTOM_RIGHT** — Origin at the bottom-right corner.
+* **CUSTOM** — Origin at the point given by [pivot](#pivot).
 
 ## Property details
 
@@ -134,6 +138,32 @@ Defines the sub-rectangle of the texture to display in **UV coordinates**, where
 * *Getter:* `PivotPreset getPivotPreset() const`
 
 Sets the pivot (origin) point used for position placement and rotation. See [PivotPreset](#pivotpreset).
+
+---
+
+### pivot
+
+* *Setter:* `void setPivot(Vector2 pivot)`
+* *Setter:* `void setPivot(float x, float y)`
+* *Getter:* `Vector2 getPivot() const`
+
+A pivot anywhere on the sprite, or outside it, as a share of its size: `(0, 0)` is the
+bottom-left corner, `(0.5, 0.5)` the center and `(1, 1)` the top-right corner. Setting it
+switches [pivotPreset](#pivotpreset_1) to `CUSTOM`; choosing another preset later leaves the
+value stored but unused. A hand that turns about its wrist, 36 pixels from the left of a
+120 pixel wide picture and at half its height:
+
+=== "C++"
+
+    ```cpp
+    hand.setPivot(36.0f / 120.0f, 0.5f);
+    ```
+
+=== "Lua"
+
+    ```lua
+    hand:setPivot(36 / 120, 0.5)
+    ```
 
 ## Method details
 
