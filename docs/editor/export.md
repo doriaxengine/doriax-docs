@@ -107,6 +107,7 @@ the target:
 | Executable icon and `VERSIONINFO` resource (`app_icon.rc`) | [Windows settings](project-settings.md#windows) and the window icon | Windows builds from any mode |
 | `Info.plist`, bundle identifier, `AppIcon` asset set, and on iOS the Google Mobile Ads frameworks and the StoreKit adapter | [macOS](project-settings.md#macos) and [iOS](project-settings.md#ios) settings | Source Code exports (the generated Xcode workspaces) |
 | `build.gradle` (including the AdMob and Play Billing libraries), `AndroidManifest.xml`, `strings.xml`, `styles.xml`, launcher icons | [Android settings](project-settings.md#android) | Source Code exports (the generated Android Studio workspace) |
+| A Gradle module for each [Android plugin](../manual/android-plugins.md), its entries in `settings.gradle`, `app/build.gradle` and the manifest | The plugin folders of the project | Source Code exports (the generated Android Studio workspace) |
 
 The executable and CMake target are still named after the **project name**, not the
 application name, so renaming the application does not rename the binary.
@@ -220,6 +221,10 @@ folder:
   home, so it still ships as an asset.
 - **Data files** a script may read through either prefix (`.json`, `.txt`, `.csv`, `.dat`
   and similar) are copied to both trees.
+
+- **Plugin code** — the `android` folder of an [Android plugin](../manual/android-plugins.md)
+  and its `doriax-plugin.yaml` — reaches none of the three. A Source Code export copies it
+  into the Android Studio workspace instead.
 
 A folder appears in the export only when a file lands in it, so a folder holding nothing
 but scripts leaves no empty directory behind. The exception is a packed Source Code

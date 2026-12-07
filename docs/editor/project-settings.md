@@ -343,6 +343,7 @@ See [Monetization](../manual/monetization.md) for using both services.
 | **Google AdMob** | Disabled | Compiles in Google Mobile Ads and Google's consent SDK, for the [`AdMob`](../reference/classes/admob.md) class |
 | **AdMob App ID** | Google's sample app | The `com.google.android.gms.ads.APPLICATION_ID` entry of `AndroidManifest.xml`: the app ID from the AdMob console. Left empty, the export uses Google's sample app, which only shows test ads |
 | **Google Play Billing** | Disabled | Compiles in Google Play Billing, for the [`InAppPurchase`](../reference/classes/inapppurchase.md) class |
+| **Plugins** | All enabled | The [Android plugins](../manual/android-plugins.md) found in the project. An unticked one is left out of exports |
 
 The permission list covers the common Android permissions by manifest name. Two
 shortcuts sit above it: **None** clears the list, and **Game Defaults** selects
@@ -363,6 +364,10 @@ the checkboxes. As on iOS, it also warns when **AdMob App ID** holds an ad unit 
 
 With AdMob on, also declare in the Play Console that the app contains ads and uses the
 advertising ID. See [Monetization](../manual/monetization.md) for using both services.
+
+**Plugins** lists every folder of the project with a `doriax-plugin.yaml`, read when the
+dialog opens. A plugin the export would refuse shows the reason under its name. A plugin
+can also raise Min SDK, which the dialog reports with the services.
 
 ## Where the values are stored
 

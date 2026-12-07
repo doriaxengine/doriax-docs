@@ -40,6 +40,7 @@ manifest and Gradle files do not have to be edited by hand:
 | Application name | `app/src/main/res/values/strings.xml` |
 | Fullscreen theme | `app/src/main/res/values/styles.xml` and `MainActivity.java` |
 | Launcher icon, or the adaptive foreground/background pair | `app/src/main/res/drawable` and `mipmap-anydpi-v26` |
+| [Plugins](../manual/android-plugins.md) of the project | `plugins/<Name>`, `settings.gradle`, `app/build.gradle` and the manifest |
 
 An export with no architecture selected fails rather than producing an APK that cannot
 run, so keep at least one ABI ticked.
@@ -61,6 +62,18 @@ service left on, it raises `minSdkVersion` to what the library needs (24 for AdM
 for Play Billing) and `compileSdk` to at least 35. With AdMob on, it also writes the
 **AdMob App ID** into the manifest. See [Monetization](../manual/monetization.md) for
 using them.
+
+## Your own Android code
+
+Java or Kotlin code, libraries, manifest entries and resources of your own go in a
+plugin folder of the project, not in the workspace: the export rewrites the workspace
+every time. A Source Code export turns each plugin into a Gradle library module of the
+workspace and registers its class, which scripts call through
+[`NativePlugin`](../reference/classes/nativeplugin.md). See
+[Android Plugins](../manual/android-plugins.md).
+
+The workspace template has one module besides `app` for this: `plugin-api`, with the
+`Plugin` base class from `engine/platform/android/java-plugin`.
 
 ## Resource packaging
 

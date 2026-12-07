@@ -379,8 +379,9 @@ their targets and before they are drawn, to pose bones over them and place IK ta
 
 ## Service events
 
-The [monetization services](monetization.md) and [multiplayer](multiplayer.md) report
-through static events of their classes, which belong to no entity or scene:
+The [monetization services](monetization.md), [multiplayer](multiplayer.md) and
+[Android plugins](android-plugins.md) report through static events of their classes,
+which belong to no entity or scene:
 
 | Class | Events |
 | --- | --- |
@@ -388,6 +389,7 @@ through static events of their classes, which belong to no entity or scene:
 | [`InAppPurchase`](../reference/classes/inapppurchase.md#events) | `onInitialized`, `onDisconnected`, `onProductsQueried`, `onPurchaseUpdated`, `onPurchaseFailed`, `onPurchasesQueried`, `onPurchaseAcknowledged`, `onPurchaseConsumed` |
 | [`WebPortal`](../reference/classes/webportal.md#events) | `onInitialized`, `onAdStarted`, `onAdFinished`, `onAdError`, `onDataLoaded`, `onDataLoadFailed`, `onDataSaveFailed` |
 | [`Network`](../reference/classes/network.md#events) | `onPeerConnected`, `onPeerDisconnected`, `onConnected`, `onConnectionFailed`, `onDisconnected` |
+| [`NativePlugin`](../reference/classes/nativeplugin.md#events) | `onEvent` |
 
 Pass the static member to `REGISTER_EVENT` in C++ or `RegisterEvent` in Lua:
 
@@ -452,5 +454,5 @@ component callback of a scene at once.
 
 - [Engine](../reference/classes/engine.md) — engine events (`onUpdate`, input, lifecycle)
 - [PhysicsSystem](../reference/classes/physicssystem.md) — collision and contact events
-- [AdMob](../reference/classes/admob.md), [InAppPurchase](../reference/classes/inapppurchase.md), [WebPortal](../reference/classes/webportal.md), [Network](../reference/classes/network.md) — service events
+- [AdMob](../reference/classes/admob.md), [InAppPurchase](../reference/classes/inapppurchase.md), [WebPortal](../reference/classes/webportal.md), [Network](../reference/classes/network.md), [NativePlugin](../reference/classes/nativeplugin.md) — service events
 - Script workflow: [Creating Scripts](creating-scripts.md)

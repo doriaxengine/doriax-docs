@@ -257,6 +257,8 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
     - [PurchaseDetails](classes/inapppurchase.md#purchasedetails)
 - [WebPortal](classes/webportal.md)
 - [Network](classes/network.md)
+- [NativePlugin](classes/nativeplugin.md)
+    - [PluginValue](classes/nativeplugin.md#pluginvalue)
 
 ## Systems
 

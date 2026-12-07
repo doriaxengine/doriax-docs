@@ -135,6 +135,7 @@ nav:
       - Threading & Async Loading: 'manual/threading-and-async-loading.md'
       - Monetization: 'manual/monetization.md'
       - Multiplayer: 'manual/multiplayer.md'
+      - Android Plugins: 'manual/android-plugins.md'
   - Reference:
       - API Index: 'reference/index.md'
       - Enumerations: 'reference/enums.md'
@@ -208,6 +209,7 @@ nav:
           - InAppPurchase: 'reference/classes/inapppurchase.md'
           - WebPortal: 'reference/classes/webportal.md'
           - Network: 'reference/classes/network.md'
+          - NativePlugin: 'reference/classes/nativeplugin.md'
       - Scripting:
           - ScriptBase: 'reference/classes/scriptbase.md'
       - Math:
