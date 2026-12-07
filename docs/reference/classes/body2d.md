@@ -254,7 +254,7 @@ Computed mass and moment of inertia. Updated automatically when [applyMassFromSh
 
 * `void load()`
 
-Registers all shapes with the Box2D world and activates the body. Must be called after creating shapes. Call again to rebuild the body after runtime shape changes.
+Registers all shapes with the Box2D world and activates the body at the entity's transform, so its pose can be read and set right away. Must be called after creating shapes. Call again to rebuild the body after runtime shape changes.
 
 ---
 
