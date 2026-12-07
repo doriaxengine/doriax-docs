@@ -28,7 +28,7 @@ targets, and runtime action components — all driven by the `ActionSystem` at r
 | --- | --- |
 | **Transform** | Position, rotation, scale (translate, rotate, scale tracks) |
 | **Color / Alpha** | Color tint and opacity |
-| **Sprite frame** | Active frame index for a `Sprite` atlas |
+| **Sprite animation** | Which of a `Sprite`'s frames shows, one after another |
 | **Skeletal clip** | Bone transforms from an imported GLTF animation |
 | **Morph weights** | Blend shape weights for facial or deformation animation |
 | **Particle playback** | Play/stop state of a `Particles` action |
@@ -185,11 +185,14 @@ track entity selected (double-click its block to select it):
 
 ## Sprite animation
 
-For 2D frame animation, add a **Sprite Frame** track and set keyframes to specific
-frame names or indices from the sliced sprite sheet. Keep frame intervals consistent
-for smooth playback.
+For 2D frame animation, add a **Sprite Animation** action: **+ Add Action → Sprite
+Animation** in the timeline, which targets what the animation targets, or a child of the
+sprite in the Structure panel (**Animation → Sprite Animation** in the create menu), which
+targets that sprite. Each entry under **Animation Frames** has a **Sprite Frame**, the
+index of a frame in the sprite's **Sprite Frames** list, and an **Interval (ms)**, how long
+that frame shows. Its block in the timeline lasts as long as the intervals added together.
 
-The runtime equivalent is `SpriteAnimation`. Identify a sprite animation by its
+`SpriteAnimation` runs the same action from scripts. Identify a sprite animation by its
 **entity name** (Structure panel) — `SpriteAnimationComponent` has no separate Name
 field. See the [Sprite Slicer](sprite-slicer.md) page for how to prepare a sprite sheet.
 
