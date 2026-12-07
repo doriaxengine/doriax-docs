@@ -19,7 +19,7 @@ Base of [Scene](scene.md). Entity/component CRUD and hierarchy.
 | `findComponent` / `addComponent` / `removeComponent` | ECS data access |
 | `getEntityList` | All entity ids |
 
-User entities start at id 1001; system entities use 1–1000.
+User entities start at id 1001; system entities use 1–1000, then ids from 0xFF000000 when those are taken.
 
 ## Method details
 

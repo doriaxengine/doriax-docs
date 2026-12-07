@@ -75,7 +75,8 @@ Important registry methods:
 | `getSignature(entity)` | Return the component bitset for the entity |
 
 `EntityManager` reserves IDs `1..1000` for system entities and starts user entities at
-`1001`. `NULL_ENTITY` is `0`.
+`1001`. Once `1..1000` are taken, system entities come from `0xFF000000` up, above every
+user ID. `NULL_ENTITY` is `0`.
 
 ## Transform and hierarchy
 
