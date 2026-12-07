@@ -65,7 +65,7 @@ Important registry methods:
 | --- | --- |
 | `createEntity()` | Create from the scene's default entity pool |
 | `createUserEntity()` | Create a user entity, starting at `EntityManager::firstUserEntity()` |
-| `createSystemEntity()` | Create a system entity from the reserved system range |
+| `createSystemEntity()` | Create a system entity from the reserved system ranges |
 | `destroyEntity(entity)` | Destroy an entity and remove its components. Its children move up to its parent |
 | `addComponent<T>(entity)` | Default-construct a component directly in ECS storage |
 | `addComponent(entity, value)` | Attach configured component data; the type is deduced |
@@ -76,7 +76,8 @@ Important registry methods:
 
 `EntityManager` reserves IDs `1..1000` for system entities and starts user entities at
 `1001`. Once `1..1000` are taken, system entities come from `0xFF000000` up, above every
-user ID. `NULL_ENTITY` is `0`.
+user ID, so test an ID with `EntityManager::isUserEntity(entity)` rather than comparing it
+with `firstUserEntity()`. `NULL_ENTITY` is `0`.
 
 ## Transform and hierarchy
 
