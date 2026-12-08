@@ -164,6 +164,17 @@ class isn't created there: one plugin starts once. The C++ part
 answers where no other part does; list its platforms with `cpp.platforms` to compile it
 only where it is needed.
 
+## Sharing a plugin between projects
+
+A plugin is one folder, so the same plugin serves many projects. Copy the folder into each
+one, or keep the plugin in a repository of its own and add it to each project as a Git
+submodule, which keeps every project on the version it was tested with.
+
+A symbolic link to a plugin folder kept elsewhere works too: the editor, Play and exports
+build its parts from where the link is. Exports don't follow links for other files, though,
+so files kept in a linked plugin's folder outside its parts, like a Lua module, can be left
+out of them; use a copy or a submodule for a plugin that brings those.
+
 ## Turning plugins off
 
 **Project Settings → Plugins** lists the plugins found in the project with their parts.
