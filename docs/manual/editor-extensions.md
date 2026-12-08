@@ -30,18 +30,6 @@ Lua state of its own, with Lua's standard libraries, `require` finding the other
 the folder, and two tables of the editor: `Editor` and `UI`. Editor parts never ship with
 the project.
 
-## Trusting a project
-
-With Lua's standard libraries, editor scripts can read and write files and run programs,
-as any program on the computer can. So the editor runs them only in a project you trust.
-When a project with editor parts opens, it asks first, and keeps the answer for that
-project folder in its own `settings.yaml`, never in the project, so a project you download
-can't turn its scripts on by itself.
-
-Until you trust the project, the **Plugins** menu has only **Run Editor Extensions...**,
-which asks again. **Project Settings → Plugins → Editor Extensions** turns them on or off
-later.
-
 ```lua
 -- plugins/LevelTools/editor/main.lua
 local spacing = 2.0
@@ -62,6 +50,18 @@ Editor.addWindow("Level Tools", function()
     end
 end, true)
 ```
+
+## Trusting a project
+
+With Lua's standard libraries, editor scripts can read and write files and run programs,
+as any program on the computer can. So the editor runs them only in a project you trust.
+When a project with editor parts opens, it asks first, and keeps the answer for that
+project folder in its own `settings.yaml`, never in the project, so a project you download
+can't turn its scripts on by itself.
+
+Until you trust the project, the **Plugins** menu has only **Run Editor Extensions...**,
+which asks again. **Project Settings → Plugins → Editor Extensions** turns them on or off
+later.
 
 ## Menus and windows
 

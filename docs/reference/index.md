@@ -258,6 +258,7 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 - [WebPortal](classes/webportal.md)
 - [Network](classes/network.md)
 - [NativePlugin](classes/nativeplugin.md)
+    - [Plugin](classes/nativeplugin.md#plugin)
     - [PluginValue](classes/nativeplugin.md#pluginvalue)
 
 ## Systems

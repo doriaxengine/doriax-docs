@@ -67,7 +67,7 @@ cpp:
 ```
 
 `name` is the name scripts call the plugin by: letters, digits and underscores, starting
-with a letter, and unique in the project. The keys of each section are on the page of its
+with a letter, and unique in the project, also ignoring letter case. The keys of each section are on the page of its
 part. An export refuses a plugin whose descriptor has a mistake, and says which key.
 
 ## Calling a plugin

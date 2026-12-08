@@ -141,13 +141,13 @@ run on the UI thread:
 
 | Method | When |
 | --- | --- |
-| `onCreate()` | The activity was created, before the engine starts. `getActivity()` works from here on |
+| `onCreate()` | The activity is being created, before the engine starts. `getActivity()` works from here on, but the activity has no views yet: add views in `onStart()` |
 | `onStart()` / `onStop()` | The app became visible, or no longer is |
 | `onResume()` / `onPause()` | The app came to the foreground, or left it |
 | `onDestroy()` | The activity is closing |
 | `onActivityResult(requestCode, resultCode, data)` | An activity the plugin started returned |
 | `onRequestPermissionsResult(requestCode, permissions, grantResults)` | The player answered a permission request |
-| `onNewIntent(intent)` | The running app was opened with another intent, for example from a notification or a link |
+| `onNewIntent(intent)` | The running app was opened with another intent, for example from a notification or a link. `getActivity().getIntent()` returns it too |
 
 Every plugin gets every result, so pick request codes of your own and check them.
 

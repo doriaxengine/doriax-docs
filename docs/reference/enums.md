@@ -7,8 +7,9 @@ description: Doriax API enumerations exposed to C++ and Lua.
 Most enums are exposed as Lua namespaces (`Scaling.FITWIDTH`) and C++ `enum class`
 types. C++-only enums are noted below. See [Engine](classes/engine.md) for `Scaling`,
 `Platform`, and `GraphicBackend`, and [AdMob](classes/admob.md#enumerations),
-[InAppPurchase](classes/inapppurchase.md#enumerations) and
-[WebPortal](classes/webportal.md#enumerations) for the values of their enums.
+[InAppPurchase](classes/inapppurchase.md#enumerations),
+[WebPortal](classes/webportal.md#enumerations) and
+[NativePlugin](classes/nativeplugin.md#enumerations) for the values of their enums.
 
 | Enum | Typical use |
 | --- | --- |
@@ -56,6 +57,7 @@ types. C++-only enums are noted below. See [Engine](classes/engine.md) for `Scal
 | `RecurrenceMode` / `SubscriptionReplacementMode` | Subscription pricing and plan changes |
 | `WebPortalType` / `WebPortalAdType` / `WebPortalEnvironment` | Web game portals |
 | `NetworkState` | Multiplayer sessions |
+| `PluginValueType` | What a native plugin value holds (C++ only) |
 
 Run `doriax/generate_api_suggestions.py` against the engine binding folder for the
 authoritative member list when documenting new enum values.

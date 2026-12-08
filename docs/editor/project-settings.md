@@ -378,10 +378,11 @@ until it is fixed or unticked. The **(?)** at the end of a row shows the plugin'
 The unticked plugins are saved as `disabledPlugins` in `project.yaml`. See
 [Plugins](../manual/plugins.md).
 
-When a plugin has an `editor` part, the tab also has **Editor Extensions**. Ticked, the
-[Lua of editor parts](../manual/editor-extensions.md#trusting-a-project) runs in the
-editor, with full access to the computer, so tick it only for a project you trust. It is
-saved in the editor's `settings.yaml` for this project folder, not in the project.
+When a plugin has an `editor` part, or you trusted the project before, the tab also has
+**Editor Extensions**. Ticked, the
+[Lua of editor parts](../manual/editor-extensions.md#trusting-a-project) runs in the editor,
+with full access to the computer, so tick it only for a project you trust. It is saved in
+the editor's `settings.yaml` for this project folder, not in the project.
 
 ## Where the values are stored
 
