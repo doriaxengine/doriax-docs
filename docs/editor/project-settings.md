@@ -370,10 +370,10 @@ with the services.
 ## Plugins
 
 Under **Project Plugins**, the **Plugins** tab lists every folder of the project with a
-`doriax-plugin.yaml`, showing its folder and the parts it has: Android, iOS, macOS, Web,
-C++, Lua and Editor. **Refresh** scans the project and the plugin library again while the
-dialog is open, and on **OK** the editor parts of plugins it found start, as with
-**Project → Reload Plugins**. Untick a plugin to keep its folder in the project but leave
+`doriax-plugin.yaml`, showing its version, its folder and the parts it has: Android, iOS,
+macOS, Web, C++, Lua and Editor. **Refresh**, at the top of the tab, scans the project and
+the plugin library again while the dialog is open, and on **OK** the editor parts of
+plugins it found start, as with **Project → Reload Plugins**. Untick a plugin to keep its folder in the project but leave
 it out of every build and of the editor. A plugin whose descriptor has a mistake shows it
 under its parts; exports refuse it until it is fixed or unticked.
 
@@ -388,10 +388,14 @@ The unticked plugins are saved as `disabledPlugins` in `project.yaml`. See
   and version.
 - When the library has another version than the project recorded, the row says so, and
   **Use** with the version records the one installed.
-- **Copy to Project** copies the plugin into the project's `plugins` folder, where it
-  becomes one of the project's own, for a team or a build server.
-- Editor tools, plugins with only an `editor` part, run in every project and have no box.
-- A plugin the project uses but the library lacks is listed with **Stop Using**.
+- **Copy to Project** copies the plugin into the project's `plugins` folder on **OK**,
+  where it becomes one of the project's own, for a team or a build server. Until then,
+  **Don't Copy** takes it back.
+- Editor tools, plugins with only an `editor` part, run in every project. They have a box
+  only while `project.yaml` names them, to take them out of it.
+- A plugin the project uses but the library lacks is listed with **Stop Using**. Names
+  count letter for letter, so the row also names a library plugin that differs only in
+  case.
 
 When a project plugin has an `editor` part, or you trusted the project before, a separate
 **Editor Extensions** section appears below. Ticking **Allow editor extensions to run**, on

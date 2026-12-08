@@ -225,8 +225,9 @@ folder:
   and similar) are copied to both trees.
 
 - **Plugin code** — the part folders of a [plugin](../manual/plugins.md) (`android`, `ios`,
-  `macos`, `web`, `cpp` and `editor`) and its `doriax-plugin.yaml` — reaches none of the
-  three. Exports put each part where its platform builds it.
+  `macos`, `web`, `cpp`, `lua` and `editor`) and its `doriax-plugin.yaml` — is left out of
+  these copies. Exports put each part where its platform builds it, and the `.lua` files of
+  a `lua` part in `lua/<plugin name>/`.
 
 A folder appears in the export only when a file lands in it, so a folder holding nothing
 but scripts leaves no empty directory behind. The exception is a packed Source Code

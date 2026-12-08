@@ -13,7 +13,7 @@ control and a teammate opening the same project keeps their own toolchain and ke
 Anything the game itself carries — application identity, canvas, window, directories,
 per-platform settings — is in [Project Settings](project-settings.md) instead.
 
-The dialog is a modal with five tabs and an **OK** / **Cancel** footer.
+The dialog is a modal with six tabs and an **OK** / **Cancel** footer.
 
 ## General
 
@@ -148,8 +148,13 @@ plugins installed once, which projects use by ticking them in
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | **Library Folder** | `plugins` in the user's Doriax folder | Where plugins installed for every project go: copy a plugin folder into it. **Open** shows it in the file manager |
-| **Extra Folders** | None | More folders with plugins, like the folder of a plugin you develop beside several games. Each one is a plugin folder or a folder of them. **Remove** takes one out of the list |
-| **Plugins** | — | What the folders hold: each plugin's name, version and parts. An editor tool runs in every project |
+| **Extra Folders** | None | More folders with plugins, like the folder of a plugin you develop beside several games. Each one is a plugin folder or a folder of them. **Add** picks one, and the trash button takes one out of the list |
+
+**Installed Plugins** below lists what the folders hold: each plugin's name, version and
+parts, with its folder in the tooltip. An editor tool runs in every project. When two
+folders hold a plugin of the same name, the first folder's is used and the other says so.
+**Refresh** scans the folders again, after you copy a plugin in, and on **OK** the editor
+parts of the plugins it found start.
 
 These folders are kept in `plugin_library.yaml` in the user's Doriax folder, not in
 `settings.yaml`: the library's editor parts run without a trust prompt, so only you can
@@ -163,7 +168,8 @@ build being slower. The button is disabled while a scene is playing.
 
 ## Where the values are stored
 
-Everything but the secrets goes to the editor's `settings.yaml`, beside `editor.log` —
+Everything but the secrets and the plugin library's folders goes to the editor's
+`settings.yaml`, beside `editor.log` —
 the [FAQ](../about/faq.md#where-can-i-find-the-editor-crash-log) lists the per-platform
 path.
 

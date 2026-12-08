@@ -179,8 +179,8 @@ name and the module's path in the folder:
 local helpers = require("Terrain.helpers")
 ```
 
-They load the same way in Play, in Debug Scene and in exports, which copy them into the Lua
-folder of the game as `Terrain/helpers.lua`. A file of the project's own Lua folder at that
+They load the same way in the editor, in Play, in Debug Scene and in exports, which copy
+the part's `.lua` files into the Lua folder of the game as `Terrain/helpers.lua`. A file of the project's own Lua folder at that
 path comes first, and an export refuses the two.
 
 ## The plugin library
@@ -208,11 +208,13 @@ libraryPlugins:
 - The editor parts of library plugins are yours, so they run without the
   [trust prompt](editor-extensions.md#trusting-a-project) that a project's own ask for.
 - A project plugin of the same name comes first, and the library's is left out.
+- When two library folders hold a plugin of the same name, the first folder's is used: the
+  library folder, then the extra folders in their order. The other one says so in the list.
 - When the library has another version than the project recorded, Play and exports warn,
   and the tab offers to record it. When it lacks the plugin, exports stop and name it.
-- **Copy to Project** copies a library plugin into the project's `plugins` folder, where it
-  becomes the project's own: for a team or a build server, whose computers don't have your
-  library.
+- **Copy to Project** copies a library plugin into the project's `plugins` folder on
+  **OK**, where it becomes the project's own: for a team or a build server, whose computers
+  don't have your library.
 
 Exports copy the library plugins they use into what they generate, so the exported game
 needs no library. A plugin in a Git repository of its own can also be added to projects as
