@@ -369,20 +369,22 @@ with the services.
 
 ## Plugins
 
-The **Plugins** tab lists every folder of the project with a `doriax-plugin.yaml`, read
-when the dialog opens, with the parts each one has: Android, iOS, macOS, Web, C++ and
-Editor. Untick a plugin to keep its folder but leave it out of every build and of the
-editor. A plugin whose descriptor has a mistake shows it under its name; exports refuse it
-until it is fixed or unticked. The **(?)** at the end of a row shows the plugin's folder.
+Under **Project Plugins**, the **Plugins** tab lists every folder of the project with a
+`doriax-plugin.yaml`, showing its folder and the parts it has: Android, iOS, macOS, Web,
+C++ and Editor. **Refresh** scans the project folder again while the dialog is open. Untick
+a plugin to keep its folder in the project but leave it out of every build and of the
+editor. A plugin whose descriptor has a mistake shows it under its parts; exports refuse it
+until it is fixed or unticked.
 
 The unticked plugins are saved as `disabledPlugins` in `project.yaml`. See
 [Plugins](../manual/plugins.md).
 
-When a plugin has an `editor` part, or you trusted the project before, the tab also has
-**Editor Extensions**. Ticked, the
-[Lua of editor parts](../manual/editor-extensions.md#trusting-a-project) runs in the editor,
-with full access to the computer, so tick it only for a project you trust. It is saved in
-your user's Doriax folder for this project folder, not in the project.
+When a plugin has an `editor` part, or you trusted the project before, a separate **Editor
+Extensions** section appears below. Allowing **Project Trust** lets the
+[Lua of editor parts](../manual/editor-extensions.md#trusting-a-project) run in the editor,
+with full access to the computer, and **Status** lists which editor plugins are active or
+blocked. Tick it only for a project you trust; it is saved in your user's Doriax folder for
+this project folder, not in the project.
 
 ## Where the values are stored
 
