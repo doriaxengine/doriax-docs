@@ -49,6 +49,7 @@ A `Texture` object is a lightweight handle; the actual GPU resource is managed i
 | bool | [isFramebuffer](#isframebuffer) | C++ \| Lua |
 | bool | [isFramebufferOutdated](#isframebufferoutdated) | C++ \| Lua |
 | void | [releaseData](#releasedata) | C++ \| Lua |
+| bool | [reloadFile](#reloadfile) | C++ |
 
 ## Enumerations
 
@@ -385,3 +386,11 @@ Returns `true` if this texture was created from a [Framebuffer](framebuffer.md) 
 * void **releaseData**()
 
 Frees the CPU-side pixel data after it has been uploaded to the GPU. Reduces memory usage on platforms with limited RAM. The texture remains valid for rendering.
+
+---
+
+### reloadFile
+
+* static bool **reloadFile**(const std::string& path)
+
+Reads an image file again into every 2D texture loaded from it. The GPU textures keep their handles, so whatever draws them shows the new pixels on the next frame. Returns `true` when the image also changed size or transparency: sprites, UI images and materials built from those must then be rebuilt, which the editor does for its scenes. Textures that keep their pixels on the CPU (see [releaseDataAfterLoad](#releasedataafterload)) and cube maps are left as they are.

@@ -53,6 +53,12 @@ A dragged-in file never replaces one with the same name: it arrives with a numbe
 such as `grass_2.png`. To update an asset in place, overwrite it from the file manager
 instead.
 
+An image saved over by a paint program or a script shows its new pixels within about a
+second, with no restart: in the scene views, in a running Play session, in its thumbnail
+and in an open image viewer. Sprites and UI images follow a new size, and materials a new
+transparency. Skyboxes and terrain maps are the exception: reopen the scene to see them
+change.
+
 !!! tip "File naming"
     Use lowercase, hyphen-or-underscore-separated file names without spaces. Consistent
     naming avoids case-sensitivity issues on Linux and Android and makes asset paths
