@@ -180,8 +180,9 @@ local helpers = require("Terrain.helpers")
 ```
 
 They load the same way in the editor, in Play, in Debug Scene and in exports, which copy
-the part's `.lua` files into the Lua folder of the game as `Terrain/helpers.lua`. A file of the project's own Lua folder at that
-path comes first, and an export refuses the two.
+the part's `.lua` files into the Lua folder of the game as `Terrain/helpers.lua`. A file of
+the project's own Lua folder at that path, or at `lua/Terrain/helpers.lua`, comes first, and
+an export refuses the two.
 
 ## The plugin library
 

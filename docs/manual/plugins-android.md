@@ -176,7 +176,7 @@ for the running app arrives through `onNewIntent`.
 For each plugin, a Source Code export:
 
 1. Copies the `android` folder to `workspaces/androidstudio/plugins/<Name>` and writes a
-   `build.gradle` there, making it an Android library module named `plugin-<Name>`.
+   `build.gradle` there, making it the Android library module `:plugins:<Name>`.
 2. Adds the module to `settings.gradle` and to the dependencies of the `app` module.
 3. Registers `android.class` in the app's manifest, as the `<meta-data>` entry
    `org.doriaxengine.plugin.<Name>`.
