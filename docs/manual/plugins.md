@@ -17,7 +17,7 @@ Doriax is updated. Copying the folder into another project installs it there.
 ## A plugin folder
 
 Any folder of the project with a `doriax-plugin.yaml` is a plugin. Each part is a folder
-next to it, and each is optional:
+next to it, named in lower case as below, and each is optional:
 
 ```
 MyGame/
@@ -182,7 +182,7 @@ local helpers = require("Terrain.helpers")
 They load the same way in the editor, in Play, in Debug Scene and in exports, which copy
 the part's `.lua` files into the Lua folder of the game as `Terrain/helpers.lua`. A file of
 the project's own Lua folder at that path, or at `lua/Terrain/helpers.lua`, comes first, and
-an export refuses the two.
+an export refuses the two, also when only their letter case differs.
 
 ## The plugin library
 
