@@ -318,8 +318,10 @@ check the game on other screens without resizing the editor. Pick a landscape or
 portrait preset, or set the **Custom** fields to any width and height: drag them, or
 click to type. A screen's size in pixels, such as 1920 and 1080, works as well as
 a ratio; only the proportion counts. While the scene plays, the viewport shrinks to the
-largest area of that proportion that fits the panel, with black bars around it, and the
-game gets that area as its window. The cursor of a
+largest area of that proportion that fits the panel, and the game gets that area as its
+window. The panel's own color fills the rest, so black bars that the game draws itself,
+as with a letterbox [scaling mode](../manual/multiple-resolutions.md#scaling-modes), are not
+mistaken for the editor's. The cursor of a
 [captured](../manual/input.md#cursor-visibility-locking-and-positioning) game stays
 inside it too.
 
