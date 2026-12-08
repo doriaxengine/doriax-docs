@@ -371,8 +371,9 @@ with the services.
 
 Under **Project Plugins**, the **Plugins** tab lists every folder of the project with a
 `doriax-plugin.yaml`, showing its folder and the parts it has: Android, iOS, macOS, Web,
-C++ and Editor. **Refresh** scans the project folder again while the dialog is open. Untick
-a plugin to keep its folder in the project but leave it out of every build and of the
+C++ and Editor. **Refresh** scans the project folder again while the dialog is open, and on
+**OK** the editor parts of plugins it found start, as with **Project → Reload Plugins**.
+Untick a plugin to keep its folder in the project but leave it out of every build and of the
 editor. A plugin whose descriptor has a mistake shows it under its parts; exports refuse it
 until it is fixed or unticked.
 
@@ -380,7 +381,8 @@ The unticked plugins are saved as `disabledPlugins` in `project.yaml`. See
 [Plugins](../manual/plugins.md).
 
 When a plugin has an `editor` part, or you trusted the project before, a separate **Editor
-Extensions** section appears below. Allowing **Project Trust** lets the
+Extensions** section appears below. Ticking **Allow editor extensions to run**, on its
+**Project Trust** row, lets the
 [Lua of editor parts](../manual/editor-extensions.md#trusting-a-project) run in the editor,
 with full access to the computer, and **Status** lists which editor plugins are active or
 blocked. Tick it only for a project you trust; it is saved in your user's Doriax folder for
@@ -389,8 +391,8 @@ this project folder, not in the project.
 ## Where the values are stored
 
 Everything on this dialog except **Editor Extensions** is written to `project.yaml`, and
-only values that differ from their default are written — a project that never opens the Platforms tab keeps a clean
-file.
+only values that differ from their default are written — a project that never opens the
+Platforms tab keeps a clean file.
 
 | Block | Holds |
 | --- | --- |

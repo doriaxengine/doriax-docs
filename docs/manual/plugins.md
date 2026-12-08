@@ -171,8 +171,9 @@ Untick one to keep its folder but leave it out of every build and of the editor.
 also shows what is wrong with a plugin whose descriptor has a mistake. It is saved as
 `disabledPlugins` in `project.yaml`.
 
-**Project → Reload Plugins** reads the plugins again, for the editor parts of plugins added
-while the project is open. Builds always read them anew.
+**Project → Reload Plugins**, or **Refresh** and then **OK** in that tab, reads the plugins
+again, for the editor parts of plugins added while the project is open. Builds always read
+them anew.
 
 ## What builds where
 
