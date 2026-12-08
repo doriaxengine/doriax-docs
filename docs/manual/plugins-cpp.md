@@ -190,6 +190,9 @@ the executable of that platform:
 - **Desktop exports** copy them next to the executable.
 - **CMake builds of Source Code exports** copy them next to the executable after it
   links, and on Linux and macOS add the executable's folder to its library search path.
+  In the macOS app that CMake's Xcode generator builds, `-p macos-xcode`, each `.dylib`
+  is then signed with the identity Xcode signs the app with, as Xcode refuses an app with
+  unsigned code in it.
 
 A Linux library needs its soname, as SDKs ship them, so the executable asks for it by name
 rather than by the path it was linked from.
