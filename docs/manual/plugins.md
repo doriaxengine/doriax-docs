@@ -159,7 +159,8 @@ name and methods everywhere. In the descriptor above, Android runs the Java clas
 Objective-C or Swift class, web exports the JavaScript class, and the desktops the C++
 class.
 
-When a platform has both its own part and the C++ part, its own part answers. The C++ part
+When a platform has both its own part and the C++ part, its own part answers, and the C++
+class isn't created there: one plugin starts once. The C++ part
 answers where no other part does; list its platforms with `cpp.platforms` to compile it
 only where it is needed.
 

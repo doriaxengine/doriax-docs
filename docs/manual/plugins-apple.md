@@ -65,7 +65,9 @@ ios:
 | `packages` | No | Swift packages: `url` of the repository, the lowest `version` (up to the next major one) and the `products` to link |
 | `plist` | No | `Info.plist` keys: strings, booleans, numbers, lists and maps. A quoted value stays a string. The keys of the app's identity, like `CFBundleIdentifier`, are the export's |
 
-A package two plugins ask for is added once, at the higher version. A list in `plist` adds
+A package two plugins ask for is added once, at the higher version. Both versions need
+the same major number, as each takes releases up to its next major one: the export refuses
+`1.2.0` with `2.0.0`, and names the plugins. A list in `plist` adds
 its items to the list the app or another plugin already has, like
 `LSApplicationQueriesSchemes`, `CFBundleURLTypes` or `SKAdNetworkItems`. Any other key two
 plugins set gets the value of the later plugin by name, and the export warns.

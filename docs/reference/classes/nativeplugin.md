@@ -121,7 +121,8 @@ Call it from the engine thread, where scripts run.
 
 Add and remove C++ plugins. `addPlugin` replaces a C++ plugin of the same name, sets the
 plugin's name and calls its `onCreate()`; `removePlugin` calls `onDestroy()` before the
-object goes. The generated code of a build adds the classes of the project's
+object goes. Where a platform part answers by that name, `addPlugin` leaves the C++
+plugin out, so a plugin starts once. The generated code of a build adds the classes of the project's
 [C++ plugins](../../manual/plugins-cpp.md) this way, and the engine clears them when it
 shuts down.
 

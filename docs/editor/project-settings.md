@@ -382,7 +382,7 @@ When a plugin has an `editor` part, or you trusted the project before, the tab a
 **Editor Extensions**. Ticked, the
 [Lua of editor parts](../manual/editor-extensions.md#trusting-a-project) runs in the editor,
 with full access to the computer, so tick it only for a project you trust. It is saved in
-the editor's `settings.yaml` for this project folder, not in the project.
+your user's Doriax folder for this project folder, not in the project.
 
 ## Where the values are stored
 

@@ -56,8 +56,10 @@ end, true)
 With Lua's standard libraries, editor scripts can read and write files and run programs,
 as any program on the computer can. So the editor runs them only in a project you trust.
 When a project with editor parts opens, it asks first, and keeps the answer for that
-project folder in its own `settings.yaml`, never in the project, so a project you download
-can't turn its scripts on by itself.
+project folder in `trusted_projects.yaml` of your user's Doriax folder: `~/.config/doriax`
+on Linux, `%APPDATA%\Doriax` on Windows and `~/Library/Application Support/Doriax` on
+macOS. It is never read from the project or from the folder the editor starts in, so a
+project you download can't turn its scripts on by itself.
 
 Until you trust the project, the **Plugins** menu has only **Run Editor Extensions...**,
 which asks again. **Project Settings → Plugins → Editor Extensions** turns them on or off

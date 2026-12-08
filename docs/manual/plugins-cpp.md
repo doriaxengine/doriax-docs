@@ -50,7 +50,7 @@ cpp:
 
 On a platform the part doesn't build for, neither its sources nor its class are in the
 build. Where a plugin has its own part for a platform, like an `android` part, that part
-answers and the C++ class doesn't; see [One name on every platform](plugins.md#one-name-on-every-platform).
+answers and the C++ class isn't created; see [One name on every platform](plugins.md#one-name-on-every-platform).
 
 ## The plugin class
 
