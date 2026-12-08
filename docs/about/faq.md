@@ -75,8 +75,9 @@ import step that rewrites your files. The runtime opens standard formats directl
 OGG/WAV/MP3/FLAC for audio, and TTF/OTF/TTC for fonts. The file your content tool produces
 is the file the game loads.
 
-The exception is FBX: the editor converts it to a standard binary glTF, which the game
-loads in its place. The `.fbx` itself is left as it is.
+The exceptions are FBX, which the editor converts to a standard binary glTF the game loads
+in its place, and [sprite sheets](../editor/sprite-sheets.md), whose images the editor packs
+into one PNG. The source files are left as they are.
 
 A native export can optionally combine those original bytes into one `resources.pak`.
 That is packaging and light obfuscation, not a converted engine format — see

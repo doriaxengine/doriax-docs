@@ -314,7 +314,7 @@ Returns the directory holding compiled `.sdat` shader binaries, and the root for
 
 * `virtual std::string getImportPath()`
 
-Returns the directory holding the glTF conversions of FBX models: the project's `.doriax/imported` folder in the editor. It is empty in an exported build, where each conversion sits beside its FBX's path as `<name>.fbx.glb`. See [3D Graphics — FBX models](../../manual/3d-graphics.md#fbx-models).
+Returns the directory holding the files the editor makes from assets, the glTF conversions of FBX models and the packed images of [sprite sheets](../../editor/sprite-sheets.md): the project's `.doriax/imported` folder in the editor and in a build run from the project folder, as [Debug](../../editor/code-editor.md#debugging-scripts) and IDEs do. It mirrors the assets directory, and a file missing from the assets is looked for there. It is empty in an exported build, where each of those files sits beside its source's path, as `<name>.fbx.glb` or `<name>.sheet.png`. See [3D Graphics — FBX models](../../manual/3d-graphics.md#fbx-models).
 
 ---
 

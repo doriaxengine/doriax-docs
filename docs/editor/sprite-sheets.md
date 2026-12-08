@@ -106,7 +106,7 @@ The packed texture is not a file of the project. The editor keeps it in
 its images, or the contents of one of its folders changes. **Reimport** in the context menu
 of a `.sheet` file packs it on demand. Renaming, moving or deleting a sheet takes its packed
 texture along. Commit the `.sheet` file and the images: the editor packs every sheet when
-the project opens, and again before Play and export.
+the project opens, and again before Play, Debug and export.
 
 A texture names the packed image by the path of the sheet plus `.png`:
 `characters/hero.sheet` is the texture `characters/hero.sheet.png`. An export puts the image
@@ -129,9 +129,9 @@ at that path, so the same path works in a script:
 A sprite created this way has no frames: the frame table is not exported. Frames come with
 sprites made in the editor, in a scene or in a [bundle](bundles.md) a script instances.
 
-!!! note "Running the project outside the editor"
-    The packed image is found by the editor (Play) and in exports. A build of the project
-    run from its own folder, as from an IDE, does not look in `.doriax/imported/`.
+A build of the project run from its folder, as [Debug](code-editor.md#debugging-scripts)
+and IDEs do, reads the packed textures from `.doriax/imported/` too. The editor makes them,
+so after a fresh clone open the project in the editor once before building it outside.
 
 ## From agents
 
