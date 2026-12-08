@@ -170,8 +170,8 @@ with an event when it finishes.
 | `onPause` / `onResume` | iOS: the scene went to the background, or became active. macOS: the app stopped or became active |
 | `onOpenURL:` | The app was opened with a URL, like a link of one of its schemes (`CFBundleURLTypes` in `plist`) |
 | `emit:values:` | Sends an [event](plugins.md#events), from any thread |
-| `viewController` | iOS: the controller to present screens from |
-| `window` | macOS: the app's window |
+| `viewController` | iOS: the controller of the game's window, to present screens from |
+| `window` | macOS: the game's window, also while the app is in the background. Nil in `onCreate` and while the first scene starts, before the game's view is in its window |
 
 ## What the export writes
 
