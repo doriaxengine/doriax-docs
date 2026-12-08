@@ -311,8 +311,13 @@ which is the path textures use for it. The `.sheet` file is not exported. The fr
 sprite are written into the scene and bundle code, as the rects of that texture.
 
 The images a sheet lists ship too, like any other asset, unless its **Export Images** setting
-is off. With it off, the export stops when a texture in a scene or bundle uses one of those
-images on its own: turn the setting on, or use the sheet's frame instead.
+is off and no other sheet with it on lists them. With it off, the export stops when a texture
+in a scene or bundle uses one of those images on its own: turn the setting on, or use the
+sheet's frame instead.
+
+The export also stops when a sheet cannot be packed, with the reason in the Output panel,
+and when an asset already has the path of a packed texture, such as a `hero.sheet.png` next
+to `hero.sheet`: rename it.
 
 ## Desktop mode
 

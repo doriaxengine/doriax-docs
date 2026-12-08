@@ -35,8 +35,8 @@ Other ways to the same result:
 - Right-click selected images or folders in the Resources Browser and choose **Create
   Sprite Sheet**, or **New → Sprite Sheet** for an empty one.
 - Drag a `.sheet` file onto empty space of a 2D scene: it becomes a sprite with every frame.
-- Drag a `.sheet` file onto a sprite, or onto its texture in Properties, then add frames
-  with **Add from Sheet**.
+- Drag a `.sheet` file onto a sprite, or onto its texture in Properties, or pick it with the
+  texture's folder button, then add frames with **Add from Sheet**.
 
 ## The Sprite Sheet window
 
@@ -46,7 +46,7 @@ the packed texture on the right, with an outline around each frame.
 | Action | How |
 | --- | --- |
 | Add images | Drag images from the Resources Browser onto the list |
-| Add a folder | Drag a folder onto the list. Every image in it is a frame, in file name order, and images added to the folder later join the sheet |
+| Add a folder | Drag a folder onto the list. Every image directly in it is a frame, in file name order, and images added to the folder later join the sheet. Its subfolders are not included |
 | Rename a frame | Edit its name. Names are unique in a sheet; a frame starts with its file name, without the extension |
 | Reorder | The arrows of an entry. The order is the order sprites get the frames in |
 | Remove | The trash button. The image file stays in the project |
@@ -54,13 +54,13 @@ the packed texture on the right, with an outline around each frame.
 Every change is saved to the file and packed at once. Undo and redo work while the window,
 or the Resources Browser, has the focus.
 
-PNG, JPG, BMP, TGA, GIF and PSD images can be packed.
+PNG, JPG, BMP, TGA, GIF and PSD images can be packed; SVG and HDR images cannot.
 
 ### Packing settings
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| **Max Size** | 2048 | Largest width and height of the packed texture. Images that do not fit are an error in the Output window: raise it, or split the sheet |
+| **Max Size** | 2048 | Largest width and height of the packed texture, a power of two. Images that do not fit are an error in the Output window: raise it, or split the sheet |
 | **Padding** | 2 | Empty pixels between frames, so one frame never shows at the edge of another |
 | **Extrude** | 1 | Border pixels of each frame repeated outwards. It keeps a frame that is opaque to its edge, such as a tile, from fading at the edge under linear filtering |
 | **Trim** | on | Leaves the transparent border of each image out of the texture. The frame keeps the size of its image: the sprite draws only the part that is left, in the same place |
@@ -104,8 +104,9 @@ name without any animation entity.
 The packed texture is not a file of the project. The editor keeps it in
 `.doriax/imported/`, beside a table of its frames, and packs it again when the sheet, one of
 its images, or the contents of one of its folders changes. **Reimport** in the context menu
-of a `.sheet` file packs it on demand. Commit the `.sheet` file and the images; a fresh
-clone packs the sheets it needs when their scenes open.
+of a `.sheet` file packs it on demand. Renaming, moving or deleting a sheet takes its packed
+texture along. Commit the `.sheet` file and the images: the editor packs every sheet when
+the project opens, and again before Play and export.
 
 A texture names the packed image by the path of the sheet plus `.png`:
 `characters/hero.sheet` is the texture `characters/hero.sheet.png`. An export puts the image
