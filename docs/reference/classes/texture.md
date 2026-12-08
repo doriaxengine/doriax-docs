@@ -49,7 +49,8 @@ A `Texture` object is a lightweight handle; the actual GPU resource is managed i
 | bool | [isFramebuffer](#isframebuffer) | C++ \| Lua |
 | bool | [isFramebufferOutdated](#isframebufferoutdated) | C++ \| Lua |
 | void | [releaseData](#releasedata) | C++ \| Lua |
-| bool | [reloadFile](#reloadfile) | C++ |
+| static std::vector&lt;std::string&gt; | [getLoadedFiles](#getloadedfiles) | C++ |
+| static bool | [reloadFile](#reloadfile) | C++ |
 
 ## Enumerations
 
@@ -389,8 +390,16 @@ Frees the CPU-side pixel data after it has been uploaded to the GPU. Reduces mem
 
 ---
 
+### getLoadedFiles
+
+* static std::vector&lt;std::string&gt; **getLoadedFiles**()
+
+Returns the image files, each once, of the 2D textures on the GPU that [reloadFile](#reloadfile) can read again.
+
+---
+
 ### reloadFile
 
-* static bool **reloadFile**(const std::string& path)
+* static bool **reloadFile**(const std::string& path, bool& reshaped)
 
-Reads an image file again into every 2D texture loaded from it. The GPU textures keep their handles, so whatever draws them shows the new pixels on the next frame. Returns `true` when the image also changed size or transparency: sprites, UI images and materials built from those must then be rebuilt, which the editor does for its scenes. Textures that keep their pixels on the CPU (see [releaseDataAfterLoad](#releasedataafterload)) and cube maps are left as they are.
+Reads an image file again into every 2D texture loaded from it, with `path` as given to [setPath](#setpath). The GPU textures keep their handles, so whatever draws them shows the new pixels on the next frame. Returns `true` when a texture took the new image, and sets `reshaped` when the image also changed size or transparency: sprites, UI images and materials built from it must then be rebuilt, which the editor does for its scenes. A file that cannot be read leaves the textures as they were. Textures that keep their pixels on the CPU (see [releaseDataAfterLoad](#releasedataafterload)) and cube maps are left as they are. Call it on the main thread: from a loading thread it does nothing.
