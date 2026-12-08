@@ -61,9 +61,9 @@ on Linux, `%APPDATA%\Doriax` on Windows and `~/Library/Application Support/Doria
 macOS. It is never read from the project or from the folder the editor starts in, so a
 project you download can't turn its scripts on by itself.
 
-Until you trust the project, the **Plugins** menu has only **Run Editor Extensions...**,
-which asks again. **Project Settings → Plugins → Editor Extensions** turns them on or off
-later.
+Until you trust the project, its editor parts stay off, and **Run Editor Extensions...** at
+the top of the **Plugins** menu asks again. **Project Settings → Plugins → Editor
+Extensions** turns them on or off later.
 
 Editor parts from your [plugin library](plugins.md#the-plugin-library) are yours, not the
 project's, so they run without asking. A library plugin with only an `editor` part, an
