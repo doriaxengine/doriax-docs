@@ -1,5 +1,5 @@
 ---
-description: System API reference — screen dimensions, paths, virtual keyboard, fullscreen, window control, and user preferences.
+description: System API reference — screen dimensions, device language, paths, virtual keyboard, fullscreen, window control, and user preferences.
 ---
 
 # System
@@ -39,6 +39,7 @@ Each target platform provides its own concrete `System` subclass; the engine inj
 | int | [getScreenHeight](#getscreenwidth-getscreenheight) | C++ \| Lua |
 | int | [getSampleCount](#getsamplecount) | C++ |
 | bool | [isTouchDevice](#istouchdevice) | C++ \| Lua |
+| std::string | [getSystemLanguage](#getsystemlanguage) | C++ \| Lua |
 | void | [showVirtualKeyboard](#showvirtualkeyboard) | C++ \| Lua |
 | void | [hideVirtualKeyboard](#showvirtualkeyboard) | C++ \| Lua |
 | bool | [isFullscreen](#isfullscreen-requestfullscreen-exitfullscreen) | C++ \| Lua |
@@ -132,6 +133,51 @@ reliable; see [On-screen controls](../../manual/input.md#on-screen-controls).
 
     ```lua
     local showControls = System.isTouchDevice()
+    ```
+
+---
+
+### getSystemLanguage
+
+* `virtual std::string getSystemLanguage()`
+
+Returns the language the player uses on the device as a BCP 47 tag, such as `"pt-BR"`,
+`"en-US"` or `"ja"`, and `"en"` when the platform reports none. The tag starts with the
+language, followed by a script (`"Hans"`) and a region (`"BR"`) when the platform gives them.
+
+| Platform | Source |
+| --- | --- |
+| Windows | The first preferred language of the Windows interface, not the regional format |
+| Linux | `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` and `LANG`, read as gettext does |
+| macOS, iOS | The first preferred language of the system settings |
+| Android | The device language |
+| Web | The first language of the browser |
+
+In the editor, Play reports the language of the computer running the editor.
+
+The same language can come in different forms: Simplified Chinese is `"zh-CN"` on Windows,
+Linux and most browsers but `"zh-Hans-CN"` on Apple platforms. Compare the language first
+and the rest only where the game has variants, such as Brazilian and European Portuguese.
+
+Use it while the player has not picked a language in the game, and keep that pick in
+[UserSettings](usersettings.md) so it wins over the device language on later runs.
+
+=== "C++"
+
+    ```cpp
+    std::string lang = UserSettings::getStringForKey("language", "");
+    if (lang.empty()){
+        lang = System::instance().getSystemLanguage();
+    }
+    ```
+
+=== "Lua"
+
+    ```lua
+    local lang = UserSettings.getStringForKey("language", "")
+    if lang == "" then
+        lang = System.getSystemLanguage()
+    end
     ```
 
 ---
