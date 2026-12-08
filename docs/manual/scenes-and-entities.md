@@ -500,7 +500,8 @@ editor and a build; reach them by name under the instance root with
 by id.
 
 A spawned instance runs its scripts like the scene does: Lua `init()` and C++ constructors
-run before `createBundle` returns. `destroyBundle` stops them, then removes the instance along
+run before `createBundle` returns, and they already read world positions and mesh boxes
+under the parent you gave. `destroyBundle` stops them, then removes the instance along
 with anything parented under it since, bundles spawned there included. A C++ script that
 destroys its own bundle is deleted during that call, so it must return without touching its
 members.

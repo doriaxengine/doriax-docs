@@ -684,6 +684,17 @@ of `submesh`, the first without one, empty when none.
 
 Useful for frustum culling, click picking, and physics proxy fitting.
 
+In a script's `init`, a mesh, sprite, tilemap or polygon made in the editor already has its
+boxes, whether the scene runs in Play, in an exported game or in a
+[Debug](../../editor/code-editor.md#debugging-scripts) run, and so does one in a bundle
+created while the scene runs.
+
+A model gets its boxes once its file has loaded, a terrain once its heightmap has, and until
+then all three are null. An instanced mesh boxes its instances in the first update, so in
+`init` its `getAABB()` and `getWorldAABB()` can be null; `getVerticesAABB()`, the box of
+one instance, is there from the start. Play may already have these boxes, so check
+`isNull()` even when a script works there.
+
 ---
 
 ### getNumSubmeshes

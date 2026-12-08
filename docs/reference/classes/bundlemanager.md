@@ -143,10 +143,11 @@ can later remove it, leaving the parent alone. Note the argument order: the bund
 **name/ID comes first, then the scene**.
 
 The instance's scripts, Lua and C++, start before `createBundle` returns, the same way a
-scene's scripts do. Only scripts that have not started yet run, so the rest of the scene is
-left alone; spawning into a scene whose scripts were already cleaned up starts all of them
-again. If a script destroys its own instance from `init()` or its constructor,
-`createBundle` returns a null entity.
+scene's scripts do, with world positions and mesh boxes already set under the parent.
+Only scripts that have not started yet run, so the rest of the scene is left alone;
+spawning into a scene whose scripts were already cleaned up starts all of them again. If a
+script destroys its own instance from `init()` or its constructor, `createBundle` returns a
+null entity.
 
 !!! note "Entity IDs are scene-local"
     Each scene allocates its own entity IDs. When parenting, prefer
