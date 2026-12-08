@@ -195,5 +195,6 @@ if (auto* steam = dynamic_cast<SteamPlugin*>(NativePlugin::getPlugin("Steam"))) 
 }
 ```
 
-`NativePlugin::addPlugin(name, std::make_unique<MyPlugin>())` adds a plugin class from
-code at any time; the generated code of a build adds those of the plugin folders this way.
+`NativePlugin::addPlugin<MyPlugin>(name)` adds a plugin class from code at any time; the
+generated code of a build adds those of the plugin folders this way. Where a platform part
+answers by that name, the class isn't even constructed, so its constructor can open an SDK.

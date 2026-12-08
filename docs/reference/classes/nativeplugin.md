@@ -115,6 +115,7 @@ Call it from the engine thread, where scripts run.
 
 ### addPlugin / removePlugin {#addplugin-removeplugin}
 
+* template&lt;typename T&gt; static void **addPlugin**(const std::string& name)
 * static void **addPlugin**(const std::string& name, std::unique_ptr&lt;[Plugin](#plugin)&gt; plugin)
 * static bool **removePlugin**(const std::string& name)
 * static void **clearPlugins**()
@@ -122,9 +123,10 @@ Call it from the engine thread, where scripts run.
 Add and remove C++ plugins. `addPlugin` replaces a C++ plugin of the same name, sets the
 plugin's name and calls its `onCreate()`; `removePlugin` calls `onDestroy()` before the
 object goes. Where a platform part answers by that name, `addPlugin` leaves the C++
-plugin out, so a plugin starts once. The generated code of a build adds the classes of the project's
-[C++ plugins](../../manual/plugins-cpp.md) this way, and the engine clears them when it
-shuts down.
+plugin out, so a plugin starts once: `addPlugin<T>` doesn't construct `T` there at all,
+and the generated code of a build adds the classes of the project's
+[C++ plugins](../../manual/plugins-cpp.md) with it. The engine clears them when it shuts
+down.
 
 ---
 
