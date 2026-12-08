@@ -193,8 +193,8 @@ assets directory does not have. An exported game ships each one beside its FBX a
 `hero.fbx.glb` and leaves the `.fbx` out. See [Export — FBX models](../editor/export.md#fbx-models).
 
 The editor converts an FBX the first time it is used (dropped into a scene, picked for a
-component or a terrain layer, or previewed in the Resources Browser), when Play starts, and
-on export. It converts it again when the FBX or one of its textures changes. Models in open
+component or a terrain layer, or previewed in the Resources Browser), when Play or Debug
+starts, and on export. It converts it again when the FBX or one of its textures changes. Models in open
 scenes then reload the way a re-assigned file does, keeping your arrangement (see
 [Reloading a rearranged model](#reloading-a-rearranged-model)). **Reimport** in the
 [Resources Browser](../editor/resources.md#context-menu) forces a conversion.
