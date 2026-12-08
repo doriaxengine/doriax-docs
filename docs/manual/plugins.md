@@ -76,6 +76,8 @@ with a letter, and unique in the project, also ignoring letter case. `version`, 
 is one to three numbers like `1.2.0`; projects that take the plugin from the
 [plugin library](#the-plugin-library) record it. The keys of each section are on the page
 of its part. An export refuses a plugin whose descriptor has a mistake, and says which key.
+A key no part reads, like a misspelled one, is left out with a warning in exports, in Play
+and in **Project Settings → Plugins**.
 
 `minDoriax`, optional, is the oldest Doriax release the plugin works with, also one to
 three numbers. An older release treats it as a mistake in the descriptor: the plugin is left
