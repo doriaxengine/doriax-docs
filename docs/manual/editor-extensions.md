@@ -65,6 +65,10 @@ Until you trust the project, the **Plugins** menu has only **Run Editor Extensio
 which asks again. **Project Settings → Plugins → Editor Extensions** turns them on or off
 later.
 
+Editor parts from your [plugin library](plugins.md#the-plugin-library) are yours, not the
+project's, so they run without asking. A library plugin with only an `editor` part, an
+editor tool, runs in every project you open.
+
 ## Menus and windows
 
 | Function | What it does |

@@ -143,7 +143,8 @@ program.
 Play builds the `cpp` parts of plugins that build for the editor's platform into the
 project's script library, so it needs the same [build tools](cpp-build-setup.md) as C++
 scripts, also in a project with Lua scripts only. Errors appear in the Output window like
-those of scripts.
+those of scripts. The generated `CMakeLists.txt` names no folder of this computer: a
+library plugin's comes from `.doriax/LocalPaths.cmake`, as `DORIAX_PLUGIN_<Name>_DIR`.
 
 ### plugin.cmake
 
@@ -194,6 +195,10 @@ if (auto* steam = dynamic_cast<SteamPlugin*>(NativePlugin::getPlugin("Steam"))) 
     // a plain C++ call
 }
 ```
+
+That include path is the plugin's place in the project. A plugin of the
+[plugin library](plugins.md#the-plugin-library) has none, since every computer keeps it
+elsewhere, so C++ scripts reach it through `NativePlugin::call`.
 
 `NativePlugin::addPlugin<MyPlugin>(name)` adds a plugin class from code at any time; the
 generated code of a build adds those of the plugin folders this way. Where a platform part

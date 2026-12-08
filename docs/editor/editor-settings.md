@@ -139,6 +139,22 @@ covers connecting a client and the security model. The section starts collapsed.
 | **URL** | — | The endpoint, with a copy button |
 | **Clients** | — | Ready commands that add the editor to Claude Code, Codex or Gemini CLI, each with a copy button |
 
+## Plugins
+
+The folders of this computer's [plugin library](../manual/plugins.md#the-plugin-library):
+plugins installed once, which projects use by ticking them in
+[Project Settings → Plugins](project-settings.md#plugins).
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| **Library Folder** | `plugins` in the user's Doriax folder | Where plugins installed for every project go: copy a plugin folder into it. **Open** shows it in the file manager |
+| **Extra Folders** | None | More folders with plugins, like the folder of a plugin you develop beside several games. Each one is a plugin folder or a folder of them. **Remove** takes one out of the list |
+| **Plugins** | — | What the folders hold: each plugin's name, version and parts. An editor tool runs in every project |
+
+These folders are kept in `plugin_library.yaml` in the user's Doriax folder, not in
+`settings.yaml`: the library's editor parts run without a trust prompt, so only you can
+change where they come from.
+
 ## Advanced
 
 **Clear Shader Cache** deletes the compiled-shader cache shared by every project on this

@@ -371,22 +371,35 @@ with the services.
 
 Under **Project Plugins**, the **Plugins** tab lists every folder of the project with a
 `doriax-plugin.yaml`, showing its folder and the parts it has: Android, iOS, macOS, Web,
-C++ and Editor. **Refresh** scans the project folder again while the dialog is open, and on
-**OK** the editor parts of plugins it found start, as with **Project → Reload Plugins**.
-Untick a plugin to keep its folder in the project but leave it out of every build and of the
-editor. A plugin whose descriptor has a mistake shows it under its parts; exports refuse it
-until it is fixed or unticked.
+C++, Lua and Editor. **Refresh** scans the project and the plugin library again while the
+dialog is open, and on **OK** the editor parts of plugins it found start, as with
+**Project → Reload Plugins**. Untick a plugin to keep its folder in the project but leave
+it out of every build and of the editor. A plugin whose descriptor has a mistake shows it
+under its parts; exports refuse it until it is fixed or unticked.
 
 The unticked plugins are saved as `disabledPlugins` in `project.yaml`. See
 [Plugins](../manual/plugins.md).
 
-When a plugin has an `editor` part, or you trusted the project before, a separate **Editor
-Extensions** section appears below. Ticking **Allow editor extensions to run**, on its
-**Project Trust** row, lets the
+**Plugin Library** lists the plugins of this computer's
+[plugin library](../manual/plugins.md#the-plugin-library), from the folders in
+[Editor Settings → Plugins](editor-settings.md#plugins):
+
+- **Use** makes the project use a plugin. `libraryPlugins` in `project.yaml` keeps its name
+  and version.
+- When the library has another version than the project recorded, the row says so, and
+  **Use** with the version records the one installed.
+- **Copy to Project** copies the plugin into the project's `plugins` folder, where it
+  becomes one of the project's own, for a team or a build server.
+- Editor tools, plugins with only an `editor` part, run in every project and have no box.
+- A plugin the project uses but the library lacks is listed with **Stop Using**.
+
+When a project plugin has an `editor` part, or you trusted the project before, a separate
+**Editor Extensions** section appears below. Ticking **Allow editor extensions to run**, on
+its **Project Trust** row, lets the
 [Lua of editor parts](../manual/editor-extensions.md#trusting-a-project) run in the editor,
 with full access to the computer, and **Status** lists which editor plugins are active or
 blocked. Tick it only for a project you trust; it is saved in your user's Doriax folder for
-this project folder, not in the project.
+this project folder, not in the project. Library plugins need no trust: they are yours.
 
 ## Where the values are stored
 
@@ -396,7 +409,7 @@ Platforms tab keeps a clean file.
 
 | Block | Holds |
 | --- | --- |
-| Top level | `name`, `canvasWidth`, `scalingMode`, `vsync`, `windowMode`, `windowTitle`, `windowIcon`, `assetsDir`, `luaDir`, `scriptDirs`, `cxxStandard`, `physics2D`, `physics3D`, `packNativeResources`, `disabledPlugins`, … |
+| Top level | `name`, `canvasWidth`, `scalingMode`, `vsync`, `windowMode`, `windowTitle`, `windowIcon`, `assetsDir`, `luaDir`, `scriptDirs`, `cxxStandard`, `physics2D`, `physics3D`, `packNativeResources`, `disabledPlugins`, `libraryPlugins`, … |
 | `application` | `name`, `identifier`, `version`, `build` |
 | `capacities` | The [Capacities](#capacities) raised above the engine defaults, as `maxShapes3D: 6` |
 | `web`, `linux`, `windows`, `macos`, `ios`, `android` | That platform's overrides only |
