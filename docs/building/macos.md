@@ -83,6 +83,13 @@ export.
 
 The engine sets the macOS deployment target to 12.0 for runtime builds.
 
+### Plugins
+
+The [`macos` part](../manual/plugins-apple.md) of plugins goes into the app bundle on
+`platform/apple`: the Xcode generator on Metal, as `python3 doriax.py -p macos-xcode`
+builds, and the Xcode workspace of Source Code exports. Plain executables leave it out.
+The [`cpp` part](../manual/plugins-cpp.md) builds in every macOS build.
+
 !!! note "VSync"
     The project **VSync** setting applies to editor Play mode and supported desktop
     backends, but macOS Metal runtime builds currently remain synchronized. Configuring

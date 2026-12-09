@@ -12,7 +12,7 @@ what each platform adds on top of that. Every value on this dialog is saved in
 Machine-specific settings — the compiler, the CMake and Emscripten paths, the default
 export folder — are **not** here. They live in [Editor Settings](editor-settings.md).
 
-The dialog is a modal with six tabs and an **OK** / **Cancel** footer: nothing is
+The dialog is a modal with seven tabs and an **OK** / **Cancel** footer: nothing is
 written until you press OK. Settings that differ from their default show a small
 restore arrow next to the label; click it to put the default back. Hover the **(?)**
 marker at the end of a row for the setting's description.
@@ -343,7 +343,6 @@ See [Monetization](../manual/monetization.md) for using both services.
 | **Google AdMob** | Disabled | Compiles in Google Mobile Ads and Google's consent SDK, for the [`AdMob`](../reference/classes/admob.md) class |
 | **AdMob App ID** | Google's sample app | The `com.google.android.gms.ads.APPLICATION_ID` entry of `AndroidManifest.xml`: the app ID from the AdMob console. Left empty, the export uses Google's sample app, which only shows test ads |
 | **Google Play Billing** | Disabled | Compiles in Google Play Billing, for the [`InAppPurchase`](../reference/classes/inapppurchase.md) class |
-| **Plugins** | All enabled | The [Android plugins](../manual/android-plugins.md) found in the project. An unticked one is left out of exports |
 
 The permission list covers the common Android permissions by manifest name. Two
 shortcuts sit above it: **None** clears the list, and **Game Defaults** selects
@@ -365,19 +364,56 @@ the checkboxes. As on iOS, it also warns when **AdMob App ID** holds an ad unit 
 With AdMob on, also declare in the Play Console that the app contains ads and uses the
 advertising ID. See [Monetization](../manual/monetization.md) for using both services.
 
-**Plugins** lists every folder of the project with a `doriax-plugin.yaml`, read when the
-dialog opens. A plugin the export would refuse shows the reason under its name. A plugin
-can also raise Min SDK, which the dialog reports with the services.
+A [plugin](../manual/plugins-android.md) can also raise Min SDK, which the dialog reports
+with the services.
+
+## Plugins
+
+Under **Project Plugins**, the **Plugins** tab lists every folder of the project with a
+`doriax-plugin.yaml`, showing its version, its folder and the parts it has: Android, iOS,
+macOS, Web, C++, Lua and Editor. **Refresh**, at the top of the tab, scans the project and
+the plugin library again while the dialog is open, and on **OK** the editor parts of
+plugins it found start, as with **Project → Reload Plugins**. Untick a plugin to keep its folder in the project but leave
+it out of every build and of the editor. A plugin whose descriptor has a mistake shows it
+under its parts; exports refuse it until it is fixed or unticked.
+
+The unticked plugins are saved as `disabledPlugins` in `project.yaml`. See
+[Plugins](../manual/plugins.md).
+
+**Plugin Library** lists the plugins of this computer's
+[plugin library](../manual/plugins.md#the-plugin-library), from the folders in
+[Editor Settings → Plugins](editor-settings.md#plugins):
+
+- **Use** makes the project use a plugin. `libraryPlugins` in `project.yaml` keeps its name
+  and version.
+- When the library has another version than the project recorded, the row says so, and
+  **Use** with the version records the one installed.
+- **Copy to Project** copies the plugin into the project's `plugins` folder on **OK**,
+  where it becomes one of the project's own, for a team or a build server. Until then,
+  **Don't Copy** takes it back.
+- Editor tools, plugins with only an `editor` part, run in every project. They have a box
+  only while `project.yaml` names them, to take them out of it.
+- A plugin the project uses but the library lacks is listed with **Stop Using**. Names
+  count letter for letter, so the row also names a library plugin that differs only in
+  case.
+
+When a project plugin has an `editor` part, or you trusted the project before, a separate
+**Editor Extensions** section appears below. Ticking **Allow editor extensions to run**, on
+its **Project Trust** row, lets the
+[Lua of editor parts](../manual/editor-extensions.md#trusting-a-project) run in the editor,
+with full access to the computer, and **Status** lists which editor plugins are active or
+blocked. Tick it only for a project you trust; it is saved in your user's Doriax folder for
+this project folder, not in the project. Library plugins need no trust: they are yours.
 
 ## Where the values are stored
 
-Everything on this dialog is written to `project.yaml`, and only values that differ from
-their default are written — a project that never opens the Platforms tab keeps a clean
-file.
+Everything on this dialog except **Editor Extensions** is written to `project.yaml`, and
+only values that differ from their default are written — a project that never opens the
+Platforms tab keeps a clean file.
 
 | Block | Holds |
 | --- | --- |
-| Top level | `name`, `canvasWidth`, `scalingMode`, `vsync`, `windowMode`, `windowTitle`, `windowIcon`, `assetsDir`, `luaDir`, `scriptDirs`, `cxxStandard`, `physics2D`, `physics3D`, `packNativeResources`, … |
+| Top level | `name`, `canvasWidth`, `scalingMode`, `vsync`, `windowMode`, `windowTitle`, `windowIcon`, `assetsDir`, `luaDir`, `scriptDirs`, `cxxStandard`, `physics2D`, `physics3D`, `packNativeResources`, `disabledPlugins`, `libraryPlugins`, … |
 | `application` | `name`, `identifier`, `version`, `build` |
 | `capacities` | The [Capacities](#capacities) raised above the engine defaults, as `maxShapes3D: 6` |
 | `web`, `linux`, `windows`, `macos`, `ios`, `android` | That platform's overrides only |

@@ -1,5 +1,5 @@
 ---
-description: NativePlugin API reference (C++ and Lua) — call the Android plugins of a project and receive their events.
+description: NativePlugin API reference (C++ and Lua) — call the plugins of a project on Android, iOS, macOS, the web and in C++, receive their events, and write C++ plugin classes.
 ---
 
 # NativePlugin
@@ -8,13 +8,14 @@ description: NativePlugin API reference (C++ and Lua) — call the Android plugi
 
 ## Description
 
-Calls the platform plugins built into an export, and receives the events they send. A
-plugin is a folder of the project with Android code, described in
-[Android Plugins](../../manual/android-plugins.md): its Java class exposes methods with
-`@PluginMethod`, and scripts reach them here by plugin and method name.
+Calls the [plugins](../../manual/plugins.md) of the project, and receives the events they
+send. A plugin is a folder of the project with code for each platform: an Android Java or
+Kotlin class, an iOS or macOS Objective-C or Swift class, a JavaScript class for the web,
+or a C++ class built everywhere. Scripts reach any of them here by plugin and method name.
 
-The class exists on every platform. Only Android exports have plugins: elsewhere, and in
-the editor's Play, [`has`](#has) returns false and [`call`](#call) returns nil.
+The class exists on every platform. Where a plugin has no part for the platform,
+[`has`](#has) returns false and [`call`](#call) returns nil. In the editor's Play, the C++
+parts of plugins answer.
 
 Calls run the plugin method on the engine thread and return its result. Events arrive at
 the start of a frame.
@@ -57,6 +58,10 @@ the start of a frame.
 | static bool | [has](#has) | C++ \| Lua |
 | static [PluginValue](#pluginvalue) | [call](#call) | C++ \| Lua |
 | static [PluginValue](#pluginvalue) | [callArgs](#call) | C++ |
+| static void | [addPlugin](#addplugin-removeplugin) | C++ |
+| static bool | [removePlugin](#addplugin-removeplugin) | C++ |
+| static void | [clearPlugins](#addplugin-removeplugin) | C++ |
+| static [Plugin](#plugin)* | [getPlugin](#getplugin) | C++ |
 
 ### Callback events
 
@@ -70,8 +75,8 @@ the start of a frame.
 
 * static std::vector&lt;std::string&gt; **getPlugins**()
 
-The names of the plugins in this build that have a class, sorted. Empty where there are
-none. In Lua it is a table of strings.
+The names of the plugins in this build that have a class for this platform, sorted. Empty
+where there are none. In Lua it is a table of strings.
 
 ---
 
@@ -89,11 +94,13 @@ that also runs on other platforms.
 * static [PluginValue](#pluginvalue) **call**(const std::string& plugin, const std::string& method, Args&&... args)
 * static [PluginValue](#pluginvalue) **callArgs**(const std::string& plugin, const std::string& method, const std::vector&lt;PluginValue&gt;& args)
 
-Runs a `@PluginMethod` method of the plugin and returns its result. The arguments are
-booleans, integers, numbers, strings and nil; `callArgs` takes them as a list built at
-runtime. Numbers convert to the parameter types of the Java method, and of several methods
-with the same name, the one that matches the values best runs. See
-[the value table](../../manual/android-plugins.md#values).
+Runs a method of the plugin and returns its result. The arguments are booleans, integers,
+numbers, strings and nil; `callArgs` takes them as a list built at runtime. Numbers convert
+to the parameter types of the method, and of several methods with the same name, the one
+that matches the values best runs. See [Values](../../manual/plugins.md#values).
+
+When the platform has its own part of the plugin and the plugin also has a C++ part, the
+platform's part answers.
 
 The result is nil when the method returns nothing, and also when the call fails: the
 plugin is missing, it has no such method for those arguments, or the method threw. A
@@ -103,6 +110,32 @@ platform.
 In Lua, the result is the plain value, and passing a table or another object is an error.
 
 Call it from the engine thread, where scripts run.
+
+---
+
+### addPlugin / removePlugin {#addplugin-removeplugin}
+
+* template&lt;typename T&gt; static void **addPlugin**(const std::string& name)
+* static void **addPlugin**(const std::string& name, std::unique_ptr&lt;[Plugin](#plugin)&gt; plugin)
+* static bool **removePlugin**(const std::string& name)
+* static void **clearPlugins**()
+
+Add and remove C++ plugins. `addPlugin` replaces a C++ plugin of the same name, sets the
+plugin's name and calls its `onCreate()`; `removePlugin` calls `onDestroy()` before the
+object goes. Where a platform part answers by that name, `addPlugin` leaves the C++
+plugin out, so a plugin starts once: `addPlugin<T>` doesn't construct `T` there at all,
+and the generated code of a build adds the classes of the project's
+[C++ plugins](../../manual/plugins-cpp.md) with it. The engine clears them when it shuts
+down.
+
+---
+
+### getPlugin
+
+* static [Plugin](#plugin)* **getPlugin**(const std::string& name)
+
+The C++ plugin of that name, for C++ code to cast to its class and call directly. Null
+when there is none, also for a plugin that answers from a platform part.
 
 ## Events
 
@@ -116,6 +149,34 @@ handlers take the parameters by value, exactly as listed.
 
 In Lua, `values` is a table: `values[1]` is the first value. A nil value leaves a hole in
 it, so plugins that send several values should not send nil between them.
+
+## Plugin
+
+**C++ type:** `doriax::Plugin` · **Header:** `NativePlugin.h`
+
+Base of a [C++ plugin](../../manual/plugins-cpp.md). A subclass adds the methods
+`NativePlugin.call` reaches with `addMethod`, usually in its constructor, and sends events
+with `emit`.
+
+| Type | Name |
+| --- | --- |
+| void | **addMethod**(const std::string& method, Ret (T::\*function)(Args...)) |
+| void | **addMethod**(const std::string& method, Ret (T::\*function)(Args...) const) |
+| void | **addMethod**(const std::string& method, F function) |
+| void | **emit**(const std::string& event, Values&&... values) |
+| const std::string& | **getName**() const |
+| virtual void | **onCreate**() |
+| virtual void | **onDestroy**() |
+| virtual void | **onPause**() |
+| virtual void | **onResume**() |
+| bool | **call**(const std::string& method, const std::vector&lt;PluginValue&gt;& args, PluginValue& result) |
+
+`addMethod` and `emit` are protected. A method takes `bool`, integer types, `float`,
+`double`, `std::string` (by value or `const` reference) and `PluginValue`, or a single
+`const std::vector<PluginValue>&` that takes any number of values, and returns `void`, one
+of those types or `const char*`. Methods added under one name are overloads. `emit` can
+run on any thread. `call` runs a method as `NativePlugin` does, and returns false when no
+method of that name takes the values.
 
 ## PluginValue
 

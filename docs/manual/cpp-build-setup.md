@@ -257,6 +257,10 @@ directories](#script-directories) covers that case from the editor. The language
 has its own setting too — `CMAKE_CXX_STANDARD` is written from [Project Settings →
 Build](../editor/project-settings.md#build), so do not set it here.
 
+A [C++ plugin](plugins-cpp.md) brings its own `plugin.cmake`, which these builds include
+the same way, with `DORIAX_PLUGIN_DIR` set to its folder. Play builds plugins with C++
+code too, also in a project that has only Lua scripts.
+
 ## Where build files live
 
 Play and Save rewrite the generated C++ glue: `CMakeLists.txt` at the **project root**,

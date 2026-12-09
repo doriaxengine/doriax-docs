@@ -380,7 +380,7 @@ their targets and before they are drawn, to pose bones over them and place IK ta
 ## Service events
 
 The [monetization services](monetization.md), [multiplayer](multiplayer.md) and
-[Android plugins](android-plugins.md) report through static events of their classes,
+[plugins](plugins.md) report through static events of their classes,
 which belong to no entity or scene:
 
 | Class | Events |

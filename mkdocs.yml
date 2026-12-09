@@ -135,7 +135,13 @@ nav:
       - Threading & Async Loading: 'manual/threading-and-async-loading.md'
       - Monetization: 'manual/monetization.md'
       - Multiplayer: 'manual/multiplayer.md'
-      - Android Plugins: 'manual/android-plugins.md'
+      - Plugins:
+          - Overview: 'manual/plugins.md'
+          - Android Plugins: 'manual/plugins-android.md'
+          - iOS and macOS Plugins: 'manual/plugins-apple.md'
+          - Web Plugins: 'manual/plugins-web.md'
+          - C++ Plugins: 'manual/plugins-cpp.md'
+          - Editor Extensions: 'manual/editor-extensions.md'
   - Reference:
       - API Index: 'reference/index.md'
       - Enumerations: 'reference/enums.md'
