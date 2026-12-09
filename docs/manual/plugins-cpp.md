@@ -132,7 +132,7 @@ program.
 
 | Method | When |
 | --- | --- |
-| `onCreate()` | The class was registered: in Play when it starts, in exports before the first scene loads. `getName()` works from here on |
+| `onCreate()` | The class was registered: in Play when it starts, in exports before `main.lua` and `init()` run. `getName()` works from here on |
 | `onPause()` / `onResume()` | The app was paused or resumed, as `Engine::onPause` and `onResume`; in the editor, Play was paused or resumed |
 | `onDestroy()` | Play stopped, or the app is closing |
 
