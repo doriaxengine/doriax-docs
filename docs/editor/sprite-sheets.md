@@ -18,14 +18,17 @@ Packing the sprites of a level into one sheet is worth it for that alone.
 ## Creating a sprite from images
 
 Select the images of the frames in the [Resources Browser](resources.md) and drag them onto
-empty space of a 2D scene. **Create Sprite from Images** asks for:
+empty space of a 2D scene. **Create Sprite from Images** shows the frames playing at the
+chosen interval, each placed as the sprite will place it, and asks for:
 
 | Field | Meaning |
 | --- | --- |
-| Sheet path | Where the `.sheet` file is saved, inside the assets directory. It starts as what the image names share: `walk_01.png`, `walk_02.png` give `walk.sheet` |
-| **Create Sprite Animation** | Adds a [Sprite Animation](animation.md#sprite-animation) under the sprite with every frame, set to play when the scene starts |
-| Interval | How long each frame shows, in milliseconds or in frames per second |
+| **File** | Where the `.sheet` file is saved, inside the assets directory. It starts as what the image names share: `walk_01.png`, `walk_02.png` give `walk.sheet` |
+| **Create** | Adds a [Sprite Animation](animation.md#sprite-animation) under the sprite with every frame, set to play when the scene starts |
+| **Interval** | How long each frame shows, in milliseconds or in frames per second |
 | **Loop** | Whether the animation repeats |
+
+**Create** is available once the file name is free.
 
 **Create** saves the sheet, packs it, and adds a sprite at the drop point with all the
 frames, showing the first. Frames are ordered by name, with `walk_2` before `walk_10`.
@@ -40,19 +43,26 @@ Other ways to the same result:
 
 ## The Sprite Sheet window
 
-Double-click a `.sheet` file to edit it. The window lists the images on the left and shows
-the packed texture on the right, with an outline around each frame.
+Double-click a `.sheet` file to edit it. It opens as a tab beside the scenes, with the
+packing settings and the images on the left and the packed texture on the right, with an
+outline around each frame.
 
 | Action | How |
 | --- | --- |
-| Add images | Drag images from the Resources Browser onto the list |
-| Add a folder | Drag a folder onto the list. Every image directly in it is a frame, in file name order, and images added to the folder later join the sheet. Its subfolders are not included |
+| Add images | **Add Images**, or drag images from the Resources Browser onto the list |
+| Add a folder | Drag a folder onto the list. Every image directly in it is a frame, in file name order, and images added to the folder later join the sheet. Its subfolders are not included. The frames of a folder are listed under it |
 | Rename a frame | Edit its name. Names are unique in a sheet; a frame starts with its file name, without the extension |
 | Reorder | The arrows of an entry. The order is the order sprites get the frames in |
 | Remove | The trash button. The image file stays in the project |
 
 Every change is saved to the file and packed at once. Undo and redo work while the window,
 or the Resources Browser, has the focus.
+
+The packed texture has the controls of the image viewer: the toolbar and the mouse wheel
+zoom, a drag moves the view, and a double click fits it again. The toolbar also shows the
+size of the texture, the number of frames and how much of the texture they use. Pointing at
+a frame shows its name, image and size and marks its row in the list; pointing at a row
+marks its frame.
 
 PNG, JPG, BMP, TGA, GIF and PSD images can be packed; SVG and HDR images cannot.
 
