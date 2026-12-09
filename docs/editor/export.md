@@ -313,7 +313,7 @@ sprite are written into the scene and bundle code, as the rects of that texture.
 The images a sheet lists ship too, like any other asset, unless its **Export Images** setting
 is off and no other sheet with it on lists them. With it off, the export stops when one of
 those images is used on its own: by a texture in a scene or bundle, by a `.material` file in
-the assets directory, or by a glTF or OBJ model there. Turn the setting on, or use the
+the assets directory, or by a glTF, OBJ or FBX model there. Turn the setting on, or use the
 sheet's frame instead.
 
 The export also stops, with the reason in the Output panel, when:
