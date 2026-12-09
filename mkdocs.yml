@@ -94,6 +94,7 @@ nav:
       - Properties & Components: 'editor/properties.md'
       - Resources Browser: 'editor/resources.md'
       - Bundles: 'editor/bundles.md'
+      - Sprite Sheets: 'editor/sprite-sheets.md'
       - Sprite Slicer: 'editor/sprite-slicer.md'
       - Tileset Slicer: 'editor/tileset-slicer.md'
       - Tilemap Editor: 'editor/tilemap-editor.md'

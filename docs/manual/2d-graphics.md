@@ -56,9 +56,11 @@ simplest way to draw something on screen.
 
 ## Sprites
 
-Sprites display images on screen and are the building blocks of most 2D games. In the
-editor, the **sprite slicer** tool cuts a sprite sheet into individual frames you can
-use for animation.
+Sprites display images on screen and are the building blocks of most 2D games. A sprite
+shows one **frame** of its texture at a time. In the editor, frames come from the
+[Sprite Slicer](../editor/sprite-slicer.md), which cuts an image that already holds them on
+a grid, or from a [sprite sheet](../editor/sprite-sheets.md), which packs separate images
+into one texture.
 
 Common sprite operations include:
 
@@ -68,6 +70,7 @@ Common sprite operations include:
 | Set texture region | `setTextureRect(rect)` |
 | Choose pivot | `setPivotPreset(preset)`, or `setPivot(x, y)` for any point |
 | Register animation frame | `addFrame(name, x, y, width, height)` |
+| Show a frame | `setFrame(name)` or `setFrame(index)` |
 | Play frame range | `startAnimation(startFrame, endFrame, interval, loop)` |
 
 Sprite, tilemap and mesh polygon images clamp to their edge (**Clamp to Edge** for **Wrap U**
@@ -76,6 +79,12 @@ edge into the border, and a scaled sprite shows a thin line along it. A new spri
 polygon is clamped before it has an image, and the scene keeps that, so an image a script sets
 later with `setTexture` clamps too. Sprites in scenes from v0.8.5 keep the **Repeat** they saved: set
 **Clamp to Edge** if a line shows at an edge.
+
+A frame can be **trimmed**: its rect in the texture leaves out the transparent border of
+the picture, and its **region** says which part of the sprite the rect fills, so the picture
+is drawn at its size and in its place while the empty pixels are neither stored nor drawn.
+Sprite sheets trim their frames; `addFrame(name, rect, region)` registers one by hand, with
+the region as X, Y, width and height from 0 to 1, from the top left of the sprite.
 
 Unlit sprites that share a texture are drawn together, and a sprite that doesn't change
 keeps its batch data between frames. Keep sprites that use the same atlas next to each

@@ -17,6 +17,7 @@ to components.
 | Textures | PNG, JPG, BMP, TGA, PSD, HDR, SVG | Sprites, UI images, albedo/normal/roughness/metallic maps, skyboxes |
 | Models | GLTF, GLB, OBJ, FBX | 3D meshes, skins, node hierarchy, animations, morph targets |
 | Materials | `.material` (YAML) | Reusable PBR material definitions shared across meshes |
+| Sprite sheets | `.sheet` (YAML) | Separate images packed into one texture for sprites — see [Sprite Sheets](sprite-sheets.md) |
 | Audio | OGG, WAV, MP3, FLAC | Sound effects, music, 3D spatial audio |
 | Fonts | TTF, OTF, TTC | Text and UI rendering |
 | Scenes | YAML scene files | Saved scenes and child scene references |
@@ -86,6 +87,10 @@ Files dragged from the Resources Browser are accepted by several editor windows:
 | --- | --- | --- |
 | Model (GLTF/GLB/OBJ/FBX) | Scene view (3D scene) | Creates a Model entity at the drop position |
 | Image | Scene view, empty space (2D / UI scene) | Creates a Sprite (2D) or Image widget (UI) sized to the texture |
+| Several images | Scene view, empty space (2D scene) | Packs them into a [sprite sheet](sprite-sheets.md) and creates a Sprite with a frame for each, animated when asked |
+| Sprite sheet (`.sheet`) | Scene view, empty space (2D scene) | Creates a Sprite with every frame of the sheet |
+| Sprite sheet (`.sheet`) | A mesh entity, or a texture field in Properties | Assigns the packed texture of the sheet |
+| Image or folder | [Sprite Sheet window](sprite-sheets.md#the-sprite-sheet-window) | Adds the images to the open sheet |
 | Image | Scene view, onto a mesh or UI entity | Assigns the texture (base color / UI texture) with live preview |
 | Material | Scene view, onto a mesh entity | Applies the material to all submeshes with live preview |
 | Material (`.material`) | Properties → Material preview | Creates a new `.material` file in the open folder and links the source submesh |
@@ -155,13 +160,15 @@ See [Bundles](bundles.md) for the full bundle workflow.
 
 ## Context menu
 
-Double-click a file to open it in its editor tool (image viewer, scene, [shader graph](shader-graphs.md), or code editor).
+Double-click a file to open it in its editor tool (image viewer, scene, [shader graph](shader-graphs.md), [sprite sheet](sprite-sheets.md), or code editor).
 Right-click a file or folder to access:
 
 - **Open (Add)** — `.scene` files only: opens the scene alongside the one already open
   instead of replacing it.
-- **Reimport** — `.fbx` files only: converts the file to glTF again, even when nothing
-  changed (see [FBX models](#fbx-models)).
+- **Reimport** — `.fbx` files: converts the file to glTF again, even when nothing
+  changed (see [FBX models](#fbx-models)). `.sheet` files: packs the sprite sheet again.
+- **Create Sprite Sheet** — images and folders: starts a [sprite sheet](sprite-sheets.md)
+  of the selected ones, named after what their names share.
 - **New** — folders only: creates a folder or file inside the folder (see
   [Creating files and folders](#creating-files-and-folders)).
 - **Copy** / **Cut** / **Paste** (`Ctrl+C` / `Ctrl+X` / `Ctrl+V`) — copies or moves the
@@ -193,6 +200,7 @@ extension is optional.
 | Item | Creates |
 | --- | --- |
 | **Folder** | An empty folder |
+| **Sprite Sheet** | An empty [sprite sheet](sprite-sheets.md) (`.sheet`), opened in its window |
 | **Lua Script** | A `.lua` module that returns an empty table named after the file |
 | **Logic Graph** | A [logic graph](logic-graphs.md) (`.logic`), a script made of nodes, with **On Start** and **On Update** |
 | **C++ Source** | An empty `.cpp` file |
@@ -216,9 +224,10 @@ Undo moves a new file to `.trash`, and redo brings it back with any edits.
 
 ## Sprite and tileset slicing
 
-Sprite sheets and tilesets are cut by two slicer tools. Both open from the
-**Slicer Tool** button of a component in the [Properties window](properties.md), not
-from the Resources Browser.
+An image that holds the frames of a sprite, or the tiles of a tileset, is cut by two
+slicer tools. Both open from the **Slicer Tool** button of a component in the
+[Properties window](properties.md), not from the Resources Browser. Frames that come as
+separate images are packed by a [sprite sheet](sprite-sheets.md) instead.
 
 ### Sprite Slicer
 

@@ -226,10 +226,11 @@ directory set to `assets`, a texture in `assets/textures/hero.png` is stored as
 Changing either directory migrates the project in one step:
 
 - referenced files that would fall outside the new root are **moved into it**, keeping
-  their folder layout so a model still finds its `.bin` and textures. Files nothing
-  references, such as one a script loads by path, stay where they are;
-- every reference is rewritten in scenes, bundles and `.material` files — scenes that are
-  not open are loaded for the rewrite and closed again;
+  their folder layout so a model still finds its `.bin` and textures. Every
+  [sprite sheet](sprite-sheets.md) moves with the images it lists, and is packed again.
+  Files nothing references, such as one a script loads by path, stay where they are;
+- every reference is rewritten in scenes, bundles, `.material` and `.sheet` files — scenes
+  that are not open are loaded for the rewrite and closed again;
 - folders the moves leave empty are deleted. The project folder and the two new
   directories stay even when empty, and so does a linked folder, whose target may hold
   other files;
@@ -243,8 +244,8 @@ with the reason in an alert when:
   the reference points at it. Otherwise move or rename one of the two first;
 - a move would leave the new directory through a symbolic link;
 - the new directory is a file, or a path under one;
-- a scene, bundle, `.material` file or `project.yaml` cannot be written, since the
-  rewrite may have to save it.
+- a scene, bundle, `.material` or `.sheet` file, or `project.yaml` cannot be written,
+  since the rewrite may have to save it.
 
 If a save still fails after the files have moved, for example on a full disk, the alert
 lists the files that kept the old paths. Open scenes and bundles keep the new paths in

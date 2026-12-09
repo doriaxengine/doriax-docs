@@ -277,8 +277,9 @@ whichever machine opens the project. Both are regenerated rather than committed 
 [Version Control](../editor/version-control.md).
 
 Configuring outside the editor works the same way, as long as the project has been
-opened in the editor once so `.doriax` exists. Pass `-DDORIAX_SHADER_PATH=<dir>` to
-override the shader cache location. The `doriax` preset of `CMakeUserPresets.json` does
+opened in the editor once so `.doriax` exists. The build also reads the FBX conversions and
+packed sprite sheets the editor keeps in `.doriax/imported`. Pass `-DDORIAX_SHADER_PATH=<dir>`
+to override the shader cache location. The `doriax` preset of `CMakeUserPresets.json` does
 this with the editor's compiler and build type (presets need CMake 3.21), and the build
 writes `compile_commands.json` for IDEs. See [IDE Integration](../editor/ide-integration.md).
 

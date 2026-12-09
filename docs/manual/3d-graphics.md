@@ -180,18 +180,21 @@ scripts keep the `.fbx` path:
     hero:loadModel("characters/hero.fbx")
     ```
 
-A script can load any FBX in the assets directory, because Play and export convert them
-all first. An FBX without a conversion does not load, so an engine build used without the
-editor cannot load FBX at all.
+A script can load any FBX in the assets directory, because Play, Debug and export convert
+them all first. An FBX without a conversion does not load, so an engine build used without
+the editor cannot load FBX at all. A build of the project run from its folder, as
+[Debug](../editor/code-editor.md#debugging-scripts) and IDEs do, reads the conversions the
+editor made.
 
 While you work, conversions live in `.doriax/imported/`, which mirrors the assets
 directory (`characters/hero.fbx` becomes `.doriax/imported/characters/hero.fbx.glb`) and is
-not committed. An exported game ships each one beside its FBX as `hero.fbx.glb` and leaves
-the `.fbx` out. See [Export — FBX models](../editor/export.md#fbx-models).
+not committed. The editor and builds run from the project folder look there for a file the
+assets directory does not have. An exported game ships each one beside its FBX as
+`hero.fbx.glb` and leaves the `.fbx` out. See [Export — FBX models](../editor/export.md#fbx-models).
 
 The editor converts an FBX the first time it is used (dropped into a scene, picked for a
-component or a terrain layer, or previewed in the Resources Browser), when Play starts, and
-on export. It converts it again when the FBX or one of its textures changes. Models in open
+component or a terrain layer, or previewed in the Resources Browser), when Play or Debug
+starts, and on export. It converts it again when the FBX or one of its textures changes. Models in open
 scenes then reload the way a re-assigned file does, keeping your arrangement (see
 [Reloading a rearranged model](#reloading-a-rearranged-model)). **Reimport** in the
 [Resources Browser](../editor/resources.md#context-menu) forces a conversion.

@@ -60,6 +60,7 @@ offering to save it if it has unsaved changes.
 | Edit component data | Properties window |
 | Import and preview assets | Resources Browser |
 | Share PBR materials across meshes | Create `.material` files (Properties → Resources drag), link from Scene view |
+| Pack separate images into a sprite sheet | Sprite Sheet window |
 | Slice sprite sheets and tilesets | Sprite Slicer, Tileset Slicer |
 | Paint tiles into tilemaps | Tilemap Editor |
 | Sculpt, paint and populate terrain | Terrain Editor |
@@ -156,6 +157,7 @@ Ctrl+S, Alt or Ctrl+Tab itself. On macOS the application menu keeps its own keys
 - [Scene View](scene-view.md)
 - [Properties & Components](properties.md)
 - [Resources Browser](resources.md)
+- [Sprite Sheets](sprite-sheets.md)
 - [Sprite Slicer](sprite-slicer.md)
 - [Tileset Slicer](tileset-slicer.md)
 - [Tilemap Editor](tilemap-editor.md)

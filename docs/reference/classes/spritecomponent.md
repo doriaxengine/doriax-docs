@@ -22,7 +22,8 @@ The data behind a [Sprite](sprite.md). In Lua, get it with `sprite:getSpriteComp
 | `numFramesRect` | C++ \| Lua (read-only) |
 | `pivotPreset` | C++ \| Lua |
 | `pivot` | C++ \| Lua |
+| `frameRegion` | C++ \| Lua |
 | `needUpdateSprite` | C++ \| Lua |
 | `needUpdateBatch` | C++ \| Lua |
 
-Set `needUpdateSprite` after changing the size, flip, or pivot. A size of 0 uses the texture size. Frames are C++ only; from Lua, use the [Sprite](sprite.md) frame methods. After changing the sprite's `MeshComponent` directly, set `needUpdateBatch`.
+Set `needUpdateSprite` after changing the size, flip, pivot, or `frameRegion`, the part of the sprite the frame in use fills (see [addFrame](sprite.md#addframe)). A size of 0 uses the texture size. Frames are C++ only; from Lua, use the [Sprite](sprite.md) frame methods. After changing the sprite's `MeshComponent` directly, set `needUpdateBatch`.
