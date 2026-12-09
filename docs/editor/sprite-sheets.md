@@ -66,7 +66,7 @@ PNG, JPG, BMP, TGA, GIF and PSD images can be packed; SVG and HDR images cannot.
 | **Trim** | on | Leaves the transparent border of each image out of the texture. The frame keeps the size of its image: the sprite draws only the part that is left, in the same place |
 | **Same Frame Size** | on | Every frame takes the size of the largest image, so frames of different sizes are drawn at their own size instead of stretched to the sprite |
 | **Anchor** | Bottom Center | Where a smaller image is placed in the frame with **Same Frame Size** |
-| **Power of Two** | off | Rounds the texture width and height up to powers of two. No backend needs it |
+| **Power of Two** | off | Rounds the texture width and height up to powers of two. No backend needs it, but it is always on when the project's [Texture Strategy](project-settings.md#canvas) is Fit or Resize, which would pad or scale the texture and move the frames |
 | **Export Images** | on | Ships the listed images with an [export](export.md#sprite-sheets), next to the packed texture |
 
 A texture filter with mipmaps blends pixels from further away as the sprite gets smaller on
@@ -88,8 +88,12 @@ are read-only, and follow the sheet by name:
 - A frame keeps its place in the sprite's list, so the Sprite Animations that use it by
   index keep showing the same pictures.
 - Frames added to the sheet are not added to its sprites: use **Add from Sheet**.
-- A frame whose image left the sheet is marked **(not in the sheet)** and keeps the rect it
-  had. Remove it from the sprite, or put the image back.
+- Renaming a frame in the sheet renames it in the sprites of open scenes and bundles. In a
+  scene that is not open, the sprite keeps the old name.
+- A frame the sheet no longer has, by image or by name, is marked **(not in the sheet)**
+  and keeps the rect it had, which shows another picture once the sheet is packed again.
+  Remove it from the sprite, or put the image back. An export stops with an error that
+  names the scene, the sprite and the frame.
 
 Removing a frame from a sprite also removes it from the Sprite Animations that target the
 sprite, and keeps their other frames pointing at the same pictures.
