@@ -51,7 +51,7 @@ outline around each frame.
 | --- | --- |
 | Add images | **Add Images**, or drag images from the Resources Browser onto the list |
 | Add a folder | Drag a folder onto the list. Every image directly in it is a frame, in file name order, and images added to the folder later join the sheet. Its subfolders are not included. The frames of a folder are listed under it |
-| Rename a frame | Edit its name. Names are unique in a sheet; a frame starts with its file name, without the extension |
+| Rename a frame | Edit its name. Names are unique in a sheet; a frame starts with its file name, without the extension. Of two images with one name, as the same file name in two folders, only the first listed is packed, and the other shows a warning: rename it |
 | Reorder | The arrows of an entry. The order is the order sprites get the frames in |
 | Remove | The trash button. The image file stays in the project |
 
@@ -106,7 +106,8 @@ are read-only, and follow the sheet by name:
   names the scene, the sprite and the frame.
 
 Removing a frame from a sprite also removes it from the Sprite Animations that target the
-sprite, and keeps their other frames pointing at the same pictures.
+sprite, and keeps their other frames pointing at the same pictures. A sprite that was showing
+the removed frame shows its first frame instead.
 
 **Create Animations** adds one Sprite Animation for each run of frames that are named alike:
 `idle_01`, `idle_02`, `walk_01`, `walk_02`, `walk_03` give an `idle` and a `walk` animation.

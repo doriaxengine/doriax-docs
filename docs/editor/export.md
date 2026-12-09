@@ -311,13 +311,23 @@ which is the path textures use for it. The `.sheet` file is not exported. The fr
 sprite are written into the scene and bundle code, as the rects of that texture.
 
 The images a sheet lists ship too, like any other asset, unless its **Export Images** setting
-is off and no other sheet with it on lists them. With it off, the export stops when a texture
-in a scene or bundle uses one of those images on its own: turn the setting on, or use the
+is off and no other sheet with it on lists them. With it off, the export stops when one of
+those images is used on its own: by a texture in a scene or bundle, by a `.material` file in
+the assets directory, or by a glTF or OBJ model there. Turn the setting on, or use the
 sheet's frame instead.
 
-The export also stops when a sheet cannot be packed, with the reason in the Output panel,
-and when an asset already has the path of a packed texture, such as a `hero.sheet.png` next
-to `hero.sheet`: rename it.
+The export also stops, with the reason in the Output panel, when:
+
+- a sheet cannot be packed;
+- a texture names the packed texture of a sheet that no longer exists;
+- a sprite has a frame its sheet no longer has, or shows a part of the sheet that is none of
+  its frames (see [Frames in a sprite](sprite-sheets.md#frames-in-a-sprite));
+- an asset already has the path of a packed texture, such as a `hero.sheet.png` next to
+  `hero.sheet`: rename it.
+
+With another assets directory chosen for the export, the sheets are packed from that
+directory. A sheet the project also has must pack the same frames there, since the scenes
+were written with the project's.
 
 ## Desktop mode
 
