@@ -73,9 +73,12 @@ doriax-editor export --project ./MyGame --out ./build/MyGame --backend vulkan
 | `--list-scenes` | Print the project's scenes (`id`, `name`, `path`) and exit. |
 | `-h`, `--help` | Show usage for this subcommand. |
 
-Asset references are stored relative to the directories configured in the project, so
-`--assets` and `--lua` only make sense when they point at those same folders. Exporting a
-different root ships files the stored paths do not resolve against.
+Asset references are stored relative to the directories configured in the project.
+`--assets` and `--lua` can point at other folders, such as an asset set made for one
+platform, when those hold the files at the paths the project references: a file missing
+there is missing from the game. FBX models and sprite sheets have rules of their own there,
+see [Export — FBX models](export.md#fbx-models) and
+[Export — Sprite sheets](export.md#sprite-sheets).
 
 ### Project settings the command line uses
 
