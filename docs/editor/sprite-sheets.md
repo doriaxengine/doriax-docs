@@ -76,7 +76,7 @@ PNG, JPG, BMP, TGA, GIF and PSD images can be packed; SVG and HDR images cannot.
 | **Trim** | on | Leaves the transparent border of each image out of the texture. The frame keeps the size of its image: the sprite draws only the part that is left, in the same place |
 | **Same Frame Size** | on | Every frame takes the size of the largest image, so frames of different sizes are drawn at their own size instead of stretched to the sprite |
 | **Anchor** | Bottom Center | Where a smaller image is placed in the frame with **Same Frame Size** |
-| **Power of Two** | off | Rounds the texture width and height up to powers of two. No backend needs it, but it is always on when the project's [Texture Strategy](project-settings.md#canvas) is Fit or Resize, which would pad or scale the texture and move the frames |
+| **Power of Two** | off | Rounds the texture width and height up to powers of two. No backend needs it, but it is always on when the project's [Texture Strategy](project-settings.md#canvas) is Resize, which would otherwise scale the texture and blur its frames |
 | **Export Images** | on | Ships the listed images with an [export](export.md#sprite-sheets), next to the packed texture |
 
 A texture filter with mipmaps blends pixels from further away as the sprite gets smaller on

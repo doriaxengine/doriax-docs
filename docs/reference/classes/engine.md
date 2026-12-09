@@ -149,7 +149,7 @@ Control engine properties and define defaults used across the whole project. `En
 
 ### TextureStrategy
 
-* **FIT** — Pads non-power-of-two textures to the next power of two, without scaling them.
+* **FIT** — *Deprecated, removed in a later version.* Works as `RESIZE`. It padded non-power-of-two textures to the next power of two without scaling them, and texture coordinates did not follow the padding, so those textures showed shrunk.
 * **RESIZE** — Scales textures to the next power of two. The resampling blurs the edges of atlas tiles, which can show as seams in tilemaps.
 * **NONE** — Keeps textures at their size. Every supported backend handles non-power-of-two textures.
 
@@ -217,7 +217,7 @@ Controls how the logical canvas is mapped to the physical window. See [Scaling](
 * *Setter:* `static void setTextureStrategy(TextureStrategy textureStrategy)`
 * *Getter:* `static TextureStrategy getTextureStrategy()`
 
-Controls automatic resizing of non-power-of-two textures on hardware that requires it. It applies to textures loaded after it is set.
+Controls automatic resizing of non-power-of-two textures on hardware that requires it. It applies to textures loaded after it is set. Setting the deprecated `FIT` sets `RESIZE`.
 
 ---
 
