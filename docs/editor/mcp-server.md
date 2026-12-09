@@ -207,6 +207,7 @@ first:
 | A scene has unsaved changes | Saving it with `save_scene`, with a `path` if it has no file yet |
 | A script in the Code Editor has unsaved edits | You saving or discarding them; the agent cannot |
 | The project is temporary and holds work: a saved or changed scene | Moving it out of the temp folder with `save_project` and a `path` |
+| A dialog, prompt or menu is open in the editor, such as Export or Project Settings | You closing it; it holds the open project's settings |
 
 The temporary project the editor opens at startup holds no work until you or an agent
 change it, so an agent can switch away from it at once.
