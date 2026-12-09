@@ -115,9 +115,10 @@ Arguments and results are nil, booleans, integers, numbers and strings:
 | string | `std::string`, `const char*` | a string, in UTF-8 |
 
 Numbers convert to the types the method declares, so a `200` reaches an `int` or a
-`double` parameter alike. Of several methods with the same name, the one whose parameters
-fit the values best runs. For anything richer, like a list of products, pass a JSON
-string.
+`double` parameter alike, and a `0.5` reaching an `int` loses its fraction. Of several
+methods with the same name, the one whose parameters fit the values best runs: the exact
+type first, then an integer for a floating point parameter, then a float for an integer
+one. For anything richer, like a list of products, pass a JSON string.
 
 A call that fails returns nil and logs why: the plugin has no method with that name taking
 those values, or the method failed.
