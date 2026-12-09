@@ -306,6 +306,12 @@ Export also stops when an FBX cannot be converted, or when an asset already has 
 conversion ships as (`hero.fbx.glb` beside `hero.fbx`). A texture that a conversion links
 but that is now missing is reported as a warning, and the model is exported without it.
 
+With another assets directory chosen for the export (`--assets` on the
+[command line](command-line.md)), its FBX files are converted from that directory, so one
+the project does not have exports too. An FBX a scene uses must be the same file there as
+in the project, since the scene keeps the model parts of the project's: export stops
+otherwise.
+
 ## Sprite sheets
 
 Export packs every [sprite sheet](sprite-sheets.md) in the assets directory that is missing
