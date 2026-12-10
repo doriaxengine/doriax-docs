@@ -1,15 +1,15 @@
 ---
-description: The editor part of a plugin - Lua the Doriax editor runs while the project is open, adding menu items and windows and changing scenes through the editor's undoable actions.
+description: The editor part of a plugin - Lua the Doriax editor runs while the project is open, adding menu items and windows, changing scenes through the editor's undoable actions and reacting to editor events.
 ---
 
 # Editor Extensions
 
 The `editor` part of a [plugin](plugins.md) is Lua that the editor runs while the project
-is open. It adds items to a **Plugins** menu and windows to the editor, and changes the
+is open. It adds items to a **Plugins** menu and windows to the editor, changes the
 project through the same actions the [MCP server](../editor/mcp-server.md) and the AI chat
-use, which go through the editor's undo history. Use it for tools of your own: placing
-objects in bulk, checking scenes for mistakes, importing a level format, a panel of
-shortcuts.
+use, which go through the editor's undo history, and can [react](#events) to files, scenes,
+Play and exports. Use it for tools of your own: placing objects in bulk, checking scenes for
+mistakes, importing a level format, a panel of shortcuts, files generated from your scripts.
 
 It needs no build tools, works the same on every system the editor runs on, and reloads
 when its scripts are saved. It runs only in a project you trust; see
@@ -142,6 +142,57 @@ that has to wait returns nil and asks to call again later.
 
 `Editor.tools()` lists every action with its `name`, `description`, whether it `changes`
 the project and its `parameters`, as a JSON schema.
+
+## Events
+
+`Editor.on(event, callback)` calls the function each time the event happens, while the
+plugin runs. A plugin can give one event several functions, and an event name the editor
+does not have raises an error.
+
+```lua
+Editor.on("fileChanged", function(path)
+    if path:match("%.lua$") then
+        print("Script changed: " .. path)
+    end
+end)
+```
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `fileCreated` | path | A file appears in the project folder |
+| `fileChanged` | path | A file's contents change |
+| `fileDeleted` | path | A file goes away |
+| `fileRenamed` | old path, new path | A file is renamed or moved within the project |
+| `sceneOpened` | path | A scene opens in the editor |
+| `sceneSaved` | path | A scene's file is written |
+| `sceneClosed` | path | A scene closes |
+| `playStarted` | scene path | A scene starts playing in the editor |
+| `playStopped` | scene path | That scene stops |
+| `beforeExport` | folder, kind | An export is about to start, and waits for the function |
+| `afterExport` | folder, kind | An export finished without errors |
+| `projectClosed` | | The project closes, or the editor quits |
+
+Paths are relative to the project folder and use `/`. A scene that was never saved has no
+path: it raises no `sceneOpened` or `sceneClosed`, and the Play events give it an empty one.
+For the export events, `folder` is the folder chosen for the export and `kind` is `source`,
+`desktop` or `web`.
+
+The file events cover every file of the project folder, whatever changed it: the Code Editor,
+the Resources panel, another program or Git. Hidden files and folders, such as `.doriax` and
+`.git`, are left out. While a plugin waits for file events, the editor looks for changes once
+a second on a thread of its own, so changes made within one second arrive together. A file
+counts as renamed when it keeps its modification time and either its name or its folder;
+otherwise it arrives as deleted and created. A file the plugin writes raises events too, so a
+plugin that writes files when files change should leave its own out.
+
+Events run on the editor's main thread between frames, in the order they happened. One
+raised while a function runs, such as a scene the plugin saves with `Editor.call`, waits for
+the next frame. `beforeExport` runs at once instead, so a plugin can write files the export
+then takes. Exports from the [command line](../editor/command-line.md) run no editor
+extensions.
+
+`main.lua` runs when the project opens, so there is no event for that, and what happened
+before it ran raises none: `Editor.call("get_project_summary")` lists the scenes already open.
 
 ## Other functions
 
