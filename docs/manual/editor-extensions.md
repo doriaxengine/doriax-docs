@@ -185,8 +185,8 @@ arrive together, by path rather than in the order they were made, and only their
 counts: a file changed twice raises one `fileChanged`, and one created and deleted again
 raises nothing. A file counts as renamed when it keeps its modification time and either its
 name or its folder, and no other file of that second fits the same way; otherwise it arrives
-as deleted and created. A look at the folder that fails, as when it can't be read for a moment,
-raises nothing and the next one compares with the last that worked. A file the plugin writes
+as deleted and created. A folder the editor can't read, for a moment or for good, keeps the
+files it had until it can be read again, so losing access raises nothing. A file the plugin writes
 raises events too, so a plugin that writes files when files change should leave its own out.
 
 Events run on the editor's main thread between frames. One raised while a function runs, such

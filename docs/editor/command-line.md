@@ -76,7 +76,8 @@ doriax-editor export --project ./MyGame --out ./build/MyGame --backend vulkan
 Asset references are stored relative to the directories configured in the project.
 `--assets` and `--lua` can point at other folders, such as an asset set made for one
 platform, when those hold the files at the paths the project references: a file missing
-there is missing from the game. FBX models and sprite sheets have rules of their own there,
+there is missing from the game. Script properties are read from the `--lua` folder too, and
+Lua scripts there can `require` the Lua parts of the project's plugins, as in the editor. FBX models and sprite sheets have rules of their own there,
 see [Export — FBX models](export.md#fbx-models) and
 [Export — Sprite sheets](export.md#sprite-sheets).
 

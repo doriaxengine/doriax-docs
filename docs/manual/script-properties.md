@@ -91,7 +91,8 @@ Type memberName = defaultValue;
 Each value is written as the member's own C++ type, so a `double`, a `short` or an enum
 with a small underlying type takes the value without touching the members around it. An
 `int8_t`, `uint8_t`, `int16_t`, `short` or `uint16_t` field keeps to what its type holds, 0
-to 255 for a `uint8_t`, so the field, the saved scene and the running script agree.
+to 255 for a `uint8_t`, so the field, the saved scene and the running script agree. A
+default outside it is converted as C++ converts it, so `uint8_t mask = -1` starts at 255.
 
 ### Dropdowns from enums
 
@@ -321,7 +322,8 @@ instance table field.
 ## Properties behavior
 
 1. Editor parses script headers / Lua modules when a `ScriptEntry` is added or the file
-   changes, and again for every scene when Play starts or the project exports.
+   changes, and again for every scene and bundle when Play starts or the project exports.
+   A header the editor can't read leaves the values the scene holds as they are.
 2. New properties are appended; existing properties with the same name and type keep
    their edited values, unless a dropdown no longer lists the value or the member can't
    hold it.
