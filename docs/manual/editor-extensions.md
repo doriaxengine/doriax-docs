@@ -1,5 +1,5 @@
 ---
-description: The editor part of a plugin - Lua the Doriax editor runs while the project is open, adding menu items and windows, changing scenes through the editor's undoable actions and reacting to editor events.
+description: The editor part of a plugin - Lua the Doriax editor runs while the project is open, adding menu items and windows, changing scenes through the editor's undoable actions, reacting to editor events and running programs.
 ---
 
 # Editor Extensions
@@ -7,9 +7,10 @@ description: The editor part of a plugin - Lua the Doriax editor runs while the 
 The `editor` part of a [plugin](plugins.md) is Lua that the editor runs while the project
 is open. It adds items to a **Plugins** menu and windows to the editor, changes the
 project through the same actions the [MCP server](../editor/mcp-server.md) and the AI chat
-use, which go through the editor's undo history, and can [react](#events) to files, scenes,
-Play and exports. Use it for tools of your own: placing objects in bulk, checking scenes for
-mistakes, importing a level format, a panel of shortcuts, files generated from your scripts.
+use, which go through the editor's undo history, can [react](#events) to files, scenes,
+Play and exports, and can [run programs](#running-programs) without stopping the editor. Use
+it for tools of your own: placing objects in bulk, checking scenes for mistakes, importing a
+level format, a panel of shortcuts, files generated from your scripts.
 
 It needs no build tools, works the same on every system the editor runs on, and reloads
 when its scripts are saved. It runs only in a project you trust; see
@@ -197,6 +198,57 @@ instead, so a plugin can write files the export then takes. Exports from the
 
 `main.lua` runs when the project opens, so there is no event for that, and what happened
 before it ran raises none: `Editor.call("get_project_summary")` lists the scenes already open.
+
+## Running programs
+
+`Editor.run(command, callback, options)` starts a program and returns at once, so the editor
+keeps working while the program runs. When it ends, the function gets what the program wrote
+and its exit code. Use it for tools that take time, written in any language: a code
+generator, an asset converter, a build script.
+
+```lua
+Editor.on("fileChanged", function(path)
+    if not path:match("^data/.*%.json$") then
+        return
+    end
+    Editor.run('python3 tools/make_tables.py "' .. path .. '"', function(output, code)
+        if code ~= 0 then
+            Editor.error("make_tables failed:\n" .. output)
+        end
+    end)
+end)
+```
+
+The command goes through the system's shell, `/bin/sh` on Linux and macOS and `cmd.exe` on
+Windows, in the project folder. `output` is the text the program wrote, with its errors in
+the same text, and `code` is its exit code, `0` for a program that worked by convention. It
+is `-1` when the program could not start or did not end by itself.
+
+`options` is a table, and both of its values are optional:
+
+| Option | What it does |
+| --- | --- |
+| `folder` | The folder the command runs in, relative to the project folder or absolute. It has to exist |
+| `onLine` | A function called with each line as the program writes it, to show progress |
+
+```lua
+local progress = ""
+
+local build = Editor.run("cmake --build build", function(output, code)
+    progress = code == 0 and "Done" or "Failed"
+end, {folder = "tools/packer", onLine = function(line)
+    progress = line
+end})
+```
+
+`Editor.run` returns a number for the program, and `Editor.cancel(number)` stops it, with
+the programs it started. It returns `true` when the program was still running, and its
+function is not called then. A program still running when its plugin reloads or the project
+closes is stopped the same way.
+
+Like events, these functions run on the editor's main thread between frames. Lua's own
+`io.popen` and `os.execute` run programs too, but the editor waits for them, so keep them
+for commands that end at once.
 
 ## Other functions
 
