@@ -103,11 +103,12 @@ DPROPERTY("Mode")
 Mode mode = Mode::Patrol;
 ```
 
-The enum can sit inside the class or outside it. The editor reads values written as
-numbers, as `D_` constants, or as an earlier value of the same enum; an enum with any other
-value shows a number field instead, with a warning in the Output window. The scene stores the
-number, so renumbering the enum changes what a saved scene holds, and a saved number the enum
-no longer has goes back to the default.
+The enum can sit inside the class or outside it, but its name must be the only enum of that
+name in the header, as the editor does not tell scopes apart. The editor reads values written
+as decimal, hexadecimal, octal or binary numbers, as `D_` constants, or as an earlier value of
+the same enum; an enum with any other value shows a number field instead, with a warning in
+the Output window. The scene stores the number, so renumbering the enum changes what a saved
+scene holds, and a saved number the enum no longer has goes back to the default.
 
 ### Buttons
 
@@ -208,6 +209,7 @@ return Door
 | `type` | Yes | Type string (see table below) |
 | `default` | Recommended | Default value when first added |
 | `options` | No | List of names, which makes an `int` or `string` property a [dropdown](#lua-dropdowns-and-buttons) |
+| `button` | No | `true` makes it a [button](#lua-dropdowns-and-buttons) that calls the function `name`; it needs no `type` |
 
 ### Supported Lua type strings
 
@@ -223,7 +225,6 @@ return Door
 | `color3` | Color3 |
 | `color4` | Color4 |
 | `entity`, `entitypointer`, `pointer` | EntityReference |
-| `button` | Button |
 | Any other string | EntityReference with that string as desired wrapper/script type |
 
 For entity references, the code editor picks the property type from the referenced
@@ -237,7 +238,7 @@ local Enemy = {
     properties = {
         { name = "state", displayName = "State", type = "string", options = { "Idle", "Walk", "Chase" }, default = "Walk" },
         { name = "quality", displayName = "Quality", type = "int", options = { "Low", "Medium", "High" }, default = 2 },
-        { name = "respawn", displayName = "Respawn", type = "button" }
+        { name = "respawn", displayName = "Respawn", button = true }
     }
 }
 
@@ -253,9 +254,10 @@ return Enemy
 in the list becomes the first option, and a saved value taken out of the list goes back to
 the default.
 
-A `button` property calls the script function of the same name, here `self:respawn()`,
-while the scene plays, on the script of each selected entity. While the scene is stopped the
-button is off. It holds no value, so `self.respawn` stays the function.
+A property with `button = true` calls the script function of the same name, here
+`self:respawn()`, while the scene plays, on the script of each selected entity. While the
+scene is stopped the button is off. It holds no value, so `self.respawn` stays the function.
+`type = "Button"` is something else: a reference to an entity with a UI button.
 
 ## Insert entity references by drag and drop
 
@@ -332,7 +334,8 @@ enum class ScriptPropertyType {
     Bool, Int, Float, String,
     Vector2, Vector3, Vector4,
     Color3, Color4,
-    EntityReference
+    EntityReference,
+    Button
 };
 ```
 

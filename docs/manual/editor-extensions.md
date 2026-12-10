@@ -172,24 +172,26 @@ end)
 | `afterExport` | folder, kind | An export finished without errors |
 | `projectClosed` | | The project closes, or the editor quits |
 
-Paths are relative to the project folder and use `/`. A scene that was never saved has no
-path: it raises no `sceneOpened` or `sceneClosed`, and the Play events give it an empty one.
-For the export events, `folder` is the folder chosen for the export and `kind` is `source`,
-`desktop` or `web`.
+File and scene paths are relative to the project folder and use `/`. A scene that was never
+saved has no path: it raises no `sceneOpened` or `sceneClosed`, and the Play events give it
+an empty one. For the export events, `folder` is the destination as it was chosen for the
+export, with `/`, and `kind` is `source`, `desktop` or `web`.
 
 The file events cover every file of the project folder, whatever changed it: the Code Editor,
 the Resources panel, another program or Git. Hidden files and folders, such as `.doriax` and
-`.git`, are left out. While a plugin waits for file events, the editor looks for changes once
-a second on a thread of its own, so changes made within one second arrive together. A file
-counts as renamed when it keeps its modification time and either its name or its folder;
-otherwise it arrives as deleted and created. A file the plugin writes raises events too, so a
-plugin that writes files when files change should leave its own out.
+`.git`, are left out. While a plugin waits for file events, the editor compares the project
+folder with how it was a second before, on a thread of its own. So the changes of that second
+arrive together, by path rather than in the order they were made, and only their result
+counts: a file changed twice raises one `fileChanged`, and one created and deleted again
+raises nothing. A file counts as renamed when it keeps its modification time and either its
+name or its folder; otherwise it arrives as deleted and created. A file the plugin writes
+raises events too, so a plugin that writes files when files change should leave its own out.
 
-Events run on the editor's main thread between frames, in the order they happened. One
-raised while a function runs, such as a scene the plugin saves with `Editor.call`, waits for
-the next frame. `beforeExport` runs at once instead, so a plugin can write files the export
-then takes. Exports from the [command line](../editor/command-line.md) run no editor
-extensions.
+Events run on the editor's main thread between frames. One raised while a function runs, such
+as a scene the plugin saves with `Editor.call`, waits for the next frame, and those still
+waiting when the project closes run before `projectClosed`. `beforeExport` runs at once
+instead, so a plugin can write files the export then takes. Exports from the
+[command line](../editor/command-line.md) run no editor extensions.
 
 `main.lua` runs when the project opens, so there is no event for that, and what happened
 before it ran raises none: `Editor.call("get_project_summary")` lists the scenes already open.
