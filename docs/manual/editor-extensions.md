@@ -211,7 +211,7 @@ Editor.on("fileChanged", function(path)
     if not path:match("^data/.*%.json$") then
         return
     end
-    Editor.run('python3 tools/make_tables.py "' .. path .. '"', function(output, code)
+    Editor.run({"python3", "tools/make_tables.py", path}, function(output, code)
         if code ~= 0 then
             Editor.error("make_tables failed:\n" .. output)
         end
@@ -219,8 +219,19 @@ Editor.on("fileChanged", function(path)
 end)
 ```
 
-The command goes through the system's shell, `/bin/sh` on Linux and macOS and `cmd.exe` on
-Windows, in the project folder. `output` is the text the program wrote, with its errors in
+The command is a list with the program and then its arguments, each one given to the
+program as it is: a path with spaces or quotes needs no care. Prefer it whenever a part of
+the command comes from a file name or from what the user typed. A string is a command for
+the system's shell instead, `/bin/sh` on Linux and macOS and `cmd.exe` on Windows, with its
+pipes and redirections:
+
+```lua
+Editor.run("git log --oneline | head -5", function(output)
+    print(output)
+end)
+```
+
+Both run in the project folder. `output` is the text the program wrote, with its errors in
 the same text, and `code` is its exit code, `0` for a program that worked by convention. It
 is `-1` when the program could not start or did not end by itself.
 
@@ -234,7 +245,7 @@ is `-1` when the program could not start or did not end by itself.
 ```lua
 local progress = ""
 
-local build = Editor.run("cmake --build build", function(output, code)
+local build = Editor.run({"cmake", "--build", "build"}, function(output, code)
     progress = code == 0 and "Done" or "Failed"
 end, {folder = "tools/packer", onLine = function(line)
     progress = line
