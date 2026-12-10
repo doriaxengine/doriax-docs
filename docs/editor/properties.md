@@ -518,7 +518,9 @@ Editor, and a right-click menu to reorder or remove it.
 
 When a script is linked, the Properties window shows every property declared with the
 `DPROPERTY` macro (C++) or in the `properties` table (Lua). These fields are serialized
-with the scene and injected into the script instance at play and export time.
+with the scene and injected into the script instance at play and export time. A C++ enum
+or a Lua property with `options` shows a dropdown, and a button declared by the script
+calls one of its functions while the scene plays.
 
 ![A Lua script's entity-reference properties linked to other entities](../assets/screenshots/properties-script.png)
 

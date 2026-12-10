@@ -6,7 +6,8 @@ description: Expose C++ and Lua script values to the Doriax Properties window wi
 
 Script properties are designer-tunable values stored on each `ScriptEntry` and edited
 in the Properties window. They serialize with the scene and sync into runtime script instances
-on play and export.
+on play and export. A property can also be a dropdown of fixed choices, and a script can add
+buttons that call its functions while the scene plays.
 
 ## Overview
 
@@ -76,7 +77,8 @@ Type memberName = defaultValue;
 | C++ declaration | Editor type | Properties widget |
 | --- | --- | --- |
 | `bool` | Bool | Checkbox |
-| `int`, `int32_t`, `uint32_t`, `short`, `long` | Int | Integer field |
+| `int`, `unsigned`, `short`, `long`, `int8_t` to `int64_t`, `uint8_t` to `uint64_t` | Int | Integer field |
+| An `enum` or `enum class` declared in the same header | Int | [Dropdown](#dropdowns-from-enums) |
 | `float`, `double` | Float | Float field |
 | `std::string`, `string` | String | Text field |
 | `Vector2`, `doriax::Vector2` | Vector2 | X/Y fields |
@@ -85,6 +87,41 @@ Type memberName = defaultValue;
 | `Vector3` + `Color`/`Color3` hint | Color3 | RGB color picker |
 | `Vector4` + `Color`/`Color4` hint | Color4 | RGBA color picker |
 | Pointer (`Object*`, `Mesh*`, `Camera*`, etc.) | EntityReference | Entity picker |
+
+Each value is written as the member's own C++ type, so a `double`, a `short` or an enum
+with a small underlying type takes the value without touching the members around it.
+
+### Dropdowns from enums
+
+A member whose type is an enum declared in the same header shows a dropdown of the
+enum's values, named as in the code:
+
+```cpp
+enum class Mode { Idle, Patrol, Chase = 5 };
+
+DPROPERTY("Mode")
+Mode mode = Mode::Patrol;
+```
+
+The enum can sit inside the class or outside it. The editor reads values written as
+numbers, as `D_` constants, or as an earlier value of the same enum; an enum with any other
+value shows a number field instead, with a warning in the Output window. The scene stores the
+number, so renumbering the enum changes what a saved scene holds, and a saved number the enum
+no longer has goes back to the default.
+
+### Buttons
+
+`DBUTTON` before a method without arguments adds a button among the properties:
+
+```cpp
+DBUTTON("Respawn")
+void respawn();
+```
+
+While the scene plays, the button calls the method on the script of each selected entity,
+which helps to test a script from the editor. While the scene is stopped the button is off.
+A button holds no value and is left out of exports. `DBUTTON` before a method that takes
+arguments adds no button and logs a warning.
 
 ### Entity reference pointers
 
@@ -170,6 +207,7 @@ return Door
 | `displayName` | Yes | Label shown in Properties |
 | `type` | Yes | Type string (see table below) |
 | `default` | Recommended | Default value when first added |
+| `options` | No | List of names, which makes an `int` or `string` property a [dropdown](#lua-dropdowns-and-buttons) |
 
 ### Supported Lua type strings
 
@@ -185,11 +223,39 @@ return Door
 | `color3` | Color3 |
 | `color4` | Color4 |
 | `entity`, `entitypointer`, `pointer` | EntityReference |
+| `button` | Button |
 | Any other string | EntityReference with that string as desired wrapper/script type |
 
 For entity references, the code editor picks the property type from the referenced
 entity: it prefers an enabled Lua script class name when present, otherwise the wrapper
 type detected from components (`Object`, `Mesh`, `Camera`, etc.).
+
+### Lua dropdowns and buttons
+
+```lua
+local Enemy = {
+    properties = {
+        { name = "state", displayName = "State", type = "string", options = { "Idle", "Walk", "Chase" }, default = "Walk" },
+        { name = "quality", displayName = "Quality", type = "int", options = { "Low", "Medium", "High" }, default = 2 },
+        { name = "respawn", displayName = "Respawn", type = "button" }
+    }
+}
+
+function Enemy:respawn()
+    print("respawn in state " .. self.state)
+end
+
+return Enemy
+```
+
+`options` turns a `string` property into a dropdown that holds the chosen name, and an
+`int` property into one that holds its position in the list, from 1. A default that is not
+in the list becomes the first option, and a saved value taken out of the list goes back to
+the default.
+
+A `button` property calls the script function of the same name, here `self:respawn()`,
+while the scene plays, on the script of each selected entity. While the scene is stopped the
+button is off. It holds no value, so `self.respawn` stays the function.
 
 ## Insert entity references by drag and drop
 
@@ -243,15 +309,16 @@ the name is already taken.
 | `syncToMember()` | Stored Properties value → C++ member or Lua instance field |
 | `syncFromMember()` | C++ member or Lua field → stored value (editor refresh) |
 
-C++ scripts store `memberPtr` during parsing. Lua scripts store `luaRef` to the instance
-table field.
+For C++ scripts, the code the editor generates gives each property its member with
+`setMember()`, which writes the value as the member's type. Lua scripts store `luaRef` to the
+instance table field.
 
 ## Properties behavior
 
 1. Editor parses script headers / Lua modules when a `ScriptEntry` is added or the file
    changes.
 2. New properties are appended; existing properties with the same name and type keep
-   their edited values.
+   their edited values, unless a dropdown no longer lists the value.
 3. Property edits go through undoable `PropertyCmd` commands.
 4. Values serialize into scene YAML with the entity's `ScriptComponent`.
 
