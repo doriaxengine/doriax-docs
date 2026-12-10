@@ -89,7 +89,9 @@ Type memberName = defaultValue;
 | Pointer (`Object*`, `Mesh*`, `Camera*`, etc.) | EntityReference | Entity picker |
 
 Each value is written as the member's own C++ type, so a `double`, a `short` or an enum
-with a small underlying type takes the value without touching the members around it.
+with a small underlying type takes the value without touching the members around it. An
+`int8_t`, `uint8_t`, `int16_t`, `short` or `uint16_t` field keeps to what its type holds, 0
+to 255 for a `uint8_t`, so the field, the saved scene and the running script agree.
 
 ### Dropdowns from enums
 
@@ -122,7 +124,8 @@ void respawn();
 While the scene plays, the button calls the method on the script of each selected entity,
 which helps to test a script from the editor. While the scene is stopped the button is off.
 A button holds no value and is left out of exports. `DBUTTON` before a method that takes
-arguments adds no button and logs a warning.
+arguments adds no button and logs a warning. A method that `#if` leaves out on the platform
+the editor runs on still shows its button, which then does nothing.
 
 ### Entity reference pointers
 
@@ -318,10 +321,13 @@ instance table field.
 ## Properties behavior
 
 1. Editor parses script headers / Lua modules when a `ScriptEntry` is added or the file
-   changes.
+   changes, and again for every scene when Play starts or the project exports.
 2. New properties are appended; existing properties with the same name and type keep
-   their edited values, unless a dropdown no longer lists the value.
-3. Property edits go through undoable `PropertyCmd` commands.
+   their edited values, unless a dropdown no longer lists the value or the member can't
+   hold it.
+3. Property edits go through undoable `PropertyCmd` commands. The editor's actions, used
+   by the MCP server, the AI chat and editor extensions, refuse a value the dropdown or the
+   member's type doesn't allow.
 4. Values serialize into scene YAML with the entity's `ScriptComponent`.
 
 The integrated code editor can insert `DPROPERTY` blocks (C++) or `properties` entries
