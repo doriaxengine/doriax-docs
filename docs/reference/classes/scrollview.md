@@ -31,6 +31,7 @@ Content without [anchors](uilayout.md) gets them when it enters the view: a cont
 
     for (int i = 0; i < 50; i++){
         Button item(&scene);
+        item.setEntityOwned(false); // stays after the loop
         item.setSize(280, 40);
         item.setLabel("Item " + std::to_string(i + 1));
         list.addChild(&item);
@@ -47,6 +48,7 @@ Content without [anchors](uilayout.md) gets them when it enters the view: a cont
 
     for i = 1, 50 do
         local item = Button(scene)
+        item.entityOwned = false -- stays after the loop
         item:setSize(280, 40)
         item.label = "Item " .. i
         list:addChild(item)

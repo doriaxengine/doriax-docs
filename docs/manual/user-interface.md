@@ -349,6 +349,7 @@ list.type = ContainerType.VERTICAL   -- type is a property; values: VERTICAL, HO
 
 for i = 1, 5 do
     local item = Button(scene)
+    item.entityOwned = false   -- the entity stays when the local goes away
     list:addChild(item)
     item.label = "Item " .. i
 end
@@ -374,6 +375,7 @@ replace it with a [Text](../reference/classes/text.md) for a long page.
 
     for i = 1, 50 do
         local item = Button(scene)
+        item.entityOwned = false   -- the entity stays when the local goes away
         item:setSize(280, 40)
         item.label = "Level " .. i
         list:addChild(item)
@@ -391,6 +393,7 @@ replace it with a [Text](../reference/classes/text.md) for a long page.
 
     for (int i = 1; i <= 50; i++) {
         Button item(&scene);
+        item.setEntityOwned(false);  // the entity stays after the loop
         item.setSize(280, 40);
         item.setLabel("Level " + std::to_string(i));
         list.addChild(&item);
