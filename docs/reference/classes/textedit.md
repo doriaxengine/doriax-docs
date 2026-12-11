@@ -19,6 +19,8 @@ An interactive single-line text input field. `TextEdit` composes an [Image](imag
 
 On a Mac, Command works as Ctrl. A [password](#password) can't be copied.
 
+On Linux, keys go through the player's input method, so dead keys and languages such as Chinese and Japanese can be typed.
+
 Editing works in text whose direction is not left to right. **Left** and **Right** move the caret one stop across the screen rather than one position along the string, matching where a click would put it, and **Home** and **End** go to the start and end of the line, which in a right-to-left line are its right and left edges. A selection that is contiguous in the string can appear as more than one highlighted block when it crosses a direction change.
 
 ### Properties
