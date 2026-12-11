@@ -1,5 +1,5 @@
 ---
-description: The editor part of a plugin - Lua the Doriax editor runs while the project is open, adding menu items and windows, changing scenes through the editor's undoable actions, drawing gizmos in the scene views, reacting to editor events and running programs.
+description: The editor part of a plugin - Lua or C++ the Doriax editor runs while the project is open, adding menu items and windows, changing scenes through the editor's undoable actions, drawing gizmos in the scene views, reacting to editor events and running programs.
 ---
 
 # Editor Extensions
@@ -15,7 +15,8 @@ level format, a panel of shortcuts, files generated from your scripts.
 
 It needs no build tools, works the same on every system the editor runs on, and reloads
 when its scripts are saved. It runs only in a project you trust; see
-[Trusting a project](#trusting-a-project).
+[Trusting a project](#trusting-a-project). The same tools can be written in C++, which the
+editor builds; see [C++ editor parts](#c-editor-parts).
 
 ## The editor folder
 
@@ -56,7 +57,7 @@ end, true)
 ## Trusting a project
 
 With Lua's standard libraries, editor scripts can read and write files and run programs,
-as any program on the computer can. So the editor runs them only in a project you trust.
+as any program on the computer can, and so can a C++ editor part. So the editor runs them only in a project you trust.
 When a project with editor parts opens, it asks first, and keeps the answer for that
 project folder in `trusted_projects.yaml` of your user's Doriax folder: `~/.config/doriax`
 on Linux, `%APPDATA%\Doriax` on Windows and `~/Library/Application Support/Doriax` on
@@ -344,6 +345,85 @@ closes is stopped the same way.
 Like events, these functions run on the editor's main thread between frames. Lua's own
 `io.popen` and `os.execute` run programs too, but the editor waits for them, so keep them
 for commands that end at once.
+
+## C++ editor parts
+
+!!! warning "Experimental"
+    The C++ interface can change between editor versions, and a plugin may need changes
+    to build with a later one.
+
+The `editor` folder can hold C++ sources beside `main.lua` or in its place. The editor
+builds them into a library with the project's C++ build tools, the ones Play uses for C++
+scripts, and loads it. Everything above exists in C++ with the same names:
+
+```
+plugins/LevelTools/
+├── doriax-plugin.yaml
+└── editor/
+    ├── main.cpp
+    └── plugin.cmake    ← more for the build (optional)
+```
+
+```cpp
+// plugins/LevelTools/editor/main.cpp
+#include "DoriaxEditor.h"
+
+using namespace doriax_editor;
+
+static int count = 5;
+static float spacing = 2.0f;
+
+DORIAX_EDITOR_PLUGIN() {
+    Editor::addMenuItem("Level Tools/Report Scene", [] {
+        Editor::Result summary = Editor::call("get_project_summary");
+        Editor::log("Selected scene: " + std::to_string(summary.data["selected_scene_id"].asInt()));
+    });
+
+    Editor::addWindow("Level Tools", [] {
+        UI::inputInt("Count", count);
+        UI::inputFloat("Spacing", spacing);
+        if (UI::button("Place Boxes")) {
+            for (int i = 0; i < count; i++) {
+                Value box;
+                box["name"] = "Box";
+                box["type"] = "box";
+                box["position"]["x"] = i * spacing;
+                Editor::call("create_entity", box);
+            }
+        }
+    }, true);
+}
+```
+
+The code after `DORIAX_EDITOR_PLUGIN()` runs when the plugin loads, as `main.lua` does. The
+build takes every `.c`, `.cc`, `.cpp` and `.cxx` file of the folder and its subfolders as
+C++17, starts when the project opens and again when a source or a header is saved, and
+writes its progress and errors to the Output window. The Lua parts and the rest of the
+editor work meanwhile. An `editor/plugin.cmake` is included in that build, with the library's
+target in `DORIAX_EDITOR_TARGET`, to add include folders or link libraries of the computer.
+
+`DoriaxEditor.h` and the C header it wraps, `doriax_editor.h`, are written to
+`.doriax/editor-api` of the project when it has a C++ editor part: point your IDE there, and
+read them for every function. What differs from Lua:
+
+| In Lua | In C++ |
+| --- | --- |
+| A function raises an error | It throws an exception. One that leaves a function of the plugin goes to the Output window, as a Lua error does |
+| Widgets return the new value | They take the value by reference and return `true` when it changed |
+| `UI.combo` counts from 1 | `UI::combo` counts from 0 |
+| Tables for arguments and results | `Value`: `value["name"]`, `value[0]`, `asString()`, `asInt()`, `asNumber()`, `asBool()`, `size()`, `push()` |
+| `Editor.call` returns the data and a message | It returns a `Result` with `ok`, `busy`, `data` and `message` |
+| Positions and colors are tables | `Gizmo::Vec3{x, y, z}` and `Gizmo::Color{r, g, b, a}` |
+
+The editor's own classes and the engine's headers are not part of it: a C++ editor part
+reaches the project only through `Editor::call`, as Lua does, so its changes are undoable.
+It can use any C++ library, and a plugin with both languages shares its menu.
+
+A C++ editor part is native code inside the editor, so a fault in it closes the editor, with
+unsaved work. Save before trying new code. The editor's log file then names the plugin that
+was running, and a plugin whose library closed the editor while it started stays off the
+next time the project opens, until one of its sources is saved or **Project → Reload
+Plugins** runs.
 
 ## Other functions
 
