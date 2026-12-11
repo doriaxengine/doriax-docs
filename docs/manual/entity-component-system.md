@@ -216,9 +216,10 @@ tracks.times = times
 
 !!! warning "Get the component where you use it"
     Components of one kind are packed in an array that moves when entities or components
-    are added or removed, so a component kept in a script field can end up pointing at
-    another entity's data. Call the accessor again instead, as you would re-fetch a
-    `Component&` in C++. A component taken from a temporary such as
+    are added or removed, and when an object changes parent or place among its siblings
+    (`addChild`, `moveUp`, `moveToTop`), so a component kept in a script field can end up
+    pointing at another entity's data. Call the accessor again instead, as you would
+    re-fetch a `Component&` in C++. A component taken from a temporary such as
     `Object(scene):getTransform()` goes stale as soon as Lua collects that object, since
     it destroys its entity.
 
