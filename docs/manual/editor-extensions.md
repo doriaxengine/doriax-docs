@@ -1,11 +1,13 @@
 ---
-description: The editor part of a plugin - Lua or C++ the Doriax editor runs while the project is open, adding menu items and windows, changing scenes through the editor's undoable actions, drawing gizmos in the scene views, reacting to editor events and running programs.
+description: The editor part of a plugin - Lua or C++ the Doriax editor runs while the project is open, adding menu items, windows, context menu items and inspectors, changing scenes through the editor's undoable actions, drawing gizmos in the scene views, reacting to editor events and running programs.
 ---
 
 # Editor Extensions
 
 The `editor` part of a [plugin](plugins.md) is Lua that the editor runs while the project
-is open. It adds items to a **Plugins** menu and windows to the editor, draws
+is open. It adds items to a **Plugins** menu and windows to the editor, items to the
+[context menus](#context-menus) of entities and files, [sections](#inspectors) to the
+Properties window, draws
 [gizmos](#gizmos) with handles in the scene views, changes the
 project through the same actions the [MCP server](../editor/mcp-server.md) and the AI chat
 use, which go through the editor's undo history, can [react](#events) to files, scenes,
@@ -119,6 +121,61 @@ end)
 
 Labels identify widgets within a window, so two with the same label need a hidden suffix:
 `"Name##first"` and `"Name##second"` both show "Name".
+
+## Context menus
+
+`Editor.addContextItem(menu, path, callback)` adds an item to a menu that opens with the
+right mouse button. `menu` is `"entity"`, for the entities of the Structure window, or
+`"file"`, for the files and folders of the Resources window. As in the **Plugins** menu, `/`
+in the path makes submenus. The items come after the editor's own, under a separator.
+
+```lua
+Editor.addContextItem("entity", "Level Tools/Drop to Ground", function(context)
+    for _, entity in ipairs(context.entities) do
+        Editor.call("set_entity_transform", {scene_id = context.sceneId, entity_id = entity,
+            position = {x = 0, y = 0, z = 0}})
+    end
+end)
+
+Editor.addContextItem("file", "Level Tools/Print Path", function(context)
+    print(table.concat(context.files, ", "))
+end)
+```
+
+The function gets what the menu was opened for:
+
+| Field | Value |
+| --- | --- |
+| `context.sceneId` | In the `"entity"` menu, the scene's id |
+| `context.entities` | In the `"entity"` menu, the ids of the selected entities when the clicked one is among them, or else only the clicked one |
+| `context.files` | In the `"file"` menu, the selected files and folders, relative to the project folder with `/` |
+
+It runs on the frame after the item is picked, so it can change the scene freely.
+
+## Inspectors
+
+`Editor.addInspector(title, draw, options)` adds a section to the Properties window while
+entities are selected, after the sections of their components. `draw` runs every frame the
+section is open, with the [UI functions](#ui-functions), and gets a `context` with `sceneId`
+and `entities`, as a context menu item does.
+
+```lua
+Editor.addInspector("Level Tools", function(context)
+    UI.text(#context.entities .. " selected")
+    if UI.button("Reset Position") then
+        for _, entity in ipairs(context.entities) do
+            Editor.call("set_entity_transform", {scene_id = context.sceneId, entity_id = entity,
+                position = {x = 0, y = 0, z = 0}})
+        end
+    end
+end, {components = {"transform"}})
+```
+
+`options.components` is a list of component names, as `list_scene_entities` gives them:
+`"transform"`, `"mesh"`, `"light"`, `"script"` and so on. The section then shows only when
+every selected entity has all of them; with no list it shows for any selection. A plugin
+that adds an inspector of the same title again replaces it, and a section whose `draw`
+fails shows the error in its place, as a window does.
 
 ## Gizmos
 
@@ -414,6 +471,8 @@ read them for every function. What differs from Lua:
 | Tables for arguments and results | `Value`: `value["name"]`, `value[0]`, `asString()`, `asInt()`, `asNumber()`, `asBool()`, `size()`, `push()` |
 | `Editor.call` returns the data and a message | It returns a `Result` with `ok`, `busy`, `data` and `message` |
 | Positions and colors are tables | `Gizmo::Vec3{x, y, z}` and `Gizmo::Color{r, g, b, a}` |
+| `context` is a table | `Editor::Context`, with `sceneId`, `entities` and `files` |
+| `Editor.addInspector(title, draw, {components = ...})` | `Editor::addInspector(title, draw, {"transform"})` |
 
 The editor's own classes and the engine's headers are not part of it: a C++ editor part
 reaches the project only through `Editor::call`, as Lua does, so its changes are undoable.
