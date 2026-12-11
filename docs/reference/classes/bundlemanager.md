@@ -190,8 +190,9 @@ null entity.
 
 Destroys a bundle instance by its root entity. Its scripts stop first, then every entity the
 spawn created is removed together with anything parented under the instance since (children
-first, then the root). A bundle spawned under the instance goes through its own
-`destroyBundle` before that. The entity the instance was parented to is not touched. If the
+first, then the root) in one pass, as
+[`destroyEntities`](entityregistry.md#destroyentities) does. A bundle spawned under the
+instance goes through its own `destroyBundle` before that. The entity the instance was parented to is not touched. If the
 bundle was registered with a custom destroyer, that is called instead of the default
 destruction. Returns `false` if `rootEntity` is not a tracked bundle root. Note the argument
 order: **scene first, then the root entity**.

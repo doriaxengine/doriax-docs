@@ -12,6 +12,7 @@ Base of [Scene](scene.md). Entity/component CRUD and hierarchy.
 | --- | --- |
 | `createEntity` / `createUserEntity` / `createSystemEntity` | Allocate ids |
 | `destroyEntity` | Remove entity and components, its children move up to its parent |
+| [`destroyEntities`](#destroyentities) | Remove several entities in one pass |
 | `addEntityChild` | Parent/child link |
 | `setEntityName` / `getEntityName` | Debug/editor names |
 | `findEntity` | Look up an existing entity by name |
@@ -22,6 +23,31 @@ Base of [Scene](scene.md). Entity/component CRUD and hierarchy.
 User entities start at id 1001; system entities use 1–1000, then ids from 0xFF000000 when those are taken.
 
 ## Method details
+
+### destroyEntities
+
+* void **destroyEntities**(const std::vector&lt;Entity&gt;& entities)
+
+Destroys the listed entities in order, with the same result as calling `destroyEntity` on
+each. Component storage is compacted once for the whole list instead of once per entity,
+which is much faster when many entities go at the same time (a wave of enemies, a whole
+branch). Entities that no longer exist and repeated ids are skipped.
+
+The removal callbacks of every listed entity run before any of them is removed, so during
+those callbacks the other listed entities still exist and still hold their components.
+
+=== "Lua"
+    ```lua
+    self.scene:destroyEntities({bullet, spark, trail})
+    ```
+
+=== "C++"
+    ```cpp
+    scene->destroyEntities({bullet, spark, trail});
+    ```
+
+[`BundleManager.destroyBundle`](bundlemanager.md#destroybundle) already removes a bundle
+instance this way.
 
 ### findEntity
 
