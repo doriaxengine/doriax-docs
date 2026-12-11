@@ -98,9 +98,8 @@ are read-only, and follow the sheet by name:
 - A frame keeps its place in the sprite's list, so the Sprite Animations that use it by
   index keep showing the same pictures.
 - Frames added to the sheet are not added to its sprites: use **Add from Sheet**.
-- Renaming a frame in the sheet renames it in the sprites of open scenes and bundles, and so
-  does renaming its image in the Resources Browser. In a scene that is not open, the sprite
-  keeps the old name.
+- Renaming a frame in the sheet renames it in the sprites of every scene and bundle, and so
+  does renaming its image in the Resources Browser.
 - A frame the sheet no longer has, by image or by name, is marked **(not in the sheet)**
   and keeps the rect it had, which shows another picture once the sheet is packed again.
   Remove it from the sprite, or put the image back. An export stops with an error that
