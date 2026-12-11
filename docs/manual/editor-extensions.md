@@ -1,11 +1,12 @@
 ---
-description: The editor part of a plugin - Lua the Doriax editor runs while the project is open, adding menu items and windows, changing scenes through the editor's undoable actions, reacting to editor events and running programs.
+description: The editor part of a plugin - Lua the Doriax editor runs while the project is open, adding menu items and windows, changing scenes through the editor's undoable actions, drawing gizmos in the scene views, reacting to editor events and running programs.
 ---
 
 # Editor Extensions
 
 The `editor` part of a [plugin](plugins.md) is Lua that the editor runs while the project
-is open. It adds items to a **Plugins** menu and windows to the editor, changes the
+is open. It adds items to a **Plugins** menu and windows to the editor, draws
+[gizmos](#gizmos) with handles in the scene views, changes the
 project through the same actions the [MCP server](../editor/mcp-server.md) and the AI chat
 use, which go through the editor's undo history, can [react](#events) to files, scenes,
 Play and exports, and can [run programs](#running-programs) without stopping the editor. Use
@@ -117,6 +118,89 @@ end)
 
 Labels identify widgets within a window, so two with the same label need a hidden suffix:
 `"Name##first"` and `"Name##second"` both show "Name".
+
+## Gizmos
+
+`Editor.addGizmo(draw)` adds a function that draws over the scene views: lines, texts and
+handles the user drags with the mouse. It runs every frame for each view of a scene that
+is being edited, not in Play, and uses the `Gizmo` functions:
+
+```lua
+local target = {x = 2, y = 0, z = 0}
+
+Editor.addGizmo(function(view)
+    if view.type ~= "3d" then
+        return
+    end
+    target = Gizmo.point("target", target, {plane = "xz"})
+    Gizmo.line({0, 0, 0}, target)
+    Gizmo.text(target, "Target")
+end)
+```
+
+`view` tells which scene the function draws in:
+
+| Field | Value |
+| --- | --- |
+| `view.sceneId` | The scene's id, as the editor's actions take it in `scene_id` |
+| `view.path` | The scene's file, relative to the project folder; empty if it was never saved |
+| `view.type` | `"3d"`, `"2d"` or `"ui"` |
+| `view.selected` | A list with the ids of the entities selected in the scene |
+
+| Function | What it does |
+| --- | --- |
+| `Gizmo.line(from, to, color, width)` | Draws a line between two positions. `width` is in pixels, 1.5 when left out |
+| `Gizmo.text(position, text, color)` | Writes a text at a position |
+| `Gizmo.point(id, position, options)` | Draws a handle and lets the user drag it. Returns the position, `true` if it moved in this frame and `true` in the frame its drag ended |
+
+A position is in the scene's own space, as a table with `x`, `y` and `z`, or with the three
+numbers in order; `z` is 0 when left out. In a UI scene that is pixels, with `y` going down.
+A color is a table with `r`, `g`, `b` and `a` from 0 to 1, by name or in order, and `a` is 1
+when left out. Gizmos draw over the scene, so an object in front does not hide them.
+
+`Gizmo.point` works like the widgets of a window: it takes the position and returns the new
+one, so keep it in a variable that outlives the frame. The `id` tells a plugin's handles
+apart, and `options` is a table with any of:
+
+| Option | Value |
+| --- | --- |
+| `color` | The handle's color |
+| `size` | Its radius in pixels, 5 when left out |
+| `plane` | Where it moves: `"view"`, the plane that faces the camera, when left out; `"xy"`, `"xz"` or `"yz"` keep the other coordinate as it is |
+
+A handle keeps the mouse to itself, so a click on it selects nothing in the scene, and a
+window over the view covers it.
+
+### Dragging with undo
+
+While a handle is dragged, all that the plugin changes in that scene with
+[`Editor.call`](#changing-the-project) is one step of the undo history. So a plugin can
+apply each movement as it happens, and one undo puts everything back where the drag
+started. The Output window names each action once for the drag.
+
+```lua
+-- A handle that moves the entity named "Spawn"
+local spawn, position
+
+Editor.addGizmo(function(view)
+    if not spawn then
+        local scene = Editor.call("list_scene_entities", {scene_id = view.sceneId})
+        for _, entity in ipairs(scene and scene.entities or {}) do
+            if entity.name == "Spawn" then
+                -- the handle starts at the origin; inspect_entity gives the real position
+                spawn, position = entity.id, {x = 0, y = 0, z = 0}
+            end
+        end
+    end
+    if spawn then
+        local moved
+        position, moved = Gizmo.point("spawn", position, {plane = "xz"})
+        if moved then
+            Editor.call("set_entity_transform", {scene_id = view.sceneId, entity_id = spawn, position = position})
+        end
+    end
+end)
+```
 
 ## Changing the project
 
