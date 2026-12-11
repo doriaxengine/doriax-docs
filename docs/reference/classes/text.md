@@ -325,7 +325,7 @@ Lets the mouse [select a part](../../manual/rich-text.md#selecting-and-copying) 
 * *Setter*: void **setMaxTextSize**(unsigned int maxTextSize)
 * *Getter*: unsigned int **getMaxTextSize**() const
 
-Number of characters the vertex buffer is preallocated for. It is not a limit: a longer string grows the buffer automatically and logs a warning. Raise it up front for text that is known to be long, to avoid the reallocation.
+Number of characters the vertex buffer is preallocated for. It is not a limit: a longer string grows the buffer by itself. Raise it up front for text that is known to be long, to avoid the reallocation.
 
 ---
 
