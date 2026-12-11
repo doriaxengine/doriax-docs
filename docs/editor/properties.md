@@ -43,7 +43,7 @@ The dialog groups the components into these categories:
 | --- | --- |
 | **Core** | Transform |
 | **Rendering** | Mesh, Light, Camera, Sky, Fog, Mirror, Reflection Probe, Water, Model, Terrain, Instanced Mesh |
-| **User Interface** | UI Base, UI Layout, UI Container, Image, Text, Button, Panel, Scrollbar, Progressbar, Text Edit |
+| **User Interface** | UI Base, UI Layout, UI Container, Image, Text, Button, Panel, Scrollbar, Scroll View, Progressbar, Text Edit |
 | **2D Graphics** | Sprite, 2D Light, 2D Occluder, Sprite Animation, Tilemap, Polygon, Mesh Polygon |
 | **Primitives** | Points, Lines, Particles |
 | **Physics** | 2D Physics Body, 3D Physics Body, 2D Joint, 3D Joint, 3D Character, 3D Soft Body, 3D Ragdoll, 2D Ragdoll |
@@ -171,6 +171,27 @@ project-relative font paths inside the assets directory.
 
 See [Text and fonts](../manual/user-interface.md#text-and-fonts) for runtime behavior and
 the [Text API](../reference/classes/text.md#font) for C++ and Lua access.
+
+## Rich text
+
+With **Rich Text** checked, the Text component reads BBCode tags such as `[b]bold[/b]` in its
+text. [Rich Text](../manual/rich-text.md) has every tag.
+
+![The Text component with rich text on: tag buttons, style fonts, icons, outline and selection](../assets/screenshots/properties-rich-text.png)
+
+| Row | What it does |
+| --- | --- |
+| Buttons over **Text** | Put tags around the selected part: bold, italic, underline, a color from a picker, a link, an icon from the list and an effect |
+| **Align** | Alignment of the paragraphs, for plain texts too |
+| **Visible** | Characters that show, for a [typewriter](../manual/rich-text.md#typewriter); `-1` shows all |
+| **Bold**, **Italic**, **Bold Italic** | Font files for those tags. Empty ones are made from the main font |
+| **Icons** | The [sprite sheet](sprite-sheets.md) or texture that `[img=name]` takes its icons from |
+| **Outline Size / Color**, **Shadow Offset / Color** | A line around the letters and a shadow, for plain texts too |
+| **Selectable** | Lets the player [select and copy](../manual/rich-text.md#selecting-and-copying) the text |
+
+Tags the text can't read, mostly typing mistakes, are listed under the box after **Not read as
+tags**. Font and image files named in tags count as used by the scene: they are exported with it,
+and renaming one in the Resources Browser updates the tag.
 
 ## Model component
 

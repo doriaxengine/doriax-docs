@@ -42,6 +42,8 @@ Each target platform provides its own concrete `System` subclass; the engine inj
 | std::string | [getSystemLanguage](#getsystemlanguage) | C++ \| Lua |
 | void | [showVirtualKeyboard](#showvirtualkeyboard) | C++ \| Lua |
 | void | [hideVirtualKeyboard](#showvirtualkeyboard) | C++ \| Lua |
+| void | [setClipboardText](#setclipboardtext-getclipboardtext) | C++ \| Lua |
+| std::string | [getClipboardText](#setclipboardtext-getclipboardtext) | C++ \| Lua |
 | bool | [isFullscreen](#isfullscreen-requestfullscreen-exitfullscreen) | C++ \| Lua |
 | void | [requestFullscreen](#isfullscreen-requestfullscreen-exitfullscreen) | C++ \| Lua |
 | void | [exitFullscreen](#isfullscreen-requestfullscreen-exitfullscreen) | C++ \| Lua |
@@ -207,6 +209,36 @@ Displays the platform's on-screen keyboard with `text` as the initial input buff
 * `virtual void hideVirtualKeyboard()`
 
 Dismisses the on-screen keyboard.
+
+---
+
+### setClipboardText / getClipboardText
+
+* `virtual void setClipboardText(const std::string& text)`
+* `virtual std::string getClipboardText()`
+
+Text of the system clipboard, in UTF-8, shared with the other programs of the device. Reading it
+returns an empty string when it holds no text.
+
+A [TextEdit](textedit.md) copies, cuts and pastes by itself, and so does a
+[selectable](text.md#selectable) text with its copy.
+
+=== "C++"
+
+    ```cpp
+    System::instance().setClipboardText(inviteCode);
+    ```
+
+=== "Lua"
+
+    ```lua
+    System.setClipboardText(inviteCode)
+    ```
+
+!!! note
+    A web page can't look into the clipboard on its own. There, `getClipboardText()` returns the
+    last text the game copied or the player pasted with Ctrl+V, and copying has to follow a click or
+    a key press. Android lets only the game on screen read it, and iOS asks the player first.
 
 ---
 

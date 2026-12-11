@@ -49,10 +49,11 @@ Typical UI scene examples:
 | --- | --- |
 | [`UILayout`](../reference/classes/uilayout.md) | Base for all UI elements — anchors, size, and margin |
 | [`Image`](../reference/classes/image.md) | Textured or solid-color rectangular region, 9-patch scaling |
-| [`Text`](../reference/classes/text.md) | Unicode text with font, size, color, and multiline support; shapes complex scripts and right-to-left |
+| [`Text`](../reference/classes/text.md) | Unicode text with font, size, color, outline, shadow, and multiline support; shapes complex scripts and right-to-left. [Rich text](rich-text.md) adds styles, icons, links, and effects with tags |
 | [`Button`](../reference/classes/button.md) | Interactive button with normal/over/pressed state textures and label |
 | [`Panel`](../reference/classes/panel.md) | Framed or colored container with optional 9-patch background |
 | [`TextEdit`](../reference/classes/textedit.md) | Single-line text input with placeholder and password mode |
+| [`ScrollView`](../reference/classes/scrollview.md) | Shows part of a longer list, text, or image, with the wheel, dragging, and bars |
 | [`Scrollbar`](../reference/classes/scrollbar.md) | Horizontal or vertical scroll control with step and onChange callback |
 | [`Progressbar`](../reference/classes/progressbar.md) | Horizontal or vertical fill display |
 | [`Container`](../reference/classes/container.md) | Automatic layout for vertical, horizontal, or wrapped children |
@@ -107,6 +108,12 @@ shaping rules — set an Arabic font explicitly and the joining returns.
     codepoints into one ligature or expand one into a base plus marks, so
     [`getNumChars`](../reference/classes/text.md#getnumchars) counts codepoints, not
     glyphs.
+
+### Rich text
+
+Turn on **Rich Text** to style parts of a text with BBCode tags, put icons between the words,
+make links, or move the letters: `The [b]old[/b] [color=gold]sword[/color]`. [Rich Text](rich-text.md)
+covers the tags, named styles, dialogues with a typewriter, and chat logs.
 
 ## Anchors and layout
 
@@ -264,8 +271,9 @@ button stay with gameplay, so buttons on a HUD don't take them, even after a mou
 With a button focused, the arrow keys, the d-pad, and the left stick move the focus to the
 nearest visible button in that direction, and Enter, Space, or the gamepad A button presses
 it. Tab and Shift+Tab go through the buttons in reading order. Hidden and disabled buttons are
-skipped, and so are buttons clipped out of view by a parent image or panel. A held d-pad or
-stick repeats after a short delay, like a held key.
+skipped, and so are buttons clipped out of view by a parent image or panel. In a
+[scroll view](#scroll-views) every button counts, and the view scrolls to the focused one. A held
+d-pad or stick repeats after a short delay, like a held key.
 
 A focused button looks hovered, with its hovered colour, texture, and scale, so a menu that
 already has a hover effect needs nothing else. Pressing it fires `onPress`, and letting go
@@ -345,6 +353,54 @@ for i = 1, 5 do
     item.label = "Item " .. i
 end
 ```
+
+A container takes any number of children. One that is longer than its place goes in a scroll view.
+
+## Scroll views
+
+A [`ScrollView`](../reference/classes/scrollview.md) shows part of something larger: an inventory,
+a list of levels, a chat, a map. Its first child is what moves. In the editor, **Create entity → UI →
+Scroll View** makes one with a vertical container named **Content** inside; add the items there, or
+replace it with a [Text](../reference/classes/text.md) for a long page.
+
+=== "Lua"
+
+    ```lua
+    view = ScrollView(scene)
+    view:setSize(300, 400)
+
+    list = Container(scene)
+    view:addChild(list)
+
+    for i = 1, 50 do
+        local item = Button(scene)
+        item:setSize(280, 40)
+        item.label = "Level " .. i
+        list:addChild(item)
+    end
+    ```
+
+=== "C++"
+
+    ```cpp
+    ScrollView view(&scene);
+    view.setSize(300, 400);
+
+    Container list(&scene);
+    view.addChild(&list);
+
+    for (int i = 1; i <= 50; i++) {
+        Button item(&scene);
+        item.setSize(280, 40);
+        item.setLabel("Level " + std::to_string(i));
+        list.addChild(&item);
+    }
+    ```
+
+The mouse wheel, a finger, the bars, and the [focus](#keyboard-and-gamepad-navigation) of the
+keyboard or a gamepad all scroll it, and buttons outside of the visible part take no clicks. A drag
+that starts on a button scrolls without clicking it. The bars hide while everything fits. Turn on
+**Follow End** for a [chat or a log](rich-text.md#chat-and-logs).
 
 ## Canvas size and scaling
 

@@ -79,6 +79,7 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 - [ScaleActionComponent](classes/scaleactioncomponent.md)
 - [ScaleTracksComponent](classes/scaletrackscomponent.md)
 - [ScrollbarComponent](classes/scrollbarcomponent.md)
+- [ScrollViewComponent](classes/scrollviewcomponent.md)
 - [SkyComponent](classes/skycomponent.md)
 - [SoftBody3DComponent](classes/softbody3dcomponent.md)
 - [Skin2DComponent](classes/skin2dcomponent.md)
@@ -172,8 +173,10 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 - [Polygon](classes/polygon.md)
 - [Progressbar](classes/progressbar.md)
 - [Scrollbar](classes/scrollbar.md)
+- [ScrollView](classes/scrollview.md)
 - [Text](classes/text.md)
 - [TextEdit](classes/textedit.md)
+- [TextStyles](classes/textstyles.md)
 - [UILayout](classes/uilayout.md)
 
 ## Other

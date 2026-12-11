@@ -997,11 +997,13 @@ When [mouseMode](#mousemode_1) is `CAPTURED`, this event keeps firing from relat
 
 * `static FunctionSubscribe<void(float,float,int)> onMouseScroll`
 * Callback: `void(float xoffset, float yoffset, int mods)`
-    * **xoffset** — Horizontal scroll amount.
+    * **xoffset** — Horizontal scroll amount (positive = scroll right).
     * **yoffset** — Vertical scroll amount (positive = scroll up).
     * **mods** — Modifier key bitmask.
 
-Called when the mouse scroll wheel changes.
+Called when the mouse scroll wheel changes. One notch of a wheel is `1` on every platform, and a trackpad gives fractions of it.
+
+A wheel over a [ScrollView](scrollview.md) moves it and doesn't come here while [ignoreEventsHandledByUI](#ignoreeventshandledbyui) is `true`.
 
 ---
 

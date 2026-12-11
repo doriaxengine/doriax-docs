@@ -115,6 +115,8 @@ the editor, and switching projects would end its own turn. Each tool is marked r
 or not (`readOnlyHint`), which clients can use when they ask you to confirm a call.
 A [sprite sheet](sprite-sheets.md) of separate images is made with `write_sprite_sheet`, and
 `add_sprite_sheet_frames` gives a sprite its frames.
+The [named styles](../manual/rich-text.md#named-styles) of rich texts are the `text_styles` of
+`set_project_settings`.
 Shaders are written with `write_shader_file`, and their values set with `set_shader_uniform`;
 [shader graphs](shader-graphs.md#from-agents) and [logic graphs](logic-graphs.md#from-agents)
 are read and built with `read_graph` and `edit_graph`, from the nodes

@@ -9,7 +9,9 @@ description: Text API reference (C++ and Lua).
 
 ## Description
 
-Renders a unicode string with a TrueType or OpenType font. `Text` produces a quad mesh from glyph data at the specified font size. It supports multi-line wrapping, fixed-size constraints, and exposes per-character layout information for custom cursor or selection rendering.
+Renders a unicode string with a TrueType or OpenType font. `Text` produces a quad mesh from glyph data at the specified font size. It supports multi-line wrapping, fixed-size constraints, an outline and a shadow, and exposes per-character layout information.
+
+With [richText](#richtext) on, BBCode tags in the string style parts of it, and add icons, links, hints, effects, lists and tables. See [Rich Text](../../manual/rich-text.md) for the tags and for dialogues and chat logs.
 
 Text is shaped before it is drawn, so scripts that need contextual glyph forms work without any extra setup: Arabic letters join, ligatures and kerning are applied, and right-to-left runs are reordered by the Unicode Bidirectional Algorithm. A line mixing Arabic and Latin is laid out with each run in its own direction.
 
@@ -21,6 +23,19 @@ Text is shaped before it is drawn, so scripts that need contextual glyph forms w
 | std::string | [font](#font) (slot 0) | `""` (built-in) | C++ \| Lua |
 | unsigned int | [fontSize](#fontsize) | `20` | C++ \| Lua |
 | bool | [multiline](#multiline) | `true` | C++ \| Lua |
+| [TextAlign](#textalign) | [align](#align) | `LEFT` | C++ \| Lua |
+| int | [visibleCharacters](#visiblecharacters) | `-1` (all) | C++ \| Lua |
+| bool | [richText](#richtext) | `false` | C++ \| Lua |
+| std::string | [boldFont](#boldfont-italicfont-bolditalicfont) | `""` | C++ \| Lua |
+| std::string | [italicFont](#boldfont-italicfont-bolditalicfont) | `""` | C++ \| Lua |
+| std::string | [boldItalicFont](#boldfont-italicfont-bolditalicfont) | `""` | C++ \| Lua |
+| std::string | [iconTexture](#icontexture) | `""` | C++ \| Lua |
+| float | [outlineSize](#outlinesize-outlinecolor) | `0` | C++ \| Lua |
+| Vector4 | [outlineColor](#outlinesize-outlinecolor) | `(0,0,0,1)` | C++ \| Lua |
+| Vector4 | [shadowColor](#shadowcolor-shadowoffset) | `(0,0,0,0)` (none) | C++ \| Lua |
+| Vector2 | [shadowOffset](#shadowcolor-shadowoffset) | `(2,2)` | C++ \| Lua |
+| bool | [selectable](#selectable) | `false` | C++ \| Lua |
+| Vector4 | [selectionColor](#selectable) | `(0.54,0.70,0.93,0.6)` | C++ \| Lua |
 | unsigned int | [maxTextSize](#maxtextsize) | `100` | C++ \| Lua |
 | Vector4 | [color](#color) | `(1,1,1,1)` | C++ \| Lua |
 | float | [alpha](#color) | `1.0` | C++ \| Lua |
@@ -36,6 +51,17 @@ Text is shaped before it is drawn, so scripts that need contextual glyph forms w
 | Type | Name | Langs |
 | --- | --- | --- |
 | bool | [createText](#createtext) | C++ |
+| void | [appendText](#appendtext) | C++ \| Lua |
+| std::string | [getPlainText](#getplaintext) | C++ \| Lua |
+| std::string | [escapeTags](#escapetags) (static) | C++ \| Lua |
+| void | [addIcon](#icontexture) | C++ \| Lua |
+| void | [clearIcons](#icontexture) | C++ \| Lua |
+| void | [select](#select-selectall-deselect) | C++ \| Lua |
+| void | [selectAll](#select-selectall-deselect) | C++ \| Lua |
+| void | [deselect](#select-selectall-deselect) | C++ \| Lua |
+| std::string | [getSelectedText](#select-selectall-deselect) | C++ \| Lua |
+| int | [getSelectionStart](#select-selectall-deselect) | C++ \| Lua |
+| int | [getSelectionEnd](#select-selectall-deselect) | C++ \| Lua |
 | float | [getAscent](#getascent-getdescent-getlinegap-getlineheight) | C++ \| Lua |
 | float | [getDescent](#getascent-getdescent-getlinegap-getlineheight) | C++ \| Lua |
 | float | [getLineGap](#getascent-getdescent-getlinegap-getlineheight) | C++ \| Lua |
@@ -52,6 +78,29 @@ Text is shaped before it is drawn, so scripts that need contextual glyph forms w
 | Texture | [getShaderTexture](#setshadertexture) | C++ \| Lua |
 | [TextComponent](textcomponent.md) | `getTextComponent` | Lua |
 | [UIComponent](uicomponent.md) | `getUIComponent` | Lua |
+
+### Callback events
+
+They live on the [TextComponent](textcomponent.md).
+
+| Callback | Name | Langs |
+| --- | --- | --- |
+| void(std::string) | [onLinkClick](#onlinkclick-onlinkenter-onlinkleave) | C++ \| Lua |
+| void(std::string) | [onLinkEnter](#onlinkclick-onlinkenter-onlinkleave) | C++ \| Lua |
+| void(std::string) | [onLinkLeave](#onlinkclick-onlinkenter-onlinkleave) | C++ \| Lua |
+| void(std::string) | [onHintEnter](#onhintenter-onhintleave) | C++ \| Lua |
+| void(std::string) | [onHintLeave](#onhintenter-onhintleave) | C++ \| Lua |
+
+## Enumerations
+
+### TextAlign
+
+* **LEFT** — Lines start at the left edge.
+* **CENTER** — Lines are centered.
+* **RIGHT** — Lines end at the right edge.
+* **JUSTIFY** — Lines reach both edges, except the last one of a paragraph.
+
+---
 
 ## Property details
 
@@ -165,6 +214,112 @@ When `true`, the text wraps to multiple lines at the element's width boundary.
 
 ---
 
+### align
+
+* *Setter*: void **setAlign**([TextAlign](#textalign) align)
+* *Getter*: [TextAlign](#textalign) **getAlign**() const
+
+Alignment of every paragraph inside the width of the element, in plain and rich texts. Tags like `[center]` change it for their paragraphs. It shows when the text is wider than its lines: with more than one line, or with a [fixed width](#fixedwidth-fixedheight).
+
+---
+
+### visibleCharacters
+
+* *Setter*: void **setVisibleCharacters**(int visibleCharacters)
+* *Getter*: int **getVisibleCharacters**() const
+
+How many characters show, from the start of the string, and `-1` for all of them. The layout doesn't change, so words keep their place while they appear, and neither does the geometry, so it can change every frame. Count up to [getNumChars](#getnumchars) for a [typewriter](../../manual/rich-text.md#typewriter).
+
+---
+
+### richText
+
+* *Setter*: void **setRichText**(bool richText)
+* *Getter*: bool **isRichText**() const
+
+Reads BBCode tags in the string. Off, the brackets show as they are. See [Rich Text](../../manual/rich-text.md) for every tag.
+
+=== "C++"
+    ```cpp
+    label.setRichText(true);
+    label.setText("The [b]old sword[/b] deals [color=gold]12[/color] damage.");
+    ```
+
+=== "Lua"
+    ```lua
+    label.richText = true
+    label.text = "The [b]old sword[/b] deals [color=gold]12[/color] damage."
+    ```
+
+---
+
+### boldFont / italicFont / boldItalicFont
+
+* *Setters*: void **setBoldFont**(const std::string& font), **setItalicFont**, **setBoldItalicFont**
+* *Getters*: std::string **getBoldFont**() const, **getItalicFont**, **getBoldItalicFont**
+
+Font files that `[b]`, `[i]` and both together use in a rich text. Where one is empty, the engine makes the style from the main font, so any font has them.
+
+---
+
+### iconTexture
+
+* *Setter*: void **setIconTexture**(const std::string& path)
+* *Getter*: std::string **getIconTexture**() const
+* void **addIcon**(const std::string& name, const Rect& rect)
+* void **clearIcons**()
+
+Texture with the icons that `[img=name]` finds by name. In the editor, drop a [sprite sheet](../../editor/sprite-sheets.md) on the **Icons** row to fill the names from its images. From a script, `addIcon` names a part of the texture, in pixels; one with the same name replaces it.
+
+=== "C++"
+    ```cpp
+    label.setIconTexture("ui/buttons.png");
+    label.addIcon("a", Rect(0, 0, 32, 32));
+    label.setText("Press [img=a] to jump");
+    ```
+
+=== "Lua"
+    ```lua
+    label.iconTexture = "ui/buttons.png"
+    label:addIcon("a", Rect(0, 0, 32, 32))
+    label.text = "Press [img=a] to jump"
+    ```
+
+---
+
+### outlineSize / outlineColor
+
+* *Setter*: void **setOutlineSize**(float outlineSize)
+* *Getter*: float **getOutlineSize**() const
+* *Setter*: void **setOutlineColor**(Vector4 color)
+* *Getter*: Vector4 **getOutlineColor**() const
+
+Line drawn around the letters, with its width in pixels. The glyphs of the outline are made from the font and share its atlas, so it stays sharp at any size. The color is sRGB, and changing it rebuilds nothing.
+
+---
+
+### shadowColor / shadowOffset
+
+* *Setter*: void **setShadowColor**(Vector4 color)
+* *Getter*: Vector4 **getShadowColor**() const
+* *Setter*: void **setShadowOffset**(Vector2 offset)
+* *Getter*: Vector2 **getShadowOffset**() const
+
+A copy of the letters behind them, moved by `shadowOffset` pixels. With an outline, the outline casts it. A transparent color, the default, draws no shadow.
+
+---
+
+### selectable
+
+* *Setter*: void **setSelectable**(bool selectable)
+* *Getter*: bool **isSelectable**() const
+* *Setter*: void **setSelectionColor**(Vector4 color)
+* *Getter*: Vector4 **getSelectionColor**() const
+
+Lets the mouse [select a part](../../manual/rich-text.md#selecting-and-copying) of the text and Ctrl+C copy it, in plain and rich texts. `selectionColor` is the color behind the selected letters, in sRGB. A selectable text takes the pointer over its whole area.
+
+---
+
 ### maxTextSize
 
 * *Setter*: void **setMaxTextSize**(unsigned int maxTextSize)
@@ -224,6 +379,55 @@ Use it when C++ code needs the geometry immediately.
 
 ---
 
+### appendText
+
+* void **appendText**(const std::string& text)
+
+Adds to the end of the string, tags included. Paragraphs that were already laid out are reused, so a log can grow long; see [Chat and logs](../../manual/rich-text.md#chat-and-logs).
+
+---
+
+### getPlainText
+
+* std::string **getPlainText**() const
+
+The string without its tags, as it reads on screen: paragraphs are separated by line breaks and the cells of a table by tabs. It returns the string itself when [richText](#richtext) is off.
+
+---
+
+### escapeTags
+
+* static std::string **escapeTags**(const std::string& text)
+
+Returns `text` written so a rich text shows its brackets instead of reading them as tags. Use it for names and messages that players type.
+
+---
+
+### select / selectAll / deselect
+
+* void **select**(int start, int end)
+* void **selectAll**()
+* void **deselect**()
+* int **getSelectionStart**() const
+* int **getSelectionEnd**() const
+* std::string **getSelectedText**() const
+
+The selection as a range of characters, from `start` up to `end`, counted like [getNumChars](#getnumchars) without tags and line breaks. It works on any text, [selectable](#selectable) or not. One text of the scene has a selection at a time. `getSelectedText` gives it without tags, or an empty string.
+
+=== "C++"
+    ```cpp
+    // a Copy button
+    System::instance().setClipboardText(log.getSelectedText());
+    ```
+
+=== "Lua"
+    ```lua
+    -- a Copy button
+    System.setClipboardText(log:getSelectedText())
+    ```
+
+---
+
 ### getAscent / getDescent / getLineGap / getLineHeight
 
 * float **getAscent**() const
@@ -239,7 +443,7 @@ Font metrics in pixels for the current `fontSize`. Useful for precise cursor or 
 
 * unsigned int **getNumChars**() const
 
-Number of codepoints in the current string, excluding line breaks. This differs from `strlen` for multi-byte UTF-8 input, and from the number of glyphs drawn: shaping can merge codepoints into one ligature or expand one into several marks.
+Number of codepoints in the current string, excluding line breaks and tags; an icon counts as one. This differs from `strlen` for multi-byte UTF-8 input, and from the number of glyphs drawn: shaping can merge codepoints into one ligature or expand one into several marks.
 
 ---
 
@@ -328,3 +532,37 @@ Sets a texture parameter the [shader](#shader) declares with `#pragma param text
     ```lua
     text:setShaderTexture("gradient", Texture("textures/gold_gradient.png"))
     ```
+
+---
+
+## Callback event details
+
+### onLinkClick / onLinkEnter / onLinkLeave
+
+* *Property*: FunctionSubscribe<void(std::string)\> **onLinkClick**, **onLinkEnter**, **onLinkLeave** of the [TextComponent](textcomponent.md)
+* *Callback*: void(std::string link)
+
+Called when a link of a rich text is clicked, and when the mouse comes over it and leaves. `link` is the value of its `[url]` tag.
+
+=== "C++"
+    ```cpp
+    label.getComponent<TextComponent>().onLinkClick.add("help", [](std::string link){
+        openPage(link);
+    });
+    ```
+
+=== "Lua"
+    ```lua
+    label:getTextComponent().onLinkClick:add("help", function(link)
+        openPage(link)
+    end)
+    ```
+
+---
+
+### onHintEnter / onHintLeave
+
+* *Property*: FunctionSubscribe<void(std::string)\> **onHintEnter**, **onHintLeave** of the [TextComponent](textcomponent.md)
+* *Callback*: void(std::string hint)
+
+Called when the mouse comes over a `[hint]` of a rich text and leaves it. While `onHintEnter` has a handler, the built-in box doesn't show, so the game draws its own.

@@ -236,7 +236,7 @@ editor inspectors and high-level object wrappers.
 | 3D | `MeshComponent`, `ModelComponent`, `InstancedMeshComponent`, `TerrainComponent`, `BoneComponent`, `SkinComponent`, `IK3DComponent` |
 | Rendering | `CameraComponent`, `LightComponent`, `FogComponent`, `SkyComponent`, `WaterComponent`, `WaterExclusionComponent`, `ParticlesComponent`, `LinesComponent`, `PointsComponent` |
 | Physics | `Body2DComponent`, `Body3DComponent`, `Joint2DComponent`, `Joint3DComponent`, `Character3DComponent`, `SoftBody3DComponent`, `Ragdoll3DComponent`, `Ragdoll2DComponent` |
-| UI | `UIComponent`, `UIContainerComponent`, `UILayoutComponent`, `ButtonComponent`, `TextComponent`, `ImageComponent`, `PanelComponent`, `ScrollbarComponent`, `ProgressbarComponent`, `TextEditComponent` |
+| UI | `UIComponent`, `UIContainerComponent`, `UILayoutComponent`, `ButtonComponent`, `TextComponent`, `ImageComponent`, `PanelComponent`, `ScrollbarComponent`, `ScrollViewComponent`, `ProgressbarComponent`, `TextEditComponent` |
 | Animation/actions | `ActionComponent`, `TimedActionComponent`, `PositionActionComponent`, `RotationActionComponent`, `ScaleActionComponent`, `ColorActionComponent`, `AlphaActionComponent`, keyframe track components |
 | Audio | `SoundComponent` |
 

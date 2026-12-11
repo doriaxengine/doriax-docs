@@ -19,3 +19,7 @@ The data behind a [Container](container.md). In Lua, get it with `container:getU
 | `wrapCellWidth` | C++ \| Lua |
 | `wrapCellHeight` | C++ \| Lua |
 | `numBoxes` | C++ \| Lua (read-only) |
+| `boxes` | C++ |
+| `expandBoxes` | C++ |
+
+`boxes` has a box for each visible child, in order, up to `numBoxes`. `getBox(index)` gives one, and adds it when the child is still to come. `expandBoxes` is whether such a box expands.
