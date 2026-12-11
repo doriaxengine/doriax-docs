@@ -11,6 +11,8 @@ description: Scrollbar API reference (C++ and Lua).
 
 A UI scrollbar widget. The scrollbar consists of a track (the background [Image](image.md)) and a draggable bar handle (a child Image). Both can have independent textures and tint colours. The current scroll position is reported through the `onChange` callback.
 
+To scroll a list, a text or any element, use a [ScrollView](scrollview.md), which comes with its bars, the mouse wheel and dragging. A scrollbar of its own suits sliders and custom widgets.
+
 ### Properties
 
 | Type | Name | Default | Langs |
@@ -71,7 +73,7 @@ The relative size of the draggable handle as a fraction of the track length, in 
 * *Setter*: void **setStep**(float step)
 * *Getter*: float **getStep**() const
 
-Snap increment in `[0, 1]`. When non-zero, the scroll position snaps to multiples of this value. `0` means continuous scrolling.
+The current position, from `0` at the start of the track to `1` at its end. Set it to move the handle from a script.
 
 ---
 

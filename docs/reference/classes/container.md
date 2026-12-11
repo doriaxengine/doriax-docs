@@ -11,7 +11,7 @@ description: Container API reference (C++ and Lua).
 
 An invisible layout container that automatically arranges child UI elements in a vertical or horizontal stack, with optional wrapping. Add UI children as child entities of the container's [Object](object.md); the container measures and positions them each frame.
 
-A container lays out up to 30 visible children (`MAX_CONTAINER_BOXES`). A child past that loses its parent and an error is logged.
+It takes any number of children, and hidden ones leave no gap. Inside a [ScrollView](scrollview.md) it grows with them, for lists longer than the screen.
 
 ### Properties
 
@@ -116,7 +116,7 @@ Forces an immediate layout recalculation. Normally the container updates automat
 * unsigned int **getContentWidth**() const
 * unsigned int **getContentHeight**() const
 
-Returns the total size of all laid-out children. Use this to size a [Scrollbar](scrollbar.md) relative to the visible area.
+Returns the total size of all laid-out children.
 
 ---
 
@@ -126,4 +126,4 @@ Returns the total size of all laid-out children. Use this to size a [Scrollbar](
 * void **setBoxExpand**(size_t id, bool expand)
 * bool **isBoxExpand**(size_t id) const
 
-Controls whether a specific child slot expands to fill available space. When `expand` is `true`, the slot grows to fill the remaining parent area not occupied by fixed-size children.
+Controls whether a specific child slot expands to fill available space. When `expand` is `true`, the default, the slot grows to fill the remaining parent area not occupied by fixed-size children. The first form also applies to children added later. In the editor, the gear of **Num Boxes** has the same setting for each box, saved with the scene.

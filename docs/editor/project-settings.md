@@ -114,6 +114,13 @@ See [Project Workflow — VSync](project-workflow.md#vsync) and
 [Window](project-workflow.md#window) for the per-backend behavior tables, and
 [Editor Settings](editor-settings.md#general) for the editor window's own VSync.
 
+## Text Styles
+
+Looks that the [rich texts](../manual/rich-text.md#named-styles) of the whole project share. Each
+row has a **Name** and the **Tags** it stands for: a style `item` with `[b][color=gold]` makes
+`[style=item]Old Sword[/style]` bold and golden in every text. **Add Style** adds a row and the
+trash button removes one. Open scenes follow the change as soon as you press **OK**.
+
 ## Directories
 
 ![The Directories tab of Project Settings](../assets/screenshots/project-settings-directories.png)
@@ -413,7 +420,7 @@ Platforms tab keeps a clean file.
 
 | Block | Holds |
 | --- | --- |
-| Top level | `name`, `canvasWidth`, `scalingMode`, `vsync`, `windowMode`, `windowTitle`, `windowIcon`, `assetsDir`, `luaDir`, `scriptDirs`, `cxxStandard`, `physics2D`, `physics3D`, `packNativeResources`, `disabledPlugins`, `libraryPlugins`, … |
+| Top level | `name`, `canvasWidth`, `scalingMode`, `vsync`, `windowMode`, `windowTitle`, `windowIcon`, `assetsDir`, `luaDir`, `scriptDirs`, `cxxStandard`, `physics2D`, `physics3D`, `packNativeResources`, `disabledPlugins`, `libraryPlugins`, `textStyles`, … |
 | `application` | `name`, `identifier`, `version`, `build` |
 | `capacities` | The [Capacities](#capacities) raised above the engine defaults, as `maxShapes3D: 6` |
 | `web`, `linux`, `windows`, `macos`, `ios`, `android` | That platform's overrides only |

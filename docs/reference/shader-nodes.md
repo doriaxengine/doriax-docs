@@ -309,6 +309,17 @@ The texture sample and the tint the engine multiplies, linear.
 | Texture Color (`color`) | vec4 |
 | Tint (`tint`) | vec4 |
 
+### Text Character
+
+`input/textCharacter` · any stage · ui
+
+The place of a letter in a [rich text](../manual/rich-text.md#your-own-effects), and the values of the `[fx]` tag around it; 0 elsewhere.
+
+| Output | Type |
+| --- | --- |
+| Character (`character`) | float |
+| FX (`fx`) | vec4 |
+
 ### Sky Direction
 
 `input/skyDirection` · any stage · sky

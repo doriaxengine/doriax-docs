@@ -360,7 +360,9 @@ do to the world — see [What a 3D callback may do](physics.md#what-a-3d-callbac
 | Component | Events |
 | --- | --- |
 | `ButtonComponent` | `onPress`, `onRelease` |
+| `TextComponent` | `onLinkClick`, `onLinkEnter`, `onLinkLeave`, `onHintEnter`, `onHintLeave`, for the links and hints of a [rich text](rich-text.md#links) |
 | `ScrollbarComponent` | `onChange` |
+| `ScrollViewComponent` | `onScroll` |
 | `PanelComponent` | `onMove`, `onResize` |
 | `TextEditComponent` | `onChange`, `onSubmit` |
 

@@ -11,6 +11,14 @@ description: TextEdit API reference (C++ and Lua).
 
 An interactive single-line text input field. `TextEdit` composes an [Image](image.md) background, a [Text](text.md) display layer, and polygon overlays for the cursor and text selection highlight. It handles keyboard input, clipboard operations, cursor navigation, and optional password masking.
 
+| Keys | Action |
+| --- | --- |
+| Ctrl+C, Ctrl+X, Ctrl+V | Copy, cut and paste. Line breaks of the pasted text become spaces, and what doesn't fit in [maxTextSize](#maxtextsize) is left out |
+| Ctrl+A | Select everything |
+| Shift with the arrows, Home, End or a click | Extend the selection |
+
+On a Mac, Command works as Ctrl. A [password](#password) can't be copied.
+
 Editing works in text whose direction is not left to right. **Left** and **Right** move the caret one stop across the screen rather than one position along the string, matching where a click would put it, and **Home** and **End** go to the start and end of the line, which in a right-to-left line are its right and left edges. A selection that is contiguous in the string can appear as more than one highlighted block when it crosses a direction change.
 
 ### Properties

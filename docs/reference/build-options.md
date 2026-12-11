@@ -224,7 +224,6 @@ every build:
 | `MAX_BODY_PAIRS_3D` | 65536 | Pairs of 3D bodies whose bounds touch in one step |
 | `MAX_CONTACT_CONSTRAINTS_3D` | 20480 | Pairs of 3D bodies in contact in one step |
 | `MAX_TERRAINGRID` | 16 | Root nodes per terrain, so `rootGridSize` goes up to 4 |
-| `MAX_CONTAINER_BOXES` | 30 | Children laid out by one UI container |
 | `MAX_WATER_EXCLUSIONS` | 8 | Water exclusions per water draw, the ones nearest the camera |
 
 Past `MAX_BODIES_3D` a new 3D body, or a 3D character's inner body, is not created and the log
