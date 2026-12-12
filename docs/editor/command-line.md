@@ -77,11 +77,13 @@ doriax-editor export --project ./MyGame --out ./build/MyGame --backend vulkan
 Asset references are stored relative to the directories configured in the project.
 `--assets` and `--lua` can point at other folders of the project, such as an asset set made
 for one platform, when those hold the files at the paths the project references: a file
-missing there is missing from the game. A folder outside the project folder, or one a link
-leads out of it, stops the export, as a project keeps its files inside its folder. Script properties are read from the `--lua` folder too, and
-Lua scripts there can `require` the Lua parts of the project's plugins, as in the editor. FBX models and sprite sheets have rules of their own there,
-see [Export — FBX models](export.md#fbx-models) and
-[Export — Sprite sheets](export.md#sprite-sheets).
+missing there is missing from the game. A folder outside the project folder, a hidden one,
+or one a link leads out of, stops the export with code `2`, as a project keeps its files
+inside its folder. Script properties are read from the `--lua` folder too, and Lua scripts
+there can `require` the Lua parts of the project's plugins, as in the editor. FBX models and
+sprite sheets have rules of their own there, see [Export — FBX models](export.md#fbx-models)
+and [Export — Sprite sheets](export.md#sprite-sheets). The files plugins import belong to the
+project's assets directory, so an export from another one leaves them out, and says so.
 
 ### Plugins in an export
 
@@ -89,12 +91,15 @@ The [editor parts](../manual/editor-extensions.md) of the project's plugins run 
 export from the command line as they do in the editor, without its windows: the export
 waits for their C++ to build, they import the files of their
 [asset types](../manual/editor-extensions.md#asset-types) that need it, and their
-`beforeExport` functions can stop the export. Menus, windows and gizmos do nothing there.
+`beforeExport` functions can stop the export. Once it ends they get `afterExport`, a
+`sceneSaved` for each scene it saved, and `projectClosed`. Menus, windows and gizmos do
+nothing there.
 
 They run when the project is trusted on this computer, as the editor asks before running
 them, or with `--trust`, as on a build server that checks out the project. Otherwise the
-export says which plugins it left out, and their imports and checks don't happen. The
-editor parts of your [plugin library](../manual/plugins.md#the-plugin-library) always run.
+export says which plugins it left out, and their imports and checks don't happen: it ships
+what the editor imported last on this computer, if anything, even for files changed since.
+The editor parts of your [plugin library](../manual/plugins.md#the-plugin-library) always run.
 
 ### Project settings the command line uses
 
@@ -293,7 +298,7 @@ accept these backend names (case-insensitive):
 One file is written per shader and backend, named `<shader>_<format>`. At startup the
 runtime loads the format matching the backend it was built with, so an export must include
 every backend the final binary may use — see
-[Choosing backends](export.md#choosing-backends).
+[Choosing the backends](export.md#choosing-the-backends).
 
 Pass `--backend` multiple times, or give a single list separated by `,`, `+`, `|`, or
 `;`:
@@ -342,7 +347,7 @@ doriax-editor shaders --out ./shaders \
 | --- | --- |
 | `0` | Success. |
 | `1` | Runtime failure (project failed to load, export/shader build error). The error is printed to `stderr`. |
-| `2` | Invalid or unrecognized arguments. The error is printed to `stderr`, usage to `stdout`. |
+| `2` | Invalid or unrecognized arguments, or an assets or Lua directory the project can't have. The error is printed to `stderr`, and for wrong arguments the usage to `stdout`. |
 
 ## Use in CI/CD
 

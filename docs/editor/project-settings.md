@@ -125,8 +125,9 @@ See [Project Workflow — VSync](project-workflow.md#vsync) and
 | **Lua Directory** | Root for Lua script entries and the data files they read — what `lua://` resolves against |
 | **Script Directories** | Extra C++ include *and* compile roots for the build |
 
-Both are the project folder or a folder in it: one outside it, or one a link leads out of,
-is refused, here and in `project.yaml`, where it keeps the project from opening. Asset and
+Both are the project folder or a folder in it: one outside it, a hidden one, or one a link
+leads out of, is refused, here and in `project.yaml`, where it keeps the project from
+opening. Asset and
 Lua references are stored relative to those two roots, so changing one migrates the whole
 project in a single step — see
 [Assets and Lua directories](project-workflow.md#assets-and-lua-directories). Script

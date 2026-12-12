@@ -213,8 +213,8 @@ list of each dialog, see [Project Settings](project-settings.md) and
 
 **Project → Project Settings → Directories** picks the two folders the running game reads
 from. Both default to `<Project root>`, which keeps the whole project as the root, and both
-stay inside the project folder: the editor refuses a folder outside it, or one a link leads
-out of it.
+stay inside the project folder: the editor refuses a folder outside it, a hidden one, or one
+a link leads out of.
 
 | Setting | Root for | Resolved at runtime through |
 | --- | --- | --- |

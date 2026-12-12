@@ -480,9 +480,9 @@ Events run on the editor's main thread between frames. One raised while a functi
 as a scene the plugin saves with `Editor.call`, waits for the next frame, and those still
 waiting when the project closes run before `projectClosed`. `beforeExport` runs at once
 instead, so a plugin can write files the export then takes. Exports from the
-[command line](../editor/command-line.md) run them too when they run the project's plugins,
-with `beforeExport`, `afterExport` and `projectClosed`; see
-[Plugins in an export](../editor/command-line.md#plugins-in-an-export).
+[command line](../editor/command-line.md) run them too when they run the project's plugins:
+`beforeExport`, and once the export ends `afterExport`, `sceneSaved` for the scenes it saved
+and `projectClosed`; see [Plugins in an export](../editor/command-line.md#plugins-in-an-export).
 
 ### Stopping an export
 
