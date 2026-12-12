@@ -32,7 +32,7 @@ plugins/LevelTools/
 
 The descriptor needs only the name. The editor runs `editor/main.lua` of each plugin in a
 Lua state of its own, with Lua's standard libraries, `require` finding the other scripts of
-the folder, and two tables of the editor: `Editor` and `UI`. Editor parts never ship with
+the folder, and three tables of the editor: `Editor`, `UI` and `Gizmo`. Editor parts never ship with
 the project.
 
 ```lua
@@ -239,6 +239,9 @@ Editor.addAssetType({
 
 Every field but `name` and `extensions` can be left out, and paths are relative to the
 project folder. When two plugins have the same extension, the first that loads keeps it.
+Imports, thumbnails and drops are for files in the assets folder, which the engine loads
+from: a file of the kind outside it shows the kind's icon and opens with `open`, and that
+is all.
 
 ### Importing
 
@@ -258,12 +261,18 @@ The engine finds those files as if they were beside the file, in the editor's Pl
 exports, which ship them there: the import of `assets/hero.ase` above makes
 `assets/hero.ase.png`. The editor's actions name it `path .. ".png"`, and scenes and
 scripts, which name files from the assets folder, `asset .. ".png"`. Exports from the
-[command line](../editor/command-line.md) ship what the editor imported last.
+[command line](../editor/command-line.md) run no plugins, so they ship what the editor
+imported last on that computer: on one where the editor never opened the project, as a
+build server, there are none, and scenes that use them go without.
+
+The editor follows the files of an assets folder inside the project folder. One elsewhere,
+or linked into the project folder, it does not import from, and the Output window says so.
 
 An import that returns a text, or `false`, or raises an error, fails: the Output window
 shows why, and the file is imported again when it or the plugin's code changes. An export
-stops while an import fails. The editor waits for the import, so it writes its files before
-it returns; Lua's `os.execute` runs a program that way.
+stops while an import fails, and while a plugin's C++ part is still building, as its kinds
+are not known yet. The editor waits for the import, so it writes its files before it
+returns; Lua's `os.execute` runs a program that way.
 
 ### Thumbnails
 
@@ -308,7 +317,9 @@ Editor.setSetting("lastTool", "brush", "user")
 | `"user"` | `.doriax/user/plugin-settings.json` | This user on this computer; `.doriax` stays out of version control |
 
 Both are JSON files with the values by plugin, written when a value changes and read again
-when another program changes them.
+when another program changes them. One that is not valid JSON, as after a merge with
+conflicts, holds the values of every plugin, so the editor never writes over it:
+`Editor.setSetting` raises an error until the file is fixed.
 
 ## Gizmos
 
@@ -370,7 +381,8 @@ apply each movement as it happens, and one undo puts everything back where the d
 started. The Output window names each action once for the drag.
 
 ```lua
--- A handle that moves the entity named "Spawn"
+-- A handle that moves the entity named "Spawn", which has no parent:
+-- the point is in the scene's space, and an entity's position is its parent's
 local spawn, position
 
 Editor.addGizmo(function(view)
@@ -473,9 +485,9 @@ instead, so a plugin can write files the export then takes. Exports from the
 
 ### Stopping an export
 
-A `beforeExport` function that returns a text, or `false`, stops the export before it writes
-anything. The text is the error the Export window and the Output window show, after the
-plugin's name:
+A `beforeExport` function that returns a text, or `false`, or raises an error, stops the
+export before it writes anything. The text is the error the Export window and the Output
+window show, after the plugin's name:
 
 ```lua
 Editor.on("beforeExport", function(folder, kind)
@@ -512,9 +524,10 @@ end)
 
 The command is a list with the program and then its arguments, each one given to the
 program as it is: a path with spaces or quotes needs no care. Prefer it whenever a part of
-the command comes from a file name or from what the user typed. A string is a command for
-the system's shell instead, `/bin/sh` on Linux and macOS and `cmd.exe` on Windows, with its
-pipes and redirections:
+the command comes from a file name or from what the user typed. On Windows the program of
+a list runs as it is, so it names an `.exe`: a script such as `npm`, which is `npm.cmd`,
+runs as a string. A string is a command for the system's shell, `/bin/sh` on Linux and
+macOS and `cmd.exe` on Windows, with its pipes and redirections:
 
 ```lua
 Editor.run("git log --oneline | head -5", function(output)
@@ -523,8 +536,10 @@ end)
 ```
 
 Both run in the project folder. `output` is the text the program wrote, with its errors in
-the same text, and `code` is its exit code, `0` for a program that worked by convention. It
-is `-1` when the program could not start or did not end by itself.
+the same text, and `code` is its exit code, `0` for a program that worked by convention. A
+program the system does not find has a code too, from the shell: `127` on Linux and macOS,
+`9009` for a command on Windows. `code` is `-1` when no program started at all, as for a
+list whose program Windows does not find, and when it did not end by itself.
 
 `options` is a table, and both of its values are optional:
 
@@ -602,8 +617,8 @@ DORIAX_EDITOR_PLUGIN() {
 ```
 
 The code after `DORIAX_EDITOR_PLUGIN()` runs when the plugin loads, as `main.lua` does. The
-build takes every `.c`, `.cc`, `.cpp` and `.cxx` file of the folder and its subfolders as
-C++17, starts when the project opens and again when a source or a header is saved, and
+build takes every `.c`, `.cc`, `.cpp` and `.cxx` file of the folder and its subfolders, the
+`.c` ones as C and the others as C++17, starts when the project opens and again when a source or a header is saved, and
 writes its progress and errors to the Output window. The Lua parts and the rest of the
 editor work meanwhile. An `editor/plugin.cmake` is included in that build, with the library's
 target in `DORIAX_EDITOR_TARGET`, to add include folders or link libraries of the computer.
@@ -614,12 +629,13 @@ read them for every function. What differs from Lua:
 
 | In Lua | In C++ |
 | --- | --- |
-| A function raises an error | It throws an exception. One that leaves a function of the plugin goes to the Output window, as a Lua error does |
+| A function raises an error | It throws an exception. One that leaves a function of the plugin, or the code after `DORIAX_EDITOR_PLUGIN()`, goes to the Output window, as a Lua error does |
+| `UI` and `Gizmo` functions raise an error outside a window's or a gizmo's draw | They do nothing there |
 | Widgets return the new value | They take the value by reference and return `true` when it changed |
 | `UI.combo` counts from 1 | `UI::combo` counts from 0 |
 | Tables for arguments and results | `Value`: `value["name"]`, `value[0]`, `asString()`, `asInt()`, `asNumber()`, `asBool()`, `size()`, `push()` |
-| `Editor.call` returns the data and a message | It returns a `Result` with `ok`, `busy`, `data` and `message` |
-| Positions and colors are tables | `Gizmo::Vec3{x, y, z}` and `Gizmo::Color{r, g, b, a}` |
+| `Editor.call` returns the data and a message, and raises an error for wrong arguments or with no project open | It returns a `Result` with `ok`, `busy`, `data` and `message`, and never throws: wrong arguments give `ok` false and the reason in `message` |
+| Positions and colors are tables | `Gizmo::Vec3{x, y, z}` and `Gizmo::Color{r, g, b, a}`, where `a` is 1 when left out |
 | `context` is a table | `Editor::Context`, with `sceneId`, `entities` and `files` |
 | `Editor.addAssetType({...})` | `Editor::addAssetType(type)` with an `Editor::AssetType`, whose `importFile` is `import` and throws to fail |
 | `Editor.addInspector(title, draw, {components = ...})` | `Editor::addInspector(title, draw, {"transform"})` |
@@ -648,6 +664,7 @@ Plugins** runs.
 
 ## Errors
 
-An error in `main.lua` or in a menu item goes to the Output window with its traceback. A
-window whose `draw` fails shows the error in its place and stops drawing until the script
-is fixed and saved.
+An error in `main.lua` or in a menu item goes to the Output window with its traceback.
+What `main.lua` added before the error stays, and its windows that were open and that it did
+not add again show the error in their place. A window whose `draw` fails shows the error in
+its place too, and stops drawing until the script is fixed and saved.
