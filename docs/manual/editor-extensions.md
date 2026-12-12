@@ -1,5 +1,5 @@
 ---
-description: The editor part of a plugin - Lua or C++ the Doriax editor runs while the project is open, adding menu items, windows, context menu items and inspectors, changing scenes through the editor's undoable actions, drawing gizmos in the scene views, reacting to editor events and running programs.
+description: The editor part of a plugin - Lua or C++ the Doriax editor runs while the project is open, adding menu items, windows, toolbar buttons, context menu items and inspectors, opening file types, keeping settings, changing scenes through the editor's undoable actions, drawing gizmos in the scene views, reacting to editor events and running programs.
 ---
 
 # Editor Extensions
@@ -122,6 +122,18 @@ end)
 Labels identify widgets within a window, so two with the same label need a hidden suffix:
 `"Name##first"` and `"Name##second"` both show "Name".
 
+## Toolbar buttons
+
+`Editor.addToolbarButton(label, callback, tooltip)` adds a button to the toolbar of the
+scene views, after the editor's own. The function gets a `context` with the `sceneId` of
+that view and the `entities` selected in it, and runs on the frame after the click.
+
+```lua
+Editor.addToolbarButton("Snap", function(context)
+    print(#context.entities .. " entities to snap in scene " .. context.sceneId)
+end, "Snap the selection to the grid")
+```
+
 ## Context menus
 
 `Editor.addContextItem(menu, path, callback)` adds an item to a menu that opens with the
@@ -176,6 +188,45 @@ end, {components = {"transform"}})
 every selected entity has all of them; with no list it shows for any selection. A plugin
 that adds an inspector of the same title again replaces it, and a section whose `draw`
 fails shows the error in its place, as a window does.
+
+## Opening files
+
+`Editor.addFileOpener(extensions, callback)` makes the plugin the one that opens files of a
+type: a double click on one in the Resources window calls the function with its path,
+relative to the project folder. `extensions` is one extension or a list, each with its dot,
+and upper and lower case are the same.
+
+```lua
+Editor.addFileOpener({".tmx", ".tsx"}, function(path)
+    print("Importing " .. path)
+end)
+```
+
+It covers the types the editor has no window for, which it would open as text. Images,
+scenes, sprite sheets and graphs keep their own.
+
+## Settings
+
+`Editor.setSetting(name, value, scope)` keeps a value between sessions, and
+`Editor.getSetting(name, default, scope)` reads it, or gives the default when the plugin
+never set it. A value is a number, a text, a boolean or a table of them, and `nil` removes
+it. Each plugin has its own names.
+
+```lua
+local spacing = Editor.getSetting("spacing", 2.0)
+Editor.setSetting("spacing", spacing + 1)
+
+-- only for this user and computer
+Editor.setSetting("lastTool", "brush", "user")
+```
+
+| Scope | Kept in | For |
+| --- | --- | --- |
+| `"project"`, when left out | `plugin-settings.json` in the project folder | Everyone who works on the project: commit it with the project |
+| `"user"` | `.doriax/user/plugin-settings.json` | This user on this computer; `.doriax` stays out of version control |
+
+Both are JSON files with the values by plugin, written when a value changes and read again
+when another program changes them.
 
 ## Gizmos
 
@@ -311,7 +362,7 @@ end)
 | `sceneClosed` | path | A scene closes |
 | `playStarted` | scene path | A scene starts playing in the editor |
 | `playStopped` | scene path | That scene stops |
-| `beforeExport` | folder, kind | An export is about to start, and waits for the function |
+| `beforeExport` | folder, kind | An export is about to start, and waits for the function, which can [stop it](#stopping-an-export) |
 | `afterExport` | folder, kind | An export finished without errors |
 | `projectClosed` | | The project closes, or the editor quits |
 
@@ -337,6 +388,22 @@ as a scene the plugin saves with `Editor.call`, waits for the next frame, and th
 waiting when the project closes run before `projectClosed`. `beforeExport` runs at once
 instead, so a plugin can write files the export then takes. Exports from the
 [command line](../editor/command-line.md) run no editor extensions.
+
+### Stopping an export
+
+A `beforeExport` function that returns a text, or `false`, stops the export before it writes
+anything. The text is the error the Export window and the Output window show, after the
+plugin's name:
+
+```lua
+Editor.on("beforeExport", function(folder, kind)
+    local credits = io.open(Editor.projectPath() .. "/assets/credits.txt")
+    if not credits then
+        return "assets/credits.txt is missing"
+    end
+    credits:close()
+end)
+```
 
 `main.lua` runs when the project opens, so there is no event for that, and what happened
 before it ran raises none: `Editor.call("get_project_summary")` lists the scenes already open.
@@ -473,6 +540,8 @@ read them for every function. What differs from Lua:
 | Positions and colors are tables | `Gizmo::Vec3{x, y, z}` and `Gizmo::Color{r, g, b, a}` |
 | `context` is a table | `Editor::Context`, with `sceneId`, `entities` and `files` |
 | `Editor.addInspector(title, draw, {components = ...})` | `Editor::addInspector(title, draw, {"transform"})` |
+| `Editor.getSetting(name, default, "user")` | `Editor::getSetting(name, fallback, true)` returns a `Value` |
+| A `beforeExport` function returns a text | `Editor::onBeforeExport` takes a function that returns the text, empty to go on |
 
 The editor's own classes and the engine's headers are not part of it: a C++ editor part
 reaches the project only through `Editor::call`, as Lua does, so its changes are undoable.
