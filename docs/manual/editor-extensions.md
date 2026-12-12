@@ -261,12 +261,11 @@ The engine finds those files as if they were beside the file, in the editor's Pl
 exports, which ship them there: the import of `assets/hero.ase` above makes
 `assets/hero.ase.png`. The editor's actions name it `path .. ".png"`, and scenes and
 scripts, which name files from the assets folder, `asset .. ".png"`. Exports from the
-[command line](../editor/command-line.md) run no plugins, so they ship what the editor
-imported last on that computer: on one where the editor never opened the project, as a
-build server, there are none, and scenes that use them go without.
+[command line](../editor/command-line.md) import too, when they run the project's plugins;
+see [Plugins in an export](../editor/command-line.md#plugins-in-an-export).
 
-The editor follows the files of an assets folder inside the project folder. One elsewhere,
-or linked into the project folder, it does not import from, and the Output window says so.
+An assets folder that is a link, even to a folder of the project, the editor does not
+follow: it imports nothing from it, and the Output window says so.
 
 An import that returns a text, or `false`, or raises an error, fails: the Output window
 shows why, and the file is imported again when it or the plugin's code changes. An export
@@ -481,7 +480,9 @@ Events run on the editor's main thread between frames. One raised while a functi
 as a scene the plugin saves with `Editor.call`, waits for the next frame, and those still
 waiting when the project closes run before `projectClosed`. `beforeExport` runs at once
 instead, so a plugin can write files the export then takes. Exports from the
-[command line](../editor/command-line.md) run no editor extensions.
+[command line](../editor/command-line.md) run them too when they run the project's plugins,
+with `beforeExport`, `afterExport` and `projectClosed`; see
+[Plugins in an export](../editor/command-line.md#plugins-in-an-export).
 
 ### Stopping an export
 

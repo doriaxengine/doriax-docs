@@ -212,7 +212,9 @@ list of each dialog, see [Project Settings](project-settings.md) and
 ### Assets and Lua directories
 
 **Project → Project Settings → Directories** picks the two folders the running game reads
-from. Both default to `<Project root>`, which keeps the whole project as the root.
+from. Both default to `<Project root>`, which keeps the whole project as the root, and both
+stay inside the project folder: the editor refuses a folder outside it, or one a link leads
+out of it.
 
 | Setting | Root for | Resolved at runtime through |
 | --- | --- | --- |

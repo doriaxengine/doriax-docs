@@ -65,21 +65,36 @@ doriax-editor export --project ./MyGame --out ./build/MyGame --backend vulkan
 | --- | --- |
 | `-p`, `--project <path>` | **Required.** Project directory or a `project.yaml` file. |
 | `-o`, `--out <path>` | **Required** (unless `--list-scenes`). Destination directory. Must be empty. |
-| `--assets <path>` | Asset directory, relative to the project or absolute. Defaults to the project's asset directory. |
-| `--lua <path>` | Lua directory, relative to the project or absolute. Defaults to the project's Lua directory. |
+| `--assets <path>` | Asset directory, in the project folder. Defaults to the project's asset directory. |
+| `--lua <path>` | Lua directory, in the project folder. Defaults to the project's Lua directory. |
 | `--start-scene <id\|name>` | Override the start scene by numeric ID, scene name, or file stem. |
 | `--backend <list>` | Graphic backend(s) to compile shaders for. Repeatable, or a list (see below). Defaults to **all** supported backends. |
 | `--shader <spec>` | Shader(s) to compile, replacing what the scenes report and the project's shader additions and exclusions. Repeatable (see [Shader specs](#shader-specs)). If omitted, shaders discovered while regenerating scenes are exported, with the project's additions and exclusions applied. |
+| `--trust` | Run the editor parts of the project's plugins, as for a project trusted on this computer; see [Plugins in an export](#plugins-in-an-export). |
 | `--list-scenes` | Print the project's scenes (`id`, `name`, `path`) and exit. |
 | `-h`, `--help` | Show usage for this subcommand. |
 
 Asset references are stored relative to the directories configured in the project.
-`--assets` and `--lua` can point at other folders, such as an asset set made for one
-platform, when those hold the files at the paths the project references: a file missing
-there is missing from the game. Script properties are read from the `--lua` folder too, and
+`--assets` and `--lua` can point at other folders of the project, such as an asset set made
+for one platform, when those hold the files at the paths the project references: a file
+missing there is missing from the game. A folder outside the project folder, or one a link
+leads out of it, stops the export, as a project keeps its files inside its folder. Script properties are read from the `--lua` folder too, and
 Lua scripts there can `require` the Lua parts of the project's plugins, as in the editor. FBX models and sprite sheets have rules of their own there,
 see [Export — FBX models](export.md#fbx-models) and
 [Export — Sprite sheets](export.md#sprite-sheets).
+
+### Plugins in an export
+
+The [editor parts](../manual/editor-extensions.md) of the project's plugins run in an
+export from the command line as they do in the editor, without its windows: the export
+waits for their C++ to build, they import the files of their
+[asset types](../manual/editor-extensions.md#asset-types) that need it, and their
+`beforeExport` functions can stop the export. Menus, windows and gizmos do nothing there.
+
+They run when the project is trusted on this computer, as the editor asks before running
+them, or with `--trust`, as on a build server that checks out the project. Otherwise the
+export says which plugins it left out, and their imports and checks don't happen. The
+editor parts of your [plugin library](../manual/plugins.md#the-plugin-library) always run.
 
 ### Project settings the command line uses
 
