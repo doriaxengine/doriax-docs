@@ -1,5 +1,5 @@
 ---
-description: The editor part of a plugin - Lua or C++ the Doriax editor runs while the project is open, adding menu items, windows, toolbar buttons, context menu items and inspectors, opening file types, keeping settings, changing scenes through the editor's undoable actions, drawing gizmos in the scene views, reacting to editor events and running programs.
+description: The editor part of a plugin - Lua or C++ the Doriax editor runs while the project is open, adding menu items, windows, toolbar buttons, context menu items and inspectors, asset types with their importers, keeping settings, changing scenes through the editor's undoable actions, drawing gizmos in the scene views, reacting to editor events and running programs.
 ---
 
 # Editor Extensions
@@ -189,21 +189,103 @@ every selected entity has all of them; with no list it shows for any selection. 
 that adds an inspector of the same title again replaces it, and a section whose `draw`
 fails shows the error in its place, as a window does.
 
-## Opening files
+## Asset types
 
-`Editor.addFileOpener(extensions, callback)` makes the plugin the one that opens files of a
-type: a double click on one in the Resources window calls the function with its path,
-relative to the project folder. `extensions` is one extension or a list, each with its dot,
-and upper and lower case are the same.
+`Editor.addAssetType(type)` teaches the editor a kind of file it does not know: how the
+Resources window shows it, what a double click does, how the editor imports it into
+something the engine loads, and what dropping one into a scene makes. This one is for
+[Aseprite](https://www.aseprite.org) drawings:
 
 ```lua
-Editor.addFileOpener({".tmx", ".tsx"}, function(path)
-    print("Importing " .. path)
-end)
+Editor.addAssetType({
+    name = "Aseprite Drawing",
+    extensions = {".ase", ".aseprite"},
+    icon = "icons/aseprite.png",
+    version = 1,
+
+    open = function(path)
+        Editor.run({"aseprite", Editor.projectPath() .. "/" .. path}, function() end)
+    end,
+
+    import = function(path, output)
+        local source = Editor.projectPath() .. "/" .. path
+        if not os.execute('aseprite -b "' .. source .. '" --save-as "' .. output .. '.png"') then
+            return "Aseprite could not export it"
+        end
+        Editor.setThumbnail(path, output .. ".png")
+    end,
+
+    drop = function(path, drop)
+        local sprite = Editor.call("create_entity", {scene_id = drop.sceneId, name = "Sprite",
+            type = "sprite", position = drop.position})
+        if sprite then
+            Editor.call("set_component_property", {scene_id = drop.sceneId, entity_id = sprite.entity_id,
+                component = "MeshComponent", property = "submeshes[0].material.baseColorTexture",
+                texture_path = path .. ".png"})
+        end
+    end,
+})
 ```
 
-It covers the types the editor has no window for, which it would open as text. Images,
-scenes, sprite sheets and graphs keep their own.
+| Field | What it is |
+| --- | --- |
+| `name` | The kind's name, which the Resources window shows with the file's name |
+| `extensions` | One extension or a list, each with its dot; upper and lower case are the same. The kinds the editor has, such as images, scenes, models and scripts, stay its own |
+| `icon` | An image in the plugin folder, which the Resources window shows for these files |
+| `version` | A number or a text: when it changes, every file of the kind is imported again |
+| `open` | A function the editor calls with the file's path when it is double clicked in the Resources window. Without it the file opens as text |
+| `import` | A function that makes the files the engine loads from it; see [Importing](#importing) |
+| `drop` | A function the editor calls when the file is dropped into a scene view; see [Dropping into a scene](#dropping-into-a-scene) |
+
+Every field but `name` and `extensions` can be left out, and paths are relative to the
+project folder. When two plugins have the same extension, the first that loads keeps it.
+
+### Importing
+
+`import(path, output, asset)` turns a file of the kind into files the engine loads, as the
+editor turns an FBX model into a GLB. The editor runs it when the project opens, when a
+file of the kind is added, changed, renamed or moved, within a second or two, when the
+plugin's `version` changes, and before every export. It keeps what it imported in
+`.doriax/plugin-imports.json`, so a file that did not change is not imported again.
+
+`output` is the file's path in the import folder, `.doriax/imported`, which mirrors the
+assets folder, and the import writes its files there as `output` and an extension more,
+such as `output .. ".png"`. Before an import, the editor removes the files of the one
+before, and it removes them too when the file is removed. Files named any other way are
+not the import's.
+
+The engine finds those files as if they were beside the file, in the editor's Play and in
+exports, which ship them there: the import of `assets/hero.ase` above makes
+`assets/hero.ase.png`. The editor's actions name it `path .. ".png"`, and scenes and
+scripts, which name files from the assets folder, `asset .. ".png"`. Exports from the
+[command line](../editor/command-line.md) ship what the editor imported last.
+
+An import that returns a text, or `false`, or raises an error, fails: the Output window
+shows why, and the file is imported again when it or the plugin's code changes. An export
+stops while an import fails. The editor waits for the import, so it writes its files before
+it returns; Lua's `os.execute` runs a program that way.
+
+### Thumbnails
+
+`Editor.setThumbnail(path, image)` gives a file of the plugin's kinds the image the Resources
+window shows in place of the kind's icon, usually from its import, as above. `image` is
+relative to the project folder or absolute, and `nil` removes it.
+
+### Dropping into a scene
+
+A kind with a `drop` function can be dragged from the Resources window into a scene view.
+The function makes what the file stands for there, with `Editor.call`, and gets the file's
+path and where it was dropped:
+
+| Field | Value |
+| --- | --- |
+| `drop.sceneId` | The scene's id |
+| `drop.sceneType` | `"3d"`, `"2d"` or `"ui"` |
+| `drop.position` | The point under the mouse, as `{x, y, z}`: on what is there or on the ground in a 3D scene, at `z` 0 in the others |
+| `drop.entity` | The entity under the mouse, or `nil` |
+| `drop.asset` | The file's path from the assets folder, as scenes name it |
+
+Several files dropped together each get a call, at the same point.
 
 ## Settings
 
@@ -539,6 +621,7 @@ read them for every function. What differs from Lua:
 | `Editor.call` returns the data and a message | It returns a `Result` with `ok`, `busy`, `data` and `message` |
 | Positions and colors are tables | `Gizmo::Vec3{x, y, z}` and `Gizmo::Color{r, g, b, a}` |
 | `context` is a table | `Editor::Context`, with `sceneId`, `entities` and `files` |
+| `Editor.addAssetType({...})` | `Editor::addAssetType(type)` with an `Editor::AssetType`, whose `importFile` is `import` and throws to fail |
 | `Editor.addInspector(title, draw, {components = ...})` | `Editor::addInspector(title, draw, {"transform"})` |
 | `Editor.getSetting(name, default, "user")` | `Editor::getSetting(name, fallback, true)` returns a `Value` |
 | A `beforeExport` function returns a text | `Editor::onBeforeExport` takes a function that returns the text, empty to go on |
