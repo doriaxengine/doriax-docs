@@ -185,9 +185,9 @@ Right-click a file or folder to access:
 - **Rename** (`F2`) — renames the file on disk and updates every reference to it in scenes,
   bundles and `.material` files, as moving it with **Cut** and **Paste** does. Scenes that
   are not open are updated in their files right away, open ones when you save them. Undo
-  brings the old name back everywhere. While a scene plays, only open scenes are updated.
-  `F2` acts on the selected file, or on the one under
-  the mouse when nothing is selected.
+  brings the old name back everywhere. A rename made during Play reaches the closed scenes
+  after Stop. `F2` acts on the selected file, or on the one under the mouse when nothing is
+  selected.
 - **Open in File Manager** — shows the selection in the OS file manager (Explorer,
   Finder, or the Linux default). A folder opens itself; a file opens the folder that
   contains it.
