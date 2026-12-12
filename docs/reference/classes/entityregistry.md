@@ -26,15 +26,19 @@ User entities start at id 1001; system entities use 1–1000, then ids from 0xFF
 
 ### destroyEntities
 
-* void **destroyEntities**(const std::vector&lt;Entity&gt;& entities)
+* void **destroyEntities**(std::vector&lt;Entity&gt; entities)
 
 Destroys the listed entities in order, with the same result as calling `destroyEntity` on
-each. Component storage is compacted once for the whole list instead of once per entity,
-which is much faster when many entities go at the same time (a wave of enemies, a whole
-branch). Entities that no longer exist and repeated ids are skipped.
+each: an entity is gone, components and all, before the removal callbacks of the next one
+run. Component storage is compacted once at the end instead of once per entity, which is
+much faster when many entities go at the same time (a wave of enemies, a whole branch).
 
-The removal callbacks of every listed entity run before any of them is removed, so during
-those callbacks the other listed entities still exist and still hold their components.
+Entities that no longer exist and repeated ids are skipped, and so is an entity that a
+callback destroyed during the call, even if its id was given to a new entity meanwhile. The
+list is copied first, so a callback may change or free the vector that was passed.
+
+In Lua it takes a sequence: other keys of the table, such as the `n` of `table.pack`, are
+ignored, and an item that is not an entity id raises an error before anything is destroyed.
 
 === "Lua"
     ```lua
