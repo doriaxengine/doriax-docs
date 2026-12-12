@@ -91,7 +91,7 @@ between tags, so it can't change the rest of the text:
 | `[color=gold]` | Color of the letters |
 | `[bgcolor=#333]` | Color behind them |
 | `[fgcolor=black]` | Color over them, to hide a spoiler |
-| `[size=32]` | Size in pixels, or a part of the text's own size: `[size=150%]`. `[font_size=32]` is the same |
+| `[size=32]` | Size in pixels, up to 512, or a part of the text's own size: `[size=150%]`. `[font_size=32]` is the same |
 | `[font=fonts/Title.ttf]` | Another font file, with an optional `size=` |
 | `[outline_size=3]` | Width of the outline, in pixels or `%` of the font size |
 | `[outline_color=black]` | Color of the outline |
