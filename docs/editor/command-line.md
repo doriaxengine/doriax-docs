@@ -90,10 +90,13 @@ project's assets directory, so an export from another one leaves them out, and s
 The [editor parts](../manual/editor-extensions.md) of the project's plugins run in an
 export from the command line as they do in the editor, without its windows: the export
 waits for their C++ to build, they import the files of their
-[asset types](../manual/editor-extensions.md#asset-types) that need it, and their
-`beforeExport` functions can stop the export. Once it ends they get a `sceneSaved` for each
-scene it saved, `afterExport` when it worked, and then `projectClosed`. Menus, windows and
-gizmos do nothing there, and `Editor.isHeadless()` is `true`.
+[asset types](../manual/editor-extensions.md#asset-types) that need it, after their
+`beforeExport` functions, which can write files for it or stop it. A plugin whose editor
+part did not start, as with an error in its `main.lua` or C++ that did not build, stops the
+export with code `1`, as its imports and checks would be missing. Once the export ends they
+get a `sceneSaved` for each scene it saved, `afterExport` when it worked, and then
+`projectClosed`. Menus, windows and gizmos do nothing there, and `Editor.isHeadless()` is
+`true`.
 
 Before `projectClosed`, the export waits for the programs plugins start with `Editor.run`
 from these events, and for the ones those programs' functions start, such as an upload in
@@ -107,7 +110,9 @@ They run when the project is trusted on this computer, as the editor asks before
 them, or with `--trust`, as on a build server that checks out the project. Otherwise the
 export says which plugins it left out, and their imports and checks don't happen: it ships
 what the editor imported last on this computer, if anything, even for files changed since.
-The editor parts of your [plugin library](../manual/plugins.md#the-plugin-library) always run.
+The editor parts of your [plugin library](../manual/plugins.md#the-plugin-library) always run,
+so on your computer they can change what the export makes; a build server has only the
+project's.
 
 ### Project settings the command line uses
 

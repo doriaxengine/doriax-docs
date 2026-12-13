@@ -403,8 +403,8 @@ The unticked plugins are saved as `disabledPlugins` in `project.yaml`. See
 When a project plugin has an `editor` part, or you trusted the project before, a separate
 **Editor Extensions** section appears below. Ticking **Allow editor extensions to run**, on
 its **Project Trust** row, lets the
-[Lua of editor parts](../manual/editor-extensions.md#trusting-a-project) run in the editor,
-with full access to the computer, and **Status** lists which editor plugins are active or
+[Lua and C++ of editor parts](../manual/editor-extensions.md#trusting-a-project) run in the
+editor, with full access to the computer, and **Status** lists which editor plugins are active or
 blocked. Tick it only for a project you trust; it is saved in your user's Doriax folder for
 this project folder, not in the project. Library plugins need no trust: they are yours.
 

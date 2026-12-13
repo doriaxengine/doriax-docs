@@ -10,7 +10,7 @@ is open. It adds items to a **Plugins** menu and windows to the editor, items to
 Properties window, draws
 [gizmos](#gizmos) with handles in the scene views, changes the
 project through the same actions the [MCP server](../editor/mcp-server.md) and the AI chat
-use, which go through the editor's undo history, can [react](#events) to files, scenes,
+use, whose scene changes go through the editor's undo history, can [react](#events) to files, scenes,
 Play and exports, and can [run programs](#running-programs) without stopping the editor. Use
 it for tools of your own: placing objects in bulk, checking scenes for mistakes, importing a
 level format, a panel of shortcuts, files generated from your scripts.
@@ -252,20 +252,63 @@ editor turns an FBX model into a GLB. The editor runs it when the project opens,
 file of the kind is added, changed, renamed or moved, within a second or two, when the
 plugin's `version` changes, and before every export. It keeps what it imported in
 `.doriax/plugin-imports.json`, so a file that did not change is not imported again, unless
-the files its import made are gone when the project opens or an export starts.
+the files its import made are gone when the project opens or an export starts. An export
+also reads the file's bytes, so a change that kept its time is imported again too.
 
-`output` is the file's path in the import folder, `.doriax/imported`, which mirrors the
-assets folder, and the import writes its files there as `output` and an extension more,
-such as `output .. ".png"`. Before an import, the editor removes the files of the one
-before, and it removes them too when the file is removed. Files named any other way are
-not the import's.
+The import writes its files as `output` and an extension more, such as `output .. ".png"`.
+`output` is in a folder of its own, and once the import works the editor moves the files
+into the import folder, `.doriax/imported`, which mirrors the assets folder, in place of
+the ones of the import before. Files named any other way are not the import's. A failed
+import leaves the last files that worked, so Play keeps showing them, and the editor
+removes them when the file is removed.
 
 The engine finds those files as if they were beside the file, in the editor's Play and in
 exports, which ship them there: the import of `assets/hero.ase` above makes
 `assets/hero.ase.png`. The editor's actions name it `path .. ".png"`, and scenes and
-scripts, which name files from the assets folder, `asset .. ".png"`. Exports from the
-[command line](../editor/command-line.md) import too, when they run the project's plugins;
-see [Plugins in an export](../editor/command-line.md#plugins-in-an-export).
+scripts, which name files from the assets folder, `asset .. ".png"`. When the file is
+renamed or moved in the editor, what names those files follows it, and when it is
+deleted, they are taken out. Exports leave out what a plugin that is turned off or gone
+imported. Exports from the [command line](../editor/command-line.md) import too, when they
+run the project's plugins; see [Plugins in an export](../editor/command-line.md#plugins-in-an-export).
+
+A kind that needs no other program, as a table of values typed as text that the game
+reads as JSON:
+
+```lua
+-- a JSON text, with what JSON can't hold as it is written as \u escapes
+local function quoted(text)
+    return '"' .. text:gsub('[%c"\\]', function(c)
+        return string.format("\\u%04x", c:byte())
+    end) .. '"'
+end
+
+Editor.addAssetType({
+    name = "Value Table",
+    extensions = ".tsv",
+    version = 1,
+
+    -- name<TAB>value lines become one JSON object
+    import = function(path, output)
+        local source = io.open(Editor.projectPath() .. "/" .. path)
+        if not source then
+            return "can't read it"
+        end
+        local values = {}
+        for line in source:lines() do
+            local name, value = line:gsub("\r$", ""):match("^([^\t]+)\t(.*)$")
+            if name then
+                values[#values + 1] = quoted(name) .. ": " .. quoted(value)
+            end
+        end
+        source:close()
+        local json = io.open(output .. ".json", "w")
+        json:write("{" .. table.concat(values, ", ") .. "}\n")
+        json:close()
+    end,
+})
+```
+
+`assets/stats.tsv` ships as `assets/stats.tsv.json`, and a script reads it from that path.
 
 An assets folder that is a link, even to a folder of the project, the editor does not
 follow: it imports nothing from it, and the Output window says so.
@@ -321,7 +364,8 @@ Editor.setSetting("lastTool", "brush", "user")
 Both are JSON files with the values by plugin, written when a value changes and read again
 when another program changes them. One that is not valid JSON, as after a merge with
 conflicts, holds the values of every plugin, so the editor never writes over it:
-`Editor.setSetting` raises an error until the file is fixed.
+`Editor.setSetting` raises an error until the file is fixed, and the value stays as it was.
+They are the editor's, so exports leave them out.
 
 ## Gizmos
 
@@ -383,40 +427,44 @@ apply each movement as it happens, and one undo puts everything back where the d
 started. The Output window names each action once for the drag.
 
 ```lua
--- A handle that moves the entity named "Spawn", which has no parent:
--- the point is in the scene's space, and an entity's position is its parent's
-local spawn, position
-
+-- A handle on the entity selected in a 3D view, when it has no parent: the
+-- point is in the scene's space, and an entity's position is its parent's.
+-- The position comes from the scene each frame, so an undo, or an edit in
+-- the Properties window, moves the handle too. Entity ids are the scene's:
+-- another scene can have an entity with the same id
 Editor.addGizmo(function(view)
-    if not spawn then
-        local scene = Editor.call("list_scene_entities", {scene_id = view.sceneId})
-        for _, entity in ipairs(scene and scene.entities or {}) do
-            if entity.name == "Spawn" then
-                -- the handle starts at the origin; inspect_entity gives the real position
-                spawn, position = entity.id, {x = 0, y = 0, z = 0}
-            end
-        end
+    if view.type ~= "3d" or #view.selected ~= 1 then
+        return
     end
-    if spawn then
-        local moved
-        position, moved = Gizmo.point("spawn", position, {plane = "xz"})
-        if moved then
-            Editor.call("set_entity_transform", {scene_id = view.sceneId, entity_id = spawn, position = position})
-        end
+    local id = view.selected[1]
+    local entity = Editor.call("inspect_entity", {scene_id = view.sceneId, entity_id = id})
+    if not entity or not entity.transform or entity.transform.parent ~= 0 then
+        return
+    end
+    local position, moved = Gizmo.point("entity" .. id, entity.transform.position, {plane = "xz"})
+    if moved then
+        Editor.call("set_entity_transform", {scene_id = view.sceneId, entity_id = id, position = position})
     end
 end)
 ```
+
+A gizmo function draws inside the scene views, so one that adds, closes or remakes a scene,
+with `create_scene` for instance, ends the gizmos of that frame. Do that from a menu item,
+a toolbar button or a context menu item, which run between frames.
 
 ## Changing the project
 
 `Editor.call(action, arguments)` runs one of the editor's actions, the same tools that the
 [MCP server](../editor/mcp-server.md) offers: listing and inspecting entities, creating,
 moving and deleting them, adding components and setting their properties, managing
-scenes, and more. Changes go through the editor's undo history, and the Output window
-names what a plugin changed.
+scenes, and more. The Output window names what a plugin changed. Each change to a scene is
+a step of that scene's undo history, so a tool that makes several with one click makes
+several steps, except while a [handle is dragged](#dragging-with-undo). Changes to files
+go to the history of the project, and its settings, such as the start scene, are written
+at once, without an undo.
 
 ```lua
-local result, message = Editor.call("create_entity", {name = "Spawn", type = "empty"})
+local result, message = Editor.call("create_entity", {name = "Spawn", type = "object"})
 if result then
     print("Created entity " .. result.entity_id)
 else
@@ -482,7 +530,10 @@ raises events too, so a plugin that writes files when files change should leave 
 Events run on the editor's main thread between frames. One raised while a function runs, such
 as a scene the plugin saves with `Editor.call`, waits for the next frame, and those still
 waiting when the project closes run before `projectClosed`. `beforeExport` runs at once
-instead, so a plugin can write files the export then takes. Exports from the
+instead, before the export imports the files of [asset types](#importing), so a plugin can
+write files the export then imports and takes. The export waits for the function only: a
+program it starts with `Editor.run` runs beside the export, so make what the export needs
+with a program the function waits for, such as Lua's `os.execute`. Exports from the
 [command line](../editor/command-line.md) run them too when they run the project's plugins:
 `beforeExport`, and once the export ends `sceneSaved` for the scenes it saved, `afterExport`
 when it worked, and `projectClosed`; see [Plugins in an export](../editor/command-line.md#plugins-in-an-export).
@@ -502,6 +553,10 @@ Editor.on("beforeExport", function(folder, kind)
     credits:close()
 end)
 ```
+
+A plugin whose editor part did not start stops exports too, as its imports and checks
+would be missing: an error in `main.lua`, C++ that did not build, or an exception while it
+started. Fix it, or turn the plugin off in **Project Settings → Plugins**.
 
 `main.lua` runs when the project opens, so there is no event for that, and what happened
 before it ran raises none: `Editor.call("get_project_summary")` lists the scenes already open.
@@ -567,6 +622,8 @@ the programs it started. It returns `true` when the program was still running, a
 function is not called then. A program still running when its plugin reloads or the project
 closes is stopped the same way. An export from the command line waits for the programs its
 events start instead; see [Plugins in an export](../editor/command-line.md#plugins-in-an-export).
+For a program that runs for long, `output` keeps the last 8 MB it wrote; `onLine` gets
+every line.
 
 Like events, these functions run on the editor's main thread between frames. Lua's own
 `io.popen` and `os.execute` run programs too, but the editor waits for them, so keep them
@@ -648,7 +705,7 @@ read them for every function. What differs from Lua:
 | A `beforeExport` function returns a text | `Editor::onBeforeExport` takes a function that returns the text, empty to go on |
 
 The editor's own classes and the engine's headers are not part of it: a C++ editor part
-reaches the project only through `Editor::call`, as Lua does, so its changes are undoable.
+reaches the project only through `Editor::call`, as Lua does, so its scene changes are undoable.
 It can use any C++ library, and a plugin with both languages shares its menu.
 
 A C++ editor part is native code inside the editor, so a fault in it closes the editor, with

@@ -7,8 +7,9 @@ description: Plugins are folders with your own Android, iOS, macOS, web, C++ or 
 A plugin is a folder of your project with code the engine has no class for: a store SDK,
 Game Center, Steam, the share sheet, a browser API, a file format of your own. Its parts
 hold that code for each platform, and an `editor` part can add tools to the editor
-itself. Scripts reach every part through one class,
-[`NativePlugin`](../reference/classes/nativeplugin.md), by the plugin's name.
+itself. Scripts reach the platform parts through one class,
+[`NativePlugin`](../reference/classes/nativeplugin.md), by the plugin's name; an `editor`
+part runs only in the editor, with [functions of its own](editor-extensions.md).
 
 The plugin lives in the project, not in the engine. Exports copy it into what they
 generate, so no template has to be edited by hand and the plugin keeps working when
