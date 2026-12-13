@@ -91,9 +91,17 @@ The [editor parts](../manual/editor-extensions.md) of the project's plugins run 
 export from the command line as they do in the editor, without its windows: the export
 waits for their C++ to build, they import the files of their
 [asset types](../manual/editor-extensions.md#asset-types) that need it, and their
-`beforeExport` functions can stop the export. Once it ends they get `afterExport`, a
-`sceneSaved` for each scene it saved, and `projectClosed`. Menus, windows and gizmos do
-nothing there.
+`beforeExport` functions can stop the export. Once it ends they get a `sceneSaved` for each
+scene it saved, `afterExport` when it worked, and then `projectClosed`. Menus, windows and
+gizmos do nothing there, and `Editor.isHeadless()` is `true`.
+
+Before `projectClosed`, the export waits for the programs plugins start with `Editor.run`
+from these events, and for the ones those programs' functions start, such as an upload in
+`afterExport`. The output names each program it waits for. Programs started while the
+plugins loaded are stopped at the end, as when the editor closes a project. A program that
+runs until the project closes, such as a server to try a web export, keeps the export
+waiting: start it only when `Editor.isHeadless()` is `false`. Ctrl+C stops the wait and
+those programs.
 
 They run when the project is trusted on this computer, as the editor asks before running
 them, or with `--trust`, as on a build server that checks out the project. Otherwise the
@@ -298,7 +306,7 @@ accept these backend names (case-insensitive):
 One file is written per shader and backend, named `<shader>_<format>`. At startup the
 runtime loads the format matching the backend it was built with, so an export must include
 every backend the final binary may use — see
-[Choosing the backends](export.md#choosing-the-backends).
+[Choosing backends](export.md#choosing-backends).
 
 Pass `--backend` multiple times, or give a single list separated by `,`, `+`, `|`, or
 `;`:
@@ -347,7 +355,7 @@ doriax-editor shaders --out ./shaders \
 | --- | --- |
 | `0` | Success. |
 | `1` | Runtime failure (project failed to load, export/shader build error). The error is printed to `stderr`. |
-| `2` | Invalid or unrecognized arguments, or an assets or Lua directory the project can't have. The error is printed to `stderr`, and for wrong arguments the usage to `stdout`. |
+| `2` | Invalid or unrecognized arguments, or an `--assets` or `--lua` folder the project can't have. The error is printed to `stderr`, and for wrong arguments the usage to `stdout`. |
 
 ## Use in CI/CD
 

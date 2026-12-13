@@ -82,10 +82,11 @@ editor tool, runs in every project you open.
 | `Editor.addWindow(title, draw, open)` | Adds a dockable window. `draw` runs every frame the window shows, with `UI` functions; `open` shows it from the start. The **Plugins** menu has an item to show or hide it |
 | `Editor.openWindow(title)` / `Editor.closeWindow(title)` | Shows or hides one of the plugin's windows |
 
-The **Plugins** menu appears while a plugin has an item or a window in it. A saved script
-reloads its own plugin by itself, and **Project → Reload Plugins** runs every `main.lua`
-again and finds plugins added since the project opened. Windows that were open stay open
-across reloads.
+The **Plugins** menu appears while a plugin has an item or a window in it. When two plugins
+use the same item path or window title, each one shows its plugin's name, like
+**Report Scene (My Plugin)**. A saved script reloads its own plugin by itself, and
+**Project → Reload Plugins** runs every `main.lua` again and finds plugins added since the
+project opened. Windows that were open stay open across reloads.
 
 ### UI functions
 
@@ -139,7 +140,8 @@ end, "Snap the selection to the grid")
 `Editor.addContextItem(menu, path, callback)` adds an item to a menu that opens with the
 right mouse button. `menu` is `"entity"`, for the entities of the Structure window, or
 `"file"`, for the files and folders of the Resources window. As in the **Plugins** menu, `/`
-in the path makes submenus. The items come after the editor's own, under a separator.
+in the path makes submenus and a path two plugins use shows the plugin's name. The items
+come after the editor's own, under a separator.
 
 ```lua
 Editor.addContextItem("entity", "Level Tools/Drop to Ground", function(context)
@@ -249,7 +251,8 @@ is all.
 editor turns an FBX model into a GLB. The editor runs it when the project opens, when a
 file of the kind is added, changed, renamed or moved, within a second or two, when the
 plugin's `version` changes, and before every export. It keeps what it imported in
-`.doriax/plugin-imports.json`, so a file that did not change is not imported again.
+`.doriax/plugin-imports.json`, so a file that did not change is not imported again, unless
+the files its import made are gone when the project opens or an export starts.
 
 `output` is the file's path in the import folder, `.doriax/imported`, which mirrors the
 assets folder, and the import writes its files there as `output` and an extension more,
@@ -481,8 +484,8 @@ as a scene the plugin saves with `Editor.call`, waits for the next frame, and th
 waiting when the project closes run before `projectClosed`. `beforeExport` runs at once
 instead, so a plugin can write files the export then takes. Exports from the
 [command line](../editor/command-line.md) run them too when they run the project's plugins:
-`beforeExport`, and once the export ends `afterExport`, `sceneSaved` for the scenes it saved
-and `projectClosed`; see [Plugins in an export](../editor/command-line.md#plugins-in-an-export).
+`beforeExport`, and once the export ends `sceneSaved` for the scenes it saved, `afterExport`
+when it worked, and `projectClosed`; see [Plugins in an export](../editor/command-line.md#plugins-in-an-export).
 
 ### Stopping an export
 
@@ -562,7 +565,8 @@ end})
 `Editor.run` returns a number for the program, and `Editor.cancel(number)` stops it, with
 the programs it started. It returns `true` when the program was still running, and its
 function is not called then. A program still running when its plugin reloads or the project
-closes is stopped the same way.
+closes is stopped the same way. An export from the command line waits for the programs its
+events start instead; see [Plugins in an export](../editor/command-line.md#plugins-in-an-export).
 
 Like events, these functions run on the editor's main thread between frames. Lua's own
 `io.popen` and `os.execute` run programs too, but the editor waits for them, so keep them
@@ -662,6 +666,7 @@ Plugins** runs.
 | `Editor.pluginName()` | The plugin's name |
 | `Editor.pluginPath()` | The plugin's folder |
 | `Editor.projectPath()` | The project's folder |
+| `Editor.isHeadless()` | `true` in an export from the [command line](../editor/command-line.md#plugins-in-an-export), which has no windows |
 
 ## Errors
 
