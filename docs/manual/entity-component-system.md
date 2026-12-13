@@ -197,6 +197,16 @@ system that owns them: values a system produces (`playingTime`, `state`, `presse
     sRGB; the component field stores the linear value. Writing `color` directly stores
     exactly what you pass, so prefer the setter unless you already have linear values.
 
+!!! note "Array fields of components"
+    In an exported project, fixed-size array fields such as `MeshComponent.submeshes`,
+    `SpriteComponent.framesRect` or a shape's `vertices` keep their elements inside the
+    component, and copying or moving the component skips the elements never written. Write
+    them through `[]`, `data()` or `begin()`, for example
+    `std::copy(points, points + 4, body.shapes[0].vertices.begin())`. A pointer taken to
+    one element and moved on to the next ones (`&vertices[0] + 1`) is not seen, so those
+    writes are lost the next time the component is copied or moved. In the editor the
+    same fields grow as needed, which is why this shows only in exports.
+
 ### Reaching a component from Lua
 
 Lua has an accessor for each component in the reference, on the wrapper that adds it:
