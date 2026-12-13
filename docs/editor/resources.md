@@ -186,8 +186,10 @@ Right-click a file or folder to access:
   bundles and `.material` files, as moving it with **Cut** and **Paste** does. Scenes that
   are not open are updated in their files right away, open ones when you save them. Undo
   brings the old name back everywhere. A rename made during Play reaches the closed scenes
-  after Stop. `F2` acts on the selected file, or on the one under the mouse when nothing is
-  selected.
+  after Stop, except for bundles, sprite sheets and their images, shader files and logic
+  graphs: closed scenes keep their old path, and the Output says so. Undo the rename and
+  make it again after Stop. `F2` acts on the selected file, or on the one under the mouse
+  when nothing is selected.
 - **Open in File Manager** — shows the selection in the OS file manager (Explorer,
   Finder, or the Linux default). A folder opens itself; a file opens the folder that
   contains it.
