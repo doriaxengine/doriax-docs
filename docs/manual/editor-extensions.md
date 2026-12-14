@@ -328,7 +328,7 @@ returns; Lua's `os.execute` runs a program that way.
 
 `Editor.setThumbnail(path, image)` gives a file of the plugin's kinds the image the Resources
 window shows in place of the kind's icon, usually from its import, as above. `image` is
-relative to the project folder or absolute, and `nil` removes it.
+a file of the project, relative to its folder or absolute, and `nil` removes it.
 
 ### Dropping into a scene
 
@@ -483,6 +483,10 @@ keys 1 to n is a list and any other one has named values; an empty table is an e
 where the action takes a list. While the editor saves, builds or starts Play, an action
 that has to wait returns nil and asks to call again later.
 
+`export_project` runs a whole export, so it can't be called from a draw function, a gizmo,
+an import or a `beforeExport` function, where it would run inside itself: call it from a
+menu item, a toolbar button or a context menu item.
+
 `Editor.tools()` lists every action with its `name`, `description`, whether it `changes`
 the project, its `parameters`, as a JSON schema, and `undo`: `"scene"` for a step of the
 scene's undo history, `"project"` for one of the project's, where file changes go, and
@@ -541,7 +545,7 @@ leave it out to change the entities anyway. The change returns the new one.
 Values go back as they came: numbers, texts, booleans, and tables with every coordinate
 of a vector (`x`, `y`, `z`, and `w` for four) as a number. A vector missing one, or an id
 that is not an entity of the scene, cancels the whole change. Lists, such as a mesh's
-submeshes, fonts, and shader textures an entity has not set yet are set one entity at a
+submeshes, fonts, materials, and shader textures an entity has not set yet are set one entity at a
 time, with `set_component_property`.
 
 ## Events
@@ -765,6 +769,8 @@ read them for every function. What differs from Lua:
 | `Editor.addAssetType({...})` | `Editor::addAssetType(type)` with an `Editor::AssetType`, whose `importFile` is `import` and throws to fail |
 | `Editor.addInspector(title, draw, {components = ...})` | `Editor::addInspector(title, draw, {"transform"})` |
 | `Editor.getSetting(name, default, "user")` | `Editor::getSetting(name, fallback, true)` returns a `Value` |
+| `Gizmo.point` returns the position and two booleans | `Gizmo::point(id, position, options)` moves `position` and returns a `Gizmo::Drag` with `changed` and `released` |
+| `Editor.setThumbnail(path)` removes the image | `Editor::setThumbnail(path)` does too |
 | A `beforeExport` function returns a text | `Editor::onBeforeExport` takes a function that returns the text, empty to go on |
 
 The editor's own classes and the engine's headers are not part of it: a C++ editor part

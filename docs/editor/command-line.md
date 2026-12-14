@@ -78,7 +78,7 @@ Asset references are stored relative to the directories configured in the projec
 `--assets` and `--lua` can point at other folders of the project, such as an asset set made
 for one platform, when those hold the files at the paths the project references: a file
 missing there is missing from the game. A folder outside the project folder, a hidden one,
-or one a link leads out of, stops the export with code `2`, as a project keeps its files
+one a link leads out of, or a name with `..` in it, stops the export with code `2`, as a project keeps its files
 inside its folder. Script properties are read from the `--lua` folder too, and Lua scripts
 there can `require` the Lua parts of the project's plugins, as in the editor. FBX models and
 sprite sheets have rules of their own there, see [Export — FBX models](export.md#fbx-models)
@@ -104,7 +104,7 @@ from these events, and for the ones those programs' functions start, such as an 
 plugins loaded are stopped at the end, as when the editor closes a project. A program that
 runs until the project closes, such as a server to try a web export, keeps the export
 waiting: start it only when `Editor.isHeadless()` is `false`. Ctrl+C stops the wait and
-those programs.
+those programs, and the command ends with code `130`.
 
 They run when the project is trusted on this computer, as the editor asks before running
 them, or with `--trust`, as on a build server that checks out the project. Otherwise the
