@@ -188,8 +188,9 @@ Right-click a file or folder to access:
   brings the old name back everywhere. A rename made during Play reaches the closed scenes
   after Stop, except for bundles, sprite sheets and their images, shader files and logic
   graphs: closed scenes keep their old path, and the Output says so. Undo the rename and
-  make it again after Stop. `F2` acts on the selected file, or on the one under the mouse
-  when nothing is selected.
+  make it again after Stop. The fonts and images of rich text tags and of the project's
+  text styles follow too, with quotes when the new name has a space. `F2` acts on the
+  selected file, or on the one under the mouse when nothing is selected.
 - **Open in File Manager** — shows the selection in the OS file manager (Explorer,
   Finder, or the Linux default). A folder opens itself; a file opens the folder that
   contains it.

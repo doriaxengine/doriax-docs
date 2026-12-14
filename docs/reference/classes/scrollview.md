@@ -165,7 +165,7 @@ Moves to the first or the last part of the content.
 
 * void **scrollTo**(Entity entity)
 
-Moves just enough to show an element of the content, such as the selected one of a list. Views around this one move too.
+Moves just enough to show an element of the content, such as the selected one of a list. Views around this one move too. An entity that is not inside this view moves nothing.
 
 ---
 

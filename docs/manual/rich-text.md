@@ -176,7 +176,9 @@ packed in it is available by its name. Icons then come from one texture, so they
 extra draw call however many there are.
 
 An image file also works by its path, as `[img=ui/coin.png]`, `[img]ui/coin.png[/img]` or, with a
-size first, `[img=32x32]ui/coin.png[/img]`.
+size first, `[img=32x32]ui/coin.png[/img]`. A path or name with a space goes in quotes,
+`[img="ui/Big Coin.png"]`, and the editor writes them when it renames a file. A name made only of a
+number, or of two with an `x` between, reads as a size: write it as `[img]16[/img]`.
 
 | Option | Result |
 | --- | --- |
@@ -232,6 +234,10 @@ words as the value.
         REGISTER_COMPONENT_EVENT(TextComponent, onLinkClick, onLink);
     }
 
+    Help::~Help() {
+        UNREGISTER_COMPONENT_EVENT(TextComponent, onLinkClick, onLink);
+    }
+
     void Help::onLink(std::string link) {
         Text(getScene(), getEntity()).setText(pages[link]);
     }
@@ -239,7 +245,9 @@ words as the value.
 
 `onLinkEnter` and `onLinkLeave` tell when the mouse comes and goes. Links are underlined;
 `[url=shop underline=hover]` shows the line only under the mouse, and `underline=never` shows none.
-A text takes the mouse only where it has links, so it never blocks a button behind it.
+A text takes the mouse only where it has links, so it never blocks a button behind it; a
+[selectable](#selecting-and-copying) text takes it over its whole area. Only letters that show count:
+not the ones `visibleCharacters` still hides, nor the lines a fixed size cuts off.
 
 ## Hints
 
@@ -260,7 +268,9 @@ To draw your own, handle `onHintEnter`, which gets the hint, and `onHintLeave`. 
 | `[pulse]` | fade to a color and back | `color=#ffffff40`, `freq=1` speed, `ease=-2` curve |
 | `[fade]` | get more transparent | `start=0` letters kept, `length=10` letters until none is left |
 
-They run on the GPU, so a moving text costs the same as a still one and is not laid out again. Tags
+The moving ones run in the vertex shader, so the text is not laid out again each frame; what they
+cost on the GPU depends on the effects and on how much text shows. `[fade]` is worked out once, with
+the layout. Tags
 combine: `[wave][rainbow]text[/rainbow][/wave]`. A text can have up to 8 effects with different
 settings, used as many times as needed. They move while the game plays; the Scene View shows
 them still.
@@ -345,6 +355,8 @@ Links, hints, icons and tables stay in the text itself.
 
 [visibleCharacters](../reference/classes/text.md#visiblecharacters) is how many letters show, and
 `-1` shows all. The text is laid out whole, so words don't jump to the next line while they appear.
+Links, hints, Ctrl+A and a double click only reach the letters that show. The examples need
+**Rich Text** on in the Text, or `richText = true` from the script.
 Count with [getNumChars](../reference/classes/text.md#getnumchars), which leaves the tags out:
 
 === "Lua"
@@ -401,7 +413,7 @@ Count with [getNumChars](../reference/classes/text.md#getnumchars), which leaves
     }
     ```
 
-Changing `visibleCharacters` builds nothing again, so it is free to do every frame.
+Changing `visibleCharacters` builds nothing again: the same geometry is drawn up to that letter.
 
 ## Chat and logs
 
@@ -420,7 +432,9 @@ lines with `appendText`. The view scrolls down by itself until the player scroll
     log.appendText("\n[color=gold]" + Text::escapeTags(player) + "[/color] joined");
     ```
 
-Only the new paragraphs are shaped and wrapped, so a long log stays cheap.
+Paragraphs that did not change keep their shaping and wrapping, but each append still reads the
+whole text and builds its mesh again, so the cost grows with the log: about 1 ms at 100 lines and
+15 ms at 1,000 on a desktop. Keep a chat to the last few hundred lines.
 
 ## Selecting and copying
 
@@ -444,6 +458,7 @@ scrolls it. A press elsewhere drops the selection, except on a button, so a **Co
 | Custom `RichTextEffect` | `[fx]` and a shader |
 | `scroll_following` | `followEnd` of the [ScrollView](../reference/classes/scrollview.md) around it |
 
-The tags are the same, so most Godot texts work as they are. From Unity's TextMesh Pro, `<color=red>`
+The tags on this page have Godot's names, and one that is not here stays as typed.
+Check a text that uses images, tables or nested tags. From Unity's TextMesh Pro, `<color=red>`
 becomes `[color=red]`, `<link="id">` becomes `[url=id]`, `<sprite name="coin">` becomes `[img=coin]`
 and `<style="H1">` becomes `[style=H1]`.
