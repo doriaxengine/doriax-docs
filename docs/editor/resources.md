@@ -180,10 +180,17 @@ Right-click a file or folder to access:
   Paste, gets its own scene ID, so the original and the copy can both be part of the
   project.
 - **Delete** — removes the file from the project and clears every reference to it in
-  scenes, bundles and `.material` files, including C++ and Lua script entries. Undo
-  restores the file, not the references.
-- **Rename** (`F2`) — renames the file on disk and updates scene references. `F2` acts
-  on the selected file, or on the one under the mouse when nothing is selected.
+  open scenes, their bundles and `.material` files, including C++ and Lua script entries.
+  Scenes that are not open keep theirs. Undo restores the file, not the references.
+- **Rename** (`F2`) — renames the file on disk and updates every reference to it in scenes,
+  bundles and `.material` files, as moving it with **Cut** and **Paste** does. Scenes that
+  are not open are updated in their files right away, open ones when you save them. Undo
+  brings the old name back everywhere. A rename made during Play reaches the closed scenes
+  after Stop, except for bundles, sprite sheets and their images, shader files and logic
+  graphs: closed scenes keep their old path, and the Output says so. Undo the rename and
+  make it again after Stop. The fonts and images of rich text tags and of the project's
+  text styles follow too, with quotes when the new name has a space. `F2` acts on the
+  selected file, or on the one under the mouse when nothing is selected.
 - **Open in File Manager** — shows the selection in the OS file manager (Explorer,
   Finder, or the Linux default). A folder opens itself; a file opens the folder that
   contains it.

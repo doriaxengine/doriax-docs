@@ -268,8 +268,13 @@ every shader file, so a file cannot define them again.
 | `vec2 uv1` | A point's coordinate after its rotation and texture rect; 0 on lines |
 | `vec4 color` | The vertex color, 1 without |
 | `vec4 textureColor` | The texture or font sample, linear; 1 without a texture |
-| `vec4 tint` | The UI color, 1 on points and lines |
+| `vec4 tint` | The UI color, 1 on points and lines. On a rich text, white with the alpha of the text: its colors are in `color` |
 | `vec2 pixel` | |
+| `float character` | Place of the letter in a [rich text](rich-text.md#your-own-effects); joined letters, as in Arabic, share the one of the first. 0 elsewhere |
+| `vec4 fx` | The values of the `[fx]` tag around the letter; 0 without one |
+
+`context.character` and `context.fx` are in the vertex hook too, so one file can move and color
+the letters of a text one by one.
 
 ## Sky
 

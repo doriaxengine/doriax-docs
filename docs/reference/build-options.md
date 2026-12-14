@@ -185,6 +185,7 @@ baseline.
 | `MAX_SUBMESHES` | 4 | Submeshes per mesh |
 | `MAX_TILEMAP_TILESRECT` | 64 | Tilemap rectangle tiles |
 | `MAX_TILEMAP_TILES` | 512 | Tiles per tilemap |
+| `MAX_CONTAINER_BOXES` | 30 | Children with a layout per `Container` |
 | `MAX_SPRITE_FRAMES` | 32 | Atlas frames per sprite or `Points` object, and frames per sprite animation |
 | `MAX_EXTERNAL_BUFFERS` | 20 | External vertex/index buffers per mesh |
 | `MAX_BONES` | 96 | Bone matrices per skinned mesh, held in its `SkinComponent` |
@@ -224,7 +225,6 @@ every build:
 | `MAX_BODY_PAIRS_3D` | 65536 | Pairs of 3D bodies whose bounds touch in one step |
 | `MAX_CONTACT_CONSTRAINTS_3D` | 20480 | Pairs of 3D bodies in contact in one step |
 | `MAX_TERRAINGRID` | 16 | Root nodes per terrain, so `rootGridSize` goes up to 4 |
-| `MAX_CONTAINER_BOXES` | 30 | Children laid out by one UI container |
 | `MAX_WATER_EXCLUSIONS` | 8 | Water exclusions per water draw, the ones nearest the camera |
 
 Past `MAX_BODIES_3D` a new 3D body, or a 3D character's inner body, is not created and the log

@@ -66,7 +66,7 @@ the **gear**, opens the menu of events a script can subscribe to:
 | --- | --- |
 | **Engine** | Frame updates (`onUpdate`, `onFixedUpdate`, `onPostUpdate`, `onDraw`), application events (`onPause`, `onResume`, `onShutdown`, ...) and `onSceneLoaded` |
 | **Input** | Keyboard, mouse, touch, and gamepad events |
-| **UI**, **Button**, **Scrollbar**, **Panel**, **Text Edit**, **Action**, **Sound** | Events of that component, which the script's entity needs to have |
+| **UI**, **Text**, **Button**, **Scrollbar**, **Scroll View**, **Panel**, **Text Edit**, **Action**, **Sound** | Events of that component, which the script's entity needs to have. Those of **Text** are the links and hints of a [rich text](../manual/rich-text.md#links) |
 | **Physics 2D**, **Physics 3D** | Contacts, sensors, body activation, and collision filters, for every body in the scene |
 | **Animation** | `onPostAnimation`, every frame once the scene's clips have posed their bones, to pose bones over them |
 | **AdMob**, **In-App Purchase**, **Web Portal** | Results of the [monetization services](../manual/monetization.md): ads loaded, shown and rewarded, purchases, portal ads and cloud saves. They belong to the class, so any script can add them |

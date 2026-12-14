@@ -30,6 +30,11 @@ UI layout, focus, and pointer routing.
 | `eventOnPointerDown` | C++ \| Lua |
 | `eventOnPointerUp` | C++ \| Lua |
 | `eventOnPointerMove` | C++ \| Lua |
+| `eventOnPointerScroll` | C++ \| Lua |
+| `eventOnPointerLeave` | C++ \| Lua |
+| `scrollIntoView` | C++ \| Lua |
+| `selectText` | C++ \| Lua |
+| `getSelectedText` | C++ \| Lua |
 | `eventOnNavigate` | C++ \| Lua |
 | `eventOnSubmitDown` | C++ \| Lua |
 | `eventOnSubmitUp` | C++ \| Lua |
@@ -44,6 +49,10 @@ geometry. `resetButtonStates()` puts every pressed button back to its normal loo
 calling `onRelease`, and keeps the keyboard and gamepad focus. The engine calls it when it
 removes a scene and when it adds one, so a button focused before the scene runs stays
 focused.
+
+`scrollIntoView(entity)` moves the [scroll views](scrollview.md) around an element until it
+shows, as `setFocus` does. `selectText(entity, anchor, end)` selects characters of a
+[text](text.md#select-selectall-deselect), and drops the selection of any other one.
 
 `isTextEditTyping()` is true while a focused text edit is also visible and enabled. While
 one is, in any scene, the engine leaves the arrows and the submit keys to it.

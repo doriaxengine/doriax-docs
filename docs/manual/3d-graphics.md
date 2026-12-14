@@ -162,6 +162,11 @@ model with a warning.
 Assigning a **different** model file rebuilds everything from that file and does not
 carry attachments or arrangements over.
 
+The reset arrow beside **Model File** clears the file: the parts it built are removed, and
+the entity keeps its other components and the entities hung on its nodes. Undo brings the
+model back. A model can't be cleared during Play, while models of the scene are loading,
+or in a bundle instance, which takes its nodes from the bundle.
+
 ### FBX models
 
 The engine does not read FBX itself. The editor converts each FBX file to a binary glTF,
