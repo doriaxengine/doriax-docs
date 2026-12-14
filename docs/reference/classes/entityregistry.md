@@ -33,9 +33,10 @@ each: an entity is gone, components and all, before the removal callbacks of the
 run. Component storage is compacted once at the end instead of once per entity, which is
 much faster when many entities go at the same time (a wave of enemies, a whole branch).
 
-Entities that no longer exist and repeated ids are skipped, and so is an entity that a
-callback destroyed during the call, even if its id was given to a new entity meanwhile. The
-list is copied first, so a callback may change or free the vector that was passed.
+Entities that no longer exist and repeated ids are skipped, and so is any entity created
+during the call: when a callback destroys a listed entity and a new one gets its id, the new
+entity stays. The list is copied first, so a callback may change or free the vector that was
+passed.
 
 In Lua it takes a sequence: other keys of the table, such as the `n` of `table.pack`, are
 ignored, and an item that is not an entity id raises an error before anything is destroyed.
