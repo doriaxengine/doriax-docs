@@ -65,21 +65,54 @@ doriax-editor export --project ./MyGame --out ./build/MyGame --backend vulkan
 | --- | --- |
 | `-p`, `--project <path>` | **Required.** Project directory or a `project.yaml` file. |
 | `-o`, `--out <path>` | **Required** (unless `--list-scenes`). Destination directory. Must be empty. |
-| `--assets <path>` | Asset directory, relative to the project or absolute. Defaults to the project's asset directory. |
-| `--lua <path>` | Lua directory, relative to the project or absolute. Defaults to the project's Lua directory. |
+| `--assets <path>` | Asset directory, in the project folder. Defaults to the project's asset directory. |
+| `--lua <path>` | Lua directory, in the project folder. Defaults to the project's Lua directory. |
 | `--start-scene <id\|name>` | Override the start scene by numeric ID, scene name, or file stem. |
 | `--backend <list>` | Graphic backend(s) to compile shaders for. Repeatable, or a list (see below). Defaults to **all** supported backends. |
 | `--shader <spec>` | Shader(s) to compile, replacing what the scenes report and the project's shader additions and exclusions. Repeatable (see [Shader specs](#shader-specs)). If omitted, shaders discovered while regenerating scenes are exported, with the project's additions and exclusions applied. |
+| `--trust` | Run the editor parts of the project's plugins, as for a project trusted on this computer; see [Plugins in an export](#plugins-in-an-export). |
 | `--list-scenes` | Print the project's scenes (`id`, `name`, `path`) and exit. |
 | `-h`, `--help` | Show usage for this subcommand. |
 
 Asset references are stored relative to the directories configured in the project.
-`--assets` and `--lua` can point at other folders, such as an asset set made for one
-platform, when those hold the files at the paths the project references: a file missing
-there is missing from the game. Script properties are read from the `--lua` folder too, and
-Lua scripts there can `require` the Lua parts of the project's plugins, as in the editor. FBX models and sprite sheets have rules of their own there,
-see [Export — FBX models](export.md#fbx-models) and
-[Export — Sprite sheets](export.md#sprite-sheets).
+`--assets` and `--lua` can point at other folders of the project, such as an asset set made
+for one platform, when those hold the files at the paths the project references: a file
+missing there is missing from the game. A folder outside the project folder, a hidden one,
+one a link leads out of, or a name with `..` in it, stops the export with code `2`, as a project keeps its files
+inside its folder. Script properties are read from the `--lua` folder too, and Lua scripts
+there can `require` the Lua parts of the project's plugins, as in the editor. FBX models and
+sprite sheets have rules of their own there, see [Export — FBX models](export.md#fbx-models)
+and [Export — Sprite sheets](export.md#sprite-sheets). The files plugins import belong to the
+project's assets directory, so an export from another one leaves them out, and says so.
+
+### Plugins in an export
+
+The [editor parts](../manual/editor-extensions.md) of the project's plugins run in an
+export from the command line as they do in the editor, without its windows: the export
+waits for their C++ to build, they import the files of their
+[asset types](../manual/editor-extensions.md#asset-types) that need it, after their
+`beforeExport` functions, which can write files for it or stop it. A plugin whose editor
+part did not start, as with an error in its `main.lua` or C++ that did not build, stops the
+export with code `1`, as its imports and checks would be missing. Once the export ends they
+get a `sceneSaved` for each scene it saved, `afterExport` when it worked, and then
+`projectClosed`. Menus, windows and gizmos do nothing there, and `Editor.isHeadless()` is
+`true`.
+
+Before `projectClosed`, the export waits for the programs plugins start with `Editor.run`
+from these events, and for the ones those programs' functions start, such as an upload in
+`afterExport`. The output names each program it waits for. Programs started while the
+plugins loaded are stopped at the end, as when the editor closes a project. A program that
+runs until the project closes, such as a server to try a web export, keeps the export
+waiting: start it only when `Editor.isHeadless()` is `false`. Ctrl+C stops the wait and
+those programs, and the command ends with code `130`.
+
+They run when the project is trusted on this computer, as the editor asks before running
+them, or with `--trust`, as on a build server that checks out the project. Otherwise the
+export says which plugins it left out, and their imports and checks don't happen: it ships
+what the editor imported last on this computer, if anything, even for files changed since.
+The editor parts of your [plugin library](../manual/plugins.md#the-plugin-library) always run,
+so on your computer they can change what the export makes; a build server has only the
+project's.
 
 ### Project settings the command line uses
 
@@ -327,7 +360,7 @@ doriax-editor shaders --out ./shaders \
 | --- | --- |
 | `0` | Success. |
 | `1` | Runtime failure (project failed to load, export/shader build error). The error is printed to `stderr`. |
-| `2` | Invalid or unrecognized arguments. The error is printed to `stderr`, usage to `stdout`. |
+| `2` | Invalid or unrecognized arguments, or an `--assets` or `--lua` folder the project can't have. The error is printed to `stderr`, and for wrong arguments the usage to `stdout`. |
 
 ## Use in CI/CD
 

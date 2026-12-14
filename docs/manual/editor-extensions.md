@@ -1,19 +1,24 @@
 ---
-description: The editor part of a plugin - Lua the Doriax editor runs while the project is open, adding menu items and windows, changing scenes through the editor's undoable actions and reacting to editor events.
+description: The editor part of a plugin - Lua or C++ the Doriax editor runs while the project is open, adding menu items, windows, toolbar buttons, context menu items and inspectors, asset types with their importers, keeping settings, changing scenes through the editor's undoable actions, drawing gizmos in the scene views, reacting to editor events and running programs.
 ---
 
 # Editor Extensions
 
 The `editor` part of a [plugin](plugins.md) is Lua that the editor runs while the project
-is open. It adds items to a **Plugins** menu and windows to the editor, changes the
+is open. It adds items to a **Plugins** menu and windows to the editor, items to the
+[context menus](#context-menus) of entities and files, [sections](#inspectors) to the
+Properties window, draws
+[gizmos](#gizmos) with handles in the scene views, changes the
 project through the same actions the [MCP server](../editor/mcp-server.md) and the AI chat
-use, which go through the editor's undo history, and can [react](#events) to files, scenes,
-Play and exports. Use it for tools of your own: placing objects in bulk, checking scenes for
-mistakes, importing a level format, a panel of shortcuts, files generated from your scripts.
+use, whose scene changes go through the editor's undo history, can [react](#events) to files, scenes,
+Play and exports, and can [run programs](#running-programs) without stopping the editor. Use
+it for tools of your own: placing objects in bulk, checking scenes for mistakes, importing a
+level format, a panel of shortcuts, files generated from your scripts.
 
 It needs no build tools, works the same on every system the editor runs on, and reloads
 when its scripts are saved. It runs only in a project you trust; see
-[Trusting a project](#trusting-a-project).
+[Trusting a project](#trusting-a-project). The same tools can be written in C++, which the
+editor builds; see [C++ editor parts](#c-editor-parts).
 
 ## The editor folder
 
@@ -27,7 +32,7 @@ plugins/LevelTools/
 
 The descriptor needs only the name. The editor runs `editor/main.lua` of each plugin in a
 Lua state of its own, with Lua's standard libraries, `require` finding the other scripts of
-the folder, and two tables of the editor: `Editor` and `UI`. Editor parts never ship with
+the folder, and three tables of the editor: `Editor`, `UI` and `Gizmo`. Editor parts never ship with
 the project.
 
 ```lua
@@ -54,7 +59,7 @@ end, true)
 ## Trusting a project
 
 With Lua's standard libraries, editor scripts can read and write files and run programs,
-as any program on the computer can. So the editor runs them only in a project you trust.
+as any program on the computer can, and so can a C++ editor part. So the editor runs them only in a project you trust.
 When a project with editor parts opens, it asks first, and keeps the answer for that
 project folder in `trusted_projects.yaml` of your user's Doriax folder: `~/.config/doriax`
 on Linux, `%APPDATA%\Doriax` on Windows and `~/Library/Application Support/Doriax` on
@@ -77,10 +82,11 @@ editor tool, runs in every project you open.
 | `Editor.addWindow(title, draw, open)` | Adds a dockable window. `draw` runs every frame the window shows, with `UI` functions; `open` shows it from the start. The **Plugins** menu has an item to show or hide it |
 | `Editor.openWindow(title)` / `Editor.closeWindow(title)` | Shows or hides one of the plugin's windows |
 
-The **Plugins** menu appears while a plugin has an item or a window in it. A saved script
-reloads its own plugin by itself, and **Project → Reload Plugins** runs every `main.lua`
-again and finds plugins added since the project opened. Windows that were open stay open
-across reloads.
+The **Plugins** menu appears while a plugin has an item or a window in it. When two plugins
+use the same item path or window title, each one shows its plugin's name, like
+**Report Scene (My Plugin)**. A saved script reloads its own plugin by itself, and
+**Project → Reload Plugins** runs every `main.lua` again and finds plugins added since the
+project opened. Windows that were open stay open across reloads.
 
 ### UI functions
 
@@ -117,16 +123,353 @@ end)
 Labels identify widgets within a window, so two with the same label need a hidden suffix:
 `"Name##first"` and `"Name##second"` both show "Name".
 
+## Toolbar buttons
+
+`Editor.addToolbarButton(label, callback, tooltip)` adds a button to the toolbar of the
+scene views, after the editor's own. The function gets a `context` with the `sceneId` of
+that view and the `entities` selected in it, and runs on the frame after the click.
+
+```lua
+Editor.addToolbarButton("Snap", function(context)
+    print(#context.entities .. " entities to snap in scene " .. context.sceneId)
+end, "Snap the selection to the grid")
+```
+
+## Context menus
+
+`Editor.addContextItem(menu, path, callback)` adds an item to a menu that opens with the
+right mouse button. `menu` is `"entity"`, for the entities of the Structure window, or
+`"file"`, for the files and folders of the Resources window. As in the **Plugins** menu, `/`
+in the path makes submenus and a path two plugins use shows the plugin's name. The items
+come after the editor's own, under a separator.
+
+```lua
+Editor.addContextItem("entity", "Level Tools/Drop to Ground", function(context)
+    for _, entity in ipairs(context.entities) do
+        Editor.call("set_entity_transform", {scene_id = context.sceneId, entity_id = entity,
+            position = {x = 0, y = 0, z = 0}})
+    end
+end)
+
+Editor.addContextItem("file", "Level Tools/Print Path", function(context)
+    print(table.concat(context.files, ", "))
+end)
+```
+
+The function gets what the menu was opened for:
+
+| Field | Value |
+| --- | --- |
+| `context.sceneId` | In the `"entity"` menu, the scene's id |
+| `context.entities` | In the `"entity"` menu, the ids of the selected entities when the clicked one is among them, or else only the clicked one |
+| `context.files` | In the `"file"` menu, the selected files and folders, relative to the project folder with `/` |
+
+It runs on the frame after the item is picked, so it can change the scene freely.
+
+## Inspectors
+
+`Editor.addInspector(title, draw, options)` adds a section to the Properties window while
+entities are selected, after the sections of their components. `draw` runs every frame the
+section is open, with the [UI functions](#ui-functions), and gets a `context` with `sceneId`
+and `entities`, as a context menu item does.
+
+```lua
+Editor.addInspector("Level Tools", function(context)
+    UI.text(#context.entities .. " selected")
+    if UI.button("Reset Position") then
+        for _, entity in ipairs(context.entities) do
+            Editor.call("set_entity_transform", {scene_id = context.sceneId, entity_id = entity,
+                position = {x = 0, y = 0, z = 0}})
+        end
+    end
+end, {components = {"transform"}})
+```
+
+`options.components` is a list of component names, as `list_scene_entities` gives them:
+`"transform"`, `"mesh"`, `"light"`, `"script"` and so on. The section then shows only when
+every selected entity has all of them; with no list it shows for any selection. A plugin
+that adds an inspector of the same title again replaces it, and a section whose `draw`
+fails shows the error in its place, as a window does.
+
+## Asset types
+
+`Editor.addAssetType(type)` teaches the editor a kind of file it does not know: how the
+Resources window shows it, what a double click does, how the editor imports it into
+something the engine loads, and what dropping one into a scene makes. This one is for
+[Aseprite](https://www.aseprite.org) drawings:
+
+```lua
+Editor.addAssetType({
+    name = "Aseprite Drawing",
+    extensions = {".ase", ".aseprite"},
+    icon = "icons/aseprite.png",
+    version = 1,
+
+    open = function(path)
+        Editor.run({"aseprite", Editor.projectPath() .. "/" .. path}, function() end)
+    end,
+
+    import = function(path, output)
+        local source = Editor.projectPath() .. "/" .. path
+        if not os.execute('aseprite -b "' .. source .. '" --save-as "' .. output .. '.png"') then
+            return "Aseprite could not export it"
+        end
+        Editor.setThumbnail(path, output .. ".png")
+    end,
+
+    drop = function(path, drop)
+        local sprite = Editor.call("create_entity", {scene_id = drop.sceneId, name = "Sprite",
+            type = "sprite", position = drop.position})
+        if sprite then
+            Editor.call("set_component_property", {scene_id = drop.sceneId, entity_id = sprite.entity_id,
+                component = "MeshComponent", property = "submeshes[0].material.baseColorTexture",
+                texture_path = path .. ".png"})
+        end
+    end,
+})
+```
+
+| Field | What it is |
+| --- | --- |
+| `name` | The kind's name, which the Resources window shows with the file's name |
+| `extensions` | One extension or a list, each with its dot; upper and lower case are the same. The kinds the editor has, such as images, scenes, models and scripts, stay its own |
+| `icon` | An image in the plugin folder, which the Resources window shows for these files |
+| `version` | A number or a text: when it changes, every file of the kind is imported again |
+| `shipSource` | `true` when the game reads the file itself: exports then take it with what its import made. Left out, exports take only what the import made |
+| `open` | A function the editor calls with the file's path when it is double clicked in the Resources window. Without it the file opens as text |
+| `import` | A function that makes the files the engine loads from it; see [Importing](#importing) |
+| `drop` | A function the editor calls when the file is dropped into a scene view; see [Dropping into a scene](#dropping-into-a-scene) |
+
+Every field but `name` and `extensions` can be left out, and paths are relative to the
+project folder. When two plugins have the same extension, the first that loads keeps it.
+Imports, thumbnails and drops are for files in the assets folder, which the engine loads
+from: a file of the kind outside it shows the kind's icon and opens with `open`, and that
+is all.
+
+### Importing
+
+`import(path, output, asset)` turns a file of the kind into files the engine loads, as the
+editor turns an FBX model into a GLB. The editor runs it when the project opens, when a
+file of the kind is added, changed, renamed or moved, within a second or two, when the
+plugin's `version` changes, and before every export. It keeps what it imported in
+`.doriax/plugin-imports.json`, so a file that did not change is not imported again, unless
+the files its import made are gone when the project opens or an export starts. An export
+also reads the file's bytes, so a change that kept its time is imported again too.
+
+The import writes its files as `output` and an extension more, such as `output .. ".png"`.
+`output` is in a folder of its own, and once the import works the editor moves the files
+into the import folder, `.doriax/imported`, which mirrors the assets folder, in place of
+the ones of the import before. Files named any other way are not the import's. A failed
+import, or one whose files can't be put there, leaves the last files that worked, so Play
+keeps showing them, and the editor removes them when the file is removed. An export
+stops when a file an import made is missing.
+
+The engine finds those files as if they were beside the file, in the editor's Play and in
+exports, which ship them there in place of the file, as a GLB ships for its FBX: the
+import of `assets/hero.ase` above makes `assets/hero.ase.png`, and the game gets only that.
+A file whose import made nothing ships as it is, and so does one of a kind with
+`shipSource`. The editor's actions name it `path .. ".png"`, and scenes and
+scripts, which name files from the assets folder, `asset .. ".png"`. When the file is
+renamed or moved in the editor, what names those files follows it, and when it is
+deleted, they are taken out; undoing the deletion sets the textures of scenes and bundles
+again, unless they changed since. Exports leave out what a plugin that is turned off or gone
+imported. Exports from the [command line](../editor/command-line.md) import too, when they
+run the project's plugins; see [Plugins in an export](../editor/command-line.md#plugins-in-an-export).
+
+A kind that needs no other program, as a table of values typed as text that the game
+reads as JSON:
+
+```lua
+-- a JSON text, with what JSON can't hold as it is written as \u escapes
+local function quoted(text)
+    return '"' .. text:gsub('[%c"\\]', function(c)
+        return string.format("\\u%04x", c:byte())
+    end) .. '"'
+end
+
+Editor.addAssetType({
+    name = "Value Table",
+    extensions = ".tsv",
+    version = 1,
+
+    -- name<TAB>value lines become one JSON object
+    import = function(path, output)
+        local source = io.open(Editor.projectPath() .. "/" .. path)
+        if not source then
+            return "can't read it"
+        end
+        local values = {}
+        for line in source:lines() do
+            local name, value = line:gsub("\r$", ""):match("^([^\t]+)\t(.*)$")
+            if name then
+                values[#values + 1] = quoted(name) .. ": " .. quoted(value)
+            end
+        end
+        source:close()
+        local json = io.open(output .. ".json", "w")
+        json:write("{" .. table.concat(values, ", ") .. "}\n")
+        json:close()
+    end,
+})
+```
+
+`assets/stats.tsv` ships as `assets/stats.tsv.json`, and a script reads it from that path.
+
+An assets folder that is a link, even to a folder of the project, the editor does not
+follow: it imports nothing from it, and the Output window says so.
+
+An import that returns a text, or `false`, or raises an error, fails: the Output window
+shows why, and the file is imported again when it or the plugin's code changes. An export
+stops while an import fails, and while a plugin's C++ part is still building, as its kinds
+are not known yet. The editor waits for the import, so it writes its files before it
+returns; Lua's `os.execute` runs a program that way.
+
+### Thumbnails
+
+`Editor.setThumbnail(path, image)` gives a file of the plugin's kinds the image the Resources
+window shows in place of the kind's icon, usually from its import, as above. `image` is
+a file of the project, relative to its folder or absolute, and `nil` removes it.
+
+### Dropping into a scene
+
+A kind with a `drop` function can be dragged from the Resources window into a scene view.
+The function makes what the file stands for there, with `Editor.call`, and gets the file's
+path and where it was dropped:
+
+| Field | Value |
+| --- | --- |
+| `drop.sceneId` | The scene's id |
+| `drop.sceneType` | `"3d"`, `"2d"` or `"ui"` |
+| `drop.position` | The point under the mouse, as `{x, y, z}`: on what is there or on the ground in a 3D scene, at `z` 0 in the others |
+| `drop.entity` | The entity under the mouse, or `nil` |
+| `drop.asset` | The file's path from the assets folder, as scenes name it |
+
+Several files dropped together each get a call, at the same point.
+
+## Settings
+
+`Editor.setSetting(name, value, scope)` keeps a value between sessions, and
+`Editor.getSetting(name, default, scope)` reads it, or gives the default when the plugin
+never set it. A value is a number, a text, a boolean or a table of them, and `nil` removes
+it. Each plugin has its own names.
+
+```lua
+local spacing = Editor.getSetting("spacing", 2.0)
+Editor.setSetting("spacing", spacing + 1)
+
+-- only for this user and computer
+Editor.setSetting("lastTool", "brush", "user")
+```
+
+| Scope | Kept in | For |
+| --- | --- | --- |
+| `"project"`, when left out | `plugin-settings.json` in the project folder | Everyone who works on the project: commit it with the project |
+| `"user"` | `.doriax/user/plugin-settings.json` | This user on this computer; `.doriax` stays out of version control |
+
+Both are JSON files with the values by plugin, written when a value changes and read again
+when another program changes them. One that is not valid JSON, as after a merge with
+conflicts, holds the values of every plugin, so the editor never writes over it:
+`Editor.setSetting` raises an error until the file is fixed, and the value stays as it was.
+They are the editor's, so exports leave them out.
+
+## Gizmos
+
+`Editor.addGizmo(draw)` adds a function that draws over the scene views: lines, texts and
+handles the user drags with the mouse. It runs every frame for each view of a scene that
+is being edited, not in Play, and uses the `Gizmo` functions:
+
+```lua
+local target = {x = 2, y = 0, z = 0}
+
+Editor.addGizmo(function(view)
+    if view.type ~= "3d" then
+        return
+    end
+    target = Gizmo.point("target", target, {plane = "xz"})
+    Gizmo.line({0, 0, 0}, target)
+    Gizmo.text(target, "Target")
+end)
+```
+
+`view` tells which scene the function draws in:
+
+| Field | Value |
+| --- | --- |
+| `view.sceneId` | The scene's id, as the editor's actions take it in `scene_id` |
+| `view.path` | The scene's file, relative to the project folder; empty if it was never saved |
+| `view.type` | `"3d"`, `"2d"` or `"ui"` |
+| `view.selected` | A list with the ids of the entities selected in the scene |
+
+| Function | What it does |
+| --- | --- |
+| `Gizmo.line(from, to, color, width)` | Draws a line between two positions. `width` is in pixels, 1.5 when left out |
+| `Gizmo.text(position, text, color)` | Writes a text at a position |
+| `Gizmo.point(id, position, options)` | Draws a handle and lets the user drag it. Returns the position, `true` if it moved in this frame and `true` in the frame its drag ended |
+
+A position is in the scene's own space, as a table with `x`, `y` and `z`, or with the three
+numbers in order; `z` is 0 when left out. In a UI scene that is pixels, with `y` going down.
+A color is a table with `r`, `g`, `b` and `a` from 0 to 1, by name or in order, and `a` is 1
+when left out. Gizmos draw over the scene, so an object in front does not hide them.
+
+`Gizmo.point` works like the widgets of a window: it takes the position and returns the new
+one, so keep it in a variable that outlives the frame. The `id` tells a plugin's handles
+apart, and `options` is a table with any of:
+
+| Option | Value |
+| --- | --- |
+| `color` | The handle's color |
+| `size` | Its radius in pixels, 5 when left out |
+| `plane` | Where it moves: `"view"`, the plane that faces the camera, when left out; `"xy"`, `"xz"` or `"yz"` keep the other coordinate as it is |
+
+A handle keeps the mouse to itself, so a click on it selects nothing in the scene, and a
+window over the view covers it.
+
+### Dragging with undo
+
+While a handle is dragged, all that the plugin changes in that scene with
+[`Editor.call`](#changing-the-project) is one step of the undo history. So a plugin can
+apply each movement as it happens, and one undo puts everything back where the drag
+started. The Output window names each action once for the drag.
+
+```lua
+-- A handle on the entity selected in a 3D view, when it has no parent: the
+-- point is in the scene's space, and an entity's position is its parent's.
+-- The position comes from the scene each frame, so an undo, or an edit in
+-- the Properties window, moves the handle too. Entity ids are the scene's:
+-- another scene can have an entity with the same id
+Editor.addGizmo(function(view)
+    if view.type ~= "3d" or #view.selected ~= 1 then
+        return
+    end
+    local id = view.selected[1]
+    local entity = Editor.call("inspect_entity", {scene_id = view.sceneId, entity_id = id})
+    if not entity or not entity.transform or entity.transform.parent ~= 0 then
+        return
+    end
+    local position, moved = Gizmo.point("entity" .. id, entity.transform.position, {plane = "xz"})
+    if moved then
+        Editor.call("set_entity_transform", {scene_id = view.sceneId, entity_id = id, position = position})
+    end
+end)
+```
+
+A gizmo function draws inside the scene views, so one that adds, closes or remakes a scene,
+with `create_scene` for instance, ends the gizmos of that frame. Do that from a menu item,
+a toolbar button or a context menu item, which run between frames.
+
 ## Changing the project
 
 `Editor.call(action, arguments)` runs one of the editor's actions, the same tools that the
 [MCP server](../editor/mcp-server.md) offers: listing and inspecting entities, creating,
 moving and deleting them, adding components and setting their properties, managing
-scenes, and more. Changes go through the editor's undo history, and the Output window
-names what a plugin changed.
+scenes, and more. The Output window names what a plugin changed. Each change to a scene is
+a step of that scene's undo history, so a tool that makes several with one click makes
+several steps, except while a [handle is dragged](#dragging-with-undo). Changes to files
+go to the history of the project, and its settings, such as the start scene, are written
+at once, without an undo.
 
 ```lua
-local result, message = Editor.call("create_entity", {name = "Spawn", type = "empty"})
+local result, message = Editor.call("create_entity", {name = "Spawn", type = "object"})
 if result then
     print("Created entity " .. result.entity_id)
 else
@@ -140,8 +483,70 @@ keys 1 to n is a list and any other one has named values; an empty table is an e
 where the action takes a list. While the editor saves, builds or starts Play, an action
 that has to wait returns nil and asks to call again later.
 
+`export_project` runs a whole export, so it can't be called from a draw function, a gizmo,
+an import or a `beforeExport` function, where it would run inside itself: call it from a
+menu item, a toolbar button or a context menu item.
+
 `Editor.tools()` lists every action with its `name`, `description`, whether it `changes`
-the project and its `parameters`, as a JSON schema.
+the project, its `parameters`, as a JSON schema, and `undo`: `"scene"` for a step of the
+scene's undo history, `"project"` for one of the project's, where file changes go, and
+`"none"` for what is written at once or changes nothing.
+
+### Many entities at once
+
+A tool for a thousand entities should not call the editor a thousand times, nor leave a
+thousand steps to undo. `query_entities` reads them in one call: the ids of the scene's
+entities that have every component asked for, and each field as a list with one value per
+entity, in the same order. `set_entities_properties` takes such lists back and changes
+all of it as one step of the undo history, after checking every entity, field and value:
+when one is wrong, nothing changes.
+
+```lua
+-- Every selected light at the height of the first one, as one undo step.
+-- A position is in its parent's space, so this is for lights with no
+-- parent, or with the same one
+Editor.addMenuItem("Level Tools/Align Lights", function()
+    local lights = Editor.call("query_entities", {
+        selected = true,
+        components = {"light"},
+        fields = {"transform.position"},
+    })
+    if not lights or lights.count < 2 then
+        return
+    end
+    local positions = lights.fields["transform.position"].values
+    for i = 2, #positions do
+        positions[i].y = positions[1].y
+    end
+    local done, message = Editor.call("set_entities_properties", {
+        scene_id = lights.scene_id,
+        revision = lights.revision,
+        entity_ids = lights.entity_ids,
+        properties = {{field = "transform.position", values = positions}},
+    })
+    if not done then
+        Editor.warn(message)
+    end
+end)
+```
+
+A field is a component and one of its properties, as `"transform.position"`, with the
+names `inspect_component` shows; its component is required of the entities too. Each
+entry of `properties` has `values`, one per entity, or `value`, the same for all.
+A query fails when an entity lacks one of the properties, so the lists never have gaps,
+and it only lists entities the scene was made with, not those a playing scene creates.
+
+`revision` is a text that changes with every command of the editor, in any scene or on
+the project's files, with each undo and redo, and when scenes open, close or load again.
+Passing the one a query returned refuses the change when anything of that happened in
+between, as a renamed image would make the values read before name a file that is gone;
+leave it out to change the entities anyway. The change returns the new one.
+
+Values go back as they came: numbers, texts, booleans, and tables with every coordinate
+of a vector (`x`, `y`, `z`, and `w` for four) as a number. A vector missing one, or an id
+that is not an entity of the scene, cancels the whole change. Lists, such as a mesh's
+submeshes, fonts, materials, and shader textures an entity has not set yet are set one entity at a
+time, with `set_component_property`.
 
 ## Events
 
@@ -168,7 +573,7 @@ end)
 | `sceneClosed` | path | A scene closes |
 | `playStarted` | scene path | A scene starts playing in the editor |
 | `playStopped` | scene path | That scene stops |
-| `beforeExport` | folder, kind | An export is about to start, and waits for the function |
+| `beforeExport` | folder, kind | An export is about to start, and waits for the function, which can [stop it](#stopping-an-export) |
 | `afterExport` | folder, kind | An export finished without errors |
 | `projectClosed` | | The project closes, or the editor quits |
 
@@ -192,11 +597,193 @@ raises events too, so a plugin that writes files when files change should leave 
 Events run on the editor's main thread between frames. One raised while a function runs, such
 as a scene the plugin saves with `Editor.call`, waits for the next frame, and those still
 waiting when the project closes run before `projectClosed`. `beforeExport` runs at once
-instead, so a plugin can write files the export then takes. Exports from the
-[command line](../editor/command-line.md) run no editor extensions.
+instead, before the export imports the files of [asset types](#importing), so a plugin can
+write files the export then imports and takes. The export waits for the function only: a
+program it starts with `Editor.run` runs beside the export, so make what the export needs
+with a program the function waits for, such as Lua's `os.execute`. Exports from the
+[command line](../editor/command-line.md) run them too when they run the project's plugins:
+`beforeExport`, and once the export ends `sceneSaved` for the scenes it saved, `afterExport`
+when it worked, and `projectClosed`; see [Plugins in an export](../editor/command-line.md#plugins-in-an-export).
+
+### Stopping an export
+
+A `beforeExport` function that returns a text, or `false`, or raises an error, stops the
+export before it writes anything. The text is the error the Export window and the Output
+window show, after the plugin's name:
+
+```lua
+Editor.on("beforeExport", function(folder, kind)
+    local credits = io.open(Editor.projectPath() .. "/assets/credits.txt")
+    if not credits then
+        return "assets/credits.txt is missing"
+    end
+    credits:close()
+end)
+```
+
+A plugin whose editor part did not start stops exports too, as its imports and checks
+would be missing: an error in `main.lua`, C++ that did not build, or an exception while it
+started. Fix it, or turn the plugin off in **Project Settings → Plugins**.
 
 `main.lua` runs when the project opens, so there is no event for that, and what happened
 before it ran raises none: `Editor.call("get_project_summary")` lists the scenes already open.
+
+## Running programs
+
+`Editor.run(command, callback, options)` starts a program and returns at once, so the editor
+keeps working while the program runs. When it ends, the function gets what the program wrote
+and its exit code. Use it for tools that take time, written in any language: a code
+generator, an asset converter, a build script.
+
+```lua
+Editor.on("fileChanged", function(path)
+    if not path:match("^data/.*%.json$") then
+        return
+    end
+    Editor.run({"python3", "tools/make_tables.py", path}, function(output, code)
+        if code ~= 0 then
+            Editor.error("make_tables failed:\n" .. output)
+        end
+    end)
+end)
+```
+
+The command is a list with the program and then its arguments, each one given to the
+program as it is: a path with spaces or quotes needs no care. Prefer it whenever a part of
+the command comes from a file name or from what the user typed. On Windows the program of
+a list runs as it is, so it names an `.exe`: a script such as `npm`, which is `npm.cmd`,
+runs as a string. A string is a command for the system's shell, `/bin/sh` on Linux and
+macOS and `cmd.exe` on Windows, with its pipes and redirections:
+
+```lua
+Editor.run("git log --oneline | head -5", function(output)
+    print(output)
+end)
+```
+
+Both run in the project folder. `output` is the text the program wrote, with its errors in
+the same text, and `code` is its exit code, `0` for a program that worked by convention. A
+program the system does not find has a code too, from the shell: `127` on Linux and macOS,
+`9009` for a command on Windows. `code` is `-1` when no program started at all, as for a
+list whose program Windows does not find, and when it did not end by itself.
+
+`options` is a table, and both of its values are optional:
+
+| Option | What it does |
+| --- | --- |
+| `folder` | The folder the command runs in, relative to the project folder or absolute. It has to exist |
+| `onLine` | A function called with each line as the program writes it, to show progress |
+
+```lua
+local progress = ""
+
+local build = Editor.run({"cmake", "--build", "build"}, function(output, code)
+    progress = code == 0 and "Done" or "Failed"
+end, {folder = "tools/packer", onLine = function(line)
+    progress = line
+end})
+```
+
+`Editor.run` returns a number for the program, and `Editor.cancel(number)` stops it, with
+the programs it started. It returns `true` when the program was still running, and its
+function is not called then. A program still running when its plugin reloads or the project
+closes is stopped the same way. An export from the command line waits for the programs its
+events start instead; see [Plugins in an export](../editor/command-line.md#plugins-in-an-export).
+For a program that runs for long, `output` keeps the last 8 MB it wrote; `onLine` gets
+every line.
+
+Like events, these functions run on the editor's main thread between frames. Lua's own
+`io.popen` and `os.execute` run programs too, but the editor waits for them, so keep them
+for commands that end at once.
+
+## C++ editor parts
+
+!!! warning "Experimental"
+    The C++ interface can change between editor versions, and a plugin may need changes
+    to build with a later one.
+
+The `editor` folder can hold C++ sources beside `main.lua` or in its place. The editor
+builds them into a library with the project's C++ build tools, the ones Play uses for C++
+scripts, and loads it. Everything above exists in C++ with the same names:
+
+```
+plugins/LevelTools/
+├── doriax-plugin.yaml
+└── editor/
+    ├── main.cpp
+    └── plugin.cmake    ← more for the build (optional)
+```
+
+```cpp
+// plugins/LevelTools/editor/main.cpp
+#include "DoriaxEditor.h"
+
+using namespace doriax_editor;
+
+static int count = 5;
+static float spacing = 2.0f;
+
+DORIAX_EDITOR_PLUGIN() {
+    Editor::addMenuItem("Level Tools/Report Scene", [] {
+        Editor::Result summary = Editor::call("get_project_summary");
+        Editor::log("Selected scene: " + std::to_string(summary.data["selected_scene_id"].asInt()));
+    });
+
+    Editor::addWindow("Level Tools", [] {
+        UI::inputInt("Count", count);
+        UI::inputFloat("Spacing", spacing);
+        if (UI::button("Place Boxes")) {
+            for (int i = 0; i < count; i++) {
+                Value box;
+                box["name"] = "Box";
+                box["type"] = "box";
+                box["position"]["x"] = i * spacing;
+                Editor::call("create_entity", box);
+            }
+        }
+    }, true);
+}
+```
+
+The code after `DORIAX_EDITOR_PLUGIN()` runs when the plugin loads, as `main.lua` does. The
+build takes every `.c`, `.cc`, `.cpp` and `.cxx` file of the folder and its subfolders, the
+`.c` ones as C and the others as C++17, starts when the project opens and again when a source or a header is saved, and
+writes its progress and errors to the Output window. The Lua parts and the rest of the
+editor work meanwhile. An `editor/plugin.cmake` is included in that build, with the library's
+target in `DORIAX_EDITOR_TARGET`, to add include folders or link libraries of the computer.
+
+`DoriaxEditor.h` and the C header it wraps, `doriax_editor.h`, are written to
+`.doriax/editor-api` of the project when it has a C++ editor part: point your IDE there, and
+read them for every function. What differs from Lua:
+
+| In Lua | In C++ |
+| --- | --- |
+| A function raises an error | It throws an exception. One that leaves a function of the plugin, or the code after `DORIAX_EDITOR_PLUGIN()`, goes to the Output window, as a Lua error does |
+| `UI` and `Gizmo` functions raise an error outside a window's or a gizmo's draw | They do nothing there |
+| Widgets return the new value | They take the value by reference and return `true` when it changed |
+| `UI.combo` counts from 1 | `UI::combo` counts from 0 |
+| Tables for arguments and results | `Value`: `value["name"]`, `value[0]`, `asString()`, `asInt()`, `asNumber()`, `asBool()`, `size()`, `push()` |
+| `Editor.call` returns the data and a message, and raises an error for wrong arguments or with no project open | It returns a `Result` with `ok`, `busy`, `data` and `message`, and never throws: wrong arguments give `ok` false and the reason in `message` |
+| Positions and colors are tables | `Gizmo::Vec3{x, y, z}` and `Gizmo::Color{r, g, b, a}`, where `a` is 1 when left out |
+| `context` is a table | `Editor::Context`, with `sceneId`, `entities` and `files` |
+| `Editor.addAssetType({...})` | `Editor::addAssetType(type)` with an `Editor::AssetType`, whose `importFile` is `import` and throws to fail |
+| `Editor.addInspector(title, draw, {components = ...})` | `Editor::addInspector(title, draw, {"transform"})` |
+| `Editor.getSetting(name, default, "user")` | `Editor::getSetting(name, fallback, true)` returns a `Value` |
+| `Gizmo.point` returns the position and two booleans | `Gizmo::point(id, position, options)` moves `position` and returns a `Gizmo::Drag` with `changed` and `released` |
+| `Editor.setThumbnail(path)` removes the image | `Editor::setThumbnail(path)` does too |
+| A `beforeExport` function returns a text | `Editor::onBeforeExport` takes a function that returns the text, empty to go on |
+
+The editor's own classes and the engine's headers are not part of it: a C++ editor part
+reaches the project only through `Editor::call`, as Lua does, so its changes are undone as
+[those of Lua](#changing-the-project): a scene's by the scene's history, files by the
+project's, and settings not at all.
+It can use any C++ library, and a plugin with both languages shares its menu.
+
+A C++ editor part is native code inside the editor, so a fault in it closes the editor, with
+unsaved work. Save before trying new code. The editor's log file then names the plugin that
+was running, and a plugin whose library closed the editor while it started stays off the
+next time the project opens, until one of its sources is saved or **Project → Reload
+Plugins** runs.
 
 ## Other functions
 
@@ -207,9 +794,11 @@ before it ran raises none: `Editor.call("get_project_summary")` lists the scenes
 | `Editor.pluginName()` | The plugin's name |
 | `Editor.pluginPath()` | The plugin's folder |
 | `Editor.projectPath()` | The project's folder |
+| `Editor.isHeadless()` | `true` in an export from the [command line](../editor/command-line.md#plugins-in-an-export), which has no windows |
 
 ## Errors
 
-An error in `main.lua` or in a menu item goes to the Output window with its traceback. A
-window whose `draw` fails shows the error in its place and stops drawing until the script
-is fixed and saved.
+An error in `main.lua` or in a menu item goes to the Output window with its traceback.
+What `main.lua` added before the error stays, and its windows that were open and that it did
+not add again show the error in their place. A window whose `draw` fails shows the error in
+its place too, and stops drawing until the script is fixed and saved.

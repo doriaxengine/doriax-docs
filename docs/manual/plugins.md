@@ -1,5 +1,5 @@
 ---
-description: Plugins are folders with your own Android, iOS, macOS, web, C++ or Lua code, and Lua for the editor, in a project or in this computer's plugin library. Exports build them in, scripts call them with NativePlugin.
+description: Plugins are folders with your own Android, iOS, macOS, web, C++ or Lua code, and Lua or C++ for the editor, in a project or in this computer's plugin library. Exports build them in, scripts call them with NativePlugin.
 ---
 
 # Plugins
@@ -7,8 +7,9 @@ description: Plugins are folders with your own Android, iOS, macOS, web, C++ or 
 A plugin is a folder of your project with code the engine has no class for: a store SDK,
 Game Center, Steam, the share sheet, a browser API, a file format of your own. Its parts
 hold that code for each platform, and an `editor` part can add tools to the editor
-itself. Scripts reach every part through one class,
-[`NativePlugin`](../reference/classes/nativeplugin.md), by the plugin's name.
+itself. Scripts reach the platform parts through one class,
+[`NativePlugin`](../reference/classes/nativeplugin.md), by the plugin's name; an `editor`
+part runs only in the editor, with [functions of its own](editor-extensions.md).
 
 The plugin lives in the project, not in the engine. Exports copy it into what they
 generate, so no template has to be edited by hand and the plugin keeps working when
@@ -30,7 +31,7 @@ MyGame/
         ├── web/                ← JavaScript for web exports
         ├── cpp/                ← C++ for every platform, the editor's Play included
         ├── lua/                ← Lua modules scripts require as Haptics.<module>
-        └── editor/             ← Lua that adds menus and windows to the editor
+        └── editor/             ← Lua or C++ that adds menus and windows to the editor
 ```
 
 | Part | Language | Built into | Page |
@@ -40,7 +41,7 @@ MyGame/
 | `web` | JavaScript | Web exports, and the web builds of Source Code exports | [Web Plugins](plugins-web.md) |
 | `cpp` | C++ | Every build: the editor's Play, Desktop, Web and Source Code exports | [C++ Plugins](plugins-cpp.md) |
 | `lua` | Lua | Every build, as modules of the game's scripts | [Lua modules](#lua-modules) |
-| `editor` | Lua | The editor, while a project you trust is open | [Editor Extensions](editor-extensions.md) |
+| `editor` | Lua or C++ | The editor, while a project you trust is open | [Editor Extensions](editor-extensions.md) |
 
 The folder can sit anywhere in the project and have any name; `plugins/<Name>` is only a
 convention. The part folders and the descriptor never ship as assets or Lua files, and a
