@@ -260,8 +260,9 @@ The import writes its files as `output` and an extension more, such as `output .
 `output` is in a folder of its own, and once the import works the editor moves the files
 into the import folder, `.doriax/imported`, which mirrors the assets folder, in place of
 the ones of the import before. Files named any other way are not the import's. A failed
-import leaves the last files that worked, so Play keeps showing them, and the editor
-removes them when the file is removed.
+import, or one whose files can't be put there, leaves the last files that worked, so Play
+keeps showing them, and the editor removes them when the file is removed. An export
+stops when a file an import made is missing.
 
 The engine finds those files as if they were beside the file, in the editor's Play and in
 exports, which ship them there in place of the file, as a GLB ships for its FBX: the
@@ -270,7 +271,8 @@ A file whose import made nothing ships as it is, and so does one of a kind with
 `shipSource`. The editor's actions name it `path .. ".png"`, and scenes and
 scripts, which name files from the assets folder, `asset .. ".png"`. When the file is
 renamed or moved in the editor, what names those files follows it, and when it is
-deleted, they are taken out. Exports leave out what a plugin that is turned off or gone
+deleted, they are taken out; undoing the deletion sets the textures of scenes and bundles
+again, unless they changed since. Exports leave out what a plugin that is turned off or gone
 imported. Exports from the [command line](../editor/command-line.md) import too, when they
 run the project's plugins; see [Plugins in an export](../editor/command-line.md#plugins-in-an-export).
 
@@ -496,7 +498,9 @@ all of it as one step of the undo history, after checking every entity, field an
 when one is wrong, nothing changes.
 
 ```lua
--- Every selected light at the height of the first one, as one undo step
+-- Every selected light at the height of the first one, as one undo step.
+-- A position is in its parent's space, so this is for lights with no
+-- parent, or with the same one
 Editor.addMenuItem("Level Tools/Align Lights", function()
     local lights = Editor.call("query_entities", {
         selected = true,
@@ -525,10 +529,20 @@ end)
 A field is a component and one of its properties, as `"transform.position"`, with the
 names `inspect_component` shows; its component is required of the entities too. Each
 entry of `properties` has `values`, one per entity, or `value`, the same for all.
-`revision` changes with every command of the scene, so passing the one a query returned
-refuses the change when the scene changed in between; leave it out to change it anyway.
-Lists, such as a mesh's submeshes, and fonts are set one entity at a time, with
-`set_component_property`.
+A query fails when an entity lacks one of the properties, so the lists never have gaps,
+and it only lists entities the scene was made with, not those a playing scene creates.
+
+`revision` is a text that changes with every command of the editor, in any scene or on
+the project's files, with each undo and redo, and when scenes open, close or load again.
+Passing the one a query returned refuses the change when anything of that happened in
+between, as a renamed image would make the values read before name a file that is gone;
+leave it out to change the entities anyway. The change returns the new one.
+
+Values go back as they came: numbers, texts, booleans, and tables with every coordinate
+of a vector (`x`, `y`, `z`, and `w` for four) as a number. A vector missing one, or an id
+that is not an entity of the scene, cancels the whole change. Lists, such as a mesh's
+submeshes, fonts, and shader textures an entity has not set yet are set one entity at a
+time, with `set_component_property`.
 
 ## Events
 
@@ -754,7 +768,9 @@ read them for every function. What differs from Lua:
 | A `beforeExport` function returns a text | `Editor::onBeforeExport` takes a function that returns the text, empty to go on |
 
 The editor's own classes and the engine's headers are not part of it: a C++ editor part
-reaches the project only through `Editor::call`, as Lua does, so its scene changes are undoable.
+reaches the project only through `Editor::call`, as Lua does, so its changes are undone as
+[those of Lua](#changing-the-project): a scene's by the scene's history, files by the
+project's, and settings not at all.
 It can use any C++ library, and a plugin with both languages shares its menu.
 
 A C++ editor part is native code inside the editor, so a fault in it closes the editor, with
