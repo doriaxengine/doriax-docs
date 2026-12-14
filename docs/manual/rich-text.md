@@ -178,7 +178,8 @@ extra draw call however many there are.
 An image file also works by its path, as `[img=ui/coin.png]`, `[img]ui/coin.png[/img]` or, with a
 size first, `[img=32x32]ui/coin.png[/img]`. A path or name with a space goes in quotes,
 `[img="ui/Big Coin.png"]`, and the editor writes them when it renames a file. A name made only of a
-number, or of two with an `x` between, reads as a size: write it as `[img]16[/img]`.
+number, or of two with an `x` between, reads as a size: write it as `[img]16[/img]`. The icon
+picker and a rename in the editor write that form for such names.
 
 | Option | Result |
 | --- | --- |
@@ -246,8 +247,9 @@ words as the value.
 `onLinkEnter` and `onLinkLeave` tell when the mouse comes and goes. Links are underlined;
 `[url=shop underline=hover]` shows the line only under the mouse, and `underline=never` shows none.
 A text takes the mouse only where it has links, so it never blocks a button behind it; a
-[selectable](#selecting-and-copying) text takes it over its whole area. Only letters that show count:
-not the ones `visibleCharacters` still hides, nor the lines a fixed size cuts off.
+[selectable](#selecting-and-copying) text takes it over its whole area. A link or hint answers
+only on letters that show: not the ones `visibleCharacters` still hides, nor the lines a fixed
+size cuts off.
 
 ## Hints
 
@@ -355,7 +357,7 @@ Links, hints, icons and tables stay in the text itself.
 
 [visibleCharacters](../reference/classes/text.md#visiblecharacters) is how many letters show, and
 `-1` shows all. The text is laid out whole, so words don't jump to the next line while they appear.
-Links, hints, Ctrl+A and a double click only reach the letters that show. The examples need
+Links, hints, selecting and Ctrl+C only reach the letters that show. The examples need
 **Rich Text** on in the Text, or `richText = true` from the script.
 Count with [getNumChars](../reference/classes/text.md#getnumchars), which leaves the tags out:
 
@@ -433,8 +435,8 @@ lines with `appendText`. The view scrolls down by itself until the player scroll
     ```
 
 Paragraphs that did not change keep their shaping and wrapping, but each append still reads the
-whole text and builds its mesh again, so the cost grows with the log: about 1 ms at 100 lines and
-15 ms at 1,000 on a desktop. Keep a chat to the last few hundred lines.
+whole text and builds its mesh again, so the cost grows with the log. Keep a chat to the last few
+hundred lines.
 
 ## Selecting and copying
 
@@ -444,6 +446,10 @@ double-click a word, Shift+click to extend, Ctrl+A for all of it and Ctrl+C to c
 scrolls it. A press elsewhere drops the selection, except on a button, so a **Copy** button can read
 [getSelectedText](../reference/classes/text.md#select-selectall-deselect) and hand it to
 [System.setClipboardText](../reference/classes/system.md#setclipboardtext-getclipboardtext).
+
+The player selects and copies only what `visibleCharacters` shows. Lines that a fixed size cuts off
+are still part of the text, so Ctrl+A takes them too. Setting another text drops the selection;
+`appendText` keeps it. From a script, `select` and `getSelectedText` reach the whole text.
 
 ## Coming from other engines
 

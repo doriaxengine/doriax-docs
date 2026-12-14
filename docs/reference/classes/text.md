@@ -373,7 +373,7 @@ Controls the local-space pivot point. `pivotBaseline` moves the pivot to the tex
 
 * bool **createText**()
 
-Explicitly builds the text geometry and GPU buffers. This method is **C++ only** and
+Lays the text out and builds its geometry now, on the CPU; the renderer uploads it when it draws. This method is **C++ only** and
 is normally optional because the UI system builds and rebuilds text automatically.
 Use it when C++ code needs the geometry immediately.
 
