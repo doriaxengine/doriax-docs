@@ -206,6 +206,7 @@ under [Engine capacity macros](../reference/build-options.md#engine-capacity-mac
 | **Submeshes per Mesh** | 4 | `MAX_SUBMESHES` |
 | **Tilemap Rects** | 64 | `MAX_TILEMAP_TILESRECT` |
 | **Tiles per Tilemap** | 512 | `MAX_TILEMAP_TILES` |
+| **Container Boxes** | 30 | `MAX_CONTAINER_BOXES` |
 | **Sprite Frames** | 32 | `MAX_SPRITE_FRAMES` |
 | **External Buffers** | 20 | `MAX_EXTERNAL_BUFFERS` |
 | **Bones per Skin** | 96 | `MAX_BONES` |

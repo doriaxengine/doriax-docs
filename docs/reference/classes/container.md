@@ -11,7 +11,7 @@ description: Container API reference (C++ and Lua).
 
 An invisible layout container that automatically arranges child UI elements in a vertical or horizontal stack, with optional wrapping. Add UI children as child entities of the container's [Object](object.md); the container measures and positions them each frame.
 
-It takes any number of children, and hidden ones leave no gap. Inside a [ScrollView](scrollview.md) it grows with them, for lists longer than the screen.
+It takes up to `MAX_CONTAINER_BOXES` children, a [capacity](../build-options.md) the editor sets from the scenes of the project, and hidden ones leave no gap. Inside a [ScrollView](scrollview.md) it grows with them, for lists longer than the screen.
 
 ### Properties
 

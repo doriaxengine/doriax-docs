@@ -355,7 +355,10 @@ for i = 1, 5 do
 end
 ```
 
-A container takes any number of children. One that is longer than its place goes in a scroll view.
+A container takes as many children as the scenes of the project give one, and at least 30. A game
+that adds more from a script raises **Container Boxes** in the
+[capacities](../editor/project-settings.md) of the project. One that is longer than its place goes
+in a scroll view.
 
 ## Scroll views
 

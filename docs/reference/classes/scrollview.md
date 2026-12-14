@@ -129,7 +129,7 @@ Lets a finger or a mouse hold the content and drag it. Let go while it moves, an
 * *Setter*: void **setAutoHideBars**(bool autoHideBars)
 * *Getter*: bool **isAutoHideBars**() const
 
-Hides each bar while the content fits in its direction. A [direction](#scrollvertical-scrollhorizontal) that is off never has a bar. The space of a visible bar is not part of the area of the content.
+Hides each bar while the content fits in its direction. A [direction](#scrollvertical-scrollhorizontal) that is off never has a bar. The space of a visible bar is not part of the area of the content. A view that only scrolls down keeps the room of its bar while it is hidden, so a text doesn't wrap again when the bar shows.
 
 ---
 
