@@ -117,6 +117,13 @@ Scenes still merge best when they are small. Splitting gameplay areas into separ
 scenes and composing them with child scene references keeps each file focused — see
 [Scene files](project-workflow.md#scene-files).
 
+An open scene whose file changes on disk — a `git pull`, a branch switch, a tool that
+writes scenes — is reloaded by the editor within a second or two. If that scene has
+unsaved changes, the editor asks first: **Yes** reloads it from disk and drops them,
+**No** keeps what you have, and your next save overwrites the file. Nothing is reloaded
+while a scene is playing; it happens after Stop. A file that fails to load closes the
+scene with an error, and the editor opens it again once the file is fixed.
+
 If a scene file is missing from your checkout — a branch you have not fetched, or an
 asset still uploading — the editor keeps its entry in `project.yaml` and warns instead of
 quietly dropping the scene from the project. Saving the project will not remove it for
