@@ -663,7 +663,7 @@ end)
 
 Both run in the project folder. `output` is the text the program wrote, with its errors in
 the same text, and `code` is its exit code, `0` for a program that worked by convention. A
-program the system does not find has a code too, from the shell: `127` on Linux and macOS,
+program the system does not find has a code too, the one a shell gives: `127` on Linux and macOS,
 `9009` for a command on Windows. `code` is `-1` when no program started at all, as for a
 list whose program Windows does not find, and when it did not end by itself.
 
