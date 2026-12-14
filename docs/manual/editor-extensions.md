@@ -235,6 +235,7 @@ Editor.addAssetType({
 | `extensions` | One extension or a list, each with its dot; upper and lower case are the same. The kinds the editor has, such as images, scenes, models and scripts, stay its own |
 | `icon` | An image in the plugin folder, which the Resources window shows for these files |
 | `version` | A number or a text: when it changes, every file of the kind is imported again |
+| `shipSource` | `true` when the game reads the file itself: exports then take it with what its import made. Left out, exports take only what the import made |
 | `open` | A function the editor calls with the file's path when it is double clicked in the Resources window. Without it the file opens as text |
 | `import` | A function that makes the files the engine loads from it; see [Importing](#importing) |
 | `drop` | A function the editor calls when the file is dropped into a scene view; see [Dropping into a scene](#dropping-into-a-scene) |
@@ -263,8 +264,10 @@ import leaves the last files that worked, so Play keeps showing them, and the ed
 removes them when the file is removed.
 
 The engine finds those files as if they were beside the file, in the editor's Play and in
-exports, which ship them there: the import of `assets/hero.ase` above makes
-`assets/hero.ase.png`. The editor's actions name it `path .. ".png"`, and scenes and
+exports, which ship them there in place of the file, as a GLB ships for its FBX: the
+import of `assets/hero.ase` above makes `assets/hero.ase.png`, and the game gets only that.
+A file whose import made nothing ships as it is, and so does one of a kind with
+`shipSource`. The editor's actions name it `path .. ".png"`, and scenes and
 scripts, which name files from the assets folder, `asset .. ".png"`. When the file is
 renamed or moved in the editor, what names those files follows it, and when it is
 deleted, they are taken out. Exports leave out what a plugin that is turned off or gone
@@ -479,7 +482,53 @@ where the action takes a list. While the editor saves, builds or starts Play, an
 that has to wait returns nil and asks to call again later.
 
 `Editor.tools()` lists every action with its `name`, `description`, whether it `changes`
-the project and its `parameters`, as a JSON schema.
+the project, its `parameters`, as a JSON schema, and `undo`: `"scene"` for a step of the
+scene's undo history, `"project"` for one of the project's, where file changes go, and
+`"none"` for what is written at once or changes nothing.
+
+### Many entities at once
+
+A tool for a thousand entities should not call the editor a thousand times, nor leave a
+thousand steps to undo. `query_entities` reads them in one call: the ids of the scene's
+entities that have every component asked for, and each field as a list with one value per
+entity, in the same order. `set_entities_properties` takes such lists back and changes
+all of it as one step of the undo history, after checking every entity, field and value:
+when one is wrong, nothing changes.
+
+```lua
+-- Every selected light at the height of the first one, as one undo step
+Editor.addMenuItem("Level Tools/Align Lights", function()
+    local lights = Editor.call("query_entities", {
+        selected = true,
+        components = {"light"},
+        fields = {"transform.position"},
+    })
+    if not lights or lights.count < 2 then
+        return
+    end
+    local positions = lights.fields["transform.position"].values
+    for i = 2, #positions do
+        positions[i].y = positions[1].y
+    end
+    local done, message = Editor.call("set_entities_properties", {
+        scene_id = lights.scene_id,
+        revision = lights.revision,
+        entity_ids = lights.entity_ids,
+        properties = {{field = "transform.position", values = positions}},
+    })
+    if not done then
+        Editor.warn(message)
+    end
+end)
+```
+
+A field is a component and one of its properties, as `"transform.position"`, with the
+names `inspect_component` shows; its component is required of the entities too. Each
+entry of `properties` has `values`, one per entity, or `value`, the same for all.
+`revision` changes with every command of the scene, so passing the one a query returned
+refuses the change when the scene changed in between; leave it out to change it anyway.
+Lists, such as a mesh's submeshes, and fonts are set one entity at a time, with
+`set_component_property`.
 
 ## Events
 
