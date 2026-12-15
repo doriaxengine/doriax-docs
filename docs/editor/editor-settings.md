@@ -185,6 +185,7 @@ path.
 | `project_exports` | Per project and export mode: the last output directory used |
 | `ai_assistant` | The AI Chat's provider, model, approval mode, custom endpoints and limits |
 | `mcp_server` | The MCP server's `enabled`, `port` and `allow_changes` |
+| `debug_adapter` | The External Debugger's `enabled` and `port` |
 
 API keys and the MCP token never go to `settings.yaml`. They are kept in `ai_keys.dat` in
 the same folder, obfuscated with a key derived from that folder's path, so the file does

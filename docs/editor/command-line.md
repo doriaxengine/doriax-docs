@@ -7,6 +7,7 @@ description: Run Doriax exports, shader generation, IDE file generation, and sce
 The `doriax-editor` executable doubles as a **command-line tool**. `export`, `shaders` and
 `ide` are headless: they run and exit without opening a window, which is what build
 servers and CI want. `benchmark` opens a window, times a scene, prints JSON, and exits.
+`debug` opens no window of the editor, only the one of the scene it runs.
 
 ```bash
 doriax-editor export    --project <path> --out <dir> [options]
@@ -242,15 +243,17 @@ doriax-editor play --project ./MyGame --scene Level01
 | `-p`, `--project <path>` | **Required.** Project directory or a `project.yaml` file. |
 | `-s`, `--scene <scene>` | Scene name, scene file name, or path. Defaults to the project's start scene. |
 
-The instance does not lock the project, keeps the workspace file as it is and leaves
-the MCP port to the first editor. It closes when its Play stops. Edit and save in the
-first editor only.
+The instance does not lock the project, keeps the workspace file as it is and leaves the
+MCP and External Debugger ports to the first editor. It closes when its Play stops. Edit
+and save in the first editor only.
 
 ## `debug` — debug from an IDE
 
 Serves the [Debug Adapter Protocol](ide-integration.md#debugging-scripts-from-an-ide) on
-the standard input and output, for an IDE that starts it as its debug adapter. A launch
-loads the project, builds it and runs a scene as **Debug** does, with no editor window.
+the standard input and output, for an IDE that starts it as its debug adapter. It loads the
+project and its plugins first, then a launch builds the project and runs a scene as
+**Debug** does, with no editor window. A project that does not load ends it before the
+IDE's first request, with the reason on the error output.
 
 ```bash
 doriax-editor debug --project ./MyGame --trust
@@ -261,11 +264,13 @@ doriax-editor debug --project ./MyGame --trust
 | `-p`, `--project <path>` | **Required.** Project directory or a `project.yaml` file. |
 | `--trust` | Runs the editor parts of the project's plugins, as for a project trusted on this computer, so their [`beforePlay`](../manual/editor-extensions.md#before-play) builds run. |
 
-The launch's `scene` argument picks the scene, by name or path; without it, the scene that
-was selected when the editor last saved the project runs. `noDebug` is refused, as a scene
-runs only with the debugger here. Messages go to the error output and to the IDE's debug
-console. On Windows, give the IDE `doriax-editor-cmd.exe`. While the editor has the
-project open, use its own adapter instead: both would build into the same folder.
+The launch's `scene` argument picks the scene, by its name or its path in the project with
+`/`. Without it, the scene selected in the project's workspace runs, which the editor keeps
+in `.doriax/user/workspace.yaml`, or else the first scene of `project.yaml`. `noDebug` is
+refused, as a scene runs only with the debugger here. Messages go to the error output, and
+from the IDE's launch on, to its debug console too. On Windows, give the IDE
+`doriax-editor-cmd.exe`. While the editor has the project open, use its own adapter
+instead: both would build into the same folder.
 
 ## `shaders` — generate shader files standalone
 

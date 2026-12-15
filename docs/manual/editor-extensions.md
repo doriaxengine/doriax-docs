@@ -100,10 +100,11 @@ Editor.addMenuItem("TypeScript/Build", build, {shortcut = "Ctrl+Shift+B"})
 A shortcut is `Ctrl`, `Alt` and `Shift`, in any order and case, and then one key: a letter,
 a digit, or `F1` to `F12`. A letter or a digit needs `Ctrl` or `Alt`, so typing never runs it.
 On macOS, `Ctrl` is the Command key, as in the editor's own shortcuts. The editor keeps its
-own keys, and a shortcut that takes one raises an error: `F1`, `F2` and `F5` to `F11` with
-any modifiers, `Alt+F4`, and `Ctrl` with `A`, `C`, `D`, `F`, `H`, `O`, `Q`, `S`, `V`, `X`,
-`Y`, `Z` or `0`. When two items ask for the same shortcut, the first one keeps it, and the
-other comes without, with a warning in the Output window. While a scene that plays has the
+own keys, with any other modifiers added, and a shortcut that takes one raises an error:
+`F1`, `F2` and `F5` to `F11`, `Alt+F4`, and `Ctrl` with `A`, `C`, `D`, `F`, `H`, `O`, `Q`,
+`S`, `V`, `X`, `Y`, `Z` or `0`, so `Ctrl+Shift+S` and `Ctrl+Alt+C` are taken too. When two
+items ask for the same shortcut, the first one keeps it, and the other comes without, with
+a warning in the Output window. While a scene that plays has the
 keyboard, its keys go to the scene, not to shortcuts.
 
 ### UI functions
@@ -403,9 +404,11 @@ Editor.addLanguage({
 | `longStrings` | Marks of strings across lines, which the same mark ends, as `` {"`"} `` or `{'"""'}`. A backslash before a mark keeps it in the string |
 
 Every field but `name` and `extensions` can be left out. It colors the files and suggests
-its words; completion of the engine's classes, breakpoints and the debugger stay with Lua
-and C++. When two plugins have the same extension, the first that loads keeps it, and a
-file open in the code editor takes a language as its plugin loads or reloads.
+its words; completion of the engine's classes stays with Lua and C++. Its files take
+breakpoints, which stop where a source map ties them to Lua: see
+[Languages made into Lua](../editor/ide-integration.md#languages-made-into-lua). When two
+plugins have the same extension, the first that loads keeps it, and a file open in the code
+editor takes a language as its plugin loads or reloads.
 
 ### Scripts made from other files
 
@@ -442,11 +445,14 @@ hidden: they are attached to entities as they are, as logic graphs are, and crea
 Editor.addScriptType({
     name = "TypeScript",
     extensions = {".ts"},
-    template = "export default class $NAME {\n    init() {\n    }\n}\n",
+    template = "export const properties = []\n\nexport function init(this: any) {\n}\n",
 })
 Editor.excludeFromExport({"*.ts", "tsconfig.json", "node_modules"})
 
-local build = 'npx tstl -p tsconfig.json --outDir "' .. Editor.scriptOutputPath() .. '"'
+-- os.execute runs where the editor started, so it goes to the project first
+local windows = package.config:sub(1, 1) == "\\"
+local build = (windows and 'cd /d "' or 'cd "') .. Editor.projectPath() .. '" && ' ..
+    'npx tstl -p tsconfig.json --outDir "' .. Editor.scriptOutputPath() .. '"'
 
 Editor.on("beforePlay", function()
     Editor.run(build, function(output, code)
@@ -470,8 +476,14 @@ end)
 | Field | What it is |
 | --- | --- |
 | `name` | The language, shown in the menus and on the ScriptComponent, as **Box [TypeScript]** |
-| `extensions` | Its extensions, as `".ts"`. Those of the editor's own files, as `.lua`, `.logic` or C++, and those of another plugin's script type raise an error |
+| `extensions` | Its extension, as `".ts"`, or a list of them. Those of the editor's own files, as `.lua`, `.logic` or C++, and those of another script type raise an error, of this plugin or another |
 | `template` | Optional: the text of a new script, where `$NAME` is its name |
+
+The engine runs what a script returns, as it does with a Lua script: a table with its
+`init` and `properties`. TypeScriptToLua makes `export default` a field named `default` of
+that table, where the engine does not look, so a script exports its functions and
+properties instead, as the template above does. A file with another dot in its name, as
+`types.d.ts`, is no script.
 
 The editor runs no compiler: the plugin writes the Lua of each script to
 `Editor.scriptOutputPath()`, the project's `.doriax/scripts` folder, at the path the script
@@ -482,11 +494,14 @@ and exports read it as part of the Lua folder, so `require("ts.util")` finds
 `lualib_bundle.lua`. The ScriptComponent takes a script's properties from its Lua, once
 it is built. Scripts have to be in the Lua folder.
 
-An export ships each script as its Lua, under the script's path with `.lua`, and the other
-Lua files of `.doriax/scripts` beside them. A script with no Lua yet stops the export, and
-so does one with the name of a Lua script beside it. Renaming or deleting a script deletes
-its Lua, which the next build writes again. A script of a plugin that does not run, as in a
-project not trusted on this computer, has no Lua: Play says so in the Output window.
+An export ships each script as its Lua, under the script's path with `.lua`, even when the
+plugin leaves its sources out, and while a script type is added, the other Lua files of
+`.doriax/scripts`, where a Lua file of the project's own of the same name comes first. A
+script with no Lua yet stops the export, and so does one with the name of a Lua script
+beside it. A folder the plugin leaves out, as `node_modules`, goes with its scripts.
+Renaming or deleting a script in the editor deletes its Lua, which the next build writes
+again. A script of a plugin that does not run, as in a project not trusted on this
+computer, has no Lua: Play says so in the Output window.
 
 A plugin uses either this or [`setScriptSource`](#scripts-made-from-other-files) for a
 language: a script type attaches the sources, and `setScriptSource` keeps the Lua in the
@@ -802,7 +817,7 @@ names the program. The scene starts once they all ended:
 
 ```lua
 Editor.on("beforePlay", function(scene, mode)
-    Editor.run({"npx", "tstl", "-p", "tsconfig.json"}, function(output, code)
+    Editor.run("npx tstl -p tsconfig.json", function(output, code)
         if code ~= 0 then
             Editor.error(output)
             Editor.stopPlay("TypeScript did not build")
@@ -992,7 +1007,7 @@ Plugins** runs.
 | `Editor.pluginName()` | The plugin's name |
 | `Editor.pluginPath()` | The plugin's folder |
 | `Editor.projectPath()` | The project's folder |
-| `Editor.isHeadless()` | `true` in an export from the [command line](../editor/command-line.md#plugins-in-an-export), which has no windows |
+| `Editor.isHeadless()` | `true` on the command line, which has no windows: in an [export](../editor/command-line.md#plugins-in-an-export) and in [`debug`](../editor/command-line.md#debug-debug-from-an-ide) |
 | `Editor.scriptOutputPath()` | Where the plugin writes the Lua of its [script types](#script-types) |
 
 ## Errors

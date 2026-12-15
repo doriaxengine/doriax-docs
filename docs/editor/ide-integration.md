@@ -1,5 +1,5 @@
 ---
-description: Use VS Code, Visual Studio or CLion with a Doriax project — completion, hover documentation, go to definition and debugging of C++ scripts.
+description: Use VS Code, Visual Studio or CLion with a Doriax project — completion, hover documentation, go to definition and debugging of C++, Lua and other scripts.
 ---
 
 # IDE Integration
@@ -7,9 +7,9 @@ description: Use VS Code, Visual Studio or CLion with a Doriax project — compl
 The built-in [Code Editor](code-editor.md) is where scripts open by default. A Doriax
 project also opens in VS Code, Visual Studio, CLion, or any editor with a C++ and a Lua
 language server. The editor writes the files those tools read, so C++ and Lua scripts get
-completion, documentation on hover, go to definition and find references, and C++ scripts
-can be debugged with breakpoints, variables and call stacks while the scene plays in the
-editor.
+completion, documentation on hover, go to definition and find references. C++ scripts
+can be debugged while the scene plays in the editor, and Lua scripts, with those made from
+another language, while it runs with **Debug**.
 
 ## Choosing a script editor
 
@@ -168,9 +168,10 @@ and runs the scene selected in it, as **Debug** does.
 
 | Attribute | Does |
 | --- | --- |
-| `scene` | The scene to run, by name or path. The one selected in the editor when left out |
+| `scene` | The scene to run, by its name or its path in the project with `/`. The one selected in the editor when left out |
 | `port` | The editor's port, 3675 by default |
-| `editorPath` | The `doriax-editor` program, for when no editor answers: see [Without an editor](#without-an-editor) |
+| `editorPath` | The `doriax-editor` program, for when no editor answers: see [Without an editor](#without-an-editor). On Windows, `doriax-editor-cmd.exe` |
+| `project` | The project folder for that program, the workspace folder by default |
 | `trust` | Runs the project's plugins without an editor, so their `beforePlay` builds run |
 | `noDebug` | Plays the scene in the editor, with no debugger (**Run Without Debugging**) |
 
@@ -202,22 +203,27 @@ Add the same configuration for the file types of another language, such as
   names and their fields, as `player.health`, and no other expressions.
 - A Lua error that no `pcall` catches stops the scene as an exception.
 - C++ scripts stop at their breakpoints too, when the editor's
-  [C++ debugger](code-editor.md#c-scripts) attaches.
+  [C++ debugger](code-editor.md#c-scripts) attaches. VS Code puts breakpoints only in the
+  languages an extension debugs: the C/C++ extension for C++, the Doriax one for Lua,
+  TypeScript, Teal, MoonScript, YueScript, Fennel and Haxe. For another, turn on
+  `debug.allowBreakpointsEverywhere`.
 
 ### Without an editor
 
 `doriax-editor debug --project <folder>` serves the same protocol on its standard input and
 output, for an IDE that starts it: it loads the project, builds it and runs a scene as
-**Debug** does, with no editor window. The extension runs it when no editor answers on the
-port. See [Command-Line Tools](command-line.md#debug-debug-from-an-ide).
+**Debug** does, with no editor window. The extension runs it for a launch when no editor
+answers on the port, as when its **External Debugger** is off, so an editor open on the
+project then builds into the same folder; `noDebug` is refused there. An attach needs the
+editor. See [Command-Line Tools](command-line.md#debug-debug-from-an-ide).
 
 ### Languages made into Lua
 
 Lua made from another language can carry a source map, of version 3: a `.lua.map` file
-beside the script, as TypeScriptToLua writes with `"sourceMap": true`, or a
-`sourceMappingURL` comment at the end of the script. Its breakpoints then go in the source
-files, in the IDE and in the built-in Code Editor alike, and the call stack shows their
-files and lines. In the Code Editor, a file of a
+beside the script, as TypeScriptToLua writes with `"sourceMap": true`, or a last line
+`--# sourceMappingURL=` with the map's path or a `data:` URL of it. Its breakpoints then go
+in the source files, in the IDE and in the built-in Code Editor alike, and the call stack
+shows their files and lines. In the Code Editor, a file of a
 [plugin's language or script type](../manual/editor-extensions.md#code-editor-languages)
 takes breakpoints. A breakpoint on a line with no Lua moves to the next line that has
 some, and the IDE marks it there. The maps are read again at each run, after
