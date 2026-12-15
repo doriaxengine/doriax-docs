@@ -77,7 +77,7 @@ subscribers goes to the handler that was installed before, such as the editor's
 | `onPostUpdate` | `void()` | After the update and the animations, drawn in the same frame (camera follow) |
 | `onPause` / `onResume` | `void()` | App/game pause and resume |
 | `onShutdown` | `void()` | Runtime shutdown |
-| `onSceneLoaded` | `void()` | A scene loaded by `SceneManager` finished loading, before its loading scene closes |
+| `onSceneLoaded` | `void()` | A scene loaded by `SceneManager` finished loading, before its splash or loading scene closes |
 | `onTouchStart/End/Move` | `void(int, float, float)` | Touch identifier, x, y |
 | `onTouchCancel` | `void(int, float, float)` | One touch canceled; identifier and last recorded canvas position |
 | `onMouseDown/Up` | `void(int, float, float, int)` | Button, x, y, modifiers |

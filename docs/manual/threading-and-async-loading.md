@@ -151,7 +151,7 @@ For web, always test async loading with pthreads enabled in your deployment envi
 
 `SceneManager` shows a loading screen for you. Pick a UI scene as the **Loading Scene**
 in [Project Settings → General → Loading](../editor/project-settings.md#loading), turn on
-**Async Loading** there, and every `loadScene` goes through it:
+**Async Loading** there, and a transition with `loadScene` works as follows.
 
 1. The loading scene appears on top of the running scene, which keeps running below it but
    no longer gets UI input.
@@ -163,7 +163,10 @@ in [Project Settings → General → Loading](../editor/project-settings.md#load
    `Engine.onSceneLoaded` fires and the loading scene is removed, or fades out first if a
    script [holds the load](../reference/classes/scenemanager.md#holdloading-releaseloading).
 
-The start scene goes through it too, with nothing running below the loading scene yet.
+By default the loading scene also covers the first load. To show a logo instead at
+startup, enable [Splash Screen](../editor/project-settings.md#splash-screen). Later
+transitions still use the loading scene. The splash blocks gameplay input until it
+has faded out.
 
 The same settings can be made from code, at startup:
 

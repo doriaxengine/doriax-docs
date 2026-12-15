@@ -36,14 +36,40 @@ two never disagree.
 replaces one the editor did not generate — see [Version Control](version-control.md). It
 also turns on the [Git status](version-control.md#git-in-the-editor) the editor shows.
 
-### Loading
+### Splash Screen
 
-The loading screen that `SceneManager::loadScene` shows at startup and between scenes.
-Exported games and the editor's Play apply these at startup.
+Turn on **Enabled** to show a logo while the first scene loads. Press **OK**, then
+**Play** to preview it. The splash works without a separate UI scene. If you also
+choose a [Loading Scene](#loading), the splash handles startup and the loading scene
+handles later transitions.
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| **Loading Scene** | None | UI scene shown on top while the game starts or switches scenes, until the new scene has loaded. Only saved scenes can be chosen |
+| **Enabled** | Off | Shows the splash in Play and exported games |
+| **Logo** | Doriax | Choose an image in the project. **Clear** restores the Doriax logo. The editor embeds a copy with the longest side limited to 1024 pixels |
+| **Background** | `#101010` | Solid color behind the logo, including any bars around the game |
+| **Minimum Duration** | `1.5 s` | Earliest time the fade-out can begin, measured from the start of the splash |
+| **Fade In** | `0.3 s` | Time for the logo to appear over the background, included in the minimum duration |
+| **Fade Out** | `0.4 s` | Time to reveal the game after the first scene is ready and the minimum duration has elapsed |
+
+With the defaults, a scene that loads in half a second becomes fully visible after
+about 1.9 seconds. A slower load keeps the splash up longer. On the
+[Web](../building/html5.md#page-customization), the initial download counts toward
+the minimum duration.
+
+Turn **Enabled** off to keep your choices for later. The export omits the embedded
+logo and splash settings and compiles out the splash code with `DORIAX_NO_SPLASH`.
+An image you placed in the project's assets directory still follows the usual
+[export rules](export.md).
+
+### Loading
+
+These settings control how `SceneManager::loadScene` switches scenes. The loading
+scene can also cover startup when the [Splash Screen](#splash-screen) is off.
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| **Loading Scene** | None | UI scene shown during a transition until the new scene has loaded. Only saved scenes can be chosen |
 | **Loading Delay** | `0 s` | How long the loading scene covers the old scene before it is replaced: time for a fade in and for a click sound to finish |
 | **Loading Timeout** | `5 s` | How long a load waits without progress before it gives up |
 | **Async Loading** | Off | Exported games load textures, models and sounds on worker threads, so the loading scene keeps animating and its progress moves. The editor always loads this way. Web builds without thread support load synchronously |
@@ -241,7 +267,7 @@ Studio workspaces are generated.
 | Setting | Default | Effect |
 | --- | --- | --- |
 | **App Name** | Shared name | Title of the exported web page |
-| **Favicon** | Doriax icon | Browser-tab icon, copied next to the page and linked from its `<head>` |
+| **Favicon** | Empty | Browser tab icon. If empty, the export includes the Doriax icon only when [Splash Screen](#splash-screen) is enabled. A custom icon works with either setting |
 | **Custom HTML Shell** | None | HTML wrapper for the generated page. The file **must** contain a `{{DORIAX_DEFAULT_HTML}}` marker |
 | **Head Include** | Empty | HTML inserted into the page's `<head>` |
 | **Resize Canvas To Window** | Enabled | Resizes the rendering surface to the browser window. Aspect ratio and stretching still follow the canvas **Scaling Mode** |
@@ -253,9 +279,9 @@ Studio workspaces are generated.
 A custom shell replaces `{{DORIAX_DEFAULT_HTML}}` with the page Emscripten generated;
 the build fails with a clear CMake error when the marker is missing. Two more optional
 markers give you control over placement: `{{DORIAX_TITLE}}` is replaced with the app
-name, and `{{DORIAX_HEAD_INCLUDE}}` receives the favicon link, the head include, and the
-styles the two checkboxes add. Without that second marker the block is inserted before
-`</head>`.
+name, and `{{DORIAX_HEAD_INCLUDE}}` receives the head include, the styles the two
+checkboxes add, and any favicon link and splash screen markup. Without that second
+marker the block is inserted before `</head>`.
 
 A game sent to several portals needs one export per portal, since each build includes one
 SDK. Choosing YouTube Playables also adds YouTube's SDK `<script>` to the page head, which

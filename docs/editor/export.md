@@ -422,8 +422,13 @@ adaptive layers rather than a single PNG.
 ## Web mode
 
 Builds the project with Emscripten and copies `index.html`, `MyProject.js`, `.wasm`,
-`.data` (the packed assets), and `favicon.png` to the destination. The Web graphic backend
-is fixed to **WebGL 2 (OpenGL ES 3)**.
+and `.data` (the packed assets) to the destination. The Web graphic backend is fixed to
+**WebGL 2 (OpenGL ES 3)**.
+
+The page can show a [Splash Screen](project-settings.md#splash-screen) during the
+download. The export includes `favicon.png` when you choose a [custom favicon](project-settings.md#web)
+or enable the splash. With the splash enabled and no custom favicon, the browser tab
+uses the Doriax icon.
 
 The page is named `index.html` because hosting platforms such as itch.io open that file by
 default, so zip the contents of the folder and upload them without renaming anything.

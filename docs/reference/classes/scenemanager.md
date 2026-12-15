@@ -27,6 +27,7 @@ Two operations change what is on screen:
 | static void | [registerScene](#registerscene) | C++ \| Lua |
 | static bool | [loadScene](#loadscene) | C++ \| Lua |
 | static bool | [isLoadPending](#isloadpending) | C++ \| Lua (`loadPending`) |
+| static void | [showSplashScreen](#showsplashscreen) | C++ |
 | static bool | [setLoadingScene](#setloadingscene-getloadingsceneid) | C++ \| Lua |
 | static uint32_t | [getLoadingSceneId](#setloadingscene-getloadingsceneid) | C++ \| Lua (`loadingSceneId`) |
 | static void | [setLoadingDelay](#setloadingdelay-getloadingdelay) | C++ \| Lua (`loadingDelay`) |
@@ -144,15 +145,15 @@ tears down the scenes and scripts that are still executing. The replaced scenes 
 deleted, which stops their sounds; a [loading delay](#setloadingdelay-getloadingdelay)
 lets a click sound finish first. The call returns `true` when the scene exists; the last
 request wins (a replaced request logs a warning), [`isLoadPending`](#isloadpending)
-reports the wait, and `getCurrentSceneId` only changes once the load is applied. Only
-the first load, with nothing on screen yet (the `init()` entry point), builds the stack
-immediately, unless a [loading scene](#setloadingscene-getloadingsceneid) is set: the
-start scene then waits for the first frame too, so the loading scene covers it. The
-editor's Play also builds the stack again from the scene files, so a level loaded a
-second time (a retry) starts over as it does in an exported game.
+reports the wait, and `getCurrentSceneId` only changes once the load is applied. The
+first call in `init()` normally builds the stack immediately. With a
+[splash screen](#showsplashscreen) enabled, the exported game displays the logo
+before building the first stack. In Play, loading a level again rebuilds the stack
+from the scene files, so a retry starts the level over.
 
-With a [loading scene](#setloadingscene-getloadingsceneid) set, the switch also waits for
-it to be on screen and for the [loading delay](#setloadingdelay-getloadingdelay).
+For transitions that use a [loading scene](#setloadingscene-getloadingsceneid),
+the switch waits for that scene to appear and for the
+[loading delay](#setloadingdelay-getloadingdelay) to pass.
 
 === "Lua"
     ```lua
@@ -234,6 +235,28 @@ loading delay included. Lua reads it as the `SceneManager.loadPending` property.
 
 ---
 
+### showSplashScreen
+
+* static void **showSplashScreen**(std::vector&lt;unsigned char&gt; logo, Vector3 background, float duration, float fadeIn, float fadeOut)
+
+Shows a logo over a solid background during the first load. In editor projects,
+enable [Project Settings → General → Splash Screen](../../editor/project-settings.md#splash-screen).
+Play and the generated startup code make the call for you.
+
+In a custom C++ entry point, call this once before the first [`loadScene`](#loadscene).
+Pass encoded image bytes in `logo` and an sRGB color with components from 0 to 1 in
+`background`. All times are in seconds. The minimum `duration` includes `fadeIn`.
+The splash starts fading out once the scene has loaded, all
+[holds](#holdloading-releaseloading) have been released and the minimum time has
+elapsed. The game waits to resume updates until the fade-out starts. Gameplay input
+resumes when it ends.
+
+Exports with the splash disabled define `DORIAX_NO_SPLASH` and omit this method.
+If your entry point supports both builds, guard the call and its logo data with
+`#ifndef DORIAX_NO_SPLASH`.
+
+---
+
 ### setLoadingScene / getLoadingSceneId
 
 * static bool **setLoadingScene**(const std::string& name)
@@ -241,8 +264,9 @@ loading delay included. Lua reads it as the `SceneManager.loadPending` property.
 * static uint32_t **getLoadingSceneId**()
 
 Sets a registered scene stack as the **loading screen** that [`loadScene`](#loadscene)
-shows over every transition, the start scene included. An empty name or `0` turns it
-off. Returns `false` if the scene is unknown. Exported games and the editor's Play set it from
+shows during scene transitions. It also covers the start scene unless the
+[splash screen](#showsplashscreen) handles startup. An empty name or `0` turns it off.
+Returns `false` if the scene is unknown. Exported games and the editor's Play set it from
 [Project Settings → General → Loading](../../editor/project-settings.md#loading), so most
 projects never call it.
 
@@ -315,7 +339,8 @@ finishes, so a slow load that keeps moving is never cut short.
 `isLoading` is `true` from a [`loadScene`](#loadscene) call until the new stack has loaded
 its resources and every [hold](#holdloading-releaseloading) is released, with or without a
 loading scene. It is already `true` while the new stack's scripts are constructed, and for
-the start scene too. To start gameplay once the level is ready, handle
+the start scene too. With a [splash screen](#showsplashscreen), it stays `true` through
+the fade-out. To run code once the level is ready, handle
 [`Engine::onSceneLoaded`](engine.md#onsceneloaded) instead of polling it.
 
 `getLoadingProgress` is the share of the new stack's meshes, UI elements, skies and sounds
@@ -414,6 +439,9 @@ fade. A hold has no timeout, so release it in the script's destructor too.
 `true` for a running scene below the shown [loading scene](#setloadingscene-getloadingsceneid).
 Such a scene gets no UI input, but its scripts still receive engine input events, so a
 script can check this to ignore keys while its scene is covered.
+
+While the [splash screen](#showsplashscreen) is visible, this returns `true` for every
+game scene. The engine also blocks gameplay input events during that time.
 
 === "Lua"
     ```lua

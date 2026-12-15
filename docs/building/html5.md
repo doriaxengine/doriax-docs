@@ -26,6 +26,12 @@ pixels HiDPI screens draw. For full control, supply a **Custom HTML Shell**: any
 file containing a `{{DORIAX_DEFAULT_HTML}}` marker, which the build replaces with the
 page Emscripten generated. See [Web settings](../editor/project-settings.md#web).
 
+Enable [Splash Screen](../editor/project-settings.md#splash-screen) to show your logo
+while the browser downloads the game. The page keeps it visible until the first scene
+is ready and the minimum duration has elapsed. Serve the generated `index.html` or
+`<App>.export.html` to include this behavior. The plain Emscripten page `<App>.html`
+lacks the project settings.
+
 ## Your own JavaScript
 
 JavaScript of your own, and the `<script>` tags of web SDKs, go in the `web` part of a

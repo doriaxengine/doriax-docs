@@ -83,8 +83,8 @@ from the C++ CMake tools of Visual Studio.
 An exported project also gets `<App>.export.html`, the page with the
 [Web settings](../editor/project-settings.md#web) applied, and a copy of it named
 `index.html` (unless the project itself is named `index`), so serving the build folder
-opens the game. Publish it with `<App>.js`, `<App>.wasm`, `favicon.png`, and, when
-present, `<App>.data`, not the plain Emscripten page `<App>.html`. Serve the files over
+opens the game. Publish the customized page with `<App>.js` and `<App>.wasm`. Include
+`<App>.data` and `favicon.png` when present. Serve the files over
 HTTP as in [Building for HTML5](html5.md#3-run-it).
 
 ## Xcode builds

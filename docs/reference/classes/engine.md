@@ -760,7 +760,9 @@ Used to safely create GPU resources from background threads:
 
 * `static FunctionSubscribe<void()> onViewLoaded`
 
-Called once when the graphics backend surface is ready for rendering.
+Called once when the graphics backend surface is ready for rendering. If the exported
+game shows a [splash screen](scenemanager.md#showsplashscreen), the first callback
+waits until the start scene has been built.
 
 ---
 
@@ -859,7 +861,8 @@ has loaded its resources, and once for the start scene, both in exported games a
 editor's Play. It fires before the [loading scene](scenemanager.md#setloadingscene-getloadingsceneid)
 closes, so a level can place its player and camera behind it. `SceneManager::isLoading()`
 is still `true` here, and a loading scene can [hold](scenemanager.md#holdloading-releaseloading)
-the load to fade out. `addChildScene` does not fire it.
+the load to fade out. At startup the [splash screen](scenemanager.md#showsplashscreen)
+can still be visible when this event fires. `addChildScene` does not fire it.
 
 === "Lua"
     ```lua
