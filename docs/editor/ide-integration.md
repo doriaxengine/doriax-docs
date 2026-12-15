@@ -221,9 +221,9 @@ editor. See [Command-Line Tools](command-line.md#debug-debug-from-an-ide).
 
 Lua made from another language can carry a source map, of version 3: a `.lua.map` file
 beside the script, as TypeScriptToLua writes with `"sourceMap": true`, or a last line
-`--# sourceMappingURL=` with the map's path or a `data:` URL of it. Its breakpoints then go
-in the source files, in the IDE and in the built-in Code Editor alike, and the call stack
-shows their files and lines. In the Code Editor, a file of a
+`--# sourceMappingURL=` with the map's path or a base64 `data:` URL of it. Its breakpoints
+then go in the source files, in the IDE and in the built-in Code Editor alike, and the call
+stack shows their files and lines. In the Code Editor, a file of a
 [plugin's language or script type](../manual/editor-extensions.md#code-editor-languages)
 takes breakpoints. A breakpoint on a line with no Lua moves to the next line that has
 some, and the IDE marks it there. The maps are read again at each run, after
