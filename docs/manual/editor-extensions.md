@@ -389,6 +389,22 @@ its words; completion of the engine's classes, breakpoints and the debugger stay
 and C++. When two plugins have the same extension, the first that loads keeps it, and a
 file open in the code editor takes a language as its plugin loads or reloads.
 
+### Scripts made from other files
+
+A plugin that compiles a language into Lua scripts says which file each script comes from,
+so the editor sends people to that one:
+
+```lua
+Editor.setScriptSource("scripts/*.lua", "ts/*.ts")
+```
+
+`Editor.setScriptSource(script, source)` takes two paths from the project folder, where `*`
+stands for the same part of both, folders included, or one script and its file. While the
+source exists, the ScriptComponent shows the script with the source's language, as
+**Box [TypeScript]**, its button opens the source, and the code editor opens the script read
+only, with a button to the source, as a change there would be lost at the next build. When
+the plugin stops, the script is a Lua script again.
+
 ## Leaving files out of exports
 
 Exports take every file of the assets and Lua folders. `Editor.excludeFromExport(pattern)`
