@@ -18,8 +18,14 @@ The data behind a [Container](container.md). In Lua, get it with `container:getU
 | `useAllWrapSpace` | C++ \| Lua |
 | `wrapCellWidth` | C++ \| Lua |
 | `wrapCellHeight` | C++ \| Lua |
+| `fitChildren` | C++ \| Lua |
+| `spacing` | C++ \| Lua |
+| `lineSpacing` | C++ \| Lua |
+| `paddingLeft` | C++ \| Lua |
+| `paddingTop` | C++ \| Lua |
+| `paddingRight` | C++ \| Lua |
+| `paddingBottom` | C++ \| Lua |
 | `numBoxes` | C++ \| Lua (read-only) |
 | `boxes` | C++ |
-| `expandBoxes` | C++ |
 
-`boxes` has a box for each visible child, in order, up to `numBoxes`. `getBox(index)` gives one, and adds it when the child is still to come. `expandBoxes` is whether such a box expands.
+`boxes` has a box for each visible child, in order, up to `numBoxes`, with its rect inside the container. `getBox(index)` gives one, and adds it when the child is still to come. A box's `expand` is what [setBoxExpand](container.md#setboxexpand) set; whether a child expands, and its stretch, are in its own [UILayoutComponent](uilayoutcomponent.md).

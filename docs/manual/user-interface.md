@@ -360,6 +360,100 @@ that adds more from a script raises **Container Boxes** in the
 [capacities](../editor/project-settings.md) of the project. One that is longer than its place goes
 in a scroll view.
 
+### Sharing the space
+
+Each child of a vertical or horizontal container gets a box. A child that **expands**, the
+default, gets a share of the free space; one that doesn't keeps its own size. **Stretch** sets the
+size of the share: a child with stretch 2 gets twice the space of one with 1, and one with 0.5 half
+of it.
+
+By default a child keeps its own size inside its box, and one larger than its share keeps that size
+too. With **Fit Children** on, the container sizes its expanding children by their stretch alone
+along its direction, whatever their own sizes, and again each time one is added, removed or hidden.
+
+**Spacing** is the gap between two boxes, and **Padding** keeps the boxes away from the edges of
+the container. A share is then
+
+```text
+(size − padding − fixed children − spacing × (children − 1)) × stretch ÷ total stretch
+```
+
+This menu is 600 pixels tall, with a title that doesn't expand, a spacer with stretch 0.5 and three
+buttons. Padding and spacing take 80 pixels and the title 80, so the 440 left make 3.5 units: the
+spacer gets 63 pixels and each button about 126.
+
+=== "Lua"
+
+    ```lua
+    menu = Container(scene)
+    menu:setSize(300, 600)
+    menu.fitChildren = true
+    menu.spacing = 10
+    menu:setPadding(20)
+
+    title = Image(scene)
+    title:setSize(260, 80)
+    title.expand = false     -- keeps its own height
+    menu:addChild(title)
+
+    spacer = UILayout(scene)  -- takes a box, draws nothing
+    spacer.stretch = 0.5
+    menu:addChild(spacer)
+
+    for _, name in ipairs({"Play", "Settings", "Exit"}) do
+        local button = Button(scene)
+        button.entityOwned = false
+        button:setSize(200, 40)  -- the height follows the share
+        button.label = name
+        menu:addChild(button)
+    end
+    ```
+
+=== "C++"
+
+    ```cpp
+    Container menu(&scene);
+    menu.setSize(300, 600);
+    menu.setFitChildren(true);
+    menu.setSpacing(10);
+    menu.setPadding(20);
+
+    Image title(&scene);
+    title.setSize(260, 80);
+    title.setExpand(false);  // keeps its own height
+    menu.addChild(&title);
+
+    UILayout spacer(&scene);  // takes a box, draws nothing
+    spacer.setStretch(0.5f);
+    menu.addChild(&spacer);
+
+    for (const char* name : {"Play", "Settings", "Exit"}) {
+        Button button(&scene);
+        button.setEntityOwned(false);
+        button.setSize(200, 40);  // the height follows the share
+        button.setLabel(name);
+        menu.addChild(&button);
+    }
+    ```
+
+A child that has no anchors of its own gets the **Auto** preset. In a container that fits its
+children, Auto fills the share along the direction of the container and centers the child across
+it, so the buttons above keep their width. A child that doesn't expand keeps its size, centered,
+and so does a text that sizes itself; check **Height** under its **Fixed size** (**Width** in a
+horizontal container) to make it fill the share. In any other parent Auto is the top left corner. Choose
+another preset to place a child differently inside its box. A child that stops expanding keeps the
+size its share gave it, so give it a new width or height.
+
+In the editor, **Create entity → UI → Spacer** adds an empty place to a container. A hidden child
+takes no box, so hiding an image leaves no gap. Each child shows **Expand** and **Stretch** under
+**Container box** in its UI Layout, and the gear of **Num Boxes** lists them for all the children.
+
+![The UI Container component with Fit Children, Spacing and Padding](../assets/screenshots/properties-container.png)
+
+Wrap containers use **Spacing** between the items of a line and **Line Spacing** between lines,
+and Padding as the others do. Fit Children and Stretch are for vertical and horizontal containers
+only.
+
 ## Scroll views
 
 A [`ScrollView`](../reference/classes/scrollview.md) shows part of something larger: an inventory,

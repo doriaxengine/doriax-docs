@@ -30,7 +30,11 @@ description: UILayoutComponent API reference (C++ and Lua).
 | `usingAnchors` | C++ \| Lua |
 | `panel` | C++ \| Lua (read-only) |
 | `containerBoxIndex` | C++ \| Lua (read-only) |
+| `expand` | C++ \| Lua |
+| `stretch` | C++ \| Lua |
 | `scissor` | C++ \| Lua |
 | `ignoreScissor` | C++ \| Lua |
 | `ignoreEvents` | C++ \| Lua |
 | `needUpdateSizes` | C++ \| Lua |
+
+`expand` and `stretch` are for a child of a [Container](container.md): whether it takes a share of the free space, and how big. See [UILayout](uilayout.md#expand).

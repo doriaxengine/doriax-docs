@@ -39,6 +39,8 @@ A UI element's position is its top-left corner, and by default it scales and rot
 | Vector2 | [pivot](#pivot) | `(0,0)` | C++ \| Lua |
 | bool | [usingAnchors](#usinganchors) | `true` | C++ \| Lua |
 | bool | [ignoreScissor](#ignorescissor) | `false` | C++ \| Lua |
+| bool | [expand](#expand) | `true` | C++ \| Lua |
+| float | [stretch](#stretch) | `1.0` | C++ \| Lua |
 
 ### Methods
 
@@ -65,6 +67,7 @@ Convenience presets for common anchor configurations:
 * **VERTICAL_CENTER_WIDE** — Stretches vertically, centred horizontally.
 * **HORIZONTAL_CENTER_WIDE** — Stretches horizontally, centred vertically.
 * **FULL_LAYOUT** — Stretches to fill the entire parent.
+* **AUTO** — `TOP_LEFT`, or set by a [Container](container.md#fitchildren) that fits its children: fills the share along the direction of the container and is centred across it. A child that doesn't [expand](#expand), and a [Text](text.md) that sizes itself along that direction, keep their size at the start of the share. Children of a container that have no anchors of their own get it.
 
 ---
 
@@ -183,3 +186,21 @@ When `false`, the element is positioned using the standard 3D transform from [Ob
 * *Getter*: bool **isIgnoreScissor**() const
 
 When `true`, this element is not clipped to the parent's scissor rectangle. Use for tooltips or overlays that must extend beyond a scrollable container.
+
+---
+
+### expand
+
+* *Setter*: void **setExpand**(bool expand)
+* *Getter*: bool **isExpand**() const
+
+For a child of a vertical or horizontal [Container](container.md): `true` gives it a share of the free space, `false` keeps its own size. In wrap containers, `true` widens its box with a part of the rest of the line. The value stays with the child when others are added, removed or hidden.
+
+---
+
+### stretch
+
+* *Setter*: void **setStretch**(float stretch)
+* *Getter*: float **getStretch**() const
+
+The size of the child's share of the free space, against the stretch of its expanding siblings: `2` gets twice the space of `1`, and `0` none. See [Sharing the space](../../manual/user-interface.md#sharing-the-space).

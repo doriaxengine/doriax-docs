@@ -94,6 +94,9 @@ The rest of the create menu adds ready-configured entities (camera, light, sky, 
 sound, **mirror**, **reflection probe**, **water**), basic shapes, 2D and UI objects,
 physics bodies, and more — each one is just an entity with the right components already attached.
 
+The **UI** submenu includes **Spacer**, a layout with nothing to draw that keeps a place in a
+[container](../manual/user-interface.md#sharing-the-space).
+
 The **2D** submenu includes **2D Light** and **2D Occluder** for the 2D lighting
 system — see [2D Graphics — 2D lighting](../manual/2d-graphics.md#2d-lighting) — and
 **2D Bone**, which under another bone starts at its end — see
