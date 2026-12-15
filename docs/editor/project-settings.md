@@ -46,7 +46,7 @@ handles later transitions.
 | Setting | Default | Effect |
 | --- | --- | --- |
 | **Enabled** | Off | Shows the splash in Play and exported games |
-| **Logo** | Doriax | Choose an image in the project. **Clear** restores the Doriax logo. The editor embeds a copy with the longest side limited to 1024 pixels |
+| **Logo** | `< Default >` | Uses the Doriax logo. Choose **Browse** to select a custom image or **Clear** to restore the default. The editor embeds a copy with the longest side limited to 1024 pixels |
 | **Background** | `#101010` | Solid color behind the logo, including any bars around the game |
 | **Minimum Duration** | `1.5 s` | Earliest time the fade-out can begin, measured from the start of the splash |
 | **Fade In** | `0.3 s` | Time for the logo to appear over the background, included in the minimum duration |
