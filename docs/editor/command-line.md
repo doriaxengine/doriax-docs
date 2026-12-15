@@ -91,7 +91,8 @@ The [editor parts](../manual/editor-extensions.md) of the project's plugins run 
 export from the command line as they do in the editor, without its windows: the export
 waits for their C++ to build, they import the files of their
 [asset types](../manual/editor-extensions.md#asset-types) that need it, after their
-`beforeExport` functions, which can write files for it or stop it. A plugin whose editor
+`beforeExport` functions, which can write files for it or stop it, and the export leaves out
+the files they [keep out of exports](../manual/editor-extensions.md#leaving-files-out-of-exports). A plugin whose editor
 part did not start, as with an error in its `main.lua` or C++ that did not build, stops the
 export with code `1`, as its imports and checks would be missing. Once the export ends they
 get a `sceneSaved` for each scene it saved, `afterExport` when it worked, and then
@@ -109,7 +110,8 @@ those programs, and the command ends with code `130`.
 They run when the project is trusted on this computer, as the editor asks before running
 them, or with `--trust`, as on a build server that checks out the project. Otherwise the
 export says which plugins it left out, and their imports and checks don't happen: it ships
-what the editor imported last on this computer, if anything, even for files changed since.
+what the editor imported last on this computer, if anything, even for files changed since,
+and the files those plugins keep out of exports ship too.
 The editor parts of your [plugin library](../manual/plugins.md#the-plugin-library) always run,
 so on your computer they can change what the export makes; a build server has only the
 project's.

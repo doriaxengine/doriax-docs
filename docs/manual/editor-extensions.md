@@ -377,12 +377,12 @@ Editor.addLanguage({
 | Field | What it is |
 | --- | --- |
 | `name` | The language's name, which the code editor shows |
-| `extensions` | One extension or a list, each with its dot. Those the editor colors itself stay its own |
+| `extensions` | One extension or a list, each with its dot; upper and lower case are the same. One the editor colors itself is an error |
 | `keywords`, `types` | Lists of words, in two colors |
 | `lineComment` | What starts a comment to the end of the line, as `"//"` or `"#"` |
 | `blockComment` | What starts and ends a comment across lines, as `{"/*", "*/"}` |
 | `quotes` | The marks of strings on one line, in a text; `"\"'"` when left out |
-| `longStrings` | Marks of strings across lines, which the same mark ends, as `` {"`"} `` or `{'"""'}` |
+| `longStrings` | Marks of strings across lines, which the same mark ends, as `` {"`"} `` or `{'"""'}`. A backslash before a mark keeps it in the string |
 
 Every field but `name` and `extensions` can be left out. It colors the files and suggests
 its words; completion of the engine's classes, breakpoints and the debugger stay with Lua
@@ -398,12 +398,18 @@ so the editor sends people to that one:
 Editor.setScriptSource("scripts/*.lua", "ts/*.ts")
 ```
 
-`Editor.setScriptSource(script, source)` takes two paths from the project folder, where `*`
-stands for the same part of both, folders included, or one script and its file. While the
-source exists, the ScriptComponent shows the script with the source's language, as
-**Box [TypeScript]**, its button opens the source, and the code editor opens the script read
-only, with a button to the source, as a change there would be lost at the next build. When
-the plugin stops, the script is a Lua script again.
+`Editor.setScriptSource(script, source)` takes a Lua script and the file it is made from, as
+paths from the project folder. Both can have one `*`, or neither has: it stands for the same
+part of both, of one character or more, folders included. While the source exists, the
+ScriptComponent shows the script with the source's language, as **Box [TypeScript]**, or its
+extension, as **Box [ts]**, when no plugin added that language; its button opens the source,
+and the code editor opens the script read only, with a button to the source, as a change
+there would be lost at the next build. A script open with unsaved changes stays editable until
+it is saved. The code editor follows a source that comes or goes within a second.
+
+A script that matches a path and a pattern takes the path, and of two patterns the longer
+one. Calling it again with the same script replaces its source, and with no source the script
+is its own again. When the plugin stops, its scripts are Lua scripts again.
 
 ## Leaving files out of exports
 
@@ -416,10 +422,13 @@ Editor.excludeFromExport({"*.ts", "tsconfig.json", "node_modules"})
 ```
 
 A pattern without `/` is a name, which leaves out the files and folders of that name in any
-folder; one with `/`, as `"tools/data"`, is a path from the project folder. A folder takes
-what is in it, `*` stands for any part of a name and `?` for one character. It takes one
-pattern or a list, and holds while the plugin runs, in the editor and in an export from the
-[command line](../editor/command-line.md#plugins-in-an-export).
+folder; one with `/`, as `"tools/data"`, is a path from the project folder, and `"./"` before a
+name, as `"./config.json"`, keeps it to the project folder only. A folder takes what is in it,
+`*` stands for any part of a name and `?` for one character. It takes one pattern or a list,
+all or none: when one of them is wrong, none is added. The patterns hold while the plugin
+runs, in the editor and in an export from the
+[command line](../editor/command-line.md#plugins-in-an-export). What a plugin imports from a
+file left out is left out with it.
 
 ## Settings
 
