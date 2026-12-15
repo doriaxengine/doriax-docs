@@ -203,4 +203,4 @@ For a child of a vertical or horizontal [Container](container.md): `true` gives 
 * *Setter*: void **setStretch**(float stretch)
 * *Getter*: float **getStretch**() const
 
-The size of the child's share of the free space, against the stretch of its expanding siblings: `2` gets twice the space of `1`, and `0` none. Without [fitChildren](container.md#fitchildren) a child with no share keeps its own size; with it, its box is empty. See [Sharing the space](../../manual/user-interface.md#sharing-the-space).
+The size of the child's share of the free space, against the stretch of its expanding siblings: `2` gets twice the space of `1`, and `0` none. Without [fitChildren](container.md#fitchildren) a child with no share keeps its own size; with it, its box is empty, and a container keeps the room its children need. See [Sharing the space](../../manual/user-interface.md#sharing-the-space).

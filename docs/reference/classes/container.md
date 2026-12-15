@@ -118,7 +118,7 @@ Fixed cell size used when the layout type is `VERTICAL_WRAP` or `HORIZONTAL_WRAP
 * *Setter*: void **setFitChildren**(bool fitChildren)
 * *Getter*: bool **isFitChildren**() const
 
-For `VERTICAL` and `HORIZONTAL` only. When `true`, the boxes of the expanding children are shares of the free space by [stretch](uilayout.md#stretch), whatever the sizes of the children along the direction of the container, and children with the `AUTO` [anchor preset](uilayout.md#anchorpreset) fill them. A container among the children never gets less than the room its own children need. When `false`, a child larger than its share keeps its size and the others share the rest.
+For `VERTICAL` and `HORIZONTAL` only. When `true`, the boxes of the expanding children are shares of the free space by [stretch](uilayout.md#stretch), whatever the sizes of the children along the direction of the container, and children with the `AUTO` [anchor preset](uilayout.md#anchorpreset) fill them. A container among the children never gets less than the room its own children need, all the lines of a wrap type too, even when the others are left with none. When `false`, a child larger than its share keeps its size and the others share the rest.
 
 === "C++"
     ```cpp
