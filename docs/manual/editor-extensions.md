@@ -78,7 +78,7 @@ editor tool, runs in every project you open.
 
 | Function | What it does |
 | --- | --- |
-| `Editor.addMenuItem(path, callback)` | Adds an item to the **Plugins** menu. `/` in the path makes submenus, like `"Level Tools/Report Scene"`; each part of the path needs a name |
+| `Editor.addMenuItem(path, callback, options)` | Adds an item to the **Plugins** menu. `/` in the path makes submenus, like `"Level Tools/Report Scene"`; each part of the path needs a name. `options` is optional: `{shortcut = "Ctrl+Shift+B"}` gives the item a [shortcut](#shortcuts) |
 | `Editor.addWindow(title, draw, open)` | Adds a dockable window. `draw` runs every frame the window shows, with `UI` functions; `open` shows it from the start. The **Plugins** menu has an item to show or hide it |
 | `Editor.openWindow(title)` / `Editor.closeWindow(title)` | Shows or hides one of the plugin's windows |
 
@@ -87,6 +87,24 @@ use the same item path or window title, each one shows its plugin's name, like
 **Report Scene (My Plugin)**. A saved script reloads its own plugin by itself, and
 **Project → Reload Plugins** runs every `main.lua` again and finds plugins added since the
 project opened. Windows that were open stay open across reloads.
+
+### Shortcuts
+
+A menu item's shortcut runs it from anywhere in the editor, and the menu and
+**Help → Keyboard Shortcuts** show it:
+
+```lua
+Editor.addMenuItem("TypeScript/Build", build, {shortcut = "Ctrl+Shift+B"})
+```
+
+A shortcut is `Ctrl`, `Alt` and `Shift`, in any order and case, and then one key: a letter,
+a digit, or `F1` to `F12`. A letter or a digit needs `Ctrl` or `Alt`, so typing never runs it.
+On macOS, `Ctrl` is the Command key, as in the editor's own shortcuts. The editor keeps its
+own keys, and a shortcut that takes one raises an error: `F1`, `F2` and `F5` to `F11` with
+any modifiers, `Alt+F4`, and `Ctrl` with `A`, `C`, `D`, `F`, `H`, `O`, `Q`, `S`, `V`, `X`,
+`Y`, `Z` or `0`. When two items ask for the same shortcut, the first one keeps it, and the
+other comes without, with a warning in the Output window. While a scene that plays has the
+keyboard, its keys go to the scene, not to shortcuts.
 
 ### UI functions
 
@@ -409,7 +427,8 @@ it is saved. The code editor follows a source that comes or goes within a second
 
 A script that matches a path and a pattern takes the path, and of two patterns the longer
 one. Calling it again with the same script replaces its source, and with no source the script
-is its own again. When the plugin stops, its scripts are Lua scripts again.
+is its own again. When the plugin stops, its scripts are Lua scripts again. To build the
+scripts before the scene runs them, use [`beforePlay`](#before-play).
 
 ## Leaving files out of exports
 
@@ -655,6 +674,7 @@ end)
 | `sceneOpened` | path | A scene opens in the editor |
 | `sceneSaved` | path | A scene's file is written |
 | `sceneClosed` | path | A scene closes |
+| `beforePlay` | scene path, mode | **Play** or **Debug** is about to start, once the code editors saved, and waits for the function and the programs it starts; it can [stop it](#before-play) |
 | `playStarted` | scene path | A scene starts playing in the editor |
 | `playStopped` | scene path | That scene stops |
 | `beforeExport` | folder, kind | An export is about to start, and waits for the function, which can [stop it](#stopping-an-export) |
@@ -664,7 +684,8 @@ end)
 File and scene paths are relative to the project folder and use `/`. A scene that was never
 saved has no path: it raises no `sceneOpened` or `sceneClosed`, and the Play events give it
 an empty one. For the export events, `folder` is the destination as it was chosen for the
-export, with `/`, and `kind` is `source`, `desktop` or `web`.
+export, with `/`, and `kind` is `source`, `desktop` or `web`. For `beforePlay`, `mode` is
+`play` or `debug`.
 
 The file events cover every file of the project folder, whatever changed it: the Code Editor,
 the Resources panel, another program or Git. Hidden files and folders, such as `.doriax` and
@@ -708,6 +729,32 @@ end)
 A plugin whose editor part did not start stops exports too, as its imports and checks
 would be missing: an error in `main.lua`, C++ that did not build, or an exception while it
 started. Fix it, or turn the plugin off in **Project Settings → Plugins**.
+
+### Before Play
+
+`beforePlay` runs when **Play** or **Debug** starts, after the code editors save and before
+the scene loads its scripts. It is where a plugin builds what the scene runs, such as Lua made
+from another language. Unlike exports, Play waits for the programs the function starts with
+[`Editor.run`](#running-programs), and for the ones their functions start, while the footer
+names the program. The scene starts once they all ended:
+
+```lua
+Editor.on("beforePlay", function(scene, mode)
+    Editor.run({"npx", "tstl", "-p", "tsconfig.json"}, function(output, code)
+        if code ~= 0 then
+            Editor.error(output)
+            Editor.stopPlay("TypeScript did not build")
+        end
+    end)
+end)
+```
+
+A function that returns a text, or `false`, or raises an error, stops Play before it starts,
+as for [exports](#stopping-an-export). A program's function can't return one, as the function
+that started it has ended: it calls `Editor.stopPlay(reason)`, which stops Play, with the
+reason in the Output window, and the programs it still waits for. **Stop** while Play waits
+stops them too, and their functions are not called. `Editor.stopPlay` also stops a scene that
+plays, or runs with the debugger, and returns `false` when none does.
 
 `main.lua` runs when the project opens, so there is no event for that, and what happened
 before it ran raises none: `Editor.call("get_project_summary")` lists the scenes already open.
@@ -771,8 +818,9 @@ end})
 `Editor.run` returns a number for the program, and `Editor.cancel(number)` stops it, with
 the programs it started. It returns `true` when the program was still running, and its
 function is not called then. A program still running when its plugin reloads or the project
-closes is stopped the same way. An export from the command line waits for the programs its
-events start instead; see [Plugins in an export](../editor/command-line.md#plugins-in-an-export).
+closes is stopped the same way. Play waits for the programs [`beforePlay`](#before-play)
+starts, and an export from the command line for the programs its events start; see
+[Plugins in an export](../editor/command-line.md#plugins-in-an-export).
 For a program that runs for long, `output` keeps the last 8 MB it wrote; `onLine` gets
 every line.
 
@@ -857,6 +905,8 @@ read them for every function. What differs from Lua:
 | `Gizmo.point` returns the position and two booleans | `Gizmo::point(id, position, options)` moves `position` and returns a `Gizmo::Drag` with `changed` and `released` |
 | `Editor.setThumbnail(path)` removes the image | `Editor::setThumbnail(path)` does too |
 | A `beforeExport` function returns a text | `Editor::onBeforeExport` takes a function that returns the text, empty to go on |
+| A `beforePlay` function returns a text | `Editor::onBeforePlay` takes a function of the scene and the mode that returns the text, empty to go on |
+| `Editor.addMenuItem(path, callback, {shortcut = "Ctrl+Shift+B"})` | `Editor::addMenuItem(path, callback, "Ctrl+Shift+B")` |
 
 The editor's own classes and the engine's headers are not part of it: a C++ editor part
 reaches the project only through `Editor::call`, as Lua does, so its changes are undone as
