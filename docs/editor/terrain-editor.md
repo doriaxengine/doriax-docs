@@ -33,12 +33,23 @@ Every brush writes into a texture, and each map section has the same row:
 | **Remove** | Clears the map from the terrain |
 | **Start at middle height** (heightmap only) | New heightmaps start at half height so the first stroke can lower as well as raise |
 
-Painted maps are written as PNG files under `terrain_maps/` inside the project's assets
-directory, so they are referenced, exported, and version-controlled like any other
-texture. Heightmaps are stored 16-bit to keep gentle slopes free of terracing.
+Painted maps are written as PNG files to the terrain maps directory: `terrain_maps/` inside
+the project's assets directory, or the folder set in
+[Project Settings → Directories](project-settings.md#directories). They are referenced,
+exported, and version-controlled like any other texture, which is why the folder is not
+hidden. Heightmaps are stored 16-bit to keep gentle slopes free of terracing.
+
+The editor knows its maps by their `terrain_edit_` file names, not by their folder.
+Renaming or moving the terrain maps directory in the [Resources](resources.md) window
+updates the setting, and a map moved to any other folder of the assets is still painted in
+place. A map with another name, such as an imported heightmap or a renamed map, is copied
+into the terrain maps directory on the first stroke, so that file never changes. Changing
+the setting in Project Settings moves everything in the old folder to the new one and
+rewrites the references.
 
 Files are written in the background while you paint, and every scene save flushes the
-pending writes and deletes the maps no scene, bundle, or material still references. If a
+pending writes and deletes the maps in the terrain maps directory that no scene, bundle,
+or material still references. Maps moved to other folders are never deleted. If a
 write fails the editor says so and keeps the scene marked unsaved, so the next save
 retries it.
 

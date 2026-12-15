@@ -255,7 +255,7 @@ the editor, so saving them again fixes them.
 
 Because a reference cannot leave its root, the editor only accepts assets from inside the
 assets directory: dropping a file from elsewhere previews it but shows a warning instead of
-assigning it. Maps painted in the [Terrain Editor](terrain-editor.md) (under `terrain_maps/`) and assets
+assigning it. Maps painted in the [Terrain Editor](terrain-editor.md) (in the terrain maps directory, `terrain_maps/` by default) and assets
 downloaded by the AI assistant are created under the assets root for the same reason. Moving a referenced file out of the
 assets directory clears the references to it, exactly like deleting it.
 
