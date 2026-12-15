@@ -156,7 +156,7 @@ trash button removes one. Open scenes follow the change as soon as you press **O
 | **Native Resource Pack** | Experimental. Packs exported assets and Lua files into one `resources.pak` for Desktop exports and Android builds made from Source Code exports |
 | **Assets Directory** | Root for textures, models, sounds and fonts — what `asset://` and every plain relative path resolve against |
 | **Lua Directory** | Root for Lua script entries and the data files they read — what `lua://` resolves against |
-| **Terrain Maps Directory** | Folder inside the assets directory where the [Terrain Editor](terrain-editor.md#maps) writes the maps it paints, `terrain_maps` by default. Changing it moves the old folder's files and rewrites their references |
+| **Terrain Maps Directory** | Folder inside the assets directory where the [Terrain Editor](terrain-editor.md#maps) writes the maps it paints, `terrain_maps` by default. Changing it moves the editor's maps to the new folder and rewrites their references |
 | **Script Directories** | Extra C++ include *and* compile roots for the build |
 
 The assets and Lua directories are the project folder or a folder in it: one outside it, a

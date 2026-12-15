@@ -44,8 +44,9 @@ Renaming or moving the terrain maps directory in the [Resources](resources.md) w
 updates the setting, and a map moved to any other folder of the assets is still painted in
 place. A map with another name, such as an imported heightmap or a renamed map, is copied
 into the terrain maps directory on the first stroke, so that file never changes. Changing
-the setting in Project Settings moves everything in the old folder to the new one and
-rewrites the references.
+the setting in Project Settings moves the maps the editor made (`terrain_edit_` and
+`terrain_ai_` files) from the old folder to the new one and rewrites their references;
+other files stay where they are.
 
 Files are written in the background while you paint, and every scene save flushes the
 pending writes and deletes the maps in the terrain maps directory that no scene, bundle,
