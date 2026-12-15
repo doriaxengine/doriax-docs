@@ -118,7 +118,7 @@ Fixed cell size used when the layout type is `VERTICAL_WRAP` or `HORIZONTAL_WRAP
 * *Setter*: void **setFitChildren**(bool fitChildren)
 * *Getter*: bool **isFitChildren**() const
 
-For `VERTICAL` and `HORIZONTAL` only. When `true`, the boxes of the expanding children are shares of the free space by [stretch](uilayout.md#stretch), whatever the sizes of the children along the direction of the container, and children with the `AUTO` [anchor preset](uilayout.md#anchorpreset) fill them. When `false`, a child larger than its share keeps its size and the others share the rest.
+For `VERTICAL` and `HORIZONTAL` only. When `true`, the boxes of the expanding children are shares of the free space by [stretch](uilayout.md#stretch), whatever the sizes of the children along the direction of the container, and children with the `AUTO` [anchor preset](uilayout.md#anchorpreset) fill them. A container among the children never gets less than the room its own children need. When `false`, a child larger than its share keeps its size and the others share the rest.
 
 === "C++"
     ```cpp
@@ -201,7 +201,7 @@ Forces an immediate layout recalculation. Normally the container updates automat
 * unsigned int **getContentWidth**() const
 * unsigned int **getContentHeight**() const
 
-Returns the total size of all laid-out children, with the padding. In Lua they are the `contentWidth` and `contentHeight` properties.
+Returns the total size of all laid-out children, with the padding, or `0` when no child is visible. In Lua they are the `contentWidth` and `contentHeight` properties.
 
 ---
 

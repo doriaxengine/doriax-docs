@@ -194,7 +194,7 @@ When `true`, this element is not clipped to the parent's scissor rectangle. Use 
 * *Setter*: void **setExpand**(bool expand)
 * *Getter*: bool **isExpand**() const
 
-For a child of a vertical or horizontal [Container](container.md): `true` gives it a share of the free space, `false` keeps its own size. In wrap containers, `true` widens its box with a part of the rest of the line. The value stays with the child when others are added, removed or hidden.
+For a child of a vertical or horizontal [Container](container.md): `true` gives it a share of the free space, `false` keeps its own size. In wrap containers without `useAllWrapSpace`, `true` widens its box with a part of the rest of the line. The value stays with the child when others are added, removed or hidden.
 
 ---
 
@@ -203,4 +203,4 @@ For a child of a vertical or horizontal [Container](container.md): `true` gives 
 * *Setter*: void **setStretch**(float stretch)
 * *Getter*: float **getStretch**() const
 
-The size of the child's share of the free space, against the stretch of its expanding siblings: `2` gets twice the space of `1`, and `0` none. See [Sharing the space](../../manual/user-interface.md#sharing-the-space).
+The size of the child's share of the free space, against the stretch of its expanding siblings: `2` gets twice the space of `1`, and `0` none. Without [fitChildren](container.md#fitchildren) a child with no share keeps its own size; with it, its box is empty. See [Sharing the space](../../manual/user-interface.md#sharing-the-space).

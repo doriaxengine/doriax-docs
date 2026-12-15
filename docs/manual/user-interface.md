@@ -136,7 +136,8 @@ header.setAnchorPreset(AnchorPreset::TOP_WIDE);  // stretches full width at the 
 
 Available presets include `TOP_LEFT`, `CENTER_TOP`, `TOP_RIGHT`, `CENTER_LEFT`,
 `CENTER`, `CENTER_RIGHT`, `BOTTOM_LEFT`, `CENTER_BOTTOM`, `BOTTOM_RIGHT`, `LEFT_WIDE`,
-`RIGHT_WIDE`, `TOP_WIDE`, `BOTTOM_WIDE`, and `FULL_LAYOUT` (stretch to fill parent).
+`RIGHT_WIDE`, `TOP_WIDE`, `BOTTOM_WIDE`, `FULL_LAYOUT` (stretch to fill parent), and `AUTO`,
+which children of a [container](#sharing-the-space) get.
 
 The layout places an anchored element every frame, so to animate its position use a
 [relative track](animation.md#relative-tracks), which moves it by its offset from the
@@ -370,6 +371,7 @@ of it.
 By default a child keeps its own size inside its box, and one larger than its share keeps that size
 too. With **Fit Children** on, the container sizes its expanding children by their stretch alone
 along its direction, whatever their own sizes, and again each time one is added, removed or hidden.
+Only a container among the children keeps room for its own children.
 
 **Spacing** is the gap between two boxes, and **Padding** keeps the boxes away from the edges of
 the container. A share is then
@@ -438,9 +440,9 @@ spacer gets 63 pixels and each button about 126.
 
 A child that has no anchors of its own gets the **Auto** preset. In a container that fits its
 children, Auto fills the share along the direction of the container and centers the child across
-it, so the buttons above keep their width. A child that doesn't expand keeps its size, centered,
-and so does a text that sizes itself; check **Height** under its **Fixed size** (**Width** in a
-horizontal container) to make it fill the share. In any other parent Auto is the top left corner. Choose
+it, so the buttons above keep their width. A child that doesn't expand keeps its size, centered
+across the container at the start of its share, and so does a text that sizes itself; check
+**Height** under its **Fixed size** (**Width** in a horizontal container) to make it fill the share. In any other parent Auto is the top left corner. Choose
 another preset to place a child differently inside its box. A child that stops expanding keeps the
 size its share gave it, so give it a new width or height.
 
