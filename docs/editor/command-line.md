@@ -13,6 +13,7 @@ doriax-editor export    --project <path> --out <dir> [options]
 doriax-editor shaders   --out <dir> --shader <spec> [options]
 doriax-editor ide       --project <path>
 doriax-editor benchmark --project <path> [--scene <scene>] [options]
+doriax-editor debug     --project <path> [--trust]
 doriax-editor --project <path>
 ```
 
@@ -244,6 +245,27 @@ doriax-editor play --project ./MyGame --scene Level01
 The instance does not lock the project, keeps the workspace file as it is and leaves
 the MCP port to the first editor. It closes when its Play stops. Edit and save in the
 first editor only.
+
+## `debug` — debug from an IDE
+
+Serves the [Debug Adapter Protocol](ide-integration.md#debugging-scripts-from-an-ide) on
+the standard input and output, for an IDE that starts it as its debug adapter. A launch
+loads the project, builds it and runs a scene as **Debug** does, with no editor window.
+
+```bash
+doriax-editor debug --project ./MyGame --trust
+```
+
+| Option | Description |
+| --- | --- |
+| `-p`, `--project <path>` | **Required.** Project directory or a `project.yaml` file. |
+| `--trust` | Runs the editor parts of the project's plugins, as for a project trusted on this computer, so their [`beforePlay`](../manual/editor-extensions.md#before-play) builds run. |
+
+The launch's `scene` argument picks the scene, by name or path; without it, the scene that
+was selected when the editor last saved the project runs. `noDebug` is refused, as a scene
+runs only with the debugger here. Messages go to the error output and to the IDE's debug
+console. On Windows, give the IDE `doriax-editor-cmd.exe`. While the editor has the
+project open, use its own adapter instead: both would build into the same folder.
 
 ## `shaders` — generate shader files standalone
 

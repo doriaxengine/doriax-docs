@@ -428,7 +428,69 @@ it is saved. The code editor follows a source that comes or goes within a second
 A script that matches a path and a pattern takes the path, and of two patterns the longer
 one. Calling it again with the same script replaces its source, and with no source the script
 is its own again. When the plugin stops, its scripts are Lua scripts again. To build the
-scripts before the scene runs them, use [`beforePlay`](#before-play).
+scripts before the scene runs them, use [`beforePlay`](#before-play). A source map beside
+each script, as TypeScriptToLua writes with `"sourceMap": true`, lets breakpoints go in the
+sources: see [Languages made into Lua](../editor/ide-integration.md#languages-made-into-lua).
+
+### Script types
+
+A plugin can also make the files of its language scripts of their own, with their Lua
+hidden: they are attached to entities as they are, as logic graphs are, and created from
+**New Script** and from the **New** menu of the Resources panel.
+
+```lua
+Editor.addScriptType({
+    name = "TypeScript",
+    extensions = {".ts"},
+    template = "export default class $NAME {\n    init() {\n    }\n}\n",
+})
+Editor.excludeFromExport({"*.ts", "tsconfig.json", "node_modules"})
+
+local build = 'npx tstl -p tsconfig.json --outDir "' .. Editor.scriptOutputPath() .. '"'
+
+Editor.on("beforePlay", function()
+    Editor.run(build, function(output, code)
+        if code ~= 0 then
+            Editor.error(output)
+            Editor.stopPlay("TypeScript did not build")
+        end
+    end)
+end)
+
+Editor.on("beforeExport", function()
+    -- an export waits for this function only
+    if not os.execute(build) then
+        return "TypeScript did not build"
+    end
+end)
+```
+
+`Editor.addScriptType(type)` takes a table:
+
+| Field | What it is |
+| --- | --- |
+| `name` | The language, shown in the menus and on the ScriptComponent, as **Box [TypeScript]** |
+| `extensions` | Its extensions, as `".ts"`. Those of the editor's own files, as `.lua`, `.logic` or C++, and those of another plugin's script type raise an error |
+| `template` | Optional: the text of a new script, where `$NAME` is its name |
+
+The editor runs no compiler: the plugin writes the Lua of each script to
+`Editor.scriptOutputPath()`, the project's `.doriax/scripts` folder, at the path the script
+has in the Lua folder, with `.lua`: `ts/Box.ts` runs `.doriax/scripts/ts/Box.lua`. With
+TypeScriptToLua that is `rootDir` at the Lua folder and `outDir` at that folder. Play, Debug
+and exports read it as part of the Lua folder, so `require("ts.util")` finds
+`.doriax/scripts/ts/util.lua`, and so does a library the compiler writes there, such as
+`lualib_bundle.lua`. The ScriptComponent takes a script's properties from its Lua, once
+it is built. Scripts have to be in the Lua folder.
+
+An export ships each script as its Lua, under the script's path with `.lua`, and the other
+Lua files of `.doriax/scripts` beside them. A script with no Lua yet stops the export, and
+so does one with the name of a Lua script beside it. Renaming or deleting a script deletes
+its Lua, which the next build writes again. A script of a plugin that does not run, as in a
+project not trusted on this computer, has no Lua: Play says so in the Output window.
+
+A plugin uses either this or [`setScriptSource`](#scripts-made-from-other-files) for a
+language: a script type attaches the sources, and `setScriptSource` keeps the Lua in the
+project, where entities have it.
 
 ## Leaving files out of exports
 
@@ -907,6 +969,7 @@ read them for every function. What differs from Lua:
 | A `beforeExport` function returns a text | `Editor::onBeforeExport` takes a function that returns the text, empty to go on |
 | A `beforePlay` function returns a text | `Editor::onBeforePlay` takes a function of the scene and the mode that returns the text, empty to go on |
 | `Editor.addMenuItem(path, callback, {shortcut = "Ctrl+Shift+B"})` | `Editor::addMenuItem(path, callback, "Ctrl+Shift+B")` |
+| `Editor.addScriptType({...})` | `Editor::addScriptType(type)` with an `Editor::ScriptType`, whose `template` is `templateText` |
 
 The editor's own classes and the engine's headers are not part of it: a C++ editor part
 reaches the project only through `Editor::call`, as Lua does, so its changes are undone as
@@ -930,6 +993,7 @@ Plugins** runs.
 | `Editor.pluginPath()` | The plugin's folder |
 | `Editor.projectPath()` | The project's folder |
 | `Editor.isHeadless()` | `true` in an export from the [command line](../editor/command-line.md#plugins-in-an-export), which has no windows |
+| `Editor.scriptOutputPath()` | Where the plugin writes the Lua of its [script types](#script-types) |
 
 ## Errors
 

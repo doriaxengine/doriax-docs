@@ -62,6 +62,8 @@ The C++ toolchain used both when **playing** a scene with C++ scripts and when r
 | **CMake** | Auto-detect | Path to the `cmake` executable. **Browse** validates the pick by running it, and reports a folder with no working CMake instead of storing it. **Auto** returns to looking it up on `PATH` |
 | **Compiler** | Default | The compiler kit used to build C++ scripts |
 | **Debug Info** | Symbols | Debug information of the C++ scripts built for Play, Debug and the `doriax` CMake preset: **None**, **Symbols**, or **Symbols, No Optimization** |
+| **External Debugger** | Off | Lets an IDE, such as VS Code, debug the scripts with the Debug Adapter Protocol, on this computer only: see [IDE Integration](ide-integration.md#debugging-scripts-from-an-ide). Beside it, whether it listens and whether an IDE is connected |
+| **Debugger Port** | 3675 | The port it listens on |
 
 The **Compiler** dropdown lists the kits the editor detected (GCC, Clang, MSVC/Visual
 Studio), each paired with a compatible CMake generator, and shows the resolved C and C++

@@ -56,7 +56,7 @@ Lua (`[string "scripts/Player.lua"]:12:`). Only files that exist are links.
 | `.vscode/settings.json` | CMake Tools and clangd, and YAML highlighting for `.scene` and `.bundle` files |
 | `.vscode/extensions.json` | The recommended extensions: C/C++, CMake Tools and Lua |
 | `.vscode/tasks.json` | **Doriax: Build Project**: runs [`doriax-editor ide`](command-line.md#ide-write-the-ide-files), then the standalone build of the preset |
-| `.vscode/launch.json` | The [debug configurations](#debugging-c-scripts) |
+| `.vscode/launch.json` | The debug configurations, of [C++](#debugging-c-scripts) and of the [scripts](#debugging-scripts-from-an-ide) |
 | `CMakeUserPresets.json` | The `doriax` preset of Visual Studio, CLion and CMake Tools: the standalone build with the editor's compiler and build type |
 | `.luarc.json` | lua-language-server: Lua 5.5, the `require` paths, and the definitions below |
 | `.clangd` | clangd in any editor: where the compile commands are |
@@ -148,8 +148,80 @@ it holds across rebuilds: each Play loads a new copy of the library. On Linux th
 the editor lets one of the same user attach, unless **Debug Info** is **None**. On Windows a debugger keeps the PDB it loaded open,
 so while one does, the next Play links the scripts under a new PDB name.
 
-Lua scripts are debugged in the built-in Code Editor: see
-[Debugging scripts](code-editor.md#debugging-scripts).
+## Debugging scripts from an IDE
+
+The editor's script debugger, the one of **Debug** in the
+[Code Editor](code-editor.md#debugging-scripts), also speaks the
+[Debug Adapter Protocol](https://microsoft.github.io/debug-adapter-protocol/), so an IDE can
+debug the scripts too: breakpoints, stepping, the call stack, variables, and what the scene
+prints in its debug console. Turn on **Editor Settings → [Desktop](editor-settings.md#desktop)
+→ External Debugger**: the editor then listens on port 3675 of this computer only.
+
+### VS Code
+
+The **Doriax Debugger** extension connects VS Code to the editor. It is the
+[`misc/vscode-doriax`](https://github.com/doriaxengine/doriax/tree/main/misc/vscode-doriax)
+folder of the engine's repository: copy that folder to
+`~/.vscode/extensions/doriax.doriax-debug-0.1.0` and restart VS Code. `.vscode/launch.json`
+has its configuration, **Debug Scene (Doriax)**. Select it and press F5: the editor builds
+and runs the scene selected in it, as **Debug** does.
+
+| Attribute | Does |
+| --- | --- |
+| `scene` | The scene to run, by name or path. The one selected in the editor when left out |
+| `port` | The editor's port, 3675 by default |
+| `editorPath` | The `doriax-editor` program, for when no editor answers: see [Without an editor](#without-an-editor) |
+| `trust` | Runs the project's plugins without an editor, so their `beforePlay` builds run |
+| `noDebug` | Plays the scene in the editor, with no debugger (**Run Without Debugging**) |
+
+An `attach` configuration follows the next scene the editor runs with **Debug**, started
+from the editor. When VS Code disconnects, a scene it attached to goes on, and one it
+launched stops.
+
+### Other IDEs
+
+Any client of the protocol connects to the port as a server adapter, or runs
+`doriax-editor debug --project <folder>` as its adapter program. In Neovim with nvim-dap:
+
+```lua
+local dap = require("dap")
+dap.adapters.doriax = { type = "server", host = "127.0.0.1", port = 3675 }
+dap.configurations.lua = {
+    { type = "doriax", request = "launch", name = "Debug Scene (Doriax)" },
+}
+```
+
+Add the same configuration for the file types of another language, such as
+`dap.configurations.typescript`.
+
+### What the IDE gets
+
+- Its breakpoints stop the scene, and show in the built-in Code Editor too. For a file
+  that has some in both, the IDE's replace the editor's; they go when the IDE disconnects.
+- Each frame has its locals and upvalues, with the fields of tables. Watch and hover take
+  names and their fields, as `player.health`, and no other expressions.
+- A Lua error that no `pcall` catches stops the scene as an exception.
+- C++ scripts stop at their breakpoints too, when the editor's
+  [C++ debugger](code-editor.md#c-scripts) attaches.
+
+### Without an editor
+
+`doriax-editor debug --project <folder>` serves the same protocol on its standard input and
+output, for an IDE that starts it: it loads the project, builds it and runs a scene as
+**Debug** does, with no editor window. The extension runs it when no editor answers on the
+port. See [Command-Line Tools](command-line.md#debug-debug-from-an-ide).
+
+### Languages made into Lua
+
+Lua made from another language can carry a source map, of version 3: a `.lua.map` file
+beside the script, as TypeScriptToLua writes with `"sourceMap": true`, or a
+`sourceMappingURL` comment at the end of the script. Its breakpoints then go in the source
+files, in the IDE and in the built-in Code Editor alike, and the call stack shows their
+files and lines. In the Code Editor, a file of a
+[plugin's language or script type](../manual/editor-extensions.md#code-editor-languages)
+takes breakpoints. A breakpoint on a line with no Lua moves to the next line that has
+some, and the IDE marks it there. The maps are read again at each run, after
+[`beforePlay`](../manual/editor-extensions.md#before-play) builds.
 
 ## Lua scripts
 
@@ -183,4 +255,4 @@ subfolder.
 
 - [Code Editor](code-editor.md) — the built-in editor
 - [C++ Build Setup](../manual/cpp-build-setup.md) — compilers and the Play build
-- [Command-Line Tools](command-line.md) — `--project` and the subcommands
+- [Command-Line Tools](command-line.md) — `--project`, `debug` and the subcommands
