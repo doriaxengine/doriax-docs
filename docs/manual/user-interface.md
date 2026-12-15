@@ -372,7 +372,7 @@ By default a child keeps its own size inside its box, and one larger than its sh
 too. With **Fit Children** on, the container sizes its expanding children by their stretch alone
 along its direction, whatever their own sizes, and again each time one is added, removed or hidden.
 Only a container among the children keeps room for its own children, all the lines of a wrap
-container too.
+container too unless its anchors stretch it across the parent.
 
 **Spacing** is the gap between two boxes, and **Padding** keeps the boxes away from the edges of
 the container. A share is then
