@@ -116,9 +116,17 @@ end)
 | `UI.collapsingHeader(label, open)` | `true` while expanded; `open` expands it at first |
 | `UI.checkbox(label, value)` | the value, and whether it changed |
 | `UI.inputText(label, text)` | the text, and whether it changed |
+| `UI.inputPath(label, path, folder)` | the path, and whether it changed. A text field with a **Browse** button, which picks a file, or a folder when `folder` is `true` |
 | `UI.inputFloat(label, value)`, `UI.inputInt(label, value)` | the number, and whether it changed |
 | `UI.sliderFloat(label, value, min, max)` | the number, and whether it changed |
 | `UI.combo(label, index, items)` | the index in the list, from 1, and whether it changed |
+
+Widgets that edit a value show their label on the left and the field on the right, as the
+Properties window does, and the labels of a window line up in one column. A label too long
+for it is cut, and shows whole under the mouse. A widget whose label is only a hidden id,
+as `"##search"`, takes the whole width. `UI.sameLine()` puts the next button or text after
+the one before while it fits, and below it when not, so a button after a field goes under
+the field.
 
 Labels identify widgets within a window, so two with the same label need a hidden suffix:
 `"Name##first"` and `"Name##second"` both show "Name".
@@ -127,7 +135,8 @@ Labels identify widgets within a window, so two with the same label need a hidde
 
 `Editor.addToolbarButton(label, callback, tooltip)` adds a button to the toolbar of the
 scene views, after the editor's own. The function gets a `context` with the `sceneId` of
-that view and the `entities` selected in it, and runs on the frame after the click.
+that view and the `entities` selected in it, and runs on the frame after the click. In a
+view too narrow for every button, the ones that do not fit go to a row below.
 
 ```lua
 Editor.addToolbarButton("Snap", function(context)
@@ -345,6 +354,56 @@ path and where it was dropped:
 | `drop.asset` | The file's path from the assets folder, as scenes name it |
 
 Several files dropped together each get a call, at the same point.
+
+## Code editor languages
+
+The code editor colors Lua, C++, shaders and CMake files. `Editor.addLanguage(language)`
+teaches it the words of another language, for the files a plugin brings, such as those it
+compiles into Lua scripts:
+
+```lua
+Editor.addLanguage({
+    name = "TypeScript",
+    extensions = {".ts"},
+    keywords = {"import", "from", "export", "class", "const", "let", "new", "return",
+        "if", "else", "for", "while", "this", "true", "false", "null"},
+    types = {"number", "string", "boolean", "void"},
+    lineComment = "//",
+    blockComment = {"/*", "*/"},
+    longStrings = {"`"},
+})
+```
+
+| Field | What it is |
+| --- | --- |
+| `name` | The language's name, which the code editor shows |
+| `extensions` | One extension or a list, each with its dot. Those the editor colors itself stay its own |
+| `keywords`, `types` | Lists of words, in two colors |
+| `lineComment` | What starts a comment to the end of the line, as `"//"` or `"#"` |
+| `blockComment` | What starts and ends a comment across lines, as `{"/*", "*/"}` |
+| `quotes` | The marks of strings on one line, in a text; `"\"'"` when left out |
+| `longStrings` | Marks of strings across lines, which the same mark ends, as `` {"`"} `` or `{'"""'}` |
+
+Every field but `name` and `extensions` can be left out. It colors the files and suggests
+its words; completion of the engine's classes, breakpoints and the debugger stay with Lua
+and C++. When two plugins have the same extension, the first that loads keeps it, and a
+file open in the code editor takes a language as its plugin loads or reloads.
+
+## Leaving files out of exports
+
+Exports take every file of the assets and Lua folders. `Editor.excludeFromExport(pattern)`
+leaves out the ones a plugin needs only in the editor, such as sources it compiles and its
+tools' settings:
+
+```lua
+Editor.excludeFromExport({"*.ts", "tsconfig.json", "node_modules"})
+```
+
+A pattern without `/` is a name, which leaves out the files and folders of that name in any
+folder; one with `/`, as `"tools/data"`, is a path from the project folder. A folder takes
+what is in it, `*` stands for any part of a name and `?` for one character. It takes one
+pattern or a list, and holds while the plugin runs, in the editor and in an export from the
+[command line](../editor/command-line.md#plugins-in-an-export).
 
 ## Settings
 
@@ -767,6 +826,7 @@ read them for every function. What differs from Lua:
 | Positions and colors are tables | `Gizmo::Vec3{x, y, z}` and `Gizmo::Color{r, g, b, a}`, where `a` is 1 when left out |
 | `context` is a table | `Editor::Context`, with `sceneId`, `entities` and `files` |
 | `Editor.addAssetType({...})` | `Editor::addAssetType(type)` with an `Editor::AssetType`, whose `importFile` is `import` and throws to fail |
+| `Editor.addLanguage({...})` | `Editor::addLanguage(language)` with an `Editor::Language`, whose `blockComment` is `blockCommentStart` and `blockCommentEnd` |
 | `Editor.addInspector(title, draw, {components = ...})` | `Editor::addInspector(title, draw, {"transform"})` |
 | `Editor.getSetting(name, default, "user")` | `Editor::getSetting(name, fallback, true)` returns a `Value` |
 | `Gizmo.point` returns the position and two booleans | `Gizmo::point(id, position, options)` moves `position` and returns a `Gizmo::Drag` with `changed` and `released` |
