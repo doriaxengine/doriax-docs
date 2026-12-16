@@ -216,8 +216,10 @@ output, for an IDE that starts it: it loads the project, builds it and runs a sc
 **Debug** does, with no editor window. The extension asks the editor on the port which
 project it has open, and runs `doriax-editor debug` for a launch when none answers or it has
 another one; an editor with **External Debugger** off does not answer, so it would then
-build into the same folder. `noDebug` is refused there. An attach needs the editor of the
-project, and a launch or attach the editor gets for another project is refused. See
+build into the same folder. `noDebug` is refused there. When the editor already debugs with
+another IDE, the launch stops and says so. An attach needs the editor of the project. A
+launch or attach with a `project` argument, which the extension always sends and another
+client can add, is refused by an editor that has another project open. See
 [Command-Line Tools](command-line.md#debug-debug-from-an-ide).
 
 ### Languages made into Lua
