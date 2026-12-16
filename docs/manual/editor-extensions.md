@@ -494,9 +494,9 @@ and exports read it as part of the Lua folder, so `require("ts.util")` finds
 `.doriax/scripts/ts/util.lua`, and so does a library the compiler writes there, such as
 `lualib_bundle.lua`. The ScriptComponent takes a script's properties from its Lua, once
 it is built: a script attached before, or while its plugin does not run, keeps the ones it
-has until then. The editor looks for new Lua every second, so a plugin that also builds on
-`fileCreated` and `fileChanged`, or a compiler watching the files, fills them in as you
-work. Scripts have to be in the Lua folder.
+has until then. While no scene plays, the editor looks for new Lua every second, so a
+plugin that also builds on `fileCreated` and `fileChanged`, or a compiler watching the
+files, fills them in as you work. Scripts have to be in the Lua folder.
 
 An export ships each script as its Lua, under the script's path with `.lua`, even when the
 plugin leaves its sources out, and of the other Lua files of `.doriax/scripts`, those the
@@ -506,7 +506,8 @@ the project's own of the same name comes first. A script with no Lua yet stops t
 and so does one with the name of a Lua script beside it. A folder the plugin leaves out, as
 `node_modules`, goes with its scripts. Renaming or deleting a script in the editor deletes
 its Lua, which the next build writes again. A script of a plugin that does not run, as in a
-project not trusted on this computer, has no Lua: Play says so in the Output window.
+project not trusted on this computer, has no Lua: Play says so in the Output window and runs
+the scene without it, and Debug and exports stop.
 
 A plugin uses either this or [`setScriptSource`](#scripts-made-from-other-files) for a
 language: a script type attaches the sources, and `setScriptSource` keeps the Lua in the
