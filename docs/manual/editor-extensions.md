@@ -494,7 +494,9 @@ and exports read it as part of the Lua folder, so `require("ts.util")` finds
 `.doriax/scripts/ts/util.lua`, and so does a library the compiler writes there, such as
 `lualib_bundle.lua`. The ScriptComponent takes a script's properties from its Lua, once
 it is built: a script attached before, or while its plugin does not run, keeps the ones it
-has until then. Scripts have to be in the Lua folder.
+has until then. The editor looks for new Lua every second, so a plugin that also builds on
+`fileCreated` and `fileChanged`, or a compiler watching the files, fills them in as you
+work. Scripts have to be in the Lua folder.
 
 An export ships each script as its Lua, under the script's path with `.lua`, even when the
 plugin leaves its sources out, and of the other Lua files of `.doriax/scripts`, those the
