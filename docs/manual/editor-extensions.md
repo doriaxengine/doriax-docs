@@ -438,8 +438,9 @@ sources: see [Languages made into Lua](../editor/ide-integration.md#languages-ma
 ### Script types
 
 A plugin can also make the files of its language scripts of their own, with their Lua
-hidden: they are attached to entities as they are, as logic graphs are, and created from
-**New Script** and from the **New** menu of the Resources panel.
+hidden: they are attached to entities as they are, as logic graphs are, created from
+**New Script** and from the **New** menu of the Resources panel, and picked from
+**+ Add Script** of the ScriptComponent.
 
 ```lua
 Editor.addScriptType({
@@ -492,7 +493,8 @@ TypeScriptToLua that is `rootDir` at the Lua folder and `outDir` at that folder.
 and exports read it as part of the Lua folder, so `require("ts.util")` finds
 `.doriax/scripts/ts/util.lua`, and so does a library the compiler writes there, such as
 `lualib_bundle.lua`. The ScriptComponent takes a script's properties from its Lua, once
-it is built. Scripts have to be in the Lua folder.
+it is built: a script attached before, or while its plugin does not run, keeps the ones it
+has until then. Scripts have to be in the Lua folder.
 
 An export ships each script as its Lua, under the script's path with `.lua`, even when the
 plugin leaves its sources out, and of the other Lua files of `.doriax/scripts`, those the

@@ -528,8 +528,9 @@ Two buttons at the top of the Properties window create scripts:
   step. Its **Attach existing** option links script files or a `.logic` graph that
   already exist instead, without changing them.
 - **New component → Script**, then **Add Script** inside the component — adds
-  an *empty* Lua or C++ script entry without creating files, or with **Logic Graph** an
-  entry for a `.logic` file you pick. Use the entry's pencil button to set the class name
+  an *empty* Lua or C++ script entry without creating files, or with **Logic Graph**, or
+  a plugin's [script type](../manual/editor-extensions.md#script-types), an entry for a
+  file of it you pick. Use the entry's pencil button to set the class name
   and link existing header/source (or `.lua` or `.logic`) files.
 
 Each script entry shows an enable checkbox, buttons to open its files in the Code
