@@ -198,7 +198,8 @@ Add the same configuration for the file types of another language, such as
 ### What the IDE gets
 
 - Its breakpoints stop the scene, and show in the built-in Code Editor too. For a file
-  that has some in both, the IDE's replace the editor's; they go when the IDE disconnects.
+  that has some in both, the IDE's replace the editor's until the IDE disconnects, when
+  the editor's come back.
 - Each frame has its locals and upvalues, with the fields of tables. Watch and hover take
   names and their fields, as `player.health`, and no other expressions.
 - A Lua error that no `pcall` catches stops the scene as an exception.
@@ -212,18 +213,21 @@ Add the same configuration for the file types of another language, such as
 
 `doriax-editor debug --project <folder>` serves the same protocol on its standard input and
 output, for an IDE that starts it: it loads the project, builds it and runs a scene as
-**Debug** does, with no editor window. The extension runs it for a launch when no editor
-answers on the port, as when its **External Debugger** is off, so an editor open on the
-project then builds into the same folder; `noDebug` is refused there. An attach needs the
-editor. See [Command-Line Tools](command-line.md#debug-debug-from-an-ide).
+**Debug** does, with no editor window. The extension asks the editor on the port which
+project it has open, and runs `doriax-editor debug` for a launch when none answers or it has
+another one; an editor with **External Debugger** off does not answer, so it would then
+build into the same folder. `noDebug` is refused there. An attach needs the editor of the
+project, and a launch or attach the editor gets for another project is refused. See
+[Command-Line Tools](command-line.md#debug-debug-from-an-ide).
 
 ### Languages made into Lua
 
 Lua made from another language can carry a source map, of version 3: a `.lua.map` file
 beside the script, as TypeScriptToLua writes with `"sourceMap": true`, or a last line
-`--# sourceMappingURL=` with the map's path or a base64 `data:` URL of it. Its breakpoints
-then go in the source files, in the IDE and in the built-in Code Editor alike, and the call
-stack shows their files and lines. In the Code Editor, a file of a
+`--# sourceMappingURL=` with the map's path or a base64 `data:` URL of it, which comes
+before a `.lua.map` an older build left beside the script. Its breakpoints then go in the
+source files, in the IDE and in the built-in Code Editor alike, and the call stack shows
+their files and lines. In the Code Editor, a file of a
 [plugin's language or script type](../manual/editor-extensions.md#code-editor-languages)
 takes breakpoints. A breakpoint on a line with no Lua moves to the next line that has
 some, and the IDE marks it there. The maps are read again at each run, after

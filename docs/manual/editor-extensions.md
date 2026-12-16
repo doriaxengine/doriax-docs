@@ -104,8 +104,8 @@ own keys, with any other modifiers added, and a shortcut that takes one raises a
 `F1`, `F2` and `F5` to `F11`, `Alt+F4`, and `Ctrl` with `A`, `C`, `D`, `F`, `H`, `O`, `Q`,
 `S`, `V`, `X`, `Y`, `Z` or `0`, so `Ctrl+Shift+S` and `Ctrl+Alt+C` are taken too. When two
 items ask for the same shortcut, the first one keeps it, and the other comes without, with
-a warning in the Output window. While a scene that plays has the
-keyboard, its keys go to the scene, not to shortcuts.
+a warning in the Output window. While a scene that plays has the keyboard, its keys go to
+the scene, not to shortcuts.
 
 ### UI functions
 
@@ -482,8 +482,8 @@ end)
 The engine runs what a script returns, as it does with a Lua script: a table with its
 `init` and `properties`. TypeScriptToLua makes `export default` a field named `default` of
 that table, where the engine does not look, so a script exports its functions and
-properties instead, as the template above does. A file with another dot in its name, as
-`types.d.ts`, is no script.
+properties instead, as the template above does. A declaration file, as `types.d.ts`, is no
+script.
 
 The editor runs no compiler: the plugin writes the Lua of each script to
 `Editor.scriptOutputPath()`, the project's `.doriax/scripts` folder, at the path the script
@@ -495,13 +495,14 @@ and exports read it as part of the Lua folder, so `require("ts.util")` finds
 it is built. Scripts have to be in the Lua folder.
 
 An export ships each script as its Lua, under the script's path with `.lua`, even when the
-plugin leaves its sources out, and while a script type is added, the other Lua files of
-`.doriax/scripts`, where a Lua file of the project's own of the same name comes first. A
-script with no Lua yet stops the export, and so does one with the name of a Lua script
-beside it. A folder the plugin leaves out, as `node_modules`, goes with its scripts.
-Renaming or deleting a script in the editor deletes its Lua, which the next build writes
-again. A script of a plugin that does not run, as in a project not trusted on this
-computer, has no Lua: Play says so in the Output window.
+plugin leaves its sources out, and of the other Lua files of `.doriax/scripts`, those the
+exported Lua requires by name, as `require("lualib_bundle")`, and those they require in
+turn. A file an older build left there ships only when one requires it, and a Lua file of
+the project's own of the same name comes first. A script with no Lua yet stops the export,
+and so does one with the name of a Lua script beside it. A folder the plugin leaves out, as
+`node_modules`, goes with its scripts. Renaming or deleting a script in the editor deletes
+its Lua, which the next build writes again. A script of a plugin that does not run, as in a
+project not trusted on this computer, has no Lua: Play says so in the Output window.
 
 A plugin uses either this or [`setScriptSource`](#scripts-made-from-other-files) for a
 language: a script type attaches the sources, and `setScriptSource` keeps the Lua in the
@@ -827,7 +828,9 @@ end)
 ```
 
 A function that returns a text, or `false`, or raises an error, stops Play before it starts,
-as for [exports](#stopping-an-export). A program's function can't return one, as the function
+as for [exports](#stopping-an-export). So does a plugin whose C++ editor part is still
+building, as when the project just opened: its `beforePlay` would be missed. One whose
+editor part did not start is said in the Output window, and Play goes on without it. A program's function can't return one, as the function
 that started it has ended: it calls `Editor.stopPlay(reason)`, which stops Play, with the
 reason in the Output window, and the programs it still waits for. **Stop** while Play waits
 stops them too, and their functions are not called. `Editor.stopPlay` also stops a scene that
