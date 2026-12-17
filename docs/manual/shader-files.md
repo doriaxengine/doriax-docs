@@ -15,7 +15,7 @@ A [shader graph](../editor/shader-graphs.md) (`.shader`) is the same thing drawn
 nodes: the editor turns it into a shader file and from then on nothing tells them apart.
 Everything below holds for both.
 
-For GPU calculations on buffers, see [Compute Shaders](compute-shaders.md).
+For GPU calculations on buffers and 2D storage images, see [Compute Shaders](compute-shaders.md).
 Those programs use a standalone `.comp` file with its own `main()` function.
 
 ## A first file

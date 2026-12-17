@@ -286,7 +286,12 @@ these options per invocation. Relative paths resolve from the working directory.
 ```bash
 doriax-editor shaders --out ./shaders --shader mesh:Uv1,Nor --backend opengles
 doriax-editor shaders --out ./shaders --compute scale.comp --backend opengl
+doriax-editor shaders --out ./shaders --compute gradient.comp --backend opengl --format json
 ```
+
+For the [storage image example](../manual/compute-shaders.md#write-a-2d-storage-image),
+inspect `stages[0].storageImages` in the JSON output. Use each entry's `name`
+when binding the texture in C++. The numeric `binding` can vary by backend.
 
 ### Options
 

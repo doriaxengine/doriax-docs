@@ -6,8 +6,8 @@ description: ComputeRender C++ API for loading and dispatching standalone comput
 
 **C++ only.** Include `Doriax.h` and use `doriax::ComputeRender`. The object
 owns a compute pipeline and its shader. It cannot be copied. The caller owns
-the storage buffers. See [Compute Shaders](../../manual/compute-shaders.md)
-for a complete GLSL and C++ example.
+the buffers and textures. See [Compute Shaders](../../manual/compute-shaders.md)
+for GLSL and C++ examples.
 
 ## Methods
 
@@ -23,7 +23,8 @@ for a complete GLSL and C++ example.
 ```cpp
 bool dispatch(int x, int y, int z,
               const std::vector<Storage>& buffers,
-              const std::vector<Uniforms>& uniforms = {});
+              const std::vector<Uniforms>& uniforms = {},
+              const std::vector<Image>& images = {});
 ```
 
 Call on the render thread between graphics passes. Each axis specifies a
@@ -32,10 +33,15 @@ Pass `{}` for a program without storage buffers. A successful call submits
 the work and returns `true`. It does not wait for GPU completion.
 
 The call returns `false` if the pipeline is unavailable, a count is out of
-range, or the supplied blocks fail validation. Supply each declared block
-once, in any order. The compiler supports up to eight storage buffers and
-eight uniform blocks, subject to device limits. Textures, samplers and storage
-images are currently unsupported.
+range, or a binding fails validation. Supply each declared resource once,
+in any order within its list. For an image-only shader, use
+`dispatch(x, y, 1, {}, {}, {{"dest", &texture}})`.
+
+The compiler accepts up to eight storage buffers, eight uniform blocks and
+four storage images per dispatch, subject to device limits. On D3D11, writable
+storage buffers and storage images share eight UAV slots. Read-only buffers
+do not count toward that limit. Compute stages cannot bind sampled textures
+or samplers.
 
 ## Binding types
 
@@ -43,7 +49,38 @@ images are currently unsupported.
 | --- | --- | --- |
 | `ComputeRender::Storage` | `std::string name`, `BufferRender* buffer` | GLSL block name and a live `BufferType::STORAGE_BUFFER`. Writable blocks require `BufferUsage::IMMUTABLE`. |
 | `ComputeRender::Uniforms` | `std::string name`, `const void* data`, `unsigned int size` | GLSL block name, data laid out according to std140, and the block size in bytes rounded up to a multiple of 16. |
+| `ComputeRender::Image` | `std::string name`, `TextureRender* texture` | GLSL image uniform name and a live storage image with the declared format. Bind each image only once per dispatch. |
 
 `IMMUTABLE` restricts CPU updates. A compute shader can write to the buffer.
 A writable buffer may occupy only one binding per dispatch. Read-only blocks
 can also use `DYNAMIC` or `STREAM` buffers.
+
+## Storage image formats and sampling
+
+Use these `TextureRender` methods on the render thread after graphics setup.
+
+| C++ signature | Behaviour |
+| --- | --- |
+| `static bool supportsStorageImage(ColorFormat format, bool readWrite = false)` | Checks compute, sampling and image write support. Pass `true` to require image reads as well. |
+| `bool createStorageImage(const std::string& label, int width, int height, ColorFormat format)` | Creates a single-mip 2D texture for compute writes and later sampling. Use positive dimensions within device limits. Destroy the previous texture before recreating it. |
+| `void destroyTexture()` | Releases the texture, its views and sampler. |
+
+| GLSL layout | C++ format | Sampling in a later graphics pass |
+| --- | --- | --- |
+| `rgba8` | `ColorFormat::RGBA` | Linear when supported, otherwise nearest |
+| `rgba16f` | `ColorFormat::RGBA16F` | Linear when supported, otherwise nearest |
+| `r32f` | `ColorFormat::R32F` | Always nearest |
+
+Declare a writable `image2D`. Use `writeonly` for stores alone or omit the
+access qualifier for reads and writes. OpenGL ES permits reads and writes
+together only for `r32f` among these formats. Read-only images, arrays,
+multisampled images and 3D images are unsupported.
+
+For portable graphics shaders sampling `R32F`, use the following annotations
+with your texture and sampler names. They work even when the device cannot
+linearly filter 32-bit floats.
+
+```glsl
+#pragma image_sample_type u_heightTexture unfilterable_float
+#pragma sampler_type u_heightSampler nonfiltering
+```

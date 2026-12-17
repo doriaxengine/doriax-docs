@@ -1,5 +1,5 @@
 ---
-description: Compile a standalone GLSL compute shader and dispatch it from C++ with storage buffers and uniforms.
+description: Compile a standalone GLSL compute shader and dispatch it from C++ with storage buffers, uniforms and 2D storage images.
 ---
 
 # Compute Shaders
@@ -7,7 +7,8 @@ description: Compile a standalone GLSL compute shader and dispatch it from C++ w
 A compute shader runs a calculation on the GPU. This example transforms 64 floats
 with `output = input * scale + bias` and leaves the result in a buffer for another
 GPU operation. It uses [ComputeRender](../reference/classes/computerender.md),
-a C++ API for standalone compute passes.
+a C++ API for standalone compute passes. To generate a texture, jump to
+[Write a 2D storage image](#write-a-2d-storage-image).
 
 ## Write the shader
 
@@ -132,3 +133,75 @@ up to 16-byte alignment, so the example passes 32 bytes. For runtime arrays,
 allocate enough space for every index the shader accesses. The renderer can
 check the minimum block size but cannot infer the number of elements the
 shader will use.
+
+## Write a 2D storage image
+
+A storage image lets a compute shader write texels that a later graphics
+pass can sample. Save this shader as `gradient.comp`. Each 8 × 8 workgroup
+writes a tile. The bounds check skips threads outside the last row or column
+of tiles.
+
+```glsl
+#version 450
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(rgba16f) uniform writeonly image2D dest;
+
+void main() {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    ivec2 size = imageSize(dest);
+    if (any(greaterThanEqual(p, size))) return;
+
+    vec2 uv = (vec2(p) + 0.5) / vec2(size);
+    imageStore(dest, p, vec4(uv, 0.0, 1.0));
+}
+```
+
+```bash
+doriax-editor shaders --compute gradient.comp --out ./compute --backend opengl
+```
+
+Copy the generated file into the game's `compute` asset directory. Call
+`init()` after the view loads and `run()` between graphics passes on the
+render thread. The two empty lists stand for buffers and uniform blocks.
+The final list binds the texture by the GLSL uniform name `dest`.
+
+```cpp
+#include "Doriax.h"
+
+struct GradientPass {
+    static constexpr int width = 513, height = 257;
+    doriax::ComputeRender program;
+    doriax::TextureRender texture;
+
+    bool init() {
+        using namespace doriax;
+        if (!TextureRender::supportsStorageImage(ColorFormat::RGBA16F) ||
+            !program.load("asset://compute/gradient_glsl430.sdat"))
+            return false;
+        if (!texture.createStorageImage("Gradient", width, height, ColorFormat::RGBA16F)) {
+            program.destroy();
+            return false;
+        }
+        return true;
+    }
+
+    bool run() {
+        return program.dispatch((width + 7) / 8, (height + 7) / 8, 1,
+                                {}, {}, {{"dest", &texture}});
+    }
+
+    void destroy() {
+        program.destroy();
+        texture.destroyTexture();
+    }
+};
+```
+
+The dispatch submits 65 × 33 workgroups. A later graphics pass can sample
+`texture` directly. Red increases along X and green along Y. Keep the texture
+alive through its last use and call `destroy()` before graphics shutdown.
+
+For a later compute pass that reads and writes the image, remove `writeonly`
+from that pass's declaration and use `imageLoad` and `imageStore`. Check
+`TextureRender::supportsStorageImage(format, true)` first. OpenGL ES requires
+`r32f` for this access mode. See [storage image formats and sampling](../reference/classes/computerender.md#storage-image-formats-and-sampling).
