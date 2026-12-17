@@ -1,5 +1,5 @@
 ---
-description: Compile a standalone GLSL compute shader and dispatch it from C++ with storage buffers, uniforms and 2D storage images.
+description: Compile a standalone GLSL compute shader and dispatch it from C++ with storage buffers, uniforms and 2D or 3D storage images.
 ---
 
 # Compute Shaders
@@ -7,8 +7,8 @@ description: Compile a standalone GLSL compute shader and dispatch it from C++ w
 A compute shader runs a calculation on the GPU. This example transforms 64 floats
 with `output = input * scale + bias` and leaves the result in a buffer for another
 GPU operation. It uses [ComputeRender](../reference/classes/computerender.md),
-a C++ API for standalone compute passes. To generate a texture, jump to
-[Write a 2D storage image](#write-a-2d-storage-image).
+a C++ API for standalone compute passes. To generate a texture, see the
+[2D gradient](#write-a-2d-storage-image) or the [3D volume](#write-a-3d-storage-image).
 
 ## Write the shader
 
@@ -205,3 +205,68 @@ For a later compute pass that reads and writes the image, remove `writeonly`
 from that pass's declaration and use `imageLoad` and `imageStore`. Check
 `TextureRender::supportsStorageImage(format, true)` first. OpenGL ES requires
 `r32f` for this access mode. See [storage image formats and sampling](../reference/classes/computerender.md#storage-image-formats-and-sampling).
+
+## Write a 3D storage image
+
+Save this shader as `volume.comp`. Each thread writes one voxel. The red,
+green and blue channels store the voxel's X, Y and Z coordinates, so you can
+check which slice a later pass reads.
+
+```glsl
+#version 450
+layout(local_size_x = 4, local_size_y = 4, local_size_z = 4) in;
+layout(rgba16f) uniform writeonly image3D dest;
+
+void main() {
+    ivec3 p = ivec3(gl_GlobalInvocationID);
+    if (any(greaterThanEqual(p, imageSize(dest)))) return;
+    imageStore(dest, p, vec4(vec3(p), 1.0));
+}
+```
+
+```bash
+doriax-editor shaders --compute volume.comp --out ./compute --backend opengl
+```
+
+Copy `compute/volume_glsl430.sdat` into the game's `compute` asset directory.
+Call `init()` after the view loads, then `run()` on the render thread between
+graphics passes. The third argument to `dispatch` counts workgroups along Z.
+
+```cpp
+#include "Doriax.h"
+
+struct VolumePass {
+    static constexpr int width = 13, height = 9, depth = 7;
+    doriax::ComputeRender program;
+    doriax::TextureRender volume;
+
+    bool init() {
+        using namespace doriax;
+        if (!TextureRender::supportsStorageImage(ColorFormat::RGBA16F) ||
+            !program.load("asset://compute/volume_glsl430.sdat"))
+            return false;
+        if (!volume.createStorageImage3D("Coordinates", width, height, depth,
+                                         ColorFormat::RGBA16F)) {
+            program.destroy();
+            return false;
+        }
+        return true;
+    }
+
+    bool run() {
+        return program.dispatch((width + 3) / 4, (height + 3) / 4, (depth + 3) / 4,
+                                {}, {}, {{"dest", &volume}});
+    }
+
+    void destroy() {
+        program.destroy();
+        volume.destroyTexture();
+    }
+};
+```
+
+The 4 × 3 × 2 workgroups cover all 819 voxels. The bounds check skips
+threads outside the volume on each axis. In a later graphics pass, sampling
+the center of the last voxel with a 3D sampler returns `(12, 8, 6, 1)`.
+Keep the volume alive through that pass and call `destroy()` before graphics
+shutdown.

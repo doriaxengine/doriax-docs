@@ -38,7 +38,8 @@ in any order within its list. For an image-only shader, use
 `dispatch(x, y, 1, {}, {}, {{"dest", &texture}})`.
 
 The compiler accepts up to eight storage buffers, eight uniform blocks and
-four storage images per dispatch, subject to device limits. On D3D11, writable
+four storage images per dispatch, subject to device limits. Both 2D and 3D
+images count toward the same limit. On D3D11, writable
 storage buffers and storage images share eight UAV slots. Read-only buffers
 do not count toward that limit. Compute stages cannot bind sampled textures
 or samplers.
@@ -49,7 +50,7 @@ or samplers.
 | --- | --- | --- |
 | `ComputeRender::Storage` | `std::string name`, `BufferRender* buffer` | GLSL block name and a live `BufferType::STORAGE_BUFFER`. Writable blocks require `BufferUsage::IMMUTABLE`. |
 | `ComputeRender::Uniforms` | `std::string name`, `const void* data`, `unsigned int size` | GLSL block name, data laid out according to std140, and the block size in bytes rounded up to a multiple of 16. |
-| `ComputeRender::Image` | `std::string name`, `TextureRender* texture` | GLSL image uniform name and a live storage image with the declared format. Bind each image only once per dispatch. |
+| `ComputeRender::Image` | `std::string name`, `TextureRender* texture` | GLSL image uniform name and a live storage image matching the declared format and dimensionality. Bind each image only once per dispatch. |
 
 `IMMUTABLE` restricts CPU updates. A compute shader can write to the buffer.
 A writable buffer may occupy only one binding per dispatch. Read-only blocks
@@ -62,8 +63,15 @@ Use these `TextureRender` methods on the render thread after graphics setup.
 | C++ signature | Behaviour |
 | --- | --- |
 | `static bool supportsStorageImage(ColorFormat format, bool readWrite = false)` | Checks compute, sampling and image write support. Pass `true` to require image reads as well. |
-| `bool createStorageImage(const std::string& label, int width, int height, ColorFormat format)` | Creates a single-mip 2D texture for compute writes and later sampling. Use positive dimensions within device limits. Destroy the previous texture before recreating it. |
+| `bool createStorageImage(const std::string& label, int width, int height, ColorFormat format)` | Creates a single-mip 2D texture for compute writes and later sampling. |
+| `bool createStorageImage3D(const std::string& label, int width, int height, int depth, ColorFormat format)` | Creates a single-mip volume for compute writes and later sampling. All three dimensions must fit the device's 3D texture limit. |
 | `void destroyTexture()` | Releases the texture, its views and sampler. |
+
+Use positive dimensions and destroy the previous texture before recreating it.
+Bind a texture from `createStorageImage` to `image2D` and one from
+`createStorageImage3D` to `image3D`, even when the volume has depth 1.
+A mismatch makes `dispatch` return `false`. See the
+[3D example](../../manual/compute-shaders.md#write-a-3d-storage-image).
 
 | GLSL layout | C++ format | Sampling in a later graphics pass |
 | --- | --- | --- |
@@ -71,10 +79,10 @@ Use these `TextureRender` methods on the render thread after graphics setup.
 | `rgba16f` | `ColorFormat::RGBA16F` | Linear when supported, otherwise nearest |
 | `r32f` | `ColorFormat::R32F` | Always nearest |
 
-Declare a writable `image2D`. Use `writeonly` for stores alone or omit the
+Use `writeonly` for stores alone or omit the
 access qualifier for reads and writes. OpenGL ES permits reads and writes
-together only for `r32f` among these formats. Read-only images, arrays,
-multisampled images and 3D images are unsupported.
+together only for `r32f` among these formats. Read-only images, arrays and
+multisampled images are unsupported.
 
 For portable graphics shaders sampling `R32F`, use the following annotations
 with your texture and sampler names. They work even when the device cannot

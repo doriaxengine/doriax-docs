@@ -289,9 +289,14 @@ doriax-editor shaders --out ./shaders --compute scale.comp --backend opengl
 doriax-editor shaders --out ./shaders --compute gradient.comp --backend opengl --format json
 ```
 
-For the [storage image example](../manual/compute-shaders.md#write-a-2d-storage-image),
-inspect `stages[0].storageImages` in the JSON output. Use each entry's `name`
-when binding the texture in C++. The numeric `binding` can vary by backend.
+For the [2D](../manual/compute-shaders.md#write-a-2d-storage-image) and
+[3D](../manual/compute-shaders.md#write-a-3d-storage-image) examples, inspect
+`stages[0].storageImages` in the JSON output. Each entry gives the GLSL
+`name`, `type` (`image2D` or `image3D`), `format` and `writeonly` flag. Bind
+by name in C++ since the numeric `binding` can vary by backend.
+
+Binary compute shaders with a 3D image use `.sdat` v6. Programs with only
+2D storage images still use v5, and those without storage images use v4.
 
 ### Options
 
