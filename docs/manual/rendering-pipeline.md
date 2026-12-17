@@ -252,7 +252,7 @@ contribution — ambient light is never shadowed. See
 
 ![Linear fog fading distant houses, with the FogComponent settings](../assets/screenshots/editor-fog.png)
 
-`Fog` adds atmospheric depth. Two modes are available:
+The [Fog](../reference/classes/fog.md) component supports three distance models.
 
 | Mode | Effect |
 | --- | --- |
@@ -287,6 +287,46 @@ left for it keeps the plain fog color, and the build says so.
 ```cpp
 fog.setSkyBlend(1.0f);
 ```
+
+### Height fog
+
+To fill a valley with mist while keeping the peaks clear, enable **Height Fog** in
+the Fog component. Set **Base Height** to the world Y where the mist should start
+to thin. Below that level the density stays constant. Above it, **Height Falloff**
+controls how quickly density drops. With a falloff of `0.1`, the density 10 units
+above the base is about 37% of the density at the base.
+
+=== "C++"
+    ```cpp
+    Fog fog(&scene);
+    fog.setType(FogType::EXPONENTIAL);
+    fog.setDensity(0.02f);
+    fog.setHeightEnabled(true);
+    fog.setBaseHeight(5.0f);
+    fog.setHeightFalloff(0.1f);
+    ```
+
+=== "Lua"
+    ```lua
+    local fog = Fog(scene)
+    fog.type = FogType.EXPONENTIAL
+    fog.density = 0.02
+    fog.heightEnabled = true
+    fog.baseHeight = 5
+    fog.heightFalloff = 0.1
+    ```
+
+Height fog works with all three distance models and **Sky Blend**. The shader
+integrates density along the sightline, so a hilltop seen through a valley can
+still look hazy. Perspective rays start at the eye. Orthographic rays start on
+the near plane, including when the near clip distance is negative. In planar
+reflections, the reflected view accounts for the path from the surface to the
+reflected object. The mirror or water accounts for the path to the viewer.
+
+Set **Height Falloff** to zero for uniform fog measured in world units. Turn
+**Height Fog** off to restore the original depth calculation. Existing scenes
+start with it off. This analytic effect uses the mesh and water shaders and
+does not produce volumetric light shafts.
 
 ## Skybox
 

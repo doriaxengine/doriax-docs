@@ -11,7 +11,7 @@ description: Fog API reference (C++ and Lua).
 
 Applies atmospheric fog to a scene. Fog blends the scene's rendered colour towards a fog colour based on the depth of each fragment from the camera, simulating haze, mist, or distance-based visibility falloff.
 
-Three fog models are supported: linear, exponential, and squared-exponential.
+Linear, exponential and squared-exponential fog all support [height fog](../../manual/rendering-pipeline.md#height-fog).
 
 ### Properties
 
@@ -21,8 +21,11 @@ Three fog models are supported: linear, exponential, and squared-exponential.
 | Vector3 | [color](#color) | `(0.8, 0.8, 0.8)` | C++ \| Lua |
 | float | [density](#density) | `0.01` | C++ \| Lua |
 | float | [linearStart](#linearstart-linearend) | `10.0` | C++ \| Lua |
-| float | [linearEnd](#linearstart-linearend) | `100.0` | C++ \| Lua |
+| float | [linearEnd](#linearstart-linearend) | `60.0` | C++ \| Lua |
 | float | [skyBlend](#skyblend) | `0.0` | C++ \| Lua |
+| bool | [heightEnabled](#heightenabled) | `false` | C++ \| Lua |
+| float | [baseHeight](#baseheight) | `0.0` | C++ \| Lua |
+| float | [heightFalloff](#heightfalloff) | `0.1` | C++ \| Lua |
 
 ### Methods
 
@@ -35,6 +38,9 @@ Three fog models are supported: linear, exponential, and squared-exponential.
 | void | [setLinearEnd](#linearstart-linearend) | C++ |
 | void | [setLinearStartEnd](#linearstart-linearend) | C++ \| Lua |
 | void | [setSkyBlend](#skyblend) | C++ |
+| void | [setHeightEnabled](#heightenabled) | C++ |
+| void | [setBaseHeight](#baseheight) | C++ |
+| void | [setHeightFalloff](#heightfalloff) | C++ |
 | [FogComponent](fogcomponent.md) | `getFogComponent` | Lua |
 
 ## Enumerations
@@ -80,7 +86,7 @@ The fog calculation model.
 * *Setter*: void **setColor**(float red, float green, float blue)
 * *Getter*: Vector3 **getColor**() const
 
-The fog colour in linear space. Match this to your sky colour for a natural-looking effect, or let [skyBlend](#skyblend) take the sky's own.
+The fog colour in sRGB. Match this to your sky colour for a natural-looking effect, or let [skyBlend](#skyblend) take the sky's own.
 
 ---
 
@@ -99,7 +105,7 @@ The density coefficient for `EXPONENTIAL` and `EXPONENTIALSQUARED` modes. Larger
 * *Setter*: void **setLinearStartEnd**(float start, float end)
 * *Getter*: float **getLinearStart**() / **getLinearEnd**() const
 
-The near and far clip distances for `LINEAR` fog. Objects closer than `linearStart` are unaffected; objects beyond `linearEnd` are fully in the fog colour.
+The distances where `LINEAR` fog begins and reaches full opacity. With height fog enabled, the shader weights the distance by the density along the ray.
 
 ---
 
@@ -109,3 +115,36 @@ The near and far clip distances for `LINEAR` fog. Objects closer than `linearSta
 * *Getter*: float **getSkyBlend**() const
 
 How much the fog takes the color of the sky behind each point, from 0 (the fog color only) to 1 (the sky's only). Far things then fade into the sky behind them: blue at noon, gold toward a low sun. It reads the sky's lighting maps, so it needs a Sky with a cube map or a [shader file](../../manual/shader-files.md#sky); without one the fog keeps its color.
+
+---
+
+### heightEnabled
+
+* *Setter*: void **setHeightEnabled**(bool heightEnabled)
+* *Getter*: bool **getHeightEnabled**() const
+
+Enables distance weighting by height. The path starts at the eye for perspective
+cameras and at the near plane for orthographic cameras. Disabling this option
+restores the original depth calculation and preserves the height settings.
+
+---
+
+### baseHeight
+
+* *Setter*: void **setBaseHeight**(float baseHeight)
+* *Getter*: float **getBaseHeight**() const
+
+World Y where the density starts to decrease. At and below this level, the
+relative density is 1.
+
+---
+
+### heightFalloff
+
+* *Setter*: void **setHeightFalloff**(float heightFalloff)
+* *Getter*: float **getHeightFalloff**() const
+
+Exponential decay per world unit. At height `h` above the base, the relative
+density is `exp(-heightFalloff * h)`. The renderer treats negative values as
+zero. At zero the density is uniform and distances remain in world units while
+`heightEnabled` is true.
