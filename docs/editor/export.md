@@ -121,12 +121,16 @@ The shader list is populated automatically from every saved scene, including a l
 of the currently open scenes — so a component added since the last save (for example a
 shadow-casting 2D light) is already accounted for.
 
-The editor records a scene's variants while drawing it and saves them in the scene file.
-Closed scenes, and every scene in a [command-line export](command-line.md#shader-variants-from-scenes),
-use the saved ones. If a scene file, or a bundle it uses, was changed outside the editor,
-the export warns and names the scene, since a missing variant makes the game exit at
-startup. Open and save the scene in the editor to update it. Changes to model or material
-files are not detected.
+During export the editor loads closed scenes and refreshes their saved variants. For
+supported 2D and UI scenes, it can determine the variants from the scene's components
+even in a [command-line export](command-line.md#shader-variants-from-scenes).
+
+If the editor cannot verify the list after a scene or one of its bundles changes, the
+export warning names the affected scenes. Open each one, let it finish drawing and
+save it. For objects created by scripts, run the scene in Play and make sure those
+objects appear before stopping. The game exits if it needs a missing variant.
+Changes to model or material files can go undetected. See
+[Where the set comes from](../manual/shader-variants.md#where-the-set-comes-from).
 
 Each entry shows where it came from:
 
@@ -467,10 +471,17 @@ options such as thread support.
 
 ## Build progress and cancellation
 
-While exporting, the window shows each phase, a progress bar (driven by the compiler's
-own progress output during Desktop/Web builds), and the last build log line. The full
-log streams to the **Output** panel. **Cancel** stops the export and terminates the
-running compiler processes.
+The export window counts scenes as it loads and saves them. Already open scenes skip
+the loading step. During Desktop and Web builds the progress bar follows the compiler's
+output. The **Output** panel shows the full log.
+
+Choose **Cancel** to stop the export, including any running compiler processes.
+Closing the editor window during export also requests cancellation. Once the export
+stops, you can dismiss the progress dialog and close the editor as usual.
+
+Cancellation keeps scene files already saved. If you cancel partway through saving,
+the editor rebuilds missing standalone sources in the project. On a large project this
+can take a few seconds after the export stops.
 
 ## The build cache
 

@@ -19,6 +19,7 @@ Creates meshes, loads models, builds sprites and tilemaps.
 | `createCylinder` | C++ \| Lua |
 | `createCapsule` | C++ \| Lua |
 | `createTorus` | C++ \| Lua |
+| `createSprite` | C++ |
 | `setSpriteFrameRect` | C++ |
 | `canMergeStaticModel` | C++ |
 | `canEditModelHierarchy` | C++ |
@@ -35,6 +36,15 @@ Creates meshes, loads models, builds sprites and tilemaps.
 | `cancelAsyncModelLoad` | C++ \| Lua |
 | `cancelAsyncModelLoads` | C++ \| Lua |
 | `cancelAllAsyncModelLoads` | C++ |
+
+## Sprite geometry
+
+`bool createSprite(SpriteComponent& sprite, MeshComponent& mesh, CameraComponent& camera)`
+builds a sprite quad in the supplied mesh using the camera type to position it.
+If the texture dimensions are still loading, the method returns `false` and leaves
+the existing vertex buffer intact. Retry after the texture loads. The editor uses
+this C++ method to determine [shader variants](../../manual/shader-variants.md)
+before the sprite has been drawn.
 
 ## Sprite frame rectangles
 

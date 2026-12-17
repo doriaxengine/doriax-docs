@@ -24,24 +24,22 @@ as well, alongside the built-in variant it falls back to when the file fails to 
 
 ## Where the set comes from
 
-Each scene keeps its own list in the `shaderKeys` field of its `.scene` file. The editor
-refreshes that list when it saves the scene, by walking the renderable components and
-reading the variant each one resolved to.
+Each scene stores its variants in the `shaderKeys` field of its `.scene` file.
+Saving merges variants from the scene's components and from objects the editor
+has drawn into the stored list. This preserves variants learned during earlier runs.
+A save drops entries for shader files or graphs deleted from the project. You can
+exclude other unwanted entries in the Export Window's **Shaders** list.
 
-The catch is that a component reports its variant only once **RenderSystem has loaded
-it**, and loading needs a live graphics context. The refresh therefore only sees what the
-editor has actually drawn. Two consequences:
+A [command-line export](../editor/command-line.md#shader-variants-from-scenes)
+can discover variants without drawing the scene. For example, it can reconstruct
+a sprite's geometry and read its material settings. The editor can verify the list
+before the first frame for 2D and UI scenes that use only supported components,
+such as sprites, images, text and progress bars with an image fill. Scenes with
+models, bundle instances or widgets that create extra objects may still need to
+be drawn.
 
-- Saving **merges** into the stored list instead of replacing it, so a component that has
-  not been rendered yet does not lose its variant from the file. Entries accumulate; the
-  only ones a save drops are those of a shader file or graph that was deleted from the
-  project, which no export could build. Drop other stale ones in the Export Window's
-  **Shaders** list.
-- A headless [`doriax-editor export`](../editor/command-line.md#export-build-a-project-to-a-target)
-  has no renderer, so it discovers nothing and exports exactly what the `.scene` files
-  already carry.
+Use **Play** to capture variants that depend on what happens at runtime.
 
-Opening the project in the editor and playing each scene once is what fills the list in.
 When Play finds variants that a scene file does not list yet, Stop adds them, including
 those of entities scripts created while it played, such as a HUD built from C++ or Lua, as
 long as they were drawn before Stop. A scene that only loaded during Play, such as a level
@@ -49,15 +47,16 @@ opened from the title menu, gets just its `shaderKeys` rewritten, and the rest o
 stays as it was.
 
 Each save also stores a `shaderKeysHash` of the rest of the scene and of the bundles its
-instances use. When the scene file or one of those bundles changed outside the editor, or
-the scene was saved before everything in it had loaded, the export warns:
+instances use. If a scene or bundle changed outside the editor, or the scene was
+saved while still loading, export warns when it cannot verify the list from the
+scene's components.
 
 ```
 Shader keys of Level1 may be out of date, and the game exits if it needs a missing shader. Open and save these scenes in the editor to update them.
 ```
 
-Opening the scene lets the editor draw what changed, and saving it then writes a complete
-list.
+Open the scene, wait for it to finish drawing and save it. If a script creates
+objects only during gameplay, make sure they appear during Play before you stop.
 
 ## Property reference
 

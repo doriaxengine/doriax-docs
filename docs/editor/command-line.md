@@ -147,10 +147,14 @@ Android export.
 
 ### Shader variants from scenes
 
-The command line draws nothing, so it exports the shader variants saved in each scene file
-(see [Shaders](export.md#shaders)). A scene changed outside the editor, or using a bundle
-that was, gets a warning, since a missing variant makes the game exit at startup. Open and
-save it in the editor, or list the variants with `--shader`.
+By default, export loads and saves the project's scenes, merging newly discovered
+[shader variants](../manual/shader-variants.md#where-the-set-comes-from) with their
+stored lists. The command line can derive variants for supported 2D and UI scenes
+without drawing them. It cannot observe objects created during Play.
+
+If export warns about a scene, open it in the editor, let it finish drawing and save
+it. Use Play to capture variants created by scripts. If you supply `--shader`, repeat
+it for **every** variant you need. The supplied list replaces automatic selection.
 
 ### List a project's scenes
 
