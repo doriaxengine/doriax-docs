@@ -33,7 +33,7 @@ The editor window is divided into a set of resizable panels:
 | Menu | Contents |
 | --- | --- |
 | **File** | New Project, Open Project (**Ctrl+O**), Recent Projects, Save (**Ctrl+S**), Save All (**Ctrl+Shift+S**), Save Project As, Export Project, Exit |
-| **Edit** | Undo, Redo, Duplicate, Delete, and [Editor Settings](editor-settings.md) |
+| **Edit** | [Search](#search-everywhere) (**Ctrl+K**), Undo, Redo, Duplicate, Delete, and [Editor Settings](editor-settings.md) |
 | **View** | Show or hide each panel, Detachable Windows, Reset Layout |
 | **Project** | [Project Settings](project-settings.md), Manage Scenes, Bundles, Reload Plugins, Empty Project Trash |
 | **Scene** | New Scene (3D / 2D / UI), Run, [Debug](code-editor.md#debugging-scripts), Pause, Resume, Stop, [Detach Camera](scene-view.md#detached-camera), [Full Screen](scene-view.md#full-screen), Remove Scene from Project |
@@ -50,6 +50,34 @@ saved, both ask where the project should live first.
 **Empty Project Trash** permanently deletes the project's trashed files and asks for
 confirmation first. **Remove Scene from Project** drops a scene from the project, after
 offering to save it if it has unsaved changes.
+
+## Search Everywhere
+
+Press **Ctrl+K** or choose **Edit → Search** to open **Search Everywhere**.
+Start typing, then choose a filter to narrow the results. For example, search for
+`LightComponent` and select **Components** to find the entities that use it, or
+select **Engine** to find its definition in the SDK.
+
+| Filter | What you can find |
+| --- | --- |
+| **Files** | Project files by name or relative path |
+| **Scenes** | Project scenes, including closed scenes |
+| **Entities** and **Components** | Entities in open scenes and the components attached to them |
+| **Text** | Matching lines in project files, including unsaved edits in the [Code Editor](code-editor.md) |
+| **Engine** | File paths and matching lines in the engine SDK, excluding `libs` and `workspaces` |
+| **Commands** | Enabled menu commands, including those added by plugins |
+
+Use **↑** and **↓** to select a match while you keep typing. Press **Enter** or
+double-click to open the selection or run a command. A text match opens at the
+matching line. An entity or component match selects the entity in its scene.
+
+To locate a file without opening it, click the result once and choose **Show in
+Resources**. Models, audio files, and fonts go straight to their folder. For a
+file-only search inside the browser, use [Search in Resources](resources.md#search-in-resources).
+
+Text search skips files on disk larger than 4 MiB and returns up to 500 matching
+lines from the project and another 500 from the SDK. Use a longer query to narrow
+the matches.
 
 ## Main workflows
 
@@ -108,11 +136,13 @@ assignments, and cascade deletes (a parent and its children restore together).
 
 ## Keyboard shortcuts
 
-**Help → Keyboard Shortcuts** shows this list inside the editor. On macOS, menu
+**Help → Keyboard Shortcuts** lists common shortcuts inside the editor. On macOS, menu
 shortcuts use **Command** instead of Ctrl.
 
 | Shortcut | Action |
 | --- | --- |
+| **Ctrl+K** | Open [Search Everywhere](#search-everywhere) |
+| **Ctrl+F** | [Search project files](resources.md#search-in-resources) when Resources has focus |
 | **Ctrl+O** | Open project |
 | **Ctrl+S** | Save the current scene or script |
 | **Ctrl+Shift+S** | Save all scenes, scripts, and the project |

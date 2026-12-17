@@ -22,6 +22,11 @@ environment.
 | Animation | Timeline, keyframes, sprite animation, skeletal animation, and morph tracks |
 | Output | Build logs, export messages, and diagnostics |
 
+Press **Ctrl+K** to [search the editor](../editor/index.md#search-everywhere) for
+files, code, scenes, entities, components, or commands. To find an asset by name or
+path, click the magnifying glass in [Resources](../editor/resources.md#search-in-resources)
+or press **Ctrl+F** with that panel focused.
+
 ## 3D scenes
 
 Edit 3D scenes with cameras, lighting, models, and play mode. Position entities with

@@ -1,5 +1,5 @@
 ---
-description: Importing, browsing, previewing, and organizing resources in the Doriax editor.
+description: Importing, searching, previewing, and organizing resources in the Doriax editor.
 ---
 
 # Resources Browser
@@ -9,6 +9,28 @@ import new files, preview existing resources, drag assets into scenes, and assig
 to components.
 
 ![The Resources Browser showing model thumbnails](../assets/screenshots/resources-browser.png)
+
+## Search in Resources
+
+Click the magnifying glass in the **Resources** toolbar or press **Ctrl+F** while
+the panel has focus. The search field opens inside the panel. Type part of a file
+name or path to search all project folders, even when you are browsing a subfolder.
+
+Each result shows a thumbnail or file icon, the file name, and its folder. If several
+folders contain `player.png`, try `sprites/player.png` to narrow the list.
+
+- Use **↑** and **↓** to select a result while typing. Press **Enter** or double-click
+  to open it. Models, audio files, and fonts open their containing folder.
+- Click the folder button beside a result to leave the search and select the file
+  in its folder.
+- Drag a result into a [compatible editor window](#dragging-assets-out-of-the-browser)
+  to use it. Dropping it on a folder in the directory tree moves that file and
+  closes the search.
+- Press **Esc** or click **×** to close the search and return to the folder you
+  were browsing.
+
+For file contents, scenes, entities, components, or editor commands, use
+[Search Everywhere](index.md#search-everywhere) (**Ctrl+K**).
 
 ## Supported resource types
 
