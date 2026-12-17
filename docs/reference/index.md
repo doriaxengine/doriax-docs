@@ -101,6 +101,7 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 
 ## Core
 
+- [ComputeRender](classes/computerender.md) (C++ only)
 - [Engine](classes/engine.md)
 - [EntityManager](classes/entitymanager.md)
 - [EntityRegistry](classes/entityregistry.md)

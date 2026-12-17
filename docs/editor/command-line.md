@@ -12,6 +12,7 @@ servers and CI want. `benchmark` opens a window, times a scene, prints JSON, and
 ```bash
 doriax-editor export    --project <path> --out <dir> [options]
 doriax-editor shaders   --out <dir> --shader <spec> [options]
+doriax-editor shaders   --out <dir> --compute <file.comp> [options]
 doriax-editor ide       --project <path>
 doriax-editor benchmark --project <path> [--scene <scene>] [options]
 doriax-editor debug     --project <path> [--trust]
@@ -278,11 +279,13 @@ instead: both would build into the same folder.
 
 ## `shaders` — generate shader files standalone
 
-Compiles shader variants directly to an output directory, without exporting a whole
-project. Use it to pre-bake a shader cache or produce shader data for custom tooling.
+Compile one or more graphics variants with `--shader` or one standalone
+[compute shader](../manual/compute-shaders.md) with `--compute`. Choose one of
+these options per invocation. Relative paths resolve from the working directory.
 
 ```bash
 doriax-editor shaders --out ./shaders --shader mesh:Uv1,Nor --backend opengles
+doriax-editor shaders --out ./shaders --compute scale.comp --backend opengl
 ```
 
 ### Options
@@ -292,7 +295,8 @@ doriax-editor shaders --out ./shaders --shader mesh:Uv1,Nor --backend opengles
 | `-o`, `--out <path>` | **Required.** Destination directory for the generated shader files. |
 | `--format <format>` | Output format: `binary` (default, also `sdat`), `header`, or `json`. |
 | `--backend <list>` | Graphic backend(s) to compile for. Repeatable or a list. Defaults to **all** supported backends. |
-| `--shader <spec>` | **Required.** Shader(s) to generate. Repeatable (see [Shader specs](#shader-specs)). |
+| `--shader <spec>` | Graphics variant to generate. Repeat for multiple [shader specs](#shader-specs). |
+| `--compute <file.comp>` | Compile one GLSL compute program. Use `binary` for the runtime or `json` to inspect the generated shader and bindings. The `header` format is unavailable for compute. |
 | `-h`, `--help` | Show usage for this subcommand. |
 
 ## `ide` — write the IDE files

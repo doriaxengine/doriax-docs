@@ -125,6 +125,7 @@ nav:
       - Rendering Pipeline: 'manual/rendering-pipeline.md'
       - Shader Variants: 'manual/shader-variants.md'
       - Shader Files: 'manual/shader-files.md'
+      - Compute Shaders: 'manual/compute-shaders.md'
       - Multiple Resolutions: 'manual/multiple-resolutions.md'
       - User Interface: 'manual/user-interface.md'
       - Rich Text: 'manual/rich-text.md'
