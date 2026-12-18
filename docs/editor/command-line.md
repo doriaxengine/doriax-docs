@@ -285,7 +285,8 @@ these options per invocation. Relative paths resolve from the working directory.
 
 ```bash
 doriax-editor shaders --out ./shaders --shader mesh:Uv1,Nor --backend opengles
-doriax-editor shaders --out ./shaders --shader froxel --shader volmesh:Ult,Vc4,Fog --shader volwater:Fog --backend opengl
+doriax-editor shaders --out ./shaders --shader froxel --shader froxel:Tmp \
+  --shader volmesh:Ult,Vc4,Fog --shader volwater:Fog --backend opengl
 doriax-editor shaders --out ./shaders --compute scale.comp --backend opengl
 doriax-editor shaders --out ./shaders --compute gradient.comp --backend opengl --format json
 ```

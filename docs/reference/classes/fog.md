@@ -27,6 +27,7 @@ Linear, exponential and squared-exponential fog all support [height fog](../../m
 | float | [baseHeight](#baseheight) | `0.0` | C++ \| Lua |
 | float | [heightFalloff](#heightfalloff) | `0.1` | C++ \| Lua |
 | bool | [volumetricEnabled](#volumetricenabled) | `false` | C++ \| Lua |
+| bool | [volumetricTemporal](#volumetrictemporal) | `true` | C++ \| Lua |
 | float | [volumetricDistance](#volumetricdistance) | `100.0` | C++ \| Lua |
 | float | [volumetricAnisotropy](#volumetricanisotropy) | `0.5` | C++ \| Lua |
 
@@ -45,6 +46,7 @@ Linear, exponential and squared-exponential fog all support [height fog](../../m
 | void | [setBaseHeight](#baseheight) | C++ |
 | void | [setHeightFalloff](#heightfalloff) | C++ |
 | void | [setVolumetricEnabled](#volumetricenabled) | C++ |
+| void | [setVolumetricTemporal](#volumetrictemporal) | C++ |
 | void | [setVolumetricDistance](#volumetricdistance) | C++ |
 | void | [setVolumetricAnisotropy](#volumetricanisotropy) | C++ |
 | [FogComponent](fogcomponent.md) | `getFogComponent` | Lua |
@@ -165,6 +167,18 @@ zero. At zero the density is uniform and distances remain in world units while
 Enables light scattering from the first active directional light with positive
 intensity. Its shadows shape the shafts. See [volumetric fog](../../manual/rendering-pipeline.md#volumetric-fog)
 for camera support, examples and export requirements.
+
+---
+
+### volumetricTemporal
+
+* *Setter*: void **setVolumetricTemporal**(bool volumetricTemporal)
+* *Getter*: bool **getVolumetricTemporal**() const
+
+Enables [temporal reprojection](../../manual/rendering-pipeline.md#temporal-reprojection)
+for directional shadows when `volumetricEnabled` is true. Defaults to `true`.
+Setting it to `false` releases the two history textures and keeps volumetric
+fog active.
 
 ---
 

@@ -292,7 +292,7 @@ float visibility(vec2 atlasUV, float referenceDepth) {
 }
 ```
 
-Pass the depth texture as the final argument to
+Pass the depth texture as the `shadowAtlas` argument to
 [`dispatch`](../reference/classes/computerender.md#dispatch). For example,
 a shader with a `Params` block and a writable image named `volume` can use
 the depth texture from a completed shadow pass.
@@ -306,3 +306,41 @@ bool submitted = program.dispatch(groupsX, groupsY, 1, {},
 
 The atlas must have a valid sampling view and a comparison sampler. The caller
 owns the texture and must keep it alive through the dispatch.
+
+## Sample a 3D volume
+
+To read the previous frame's volume while writing the next one, alternate
+between two textures. The [temporal fog](rendering-pipeline.md#temporal-reprojection)
+pass does this with two RGBA8 volumes and also samples the shadow atlas.
+
+This example copies one volume into another. Use two equally sized, filterable
+RGBA8 storage images. Fill the source before the first dispatch.
+
+```glsl
+#version 450
+layout(local_size_x = 8, local_size_y = 8) in;
+layout(rgba8) uniform writeonly image3D dest;
+uniform texture3D prev;
+uniform sampler prev_smp;
+
+void main() {
+    ivec3 p = ivec3(gl_GlobalInvocationID);
+    ivec3 size = imageSize(dest);
+    if (any(greaterThanEqual(p, size))) return;
+    vec3 uv = (vec3(p) + 0.5) / vec3(size);
+    imageStore(dest, p, textureLod(sampler3D(prev, prev_smp), uv, 0.0));
+}
+```
+
+Pass the source as `sampledVolume` and the destination in the storage image
+list. The `nullptr` skips the shadow atlas. Swap the indices only after a
+successful dispatch. Here `volumes` holds two `TextureRender` objects and
+`readIndex` starts at zero.
+
+```cpp
+const int writeIndex = 1 - readIndex;
+if (program.dispatch((width + 7) / 8, (height + 7) / 8, depth, {}, {},
+                     {{"dest", &volumes[writeIndex]}}, nullptr, &volumes[readIndex])) {
+    readIndex = writeIndex;
+}
+```

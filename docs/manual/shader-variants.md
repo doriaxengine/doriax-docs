@@ -170,13 +170,20 @@ commands, but they are deprecated and will be removed in a later version.
 When a saved scene enables [volumetric fog](rendering-pipeline.md#volumetric-fog),
 the editor collects the built-in compute shader `froxel` and a matching
 `volmesh` or `volwater` variant for each mesh or water shader with `Fog`.
-It keeps the analytic variants for devices without compute support.
+The editor also collects `froxel:Tmp` when [Temporal Reprojection](rendering-pipeline.md#temporal-reprojection)
+is enabled. It keeps `froxel` for single-frame rendering and the analytic
+variants for devices without compute support.
 
-If only a script enables the effect, add `froxel` under **Export → Shaders**.
+If only a script enables volumetric fog, add `froxel` under **Export → Shaders**.
+Include `froxel:Tmp` too if the script will use temporal reprojection. If the
+scene already exports single-frame fog, adding `froxel:Tmp` is enough to
+enable the temporal option at runtime.
+
 For each affected shader, copy its properties and custom shader path to the
 corresponding volumetric type. For example, keep `mesh:Ult,Vc4,Fog` and add
 `volmesh:Ult,Vc4,Fog`. For `water:Fog,Dep`, add `volwater:Fog,Dep`.
-A missing compute shader leaves the scene with analytic fog. A missing
+A missing `froxel:Tmp` leaves single-frame fog available. A missing
+`froxel` leaves the scene with analytic fog. A missing
 volumetric variant can fall back to the matching analytic shader for that surface.
 
 ### Combinations that are easy to miss

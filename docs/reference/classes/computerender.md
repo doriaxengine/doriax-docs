@@ -25,7 +25,8 @@ bool dispatch(int x, int y, int z,
               const std::vector<Storage>& buffers,
               const std::vector<Uniforms>& uniforms = {},
               const std::vector<Image>& images = {},
-              TextureRender* shadowAtlas = nullptr);
+              TextureRender* shadowAtlas = nullptr,
+              TextureRender* sampledVolume = nullptr);
 ```
 
 Call on the render thread between graphics passes. Each axis specifies a
@@ -44,11 +45,16 @@ images count toward the same limit. On D3D11, writable
 storage buffers and storage images share eight UAV slots. Read-only buffers
 do not count toward that limit.
 
-The only sampled texture supported in a compute stage is a [2D shadow
-atlas](../../manual/compute-shaders.md#sample-a-shadow-atlas). Pass its
-`TextureRender*` as the last argument when the shader declares a depth texture
-and comparison sampler. Leave it null otherwise. Sampling requires at least one
-storage image and excludes storage buffers.
+A compute stage can sample one [2D shadow atlas](../../manual/compute-shaders.md#sample-a-shadow-atlas),
+one [3D volume](../../manual/compute-shaders.md#sample-a-3d-volume), or both.
+Pass the corresponding texture for each declared input and leave unused
+arguments null. Sampling requires at least one storage image and excludes
+storage buffers.
+
+| Argument | Requirements |
+| --- | --- |
+| `shadowAtlas` | 2D depth texture with a comparison sampler |
+| `sampledVolume` | Filterable 3D floating-point or normalized texture with a non-comparison sampler. The same image cannot also appear in `images`. |
 
 ## Binding types
 

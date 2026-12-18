@@ -342,8 +342,11 @@ how the shadows shape the light between the columns.
 === "Analytic fog"
     ![Bands of sunlight on the floor and columns of a hazy hall](../assets/screenshots/fog-analytic.png)
 
-=== "Volumetric fog"
+=== "Volumetric fog · single frame"
     ![Sunbeams cross the air above the same bands of light on the floor](../assets/screenshots/fog-volumetric.png)
+
+=== "Volumetric fog · temporal"
+    ![Smoother edges along the sunbeams after temporal accumulation](../assets/screenshots/fog-temporal.png)
 
 To enable the effect in code, configure the scene's Fog component while a
 directional light is active.
@@ -354,6 +357,7 @@ directional light is active.
     fog.setType(FogType::EXPONENTIAL);
     fog.setDensity(0.02f);
     fog.setVolumetricEnabled(true);
+    fog.setVolumetricTemporal(true);
     fog.setVolumetricDistance(60.0f);
     fog.setVolumetricAnisotropy(0.4f);
     ```
@@ -364,6 +368,7 @@ directional light is active.
     fog.type = FogType.EXPONENTIAL
     fog.density = 0.02
     fog.volumetricEnabled = true
+    fog.volumetricTemporal = true
     fog.volumetricDistance = 60
     fog.volumetricAnisotropy = 0.4
     ```
@@ -386,10 +391,35 @@ eye for perspective views or the near plane for orthographic views. Secondary
 cameras and planar reflections use analytic fog. UI and underwater views skip
 the volume. Devices without compute or compatible 3D storage images keep analytic fog.
 
+#### Temporal reprojection
+
+**Temporal Reprojection** (`volumetricTemporal`) is on by default when
+**Volumetric Fog** is enabled. It smooths the edges of light shafts cast by
+directional shadows. Turn it off to save **4.5 MiB** of GPU memory or to
+compare the result with a single frame.
+
+| Fog textures | Format | GPU memory |
+| --- | --- | ---: |
+| Integrated volume | RGBA16F | 4.5 MiB |
+| Two visibility histories | RGBA8 | 2 × 2.25 MiB |
+| **Total with temporal reprojection** | | **9 MiB** |
+
+With a stationary camera, each froxel combines a repeating cycle of eight
+offset shadow samples with a sample at its center. As the camera moves, the
+renderer projects each froxel into the previous view. It reuses the shadow
+visibility there and reduces its weight where shadows change. Fog density,
+light color and intensity still come from the current frame.
+
+A camera switch, a large camera jump, a projection change or a change to
+**Volume Distance** resets the history. The first frame uses the center
+sample alone. Without directional shadows, the renderer uses single-frame
+fog. It also falls back to single-frame fog if RGBA8 storage images or the
+temporal shader are unavailable.
+
 !!! tip "Enabling the effect from a script"
-    If the saved scene has **Volumetric Fog** off, include the
-    [volumetric shader variants](shader-variants.md#volumetric-fog) in the export
-    before enabling it at runtime.
+    If the saved scene has **Volumetric Fog** or **Temporal Reprojection**
+    off, include the corresponding [shader variants](shader-variants.md#volumetric-fog)
+    in the export before enabling them at runtime.
 
 ## Skybox
 

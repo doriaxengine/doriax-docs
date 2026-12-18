@@ -24,6 +24,7 @@ The data behind [Fog](fog.md). In Lua, get it with `fog:getFogComponent()`.
 | [`baseHeight`](fog.md#baseheight) | C++ \| Lua |
 | [`heightFalloff`](fog.md#heightfalloff) | C++ \| Lua |
 | [`volumetricEnabled`](fog.md#volumetricenabled) | C++ \| Lua |
+| [`volumetricTemporal`](fog.md#volumetrictemporal) | C++ \| Lua |
 | [`volumetricDistance`](fog.md#volumetricdistance) | C++ \| Lua |
 | [`volumetricAnisotropy`](fog.md#volumetricanisotropy) | C++ \| Lua |
 
