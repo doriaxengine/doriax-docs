@@ -128,6 +128,11 @@ Use `--format json` to inspect the block names, member offsets and workgroup
 dimensions. Bind the names `InputValues`, `OutputValues` and `Params` in C++.
 The names `src`, `dst` and `params` are local to GLSL.
 
+Declare each uniform block and storage buffer separately. Arrays of blocks
+are unsupported. Arrays inside a block, such as `values[]` above, are valid.
+On OpenGL and OpenGL ES, keep `mat3` in a block with only floating-point
+members. Put integer parameters in a separate block.
+
 The uniform members occupy 20 bytes. The API expects the block size rounded
 up to 16-byte alignment, so the example passes 32 bytes. For runtime arrays,
 allocate enough space for every index the shader accesses. The renderer can

@@ -381,9 +381,11 @@ directional light is active.
   the value to the range from 0 to 0.95.
 
 The first active directional light with positive intensity supplies the color
-and brightness of the shafts. **Fog Color** and **Sky Blend** control the
+and brightness of the shafts. Setting the scene's `LightState` to `OFF` removes
+the shafts and preserves the haze. **Fog Color** and **Sky Blend** control the
 background haze independently. [Height fog](#height-fog) affects both the
-haze and the shafts. All three distance models work in world units here.
+haze and the shafts. All three distance models use world units in the main
+volumetric pass, including materials that fall back to an analytic shader.
 
 The main camera uses a 128 × 72 × 64 grid of volume cells called *froxels*.
 The 3D texture uses 4.5 MiB in RGBA16F. A compute pass integrates light from the
@@ -395,8 +397,9 @@ the volume. Devices without compute or compatible 3D storage images keep analyti
 
 **Temporal Reprojection** (`volumetricTemporal`) is on by default when
 **Volumetric Fog** is enabled. It smooths the edges of light shafts cast by
-directional shadows. Turn it off to save **4.5 MiB** of GPU memory or to
-compare the result with a single frame.
+directional shadows. The renderer allocates the two history textures when
+it first uses directional shadows for fog and releases them after 60 unused
+frames. Turning temporal reprojection off releases them immediately.
 
 | Fog textures | Format | GPU memory |
 | --- | --- | ---: |
