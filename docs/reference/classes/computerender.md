@@ -25,8 +25,7 @@ bool dispatch(int x, int y, int z,
               const std::vector<Storage>& buffers,
               const std::vector<Uniforms>& uniforms = {},
               const std::vector<Image>& images = {},
-              TextureRender* shadowAtlas = nullptr,
-              TextureRender* sampledVolume = nullptr);
+              const std::vector<Image>& textures = {});
 ```
 
 Call on the render thread between graphics passes. Each axis specifies a
@@ -45,16 +44,17 @@ images count toward the same limit. On D3D11, writable
 storage buffers and storage images share eight UAV slots. Read-only buffers
 do not count toward that limit.
 
-A compute stage can sample one [2D shadow atlas](../../manual/compute-shaders.md#sample-a-shadow-atlas),
-one [3D volume](../../manual/compute-shaders.md#sample-a-3d-volume), or both.
-Pass the corresponding texture for each declared input and leave unused
-arguments null. Sampling requires at least one storage image and excludes
-storage buffers.
+Pass up to 16 [sampled textures](../../manual/compute-shaders.md#sample-2d-textures)
+in `textures`, subject to device limits. Each GLSL texture needs a separate
+sampler uniform. Bind the texture by name. Its `TextureRender` supplies the
+sampler. You can combine sampled inputs with storage buffers, storage images
+or both. A texture cannot appear in both `textures` and `images` in one dispatch.
 
-| Argument | Requirements |
-| --- | --- |
-| `shadowAtlas` | 2D depth texture with a comparison sampler |
-| `sampledVolume` | Filterable 3D floating-point or normalized texture with a non-comparison sampler. The same image cannot also appear in `images`. |
+Use a filtering or nonfiltering sampler for filterable float textures.
+Unfilterable float textures require a nonfiltering sampler. Shadow lookups
+require a depth texture with a comparison sampler. Signed and unsigned
+integer textures are unsupported. Normalized formats such as RGBA8 return
+floating-point samples.
 
 ## Binding types
 
@@ -62,7 +62,7 @@ storage buffers.
 | --- | --- | --- |
 | `ComputeRender::Storage` | `std::string name`, `BufferRender* buffer` | GLSL block name and a live `BufferType::STORAGE_BUFFER`. Writable blocks require `BufferUsage::IMMUTABLE`. |
 | `ComputeRender::Uniforms` | `std::string name`, `const void* data`, `unsigned int size` | GLSL block name, data laid out according to std140, and the block size in bytes rounded up to a multiple of 16. |
-| `ComputeRender::Image` | `std::string name`, `TextureRender* texture` | GLSL image uniform name and a live storage image matching the declared format and dimensionality. Bind each image only once per dispatch. |
+| `ComputeRender::Image` | `std::string name`, `TextureRender* texture` | GLSL uniform name and a live texture. Use `images` for storage images and `textures` for sampled inputs. Match the declared dimensions and storage format or sampler type. |
 
 `IMMUTABLE` restricts CPU updates. A compute shader can write to the buffer.
 A writable buffer may occupy only one binding per dispatch. Read-only blocks
@@ -96,7 +96,7 @@ access qualifier for reads and writes. OpenGL ES permits reads and writes
 together only for `r32f` among these formats. Read-only images, arrays and
 multisampled images are unsupported.
 
-For portable graphics shaders sampling `R32F`, use the following annotations
+For portable graphics and compute shaders sampling `R32F`, use the following annotations
 with your texture and sampler names. They work even when the device cannot
 linearly filter 32-bit floats.
 

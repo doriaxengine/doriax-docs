@@ -276,12 +276,61 @@ the center of the last voxel with a 3D sampler returns `(12, 8, 6, 1)`.
 Keep the volume alive through that pass and call `destroy()` before graphics
 shutdown.
 
+## Sample 2D textures
+
+Use the last argument of `dispatch` for sampled inputs. Each input needs
+its own sampler uniform. This example blends two textures into a third.
+
+```glsl
+#version 450
+layout(local_size_x = 8, local_size_y = 8) in;
+uniform texture2D base;
+uniform sampler base_smp;
+uniform texture2D overlay;
+uniform sampler overlay_smp;
+layout(rgba8) uniform writeonly image2D dest;
+
+void main() {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    ivec2 size = imageSize(dest);
+    if (any(greaterThanEqual(p, size))) return;
+    vec2 uv = (vec2(p) + 0.5) / vec2(size);
+    vec4 a = textureLod(sampler2D(base, base_smp), uv, 0.0);
+    vec4 b = textureLod(sampler2D(overlay, overlay_smp), uv, 0.0);
+    imageStore(dest, p, mix(a, b, 0.5));
+}
+```
+
+Bind each input by its GLSL texture name in any order. The renderer uses
+the sampler attached to each texture. Keep the destination separate from
+the inputs. For repeated passes, alternate between two destinations.
+
+```cpp
+bool submitted = program.dispatch((width + 7) / 8, (height + 7) / 8, 1,
+    {}, {}, {{"dest", &result}}, {{"overlay", &layer}, {"base", &source}});
+```
+
+Sampling pragmas can go in the `.comp` file or in a file it includes.
+For a filterable float texture, use `#pragma sampler_type base_smp nonfiltering`
+to require nearest sampling. The texture must already have a nearest sampler.
+
+To read raw depth from a completed frame, use a 2D depth texture with a
+nearest, non-comparison sampler. Declare the texture and sampler as shown
+below, then read the red channel. These directives also work with `R32F`
+inputs.
+
+```glsl
+#pragma image_sample_type depthTex unfilterable_float
+#pragma sampler_type depthSampler nonfiltering
+uniform texture2D depthTex;
+uniform sampler depthSampler;
+```
+
 ## Sample a shadow atlas
 
-A compute shader that writes a storage image can also sample one 2D depth
-texture with a comparison sampler. This is how [volumetric fog](rendering-pipeline.md#volumetric-fog)
-checks how much directional light reaches a point. This combination supports
-uniform blocks and requires an empty storage buffer list.
+A compute shader can sample a 2D depth texture with a comparison sampler.
+This is how [volumetric fog](rendering-pipeline.md#volumetric-fog)
+checks how much directional light reaches a point.
 
 Declare the texture and sampler separately. The function below assumes the
 caller has already projected the point into the light's view and mapped its
@@ -297,7 +346,7 @@ float visibility(vec2 atlasUV, float referenceDepth) {
 }
 ```
 
-Pass the depth texture as the `shadowAtlas` argument to
+Pass the depth texture in the sampled texture list of
 [`dispatch`](../reference/classes/computerender.md#dispatch). For example,
 a shader with a `Params` block and a writable image named `volume` can use
 the depth texture from a completed shadow pass.
@@ -306,7 +355,7 @@ the depth texture from a completed shadow pass.
 TextureRender& atlas = shadowFramebuffer.getDepthTexture();
 bool submitted = program.dispatch(groupsX, groupsY, 1, {},
                                   {{"Params", &params, sizeof(params)}},
-                                  {{"volume", &volume}}, &atlas);
+                                  {{"volume", &volume}}, {{"u_shadowAtlas", &atlas}});
 ```
 
 The atlas must have a valid sampling view and a comparison sampler. The caller
@@ -337,15 +386,14 @@ void main() {
 }
 ```
 
-Pass the source as `sampledVolume` and the destination in the storage image
-list. The `nullptr` skips the shadow atlas. Swap the indices only after a
+Bind the source as `prev` and the destination as `dest`. Swap the indices after a
 successful dispatch. Here `volumes` holds two `TextureRender` objects and
 `readIndex` starts at zero.
 
 ```cpp
 const int writeIndex = 1 - readIndex;
 if (program.dispatch((width + 7) / 8, (height + 7) / 8, depth, {}, {},
-                     {{"dest", &volumes[writeIndex]}}, nullptr, &volumes[readIndex])) {
+                     {{"dest", &volumes[writeIndex]}}, {{"prev", &volumes[readIndex]}})) {
     readIndex = writeIndex;
 }
 ```
