@@ -101,7 +101,7 @@ Depth of the LOD quadtree. Each level halves the node size, so the leaf node cov
 
 The quadtree materializes `rootGridSize^2 * (4^levels - 1) / 3` nodes, so the node count grows exponentially with `levels`; past the engine's budget of two million nodes, or above 20 levels, the terrain refuses to build and logs an error.
 
-With automatic ranges the LOD distances follow from these node sizes: the first range is twice the leaf node size and each level doubles it, with only the last range stretched to the camera's far clip.
+With [automatic ranges](../../manual/terrain.md#lod-ranges), the first transition distance is the leaf node width multiplied by `max(2, 64 / resolution)`. Each level doubles that distance. The last range reaches at least the camera's far clip. At `levels = 1` the root grid stays fixed.
 
 ---
 

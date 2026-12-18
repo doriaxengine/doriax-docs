@@ -258,11 +258,20 @@ fit.
 
 ### LOD ranges
 
-By default (`autoSetRanges`) the engine derives the distance ranges from the node sizes
-themselves: the first range is twice the leaf node size and each following level doubles
-it, so every level shows roughly the same amount of detail on screen no matter how large
-the terrain is. Only the coarsest range is stretched to the camera's far clip, so a
-terrain farther away than its own size still renders.
+With **Auto Ranges** enabled, the first transition distance is the larger of
+two leaf node widths and 64 grid segments. Each successive distance doubles.
+The outermost range extends at least to the camera's far clip.
+
+For a terrain of size 4096 with **Root Grid Size** 2 and **Levels** 6, each leaf
+covers 64 world units. At **Resolution** 32, the first transition ends at 128
+units. At **Resolution** 4, it ends at 1024 units. Keeping the finer patches
+visible farther away reduces changes in the silhouette, at the cost of drawing
+more patches. Increase **Resolution** if a peak still looks too coarse up close.
+
+During the last 20% of each transition range, interior vertices blend vertically
+toward the next coarser mesh. Extra vertices on patch borders converge on shared
+corners of the coarser grid to keep the edges joined. At **Levels** 1 the root
+grid stays fixed. Disable **Auto Ranges** to set the distances yourself.
 
 ## Terrain collision
 
