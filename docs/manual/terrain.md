@@ -14,7 +14,7 @@ constant regardless of terrain size, with detail concentrated near the camera.
 
 | Input | Purpose |
 | --- | --- |
-| **Heightmap** | Grayscale image that displaces the grid vertically (white = `maxHeight`) |
+| **Heightmap** | Grayscale or red channel values that set the grid elevation from 0 to `maxHeight` |
 | **Base texture** | The ground texture tiled across the whole terrain |
 | **Blend maps** | Up to three RGB masks; each channel weights one detail layer |
 | **Detail layers** | Up to nine painted surfaces (grass, rock, path, …) mixed over the base |
@@ -24,6 +24,20 @@ The heightmap and the blend maps are stretched once over the whole terrain, so t
 sampled with clamp-to-edge wrapping: the outer row and column of texels define the border
 of the terrain instead of blending with the opposite edge. Only the base and detail
 textures tile.
+
+## Heightmap precision
+
+For smooth slopes, export a **16-bit PNG** from the original elevation data.
+Doriax reads the grayscale value or the red channel of an RGB or RGBA image at
+full precision. You can use the same file as a colour texture elsewhere.
+
+An 8-bit heightmap has 256 possible elevations. With `maxHeight` set to 255 metres,
+adjacent values are one metre apart. A 16-bit heightmap reduces that interval to
+about 4 millimetres. Saving an 8-bit image as 16-bit cannot recover missing detail.
+
+If slopes look like stair steps, check the source image's bit depth. Setting
+**Levels** to 1 disables subdivision and can hide the steps by drawing a coarser
+mesh. [LOD tuning](#lod-tuning) controls how densely the mesh samples the heightmap.
 
 ## Detail layers
 

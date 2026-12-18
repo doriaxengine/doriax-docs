@@ -37,7 +37,13 @@ Painted maps are written as PNG files to the terrain maps directory: `terrain_ma
 the project's assets directory, or the folder set in
 [Project Settings → Directories](project-settings.md#directories). They are referenced,
 exported, and version-controlled like any other texture, which is why the folder is not
-hidden. Heightmaps are stored 16-bit to keep gentle slopes free of terracing.
+hidden. The editor saves sculpted heightmaps as 16-bit grayscale PNGs.
+
+For imported heightmaps, use a 16-bit grayscale, RGB, or RGBA PNG. Doriax reads
+the red channel of colour images directly. If an older editable copy shows
+[terracing](../manual/terrain.md#heightmap-precision), select the original 16-bit
+file as **Height Map** again. This starts from the original elevations and leaves
+out any sculpting done on the copy.
 
 The editor knows its maps by their `terrain_edit_` file names, not by their folder.
 Renaming or moving the terrain maps directory in the [Resources](resources.md) window

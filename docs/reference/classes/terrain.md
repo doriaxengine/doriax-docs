@@ -9,7 +9,7 @@ description: Terrain API reference (C++ and Lua).
 
 ## Description
 
-Generates and renders a heightmap-based terrain mesh using a chunked LOD (Level of Detail) approach. The terrain is built from a greyscale heightmap texture where brighter pixels correspond to higher elevation. Up to three blend maps control how up to nine detail layers are mixed over the base texture, three layers per blend map. A layer blends its colour alone, or carries its own PBR surface — see [TerrainSurfaceLayer](#terrainsurfacelayer).
+Generates and renders a heightmap-based terrain mesh using a chunked LOD (Level of Detail) approach. Higher greyscale or red channel values produce higher elevations. Up to three blend maps control how up to nine detail layers are mixed over the base texture, three layers per blend map. A layer blends its colour alone, or carries its own PBR surface — see [TerrainSurfaceLayer](#terrainsurfacelayer).
 
 The terrain geometry is a CDLOD quadtree: `rootGridSize` × `rootGridSize` root nodes cover the terrain and each node subdivides into four until `levels` is reached. Every node is drawn with the same `resolution` × `resolution` grid and morphs into its coarser neighbour, which keeps the polycount roughly constant regardless of terrain size.
 
@@ -60,7 +60,7 @@ World-space width and depth of the terrain in units. The terrain is always squar
 * *Setter*: void **setMaxHeight**(float maxHeight)
 * *Getter*: float **getMaxHeight**() const
 
-The maximum elevation in world units corresponding to a fully white (255) heightmap pixel.
+The elevation in world units at the maximum heightmap value (255 for 8-bit or 65,535 for 16-bit).
 
 ---
 
@@ -158,7 +158,7 @@ system builds and rebuilds terrain automatically.
 * void **setHeightMap**(const std::string& path)
 * void **setHeightMap**(Framebuffer* framebuffer)
 
-Sets the greyscale heightmap image. Each pixel's brightness maps linearly to height: black = 0, white = `maxHeight`. 8-bit and 16-bit images are both read (the editor's sculpting tools write 16-bit to avoid terracing). The image is stretched once over the terrain and sampled clamp-to-edge, so its outer texels define the terrain border.
+Sets the terrain heightmap. For PNG files, Doriax maps the greyscale value or the red channel of RGB and RGBA images linearly from 0 to `maxHeight`. It preserves [16-bit precision](../../manual/terrain.md#heightmap-precision) and also accepts 8-bit files. The image is stretched once over the terrain and sampled clamp-to-edge, so its outer texels define the terrain border.
 
 Each quadtree node keeps the min/max height of the heightmap texels under its footprint, and that range is the node's bounding box for frustum culling. A framebuffer heightmap has no CPU-side pixels, so its nodes get a flat (zero-height) box and CPU-side height queries such as terrain picking read as flat — the displacement still renders, but do not rely on culling or picking accuracy for procedurally generated heightmaps.
 
