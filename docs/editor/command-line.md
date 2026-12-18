@@ -279,12 +279,13 @@ instead: both would build into the same folder.
 
 ## `shaders` — generate shader files standalone
 
-Compile one or more graphics variants with `--shader` or one standalone
+Compile one or more built-in shader variants with `--shader` or one standalone
 [compute shader](../manual/compute-shaders.md) with `--compute`. Choose one of
 these options per invocation. Relative paths resolve from the working directory.
 
 ```bash
 doriax-editor shaders --out ./shaders --shader mesh:Uv1,Nor --backend opengles
+doriax-editor shaders --out ./shaders --shader froxel --shader volmesh:Ult,Vc4,Fog --shader volwater:Fog --backend opengl
 doriax-editor shaders --out ./shaders --compute scale.comp --backend opengl
 doriax-editor shaders --out ./shaders --compute gradient.comp --backend opengl --format json
 ```
@@ -305,7 +306,7 @@ Binary compute shaders with a 3D image use `.sdat` v6. Programs with only
 | `-o`, `--out <path>` | **Required.** Destination directory for the generated shader files. |
 | `--format <format>` | Output format: `binary` (default, also `sdat`), `header`, or `json`. |
 | `--backend <list>` | Graphic backend(s) to compile for. Repeatable or a list. Defaults to **all** supported backends. |
-| `--shader <spec>` | Graphics variant to generate. Repeat for multiple [shader specs](#shader-specs). |
+| `--shader <spec>` | Built-in shader variant to generate. Repeat for multiple [shader specs](#shader-specs). |
 | `--compute <file.comp>` | Compile one GLSL compute program. Use `binary` for the runtime or `json` to inspect the generated shader and bindings. The `header` format is unavailable for compute. |
 | `-h`, `--help` | Show usage for this subcommand. |
 
@@ -378,7 +379,7 @@ colon, and, for `export`, an optional **custom shader** after `@`:
 ```
 
 - **Type** (case-insensitive): `points`, `lines`, `mesh`, `sky` (or `skybox`), `depth`,
-  `ui`, `postprocess` (or `post`), `water`, `underwater`.
+  `ui`, `postprocess` (or `post`), `water`, `underwater`, `froxel`, `volmesh`, `volwater`.
 - **Properties** are either:
     - a comma-separated list of property names, e.g. `mesh:Uv1,Nor`, or
     - a numeric bitmask, e.g. `mesh:0x3` or `mesh:12`.

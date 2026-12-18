@@ -270,3 +270,39 @@ threads outside the volume on each axis. In a later graphics pass, sampling
 the center of the last voxel with a 3D sampler returns `(12, 8, 6, 1)`.
 Keep the volume alive through that pass and call `destroy()` before graphics
 shutdown.
+
+## Sample a shadow atlas
+
+A compute shader that writes a storage image can also sample one 2D depth
+texture with a comparison sampler. This is how [volumetric fog](rendering-pipeline.md#volumetric-fog)
+checks how much directional light reaches a point. This combination supports
+uniform blocks and requires an empty storage buffer list.
+
+Declare the texture and sampler separately. The function below assumes the
+caller has already projected the point into the light's view and mapped its
+coordinates to the correct atlas tile.
+
+```glsl
+uniform texture2D u_shadowAtlas;
+uniform samplerShadow u_shadowAtlas_smp;
+
+float visibility(vec2 atlasUV, float referenceDepth) {
+    return textureLod(sampler2DShadow(u_shadowAtlas, u_shadowAtlas_smp),
+                      vec3(atlasUV, referenceDepth), 0.0);
+}
+```
+
+Pass the depth texture as the final argument to
+[`dispatch`](../reference/classes/computerender.md#dispatch). For example,
+a shader with a `Params` block and a writable image named `volume` can use
+the depth texture from a completed shadow pass.
+
+```cpp
+TextureRender& atlas = shadowFramebuffer.getDepthTexture();
+bool submitted = program.dispatch(groupsX, groupsY, 1, {},
+                                  {{"Params", &params, sizeof(params)}},
+                                  {{"volume", &volume}}, &atlas);
+```
+
+The atlas must have a valid sampling view and a comparison sampler. The caller
+owns the texture and must keep it alive through the dispatch.

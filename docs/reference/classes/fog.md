@@ -11,7 +11,7 @@ description: Fog API reference (C++ and Lua).
 
 Applies atmospheric fog to a scene. Fog blends the scene's rendered colour towards a fog colour based on the depth of each fragment from the camera, simulating haze, mist, or distance-based visibility falloff.
 
-Linear, exponential and squared-exponential fog all support [height fog](../../manual/rendering-pipeline.md#height-fog).
+Linear, exponential and squared-exponential fog all support [height fog](../../manual/rendering-pipeline.md#height-fog) and [volumetric fog](../../manual/rendering-pipeline.md#volumetric-fog).
 
 ### Properties
 
@@ -26,6 +26,9 @@ Linear, exponential and squared-exponential fog all support [height fog](../../m
 | bool | [heightEnabled](#heightenabled) | `false` | C++ \| Lua |
 | float | [baseHeight](#baseheight) | `0.0` | C++ \| Lua |
 | float | [heightFalloff](#heightfalloff) | `0.1` | C++ \| Lua |
+| bool | [volumetricEnabled](#volumetricenabled) | `false` | C++ \| Lua |
+| float | [volumetricDistance](#volumetricdistance) | `100.0` | C++ \| Lua |
+| float | [volumetricAnisotropy](#volumetricanisotropy) | `0.5` | C++ \| Lua |
 
 ### Methods
 
@@ -41,6 +44,9 @@ Linear, exponential and squared-exponential fog all support [height fog](../../m
 | void | [setHeightEnabled](#heightenabled) | C++ |
 | void | [setBaseHeight](#baseheight) | C++ |
 | void | [setHeightFalloff](#heightfalloff) | C++ |
+| void | [setVolumetricEnabled](#volumetricenabled) | C++ |
+| void | [setVolumetricDistance](#volumetricdistance) | C++ |
+| void | [setVolumetricAnisotropy](#volumetricanisotropy) | C++ |
 | [FogComponent](fogcomponent.md) | `getFogComponent` | Lua |
 
 ## Enumerations
@@ -125,7 +131,7 @@ How much the fog takes the color of the sky behind each point, from 0 (the fog c
 
 Enables distance weighting by height. The path starts at the eye for perspective
 cameras and at the near plane for orthographic cameras. Disabling this option
-restores the original depth calculation and preserves the height settings.
+preserves the height settings. Active volumetric fog still uses world distances.
 
 ---
 
@@ -148,3 +154,36 @@ Exponential decay per world unit. At height `h` above the base, the relative
 density is `exp(-heightFalloff * h)`. The renderer treats negative values as
 zero. At zero the density is uniform and distances remain in world units while
 `heightEnabled` is true.
+
+---
+
+### volumetricEnabled
+
+* *Setter*: void **setVolumetricEnabled**(bool volumetricEnabled)
+* *Getter*: bool **getVolumetricEnabled**() const
+
+Enables light scattering from the first active directional light with positive
+intensity. Its shadows shape the shafts. See [volumetric fog](../../manual/rendering-pipeline.md#volumetric-fog)
+for camera support, examples and export requirements.
+
+---
+
+### volumetricDistance
+
+* *Setter*: void **setVolumetricDistance**(float volumetricDistance)
+* *Getter*: float **getVolumetricDistance**() const
+
+Depth of the volume along the camera axis in world units, limited by the far
+plane. Values at or below zero disable the volume. Beyond the last slice,
+analytic fog continues with the accumulated light from that slice.
+
+---
+
+### volumetricAnisotropy
+
+* *Setter*: void **setVolumetricAnisotropy**(float volumetricAnisotropy)
+* *Getter*: float **getVolumetricAnisotropy**() const
+
+Controls the angular distribution of scattered light. Zero scatters equally in
+all directions. Higher values concentrate the light toward its source. The
+renderer clamps this value to the range from 0 to 0.95.

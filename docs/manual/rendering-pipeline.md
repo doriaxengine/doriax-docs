@@ -49,8 +49,9 @@ Each frame, the engine runs the following phases in order:
 9. **Post-processing** — Screen-space effects run over the finished image: SSR composites
    its reflections, [bloom](#bloom) adds its glow, [tone mapping](#hdr-and-tone-mapping)
    brings the brightness to the screen, then the scene's
-   [post-process chain](#post-processing) applies each enabled user pass in order. ([Fog](#fog) is not a post pass — it is computed in the
-   mesh shader.)
+   [post-process chain](#post-processing) applies each enabled user pass in order. Mesh and water shaders apply [fog](#fog) as they draw each surface.
+   With [volumetric fog](#volumetric-fog), a compute pass prepares the light
+   scattered along each sightline before the main camera draws the scene.
 
 Cameras that render to a texture (minimaps, [mirrors](#mirrors-and-planar-reflections),
 [water reflections](#water), portals) run this same flow into their own framebuffer before
@@ -324,9 +325,71 @@ reflections, the reflected view accounts for the path from the surface to the
 reflected object. The mirror or water accounts for the path to the viewer.
 
 Set **Height Falloff** to zero for uniform fog measured in world units. Turn
-**Height Fog** off to restore the original depth calculation. Existing scenes
-start with it off. This analytic effect uses the mesh and water shaders and
-does not produce volumetric light shafts.
+both **Height Fog** and **Volumetric Fog** off to restore the original depth
+calculation. Both are off by default.
+
+### Volumetric fog
+
+To see shafts of light between columns or through a window, enable **Volumetric Fog**
+on the [Fog](../reference/classes/fog.md) component. Add a directional light and
+enable its shadows. Place an object that casts shadows between the light and the
+visible fog. Without shadows the light scatters evenly through regions of equal
+density along parallel rays.
+
+These captures use the same camera, lights and fog density. Switch tabs to see
+how the shadows shape the light between the columns.
+
+=== "Analytic fog"
+    ![Bands of sunlight on the floor and columns of a hazy hall](../assets/screenshots/fog-analytic.png)
+
+=== "Volumetric fog"
+    ![Sunbeams cross the air above the same bands of light on the floor](../assets/screenshots/fog-volumetric.png)
+
+To enable the effect in code, configure the scene's Fog component while a
+directional light is active.
+
+=== "C++"
+    ```cpp
+    Fog fog(&scene);
+    fog.setType(FogType::EXPONENTIAL);
+    fog.setDensity(0.02f);
+    fog.setVolumetricEnabled(true);
+    fog.setVolumetricDistance(60.0f);
+    fog.setVolumetricAnisotropy(0.4f);
+    ```
+
+=== "Lua"
+    ```lua
+    local fog = Fog(scene)
+    fog.type = FogType.EXPONENTIAL
+    fog.density = 0.02
+    fog.volumetricEnabled = true
+    fog.volumetricDistance = 60
+    fog.volumetricAnisotropy = 0.4
+    ```
+
+- **Volume Distance** sets the depth of the grid in world units along the camera
+  axis. Shorten it to put more slices near the camera. Beyond the grid, the last
+  slice's light contribution stays constant and analytic fog continues.
+- **Anisotropy** controls how much brighter the light looks when facing its
+  source. At zero, scattering is equal in every direction. The renderer clamps
+  the value to the range from 0 to 0.95.
+
+The first active directional light with positive intensity supplies the color
+and brightness of the shafts. **Fog Color** and **Sky Blend** control the
+background haze independently. [Height fog](#height-fog) affects both the
+haze and the shafts. All three distance models work in world units here.
+
+The main camera uses a 128 × 72 × 64 grid of volume cells called *froxels*.
+The 3D texture uses 4.5 MiB in RGBA16F. A compute pass integrates light from the
+eye for perspective views or the near plane for orthographic views. Secondary
+cameras and planar reflections use analytic fog. UI and underwater views skip
+the volume. Devices without compute or compatible 3D storage images keep analytic fog.
+
+!!! tip "Enabling the effect from a script"
+    If the saved scene has **Volumetric Fog** off, include the
+    [volumetric shader variants](shader-variants.md#volumetric-fog) in the export
+    before enabling it at runtime.
 
 ## Skybox
 

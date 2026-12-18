@@ -24,7 +24,8 @@ for GLSL and C++ examples.
 bool dispatch(int x, int y, int z,
               const std::vector<Storage>& buffers,
               const std::vector<Uniforms>& uniforms = {},
-              const std::vector<Image>& images = {});
+              const std::vector<Image>& images = {},
+              TextureRender* shadowAtlas = nullptr);
 ```
 
 Call on the render thread between graphics passes. Each axis specifies a
@@ -41,8 +42,13 @@ The compiler accepts up to eight storage buffers, eight uniform blocks and
 four storage images per dispatch, subject to device limits. Both 2D and 3D
 images count toward the same limit. On D3D11, writable
 storage buffers and storage images share eight UAV slots. Read-only buffers
-do not count toward that limit. Compute stages cannot bind sampled textures
-or samplers.
+do not count toward that limit.
+
+The only sampled texture supported in a compute stage is a [2D shadow
+atlas](../../manual/compute-shaders.md#sample-a-shadow-atlas). Pass its
+`TextureRender*` as the last argument when the shader declares a depth texture
+and comparison sampler. Leave it null otherwise. Sampling requires at least one
+storage image and excludes storage buffers.
 
 ## Binding types
 

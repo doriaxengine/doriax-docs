@@ -23,8 +23,11 @@ The data behind [Fog](fog.md). In Lua, get it with `fog:getFogComponent()`.
 | [`heightEnabled`](fog.md#heightenabled) | C++ \| Lua |
 | [`baseHeight`](fog.md#baseheight) | C++ \| Lua |
 | [`heightFalloff`](fog.md#heightfalloff) | C++ \| Lua |
+| [`volumetricEnabled`](fog.md#volumetricenabled) | C++ \| Lua |
+| [`volumetricDistance`](fog.md#volumetricdistance) | C++ \| Lua |
+| [`volumetricAnisotropy`](fog.md#volumetricanisotropy) | C++ \| Lua |
 
 `color` is linear here, while the [Fog](fog.md) setter takes sRGB.
 
-Changes to the [height fog](../../manual/rendering-pipeline.md#height-fog)
-fields take effect on the next render without an update flag.
+Height and volumetric fog fields need no update flag. While the volumetric
+shaders load, the renderer can continue to draw analytic fog.

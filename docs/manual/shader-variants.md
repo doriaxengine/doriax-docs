@@ -165,6 +165,20 @@ others follow the water's own switches.
 The older names `ssao`, `ssaoblur`, `Sao` and `SSAO` still load from scene files, project lists and
 commands, but they are deprecated and will be removed in a later version.
 
+### Volumetric fog
+
+When a saved scene enables [volumetric fog](rendering-pipeline.md#volumetric-fog),
+the editor collects the built-in compute shader `froxel` and a matching
+`volmesh` or `volwater` variant for each mesh or water shader with `Fog`.
+It keeps the analytic variants for devices without compute support.
+
+If only a script enables the effect, add `froxel` under **Export → Shaders**.
+For each affected shader, copy its properties and custom shader path to the
+corresponding volumetric type. For example, keep `mesh:Ult,Vc4,Fog` and add
+`volmesh:Ult,Vc4,Fog`. For `water:Fog,Dep`, add `volwater:Fog,Dep`.
+A missing compute shader leaves the scene with analytic fog. A missing
+volumetric variant can fall back to the matching analytic shader for that surface.
+
 ### Combinations that are easy to miss
 
 Several properties come from the scene or the frame rather than from the model, so a
