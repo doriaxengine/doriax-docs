@@ -180,9 +180,12 @@ to `true` before starting if you want the sparks to follow the emitter.
 The CPU schedules emission, samples initializers, tracks age and recycles slots.
 It evaluates easing functions, including custom callbacks, and sends the last
 valid interpolation weights to the GPU. The GPU evaluates constant-acceleration
-motion, interpolates colour, alpha and size, and writes the draw buffer in
-one pass. A colour gradient of up to 64 stops takes precedence over the colour
-modifier. Alpha and size work with either colour source.
+motion, interpolates colour, alpha, size and rotation, selects a sprite
+frame and writes the draw buffer in one pass. For [scalar point rotations](#setrotationmodifier),
+the GPU interpolates the angles directly. For nearly opposite quaternion
+endpoints, the CPU supplies the roll angle.
+A colour gradient of up to 64 stops takes precedence over the colour modifier.
+Alpha, size, rotation and sprite frames work with either colour source.
 
 The CPU keeps the starting values for each trajectory. Leave GPU motion off
 if gameplay reads or edits individual particle positions, velocities, colours
@@ -195,12 +198,11 @@ visible points back to front when the main camera enables both
 [transparentSort](camera.md#transparentsort) and [depthTest](camera.md#depthtest).
 Otherwise, points keep their submission order. All cameras share this order.
 
-Instanced meshes, gradients with more than 64 stops and pools above
-1,000,000 particles use CPU simulation. Active position, velocity,
-acceleration, sprite or rotation modifiers also select the CPU path.
-The CPU also handles motion and any
-required sorting while a compute shader loads or if compute is unavailable
-or fails. If all points are created at runtime, include `pointparticles`,
+Instanced meshes, gradients with more than 64 stops, pools above 1,000,000
+particles and sprite sequences longer than 1,000,000 entries use CPU simulation.
+Active position, velocity or acceleration modifiers also select the CPU path.
+The CPU handles motion and any required sorting while a compute shader loads
+or if compute is unavailable or fails. If all points are created at runtime, include `pointparticles`,
 `pointparticles:Sort` and the matching `points` variants in **Export → Shaders**.
 
 ---
@@ -466,7 +468,7 @@ Animates particle size over its normalised lifetime.
 
 Sets which sprite atlas frame each particle shows at birth. The vector form provides an explicit list to pick from randomly; the two-integer form picks a random frame in the range.
 
-Requires the emitter mesh to have an atlas configured (see [Sprite](sprite.md) frame definitions).
+For point particles, define the atlas rectangles with [Points](points.md) before starting the emitter. For meshes, see [Sprite](sprite.md) frame definitions.
 
 ---
 
@@ -475,9 +477,10 @@ Requires the emitter mesh to have an atlas configured (see [Sprite](sprite.md) f
 * void **setSpriteModifier**(float fromTime, float toTime, std::vector&lt;int&gt; frames)
 * void **setSpriteModifier**(float fromTime, float toTime, std::vector&lt;int&gt; frames, EaseType functionType)
 
-Plays `frames` in order between `fromTime` and `toTime` of each particle's life, in seconds,
-ending on the last frame. With the default linear easing each frame gets an equal share of
-that time.
+Plays `frames` in order between `fromTime` and `toTime` in seconds. With linear
+easing, each entry gets an equal share of the interval. Repeat an index to hold
+a frame longer. An empty sequence or an invalid frame index uses the full texture.
+After the interval, the last sampled frame stays visible.
 
 ---
 
@@ -498,7 +501,24 @@ Sets the initial rotation of each particle. The scalar overload takes an angle (
 * void **setRotationModifier**(float fromTime, float toTime, Quaternion fromRotation, Quaternion toRotation)
 * void **setRotationModifier**(float fromTime, float toTime, float fromRotation, float toRotation, EaseType functionType)
 
-Animates rotation over the particle's normalised lifetime.
+Interpolates between the two rotations from `fromTime` to `toTime` in seconds.
+
+For [Points](points.md), pass two numbers to preserve the direction and number
+of turns. With degrees enabled and the default `shortestPath = false`, the
+following example spins each point twice in one second.
+
+```cpp
+emitter.setRotationModifier(0.0f, 1.0f, 0.0f, 720.0f);
+```
+
+Use a negative end angle to spin from zero in the opposite direction. In radian
+mode, one turn is 2π. Easing changes how quickly the angle advances.
+
+Quaternion endpoints, instanced meshes and modifiers with `shortestPath`
+enabled use quaternion interpolation. Points take the roll of the result.
+Quaternion endpoints alone cannot specify a full turn or a turn count.
+For older scenes that only store quaternions, set the numeric angles again
+to specify the intended spin.
 
 ---
 
