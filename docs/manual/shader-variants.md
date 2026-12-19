@@ -177,6 +177,14 @@ includes `gtao`, `gtaoblur` and `gtaoblurcompute`. If you enable GTAO only
 at runtime, include these shaders and the `Gao` variants of lit meshes.
 Keep `gtaoblur` for devices that use the fragment filter.
 
+### Glossy reflections
+
+For [screen-space reflections](rendering-pipeline.md#screen-space-reflections-ssr),
+the editor includes `ssrblurcompute` for RGBA8 and `ssrblurcompute:Hdr` for
+RGBA16F, along with the `ssrblur` fragment filter. Both compute variants ship
+even if the scene starts with sharp reflections, so scripts can change
+**Glossy Blur** and HDR at runtime.
+
 ### Water wakes
 
 The editor includes the `waterwake` compute shader for scenes containing

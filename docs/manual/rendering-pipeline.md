@@ -740,6 +740,15 @@ Properties window, plus a **Debug View** dropdown for tuning.
 | **Intensity** | Overall reflection strength |
 | **Glossy Blur** | `0` = mirror; raise to blur reflections by surface roughness |
 
+With **Glossy Blur** enabled, the compute filter checks regions of 16 × 8 pixels.
+It includes nearby reflections that can spread into the region, then skips the
+Gaussian filter where no reflection can contribute.
+
+The fragment filter runs while the editor builds the compute shader, if the
+shader or storage format is unavailable, if the compute pass fails, or if a
+script sets **Glossy Blur** above 1. Values at or below 0.001 and debug views
+skip both filters.
+
 **Debug View** renders one G-buffer channel full-screen: `Reflection` (the raw reflection
 buffer), `Normal`, `Roughness`, `Metallic`, `Albedo`, or `IBL Specular` (the recomputed
 environment term SSR blends against — compare it with the in-scene reflections to confirm
@@ -1500,7 +1509,7 @@ scene.depthPrepassEnabled = true
 | Mirrors | Each mirror re-renders the scene once per frame; keep one hero reflection and lower its target resolution if needed |
 | Water | Keep **Subdivisions** as low as the waves allow; Planar Reflection re-renders the scene and Refraction copies it once per frame |
 | GTAO | Adds a depth pre-pass (or reuses the SSR G-buffer) plus an occlusion pass and a depth-aware blur. **Half Resolution** runs them on a quarter of the pixels, the usual choice on integrated and mobile GPUs |
-| SSR | Adds a G-buffer geometry pass plus fullscreen march/blur/composite passes; lower **Max Steps** for cost, and it shares its geometry pass with GTAO when both are on |
+| SSR | Adds a G-buffer geometry pass plus ray marching, optional glossy blur and compositing. Lower **Max Steps** for cost, and it shares its geometry pass with GTAO when both are on |
 | Textures | Use compressed formats (ETC2/BC) on mobile/desktop respectively |
 
 The editor footer reports FPS, frame time, draw calls, and triangles for the last drawn
