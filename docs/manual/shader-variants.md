@@ -177,6 +177,12 @@ includes `gtao`, `gtaoblur` and `gtaoblurcompute`. If you enable GTAO only
 at runtime, include these shaders and the `Gao` variants of lit meshes.
 Keep `gtaoblur` for devices that use the fragment filter.
 
+### Point particles
+
+Scenes containing points include `pointparticles` for optional
+[GPU motion](../reference/classes/particles.md#gpuenabled). This compute
+shader has no variant properties. The usual `points` variants draw the result.
+
 ### Bloom
 
 The editor exports `bloomdowncompute` for RGBA8 and `bloomdowncompute:Hdr`

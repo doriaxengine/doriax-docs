@@ -139,6 +139,20 @@ allocate enough space for every index the shader accesses. The renderer can
 check the minimum block size but cannot infer the number of elements the
 shader will use.
 
+## Draw vertices written by compute
+
+Use `BufferType::VERTEX_STORAGE_BUFFER` with `BufferUsage::IMMUTABLE` for
+a buffer a compute shader writes and a graphics pass consumes as vertex data.
+The byte layout must match the attribute offsets and stride, including any
+padding. Dispatch before starting the draw pass. The built-in
+[point particle simulation](../reference/classes/particles.md#gpuenabled)
+uses this path without a CPU readback.
+
+Check the return value of `BufferRender::createBuffer` before dispatching or
+drawing. For `VERTEX_STORAGE_BUFFER` it returns `false` on platforms without
+compute support, including WebGL 2, and on backends that require separate
+buffer types. In those cases, update a regular vertex buffer on the CPU.
+
 ## Write a 2D storage image
 
 A storage image lets a compute shader write texels that a later graphics

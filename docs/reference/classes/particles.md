@@ -9,7 +9,7 @@ description: Particles API reference (C++ and Lua).
 
 ## Description
 
-A GPU-accelerated particle emitter driven by the [Action](action.md) system. `Particles` handles birth, lifetime, movement, colour, and death for large numbers of small quads (sprites) to create effects such as fire, smoke, sparks, rain, and explosions.
+A particle emitter driven by the [Action](action.md) system. It targets points or instanced meshes. Simulation runs on the CPU by default. Eligible point emitters can use [GPU motion](#gpuenabled).
 
 The emitter has two layers of per-particle customisation:
 
@@ -36,6 +36,8 @@ See [EntityHandle ownership](entityhandle.md#ownership-and-lifetime).
 | int | [maxPerUpdate](#maxperupdate) | `10` | C++ \| Lua |
 | bool | [emitter](#emitter) | `true` | C++ \| Lua |
 | bool | [loop](#loop) | `true` | C++ \| Lua |
+| bool | [gpuEnabled](#gpuenabled) | `false` | C++ \| Lua |
+| bool | [gpuActive](#gpuactive) | `false` | C++ \| Lua |
 | bool | [localSpace](#localspace) | `false` | C++ \| Lua |
 | [ParticleEmitterShape](#particleemittershape) | [emitterShape](#emittershape) | `Box` | C++ \| Lua |
 
@@ -143,6 +145,61 @@ When `true`, the particle system restarts automatically after all particles have
 * *Getter*: bool **isLocalSpace**() const
 
 When `true`, particle positions are in local object space — they move with the emitter entity. When `false` (default), positions are in world space — particles continue along their trajectories even after the emitter moves.
+
+---
+
+### gpuEnabled
+
+* *Setter*: void **setGPUEnabled**(bool enabled)
+* *Getter*: bool **isGPUEnabled**() const
+
+Request compute motion at runtime for an opaque [Points](points.md) target in
+local space. The getter reports the request. Check [gpuActive](#gpuactive) after
+rendering to see which path the engine used. Set it again when creating the action in a new session.
+
+```cpp
+Points sparks(&scene);
+Particles emitter(&scene);
+emitter.setTarget(&sparks);
+emitter.setLocalSpace(true);
+emitter.setGPUEnabled(true);
+emitter.setVelocityInitializer(Vector3(-2, 4, 0), Vector3(2, 8, 0));
+emitter.setAccelerationInitializer(Vector3(0, -8, 0));
+emitter.setSizeInitializer(0.05f);
+emitter.start();
+```
+
+For a Lua emitter already targeting points, set `emitter.localSpace = true`
+and `emitter.gpuEnabled = true`.
+
+The CPU schedules bursts and continuous emission, samples initializers, tracks
+age and recycles slots. The GPU evaluates motion with constant acceleration
+and writes vertices directly into the draw buffer. The CPU sends a slot and
+age record for each visible point and uploads initial values when a slot is
+born or reused. The CPU position and velocity fields retain the start of the
+trajectory. Leave GPU motion off if gameplay reads or edits individual
+particles every frame.
+
+World-space emitters, transparent points, instanced meshes, colour gradients,
+active point modifiers and pools above 1,000,000 particles use CPU simulation.
+By default, `Points.autoTransparency` marks points as transparent when the
+engine loads a texture with translucent pixels. Soft sprites such as smoke
+therefore use the CPU for motion and depth sorting even with `gpuEnabled` on.
+
+If compute is unavailable or fails, motion continues on the CPU. If all
+points are created at runtime, include `pointparticles` and the matching
+`points` variants in **Export → Shaders**.
+
+---
+
+### gpuActive
+
+* *Getter*: bool **isGPUActive**() const
+
+Read-only in Lua as `emitter.gpuActive`. Returns `true` when this emitter
+uses point vertices produced by a successful compute dispatch. It stays
+`false` until the first successful draw with visible particles, including
+while the shader is loading. It returns to `false` on reset or CPU fallback.
 
 ---
 
