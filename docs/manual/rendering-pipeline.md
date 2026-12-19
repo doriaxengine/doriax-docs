@@ -805,6 +805,15 @@ scenes drawn as layers.
     on, lights and emissive materials go above 1, and a threshold of about 1 makes only
     those glow.
 
+For render targets with at least 2,073,600 pixels (1920 × 1080), bloom can
+use compute shaders for the first reductions. Each 8 × 8 group shares samples
+when halving the image. At the first source level with an odd width or height
+or fewer than 65,536 pixels, the rest of the chain uses fragment shaders.
+
+Smaller render targets use the fragment filter throughout. This also applies
+while the compute shader is loading or if the device lacks the required
+storage format. Both paths use the same threshold, knee and colour conversion.
+
 An export always ships the bloom shaders, so a script can turn bloom on at any time.
 
 ## HDR and tone mapping

@@ -177,6 +177,13 @@ includes `gtao`, `gtaoblur` and `gtaoblurcompute`. If you enable GTAO only
 at runtime, include these shaders and the `Gao` variants of lit meshes.
 Keep `gtaoblur` for devices that use the fragment filter.
 
+### Bloom
+
+The editor exports `bloomdowncompute` for RGBA8 and `bloomdowncompute:Hdr`
+for RGBA16F. Keep `bloomdown` and `bloomup` in the export. Even when compute
+is available, [bloom](rendering-pipeline.md#bloom) uses fragment shaders for
+some reductions, upsampling and the final blend.
+
 ### Glossy reflections
 
 For [screen-space reflections](rendering-pipeline.md#screen-space-reflections-ssr),
