@@ -165,7 +165,9 @@ emitter.setTarget(&sparks);
 emitter.setGPUEnabled(true);
 emitter.setVelocityInitializer(Vector3(-2, 4, 0), Vector3(2, 8, 0));
 emitter.setAccelerationInitializer(Vector3(0, -8, 0));
-emitter.setSizeInitializer(0.05f);
+emitter.setLifeInitializer(1.0f);
+emitter.setSizeModifier(0.0f, 1.0f, 0.08f, 0.01f);
+emitter.setColorModifier(0.0f, 1.0f, Vector3(1, 0.9f, 0.4f), Vector3(1, 0.2f, 0));
 emitter.start();
 ```
 
@@ -175,13 +177,16 @@ The example uses world space by default. Sparks already in flight keep their
 trajectories as the emitter or its parent moves. Set [localSpace](#localspace)
 to `true` before starting if you want the sparks to follow the emitter.
 
-The CPU schedules bursts and continuous emission, samples initializers, tracks
-age and recycles slots. The GPU evaluates motion with constant acceleration
-and writes vertices directly into the draw buffer. The CPU sends a slot and
-age record for each visible point and uploads initial values when a slot is
-born or reused. The CPU position and velocity fields retain the start of the
-trajectory. Leave GPU motion off if gameplay reads or edits individual
-particles every frame.
+The CPU schedules emission, samples initializers, tracks age and recycles slots.
+It evaluates easing functions, including custom callbacks, and sends the last
+valid interpolation weights to the GPU. The GPU evaluates constant-acceleration
+motion, interpolates colour, alpha and size, and writes the draw buffer in
+one pass. A colour gradient of up to 64 stops takes precedence over the colour
+modifier. Alpha and size work with either colour source.
+
+The CPU keeps the starting values for each trajectory. Leave GPU motion off
+if gameplay reads or edits individual particle positions, velocities, colours
+or sizes every frame.
 
 Opaque and transparent points both support GPU motion. By default,
 `Points.autoTransparency` marks points as transparent when a texture
@@ -190,8 +195,10 @@ visible points back to front when the main camera enables both
 [transparentSort](camera.md#transparentsort) and [depthTest](camera.md#depthtest).
 Otherwise, points keep their submission order. All cameras share this order.
 
-Instanced meshes, colour gradients, active point modifiers and pools above
-1,000,000 particles use CPU simulation. The CPU also handles motion and any
+Instanced meshes, gradients with more than 64 stops and pools above
+1,000,000 particles use CPU simulation. Active position, velocity,
+acceleration, sprite or rotation modifiers also select the CPU path.
+The CPU also handles motion and any
 required sorting while a compute shader loads or if compute is unavailable
 or fails. If all points are created at runtime, include `pointparticles`,
 `pointparticles:Sort` and the matching `points` variants in **Export → Shaders**.
