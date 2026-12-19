@@ -170,6 +170,14 @@ others follow the water's own switches.
 The older names `ssao`, `ssaoblur`, `Sao` and `SSAO` still load from scene files, project lists and
 commands, but they are deprecated and will be removed in a later version.
 
+### Water wakes
+
+The editor includes the `waterwake` compute shader for scenes containing
+[Water](../reference/classes/water.md). It has no variant properties.
+If you create all water at runtime, add `waterwake` under **Export → Shaders**
+along with the required `water` variants. Without `waterwake`, the CPU
+updates foam and wave crests.
+
 ### Volumetric fog
 
 When a saved scene enables [volumetric fog](rendering-pipeline.md#volumetric-fog),

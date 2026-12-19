@@ -332,8 +332,14 @@ foam along a small boat. A larger area reaches farther with coarser foam. The sq
 with the camera without moving what it holds; a wake that leaves it is dropped.
 `wakeFade` is the seconds a wake takes to fade, foam and waves alike.
 
-The map exists only while a wake is being made or fading, and costs one texture update a
-frame then. Stopping Play in the editor clears it.
+On devices that support compute shaders and RGBA16F storage images, the GPU
+updates foam and wave crests once per rendered frame while the wake changes.
+Each active water uses two 256 × 256 RGBA16F maps (1 MiB total) plus buffers
+for the wake shapes. The CPU still tracks each moving object.
+
+If the device lacks support or the `waterwake` shader is unavailable, the CPU
+updates the wake and uploads a single RGBA8 map. Both paths use the same
+settings. Stopping Play in the editor clears the wake.
 
 ---
 

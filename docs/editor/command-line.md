@@ -379,8 +379,13 @@ colon, and, for `export`, an optional **custom shader** after `@`:
 <type>[:<properties>][@<custom shader>]
 ```
 
-- **Type** (case-insensitive): `points`, `lines`, `mesh`, `sky` (or `skybox`), `depth`,
-  `ui`, `postprocess` (or `post`), `water`, `underwater`, `froxel`, `volmesh`, `volwater`.
+- **Type** accepts the following names regardless of case.
+
+    - Geometry and UI include `points` (or `point`), `lines` (or `line`), `mesh`, `sky` (or `skybox`), `depth`, `gbuffer` and `ui`.
+    - Water uses `water`, `underwater` and `waterwake`.
+    - Volumetric fog uses `froxel`, `volmesh` and `volwater`.
+    - Other rendering passes include `gtao`, `gtaoblur`, `ssr`, `ssrblur`, `composite`, `shadow2d`, `blit`, `postprocess` (or `post`), `probefilter`, `bloomdown`, `bloomup` and `tonemap`. The older names `ssao` and `ssaoblur` still work for `gtao` and `gtaoblur`.
+
 - **Properties** are either:
     - a comma-separated list of property names, e.g. `mesh:Uv1,Nor`, or
     - a numeric bitmask, e.g. `mesh:0x3` or `mesh:12`.
