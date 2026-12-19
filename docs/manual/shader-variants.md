@@ -179,9 +179,12 @@ Keep `gtaoblur` for devices that use the fragment filter.
 
 ### Point particles
 
-Scenes containing points include `pointparticles` for optional
-[GPU motion](../reference/classes/particles.md#gpuenabled). This compute
-shader has no variant properties. The usual `points` variants draw the result.
+Scenes containing points include `pointparticles` for
+[GPU motion](../reference/classes/particles.md#gpuenabled) and
+`pointparticles:Sort` for transparent points. Keep both when exporting
+emitters created at runtime. The sort pass orders depth keys and indices
+in groups of 256, merges them across groups and writes a vertex buffer
+for the usual `points` variants. No CPU readback is required.
 
 ### Bloom
 

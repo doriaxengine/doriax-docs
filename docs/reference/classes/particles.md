@@ -153,7 +153,7 @@ When `true`, particle positions are in local object space — they move with the
 * *Setter*: void **setGPUEnabled**(bool enabled)
 * *Getter*: bool **isGPUEnabled**() const
 
-Request GPU motion for an opaque [Points](points.md) target in world or
+Request GPU motion for a [Points](points.md) target in world or
 local space. Set this option when creating the action in each session.
 The getter reports the request. Check [gpuActive](#gpuactive) after rendering
 to see which path the engine used.
@@ -183,15 +183,18 @@ born or reused. The CPU position and velocity fields retain the start of the
 trajectory. Leave GPU motion off if gameplay reads or edits individual
 particles every frame.
 
-Transparent points, instanced meshes, colour gradients, active point
-modifiers and pools above 1,000,000 particles use CPU simulation.
-By default, `Points.autoTransparency` marks points as transparent when the
-engine loads a texture with translucent pixels. Soft sprites such as smoke
-therefore use the CPU for motion and depth sorting even with `gpuEnabled` on.
+Opaque and transparent points both support GPU motion. By default,
+`Points.autoTransparency` marks points as transparent when a texture
+contains translucent pixels. For soft sprites such as smoke, the GPU sorts
+visible points back to front when the main camera enables both
+[transparentSort](camera.md#transparentsort) and [depthTest](camera.md#depthtest).
+Otherwise, points keep their submission order. All cameras share this order.
 
-If compute is unavailable or fails, motion continues on the CPU. If all
-points are created at runtime, include `pointparticles` and the matching
-`points` variants in **Export → Shaders**.
+Instanced meshes, colour gradients, active point modifiers and pools above
+1,000,000 particles use CPU simulation. The CPU also handles motion and any
+required sorting while a compute shader loads or if compute is unavailable
+or fails. If all points are created at runtime, include `pointparticles`,
+`pointparticles:Sort` and the matching `points` variants in **Export → Shaders**.
 
 ---
 
