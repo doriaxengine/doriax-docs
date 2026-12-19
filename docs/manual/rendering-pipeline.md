@@ -623,6 +623,12 @@ the directions from pixel to pixel and a 4×4 blur combines them, leaving out sa
 a depth edge, so occlusion stays on its own surface instead of haloing around silhouettes.
 The lit mesh shader multiplies the result into its ambient term.
 
+With compute shaders and RGBA8 storage images, each group of 8 × 8 pixels
+shares an 11 × 11 region of depth and occlusion samples for the blur.
+If compute is unavailable or the shader is still loading, the engine uses a
+fullscreen fragment shader with the same depth weighting. Both paths support
+full and half resolution.
+
 GTAO is a scene setting:
 
 ```cpp
@@ -1493,7 +1499,7 @@ scene.depthPrepassEnabled = true
 | Render targets | Minimize framebuffer resolution for off-screen effects |
 | Mirrors | Each mirror re-renders the scene once per frame; keep one hero reflection and lower its target resolution if needed |
 | Water | Keep **Subdivisions** as low as the waves allow; Planar Reflection re-renders the scene and Refraction copies it once per frame |
-| GTAO | Adds a depth pre-pass (or reuses the SSR G-buffer) plus two fullscreen passes; **Half Resolution** runs them on a quarter of the pixels, the usual choice on integrated and mobile GPUs |
+| GTAO | Adds a depth pre-pass (or reuses the SSR G-buffer) plus an occlusion pass and a depth-aware blur. **Half Resolution** runs them on a quarter of the pixels, the usual choice on integrated and mobile GPUs |
 | SSR | Adds a G-buffer geometry pass plus fullscreen march/blur/composite passes; lower **Max Steps** for cost, and it shares its geometry pass with GTAO when both are on |
 | Textures | Use compressed formats (ETC2/BC) on mobile/desktop respectively |
 

@@ -165,10 +165,17 @@ its hooks are compiled into every variant of that name.
 the scene has a Fog component, or a shadow-casting light and **Receive Shadows** on. The
 others follow the water's own switches.
 
-`sky`, `blit`, `gtao`, `gtaoblur`, `ssr`, `ssrblur`, `composite`, `shadow2d`,
+`sky`, `blit`, `gtao`, `gtaoblur`, `gtaoblurcompute`, `ssr`, `ssrblur`, `composite`, `shadow2d`,
 `postprocess`, `underwater`, and `probefilter` have no properties; name the type on its own.
 The older names `ssao`, `ssaoblur`, `Sao` and `SSAO` still load from scene files, project lists and
 commands, but they are deprecated and will be removed in a later version.
+
+### Ambient occlusion
+
+For scenes with [GTAO](rendering-pipeline.md#ambient-occlusion-gtao), the editor
+includes `gtao`, `gtaoblur` and `gtaoblurcompute`. If you enable GTAO only
+at runtime, include these shaders and the `Gao` variants of lit meshes.
+Keep `gtaoblur` for devices that use the fragment filter.
 
 ### Water wakes
 
