@@ -9,7 +9,7 @@ description: Particles API reference (C++ and Lua).
 
 ## Description
 
-A particle emitter driven by the [Action](action.md) system. It targets points or instanced meshes. Simulation runs on the CPU by default. Eligible point emitters can use [GPU motion](#gpuenabled).
+A particle emitter driven by the [Action](action.md) system. It targets points or instanced meshes. Simulation runs on the CPU by default. Emitters can request [GPU processing](#gpuenabled) for point motion or mesh draw lists.
 
 The emitter has two layers of per-particle customisation:
 
@@ -153,7 +153,7 @@ When `true`, particle positions are in local object space — they move with the
 * *Setter*: void **setGPUEnabled**(bool enabled)
 * *Getter*: bool **isGPUEnabled**() const
 
-Request GPU motion for a [Points](points.md) target in world or
+Request GPU processing for [Points](points.md) or an instanced mesh in world or
 local space. Set this option when creating the action in each session.
 The getter reports the request. Check [gpuActive](#gpuactive) after rendering
 to see which path the engine used.
@@ -171,11 +171,13 @@ emitter.setColorModifier(0.0f, 1.0f, Vector3(1, 0.9f, 0.4f), Vector3(1, 0.2f, 0)
 emitter.start();
 ```
 
-In Lua, set `emitter.gpuEnabled = true` on an emitter targeting points.
+In Lua, set `emitter.gpuEnabled = true`.
 
 The example uses world space by default. Sparks already in flight keep their
 trajectories as the emitter or its parent moves. Set [localSpace](#localspace)
 to `true` before starting if you want the sparks to follow the emitter.
+
+**Point particles**
 
 The CPU schedules emission, samples initializers, tracks age and recycles slots.
 It evaluates easing functions, including custom callbacks, and sends the last
@@ -198,12 +200,44 @@ visible points back to front when the main camera enables both
 [transparentSort](camera.md#transparentsort) and [depthTest](camera.md#depthtest).
 Otherwise, points keep their submission order. All cameras share this order.
 
-Instanced meshes, gradients with more than 64 stops, pools above 1,000,000
-particles and sprite sequences longer than 1,000,000 entries use CPU simulation.
-Active position, velocity or acceleration modifiers also select the CPU path.
-The CPU handles motion and any required sorting while a compute shader loads
-or if compute is unavailable or fails. If all points are created at runtime, include `pointparticles`,
-`pointparticles:Sort` and the matching `points` variants in **Export → Shaders**.
+Point emitters use the CPU for active position, velocity or acceleration
+modifiers, gradients with more than 64 stops or sprite sequences longer
+than 1,000,000 entries. For points created at runtime, include
+`pointparticles`, `pointparticles:Sort` and the matching `points` variants
+in **Export → Shaders**.
+
+**Mesh particles**
+
+The CPU simulates motion, applies modifiers and builds the same transforms
+it uses for culling, sorting and level of detail. It uploads one 96-byte
+record per instance in the full batch. Other cameras draw that batch directly.
+For the main camera and each shadow view, the CPU uploads a 4-byte index
+per visible instance. The GPU copies the selected records into draw order.
+This reduces upload traffic for each view. Billboards and motion modifiers
+work with this path.
+
+The 128 MiB output buffer holds **1,398,101 records** across the main camera
+and shadow views. Count a particle once for each of these views that draws
+it. The full batch takes no space in this buffer.
+
+| Views drawing every particle | Maximum visible particles per emitter |
+| --- | ---: |
+| Main camera only | 1,000,000 (pool limit) |
+| Main camera and one shadow view | 699,050 |
+| Main camera and two shadow views | 466,033 |
+| Main camera and three shadow views | 349,525 |
+
+If the total exceeds the budget, the CPU fills the draw lists for that
+frame. GPU processing resumes when the lists fit again. Buffer allocation
+or dispatch failures keep the emitter on the CPU until it restarts.
+
+For mesh emitters created at runtime, include `meshparticles` and the matching
+instanced graphics variants in **Export → Shaders**.
+
+**Limits for both targets**
+
+Pools above 1,000,000 particles use the CPU. The CPU also handles processing
+while a compute shader loads or when compute is unavailable.
 
 ---
 
@@ -212,7 +246,7 @@ or if compute is unavailable or fails. If all points are created at runtime, inc
 * *Getter*: bool **isGPUActive**() const
 
 Read-only in Lua as `emitter.gpuActive`. Returns `true` when this emitter
-uses point vertices produced by a successful compute dispatch. It stays
+uses point vertices or mesh instances produced by a successful compute dispatch. It stays
 `false` until the first successful draw with visible particles, including
 while the shader is loading. It returns to `false` on reset or CPU fallback.
 

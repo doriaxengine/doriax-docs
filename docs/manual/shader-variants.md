@@ -186,6 +186,12 @@ emitters created at runtime. The sort pass orders depth keys and indices
 in groups of 256, merges them across groups and writes a vertex buffer
 for the usual `points` variants. No CPU readback is required.
 
+When a particle action targets a mesh, export includes `meshparticles` and
+the instanced graphics variants even if the action creates the instance
+component only at startup. For actions created entirely at runtime, add
+`meshparticles` and the corresponding `Ist` variants of `mesh`, `depth` and
+`gbuffer` as needed by the scene.
+
 ### Bloom
 
 The editor exports `bloomdowncompute` for RGBA8 and `bloomdowncompute:Hdr`
