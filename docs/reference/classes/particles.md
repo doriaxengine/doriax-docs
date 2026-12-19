@@ -153,15 +153,15 @@ When `true`, particle positions are in local object space — they move with the
 * *Setter*: void **setGPUEnabled**(bool enabled)
 * *Getter*: bool **isGPUEnabled**() const
 
-Request compute motion at runtime for an opaque [Points](points.md) target in
-local space. The getter reports the request. Check [gpuActive](#gpuactive) after
-rendering to see which path the engine used. Set it again when creating the action in a new session.
+Request GPU motion for an opaque [Points](points.md) target in world or
+local space. Set this option when creating the action in each session.
+The getter reports the request. Check [gpuActive](#gpuactive) after rendering
+to see which path the engine used.
 
 ```cpp
 Points sparks(&scene);
 Particles emitter(&scene);
 emitter.setTarget(&sparks);
-emitter.setLocalSpace(true);
 emitter.setGPUEnabled(true);
 emitter.setVelocityInitializer(Vector3(-2, 4, 0), Vector3(2, 8, 0));
 emitter.setAccelerationInitializer(Vector3(0, -8, 0));
@@ -169,8 +169,11 @@ emitter.setSizeInitializer(0.05f);
 emitter.start();
 ```
 
-For a Lua emitter already targeting points, set `emitter.localSpace = true`
-and `emitter.gpuEnabled = true`.
+In Lua, set `emitter.gpuEnabled = true` on an emitter targeting points.
+
+The example uses world space by default. Sparks already in flight keep their
+trajectories as the emitter or its parent moves. Set [localSpace](#localspace)
+to `true` before starting if you want the sparks to follow the emitter.
 
 The CPU schedules bursts and continuous emission, samples initializers, tracks
 age and recycles slots. The GPU evaluates motion with constant acceleration
@@ -180,8 +183,8 @@ born or reused. The CPU position and velocity fields retain the start of the
 trajectory. Leave GPU motion off if gameplay reads or edits individual
 particles every frame.
 
-World-space emitters, transparent points, instanced meshes, colour gradients,
-active point modifiers and pools above 1,000,000 particles use CPU simulation.
+Transparent points, instanced meshes, colour gradients, active point
+modifiers and pools above 1,000,000 particles use CPU simulation.
 By default, `Points.autoTransparency` marks points as transparent when the
 engine loads a texture with translucent pixels. Soft sprites such as smoke
 therefore use the CPU for motion and depth sorting even with `gpuEnabled` on.
