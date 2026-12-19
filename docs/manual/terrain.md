@@ -16,8 +16,9 @@ constant regardless of terrain size, with detail concentrated near the camera.
 | --- | --- |
 | **Heightmap** | Grayscale or red channel values that set the grid elevation from 0 to `maxHeight` |
 | **Base texture** | The ground texture tiled across the whole terrain |
-| **Blend maps** | Up to three RGB masks; each channel weights one detail layer |
-| **Detail layers** | Up to nine painted surfaces (grass, rock, path, …) mixed over the base |
+| **Blend maps** | Three RGB masks in classic mode or one weight map in index mode |
+| **Detail layers** | Up to nine classic layers or a library of 64 indexed materials |
+| **Material map** | In index mode, each RGB texel selects up to three materials for a tile |
 | **Foliage layers** | Meshes scattered over the surface from painted density maps |
 
 The heightmap and the blend maps are stretched once over the whole terrain, so they are
@@ -41,19 +42,19 @@ mesh. [LOD tuning](#lod-tuning) controls how densely the mesh samples the height
 
 ## Detail layers
 
-Detail layers are numbered from 1 and grouped in threes: layers 1–3 are weighted by the
+In classic mode (the default), detail layers are numbered from 1 and grouped in threes: layers 1–3 are weighted by the
 RGB channels of the first blend map, 4–6 by the second, 7–9 by the third. Whatever weight
 the layers leave unclaimed goes to the base texture, so an unpainted terrain shows the
 base alone.
 
-Every map of every layer is uploaded as a slice of one texture array, so the whole terrain
-costs a single sampler no matter how many layers and maps it uses. Sources are converted
+Every map of every layer is uploaded as a slice of one texture array, so all detail maps
+share a single sampler no matter how many layers and maps it uses. Sources are converted
 to RGBA and resized to a common size, capped at 2048 px — keep source maps at 1024 or
 below on a heavily layered terrain, or the array grows quickly.
 
 Three things shape how the layers meet on screen:
 
-- **Height blending.** A detail texture's alpha is read as *layer height*, not opacity.
+- **Height blending.** A classic color layer's alpha is read as *layer height*, not opacity.
   Where two layers overlap, the taller one takes the contact zone — gravel settles between
   cobbles instead of cross-fading into them. Fully opaque textures have no height and blend
   on their blend-map weight alone.
@@ -69,6 +70,41 @@ which share the filter of the first layer's color texture, and the maps of the t
 own material. The sample count is the project's
 [Anisotropic Filtering](../editor/project-settings.md#canvas) setting; pick another mipmap
 filter or **Nearest** on a texture to opt out.
+
+## Material index mode
+
+Use **Index mode** when different parts of the landscape need different sets of
+materials. A beach and a mountain can draw from the same 64 entries while each tile
+uses up to three. Classic mode remains useful when more than three layers overlap
+in one area. Existing scenes start in classic mode.
+
+- Each texel in the **material map** defines one tile. Its RGB bytes are zero-based
+  material IDs from 0 to 63. Save the IDs losslessly, for example as an 8-bit PNG.
+- **Blend map 0** becomes the weight map. Its RGB values control the corresponding
+  slots in the tile. Black shows the base. The other two blend maps are ignored.
+- For example, IDs `(0, 12, 35)` with weights `(128, 64, 0)` show about half
+  material 0, a quarter material 12 and a quarter base before height blending.
+  The editor labels those materials 1, 13 and 36.
+- Both maps cover the full terrain. Rectangular grids work. Use at least one weight
+  texel per tile on each axis. A 128 × 64 material map with a 512 × 256 weight map
+  gives each tile a 4 × 4 patch of weights. The shader blends neighboring tiles
+  after looking up their IDs, so IDs themselves never interpolate.
+
+Indexed colors are decoded from sRGB and tinted even with PBR off. Their alpha
+doesn't affect blending. Enable PBR and assign a height map for height blending.
+
+**Memory and performance.** Each material adds a color slice, plus a slice for a
+normal map and one for packed surface maps when present. At 1024 × 1024, each
+RGBA8 slice takes 4 MiB before mipmaps. A 64-color library therefore takes
+256 MiB at that size. Material factors add 4 KiB per terrain. Index mode
+draws with its own shader variant, so terrains in classic mode don't pay for
+it. Each fragment blends the slots of four neighboring tiles and reads a
+material they share only once. The cost rises where neighboring tiles use
+different IDs, because more slices are read. Keep the same IDs across a region,
+use smaller source textures and profile on the target device.
+
+See [painting indexed materials](../editor/terrain-editor.md#painting-indexed-materials)
+and the [C++ and Lua API](../reference/classes/terrain.md#setmaterialindexmode-ismaterialindexmode).
 
 ## PBR layers
 

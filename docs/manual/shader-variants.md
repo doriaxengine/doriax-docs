@@ -101,9 +101,14 @@ the numeric form is what a scene file's `shaderKeys` entries hold.
 | 29 | `Hu1` | Primary UV set a shader file's hooks read, where the material alone would not bind it |
 | 30 | `Hnr` | Vertex normals a shader file's hooks read, where the material alone would not bind them |
 | 31 | `Hu2` | Secondary UV set a shader file's hooks read |
+| 32 | `Tmi` | Terrain material index mode |
 
 Bit 5 is reserved: it used to select the PCF shadow filter, which is uniform-driven now
 (Scene shadow quality).
+
+A terrain in [material index mode](terrain.md#material-index-mode) with a material map
+draws with `Tpb` and `Tmi`, and its painted G-buffer variant takes `Tmi` at bit 18. A
+terrain in the classic mode never compiles the index path.
 
 A scene whose lights are all directional draws built-in lit meshes with `Dlo`, which leaves
 out the point and spot light code, also when the mesh has a shader file. An export

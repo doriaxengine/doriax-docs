@@ -9,7 +9,7 @@ description: Terrain API reference (C++ and Lua).
 
 ## Description
 
-Generates and renders a heightmap-based terrain mesh using a chunked LOD (Level of Detail) approach. Higher greyscale or red channel values produce higher elevations. Up to three blend maps control how up to nine detail layers are mixed over the base texture, three layers per blend map. A layer blends its colour alone, or carries its own PBR surface — see [TerrainSurfaceLayer](#terrainsurfacelayer).
+Generates and renders a heightmap-based terrain mesh using a chunked LOD (Level of Detail) approach. Higher greyscale or red channel values produce higher elevations. In classic mode up to three blend maps control how up to nine detail layers are mixed over the base texture, three layers per blend map. [Material index mode](../../manual/terrain.md#material-index-mode) supports up to 64 materials, with three per tile. A layer blends its colour alone, or carries its own PBR surface — see [TerrainSurfaceLayer](#terrainsurfacelayer).
 
 The terrain geometry is a CDLOD quadtree: `rootGridSize` × `rootGridSize` root nodes cover the terrain and each node subdivides into four until `levels` is reached. Every node is drawn with the same `resolution` × `resolution` grid and morphs into its coarser neighbour, which keeps the polycount roughly constant regardless of terrain size.
 
@@ -33,6 +33,10 @@ The terrain geometry is a CDLOD quadtree: `rootGridSize` × `rootGridSize` root 
 | bool | [createTerrain](#createterrain) | C++ |
 | void | [setHeightMap](#setheightmap) | C++ \| Lua |
 | void | [setBlendMap](#setblendmap) | C++ \| Lua |
+| void | [setMaterialIndexMode](#setmaterialindexmode-ismaterialindexmode) | C++ \| Lua |
+| bool | [isMaterialIndexMode](#setmaterialindexmode-ismaterialindexmode) | C++ \| Lua |
+| void | [setMaterialMap](#setmaterialmap) | C++ \| Lua |
+| unsigned int | [getNumMaterials](#getnummaterials) | C++ \| Lua |
 | void | [setTextureLayer](#settexturelayer) | C++ \| Lua |
 | void | [setSurfaceLayer](#setsurfacelayer-getsurfacelayer) | C++ \| Lua |
 | TerrainSurfaceLayer | [getSurfaceLayer](#setsurfacelayer-getsurfacelayer) | C++ \| Lua |
@@ -170,9 +174,51 @@ Each quadtree node keeps the min/max height of the heightmap texels under its fo
 * void **setBlendMap**(Framebuffer* framebuffer)
 * void **setBlendMap**(unsigned int index, const std::string& path) — Lua: **setBlendMapIndex**
 
-Sets a blend map. Each blend map weights three detail layers through its RGB channels: blend map 0 weights layers 0–2, blend map 1 layers 3–5, and blend map 2 layers 6–8. The one-argument form is blend map 0. Whatever weight the layers leave unclaimed goes to the base texture, so areas with no blend-map colour show the base alone.
+Sets a blend map. In index mode only map 0 is used, as slot weights. In classic mode each blend map weights three detail layers through its RGB channels: blend map 0 weights layers 0–2, blend map 1 layers 3–5, and blend map 2 layers 6–8. The one-argument form is blend map 0. Whatever weight the layers leave unclaimed goes to the base texture, so areas with no blend-map colour show the base alone.
 
 Alpha is not a fourth weight — saved maps are opaque, which would read as full strength. Indexes at or above three are rejected with an error.
+
+---
+
+### setMaterialIndexMode, isMaterialIndexMode
+
+* void **setMaterialIndexMode**(bool enabled)
+* bool **isMaterialIndexMode**() const
+
+Enables or queries [material index mode](../../manual/terrain.md#material-index-mode).
+The default is `false`. Enable it before assigning indices above 8. The runtime
+setter changes the mode and leaves map creation to the caller.
+
+### setMaterialMap
+
+* void **setMaterialMap**(const std::string& path)
+
+Assigns the RGB material IDs for each tile. Use `setBlendMap` for the weights.
+For example, a red ID byte of 12 selects the rock below wherever the red weight
+is positive.
+
+=== "C++"
+    ```cpp
+    ground.setMaterialIndexMode(true);
+    ground.setTextureLayer(12, "terrain/rock.png");
+    ground.setMaterialMap("terrain/ids.png");
+    ground.setBlendMap("terrain/weights.png");
+    ```
+
+=== "Lua"
+    ```lua
+    ground:setMaterialIndexMode(true)
+    ground:setTextureLayer(12, "terrain/rock.png")
+    ground:setMaterialMap("terrain/ids.png")
+    ground:setBlendMap("terrain/weights.png")
+    ```
+
+### getNumMaterials
+
+* unsigned int **getNumMaterials**() const
+
+Returns the size of the same library as `getNumLayers()`, including empty entries.
+Assigning index 12 to an empty terrain creates 13 entries.
 
 ---
 
@@ -180,11 +226,11 @@ Alpha is not a fourth weight — saved maps are opaque, which would read as full
 
 * void **setTextureLayer**(unsigned int index, const std::string& path)
 
-Sets the **colour** of one detail layer, 0 to 8, and nothing else — a layer that carries a PBR surface keeps its other maps and factors. The vector of layers grows as needed, so assigning layer 4 also creates the empty layers below it; an unassigned layer renders as white.
+Sets the **colour** of one detail layer, 0 to 8 in classic mode or 0 to 63 in index mode — a layer that carries a PBR surface keeps its other maps and factors. The vector of layers grows as needed, so assigning layer 4 also creates the empty layers below it; an unassigned layer renders as white.
 
-Every map of every layer is uploaded as one slice of a single texture array, so the whole terrain costs one sampler. Sources are converted to RGBA and resized to a common size, capped at 2048 px. The sampler filters and wrap modes come from the first assigned layer colour. A `LINEAR` minification filter, the default, is read as `LINEAR_MIPMAP_ANISOTROPIC`: tiled maps alias at distance without mipmaps and blur at low angles with them alone. The maps of the terrain's own material, which repeat by the base tiling, are sampled the same way, while the material keeps the filter it was given.
+Every map of every layer is uploaded as one slice of a single texture array, so the detail maps share one sampler. Sources are converted to RGBA and resized to a common size, capped at 2048 px. The sampler filters and wrap modes come from the first assigned layer colour. A `LINEAR` minification filter, the default, is read as `LINEAR_MIPMAP_ANISOTROPIC`: tiled maps alias at distance without mipmaps and blur at low angles with them alone. The maps of the terrain's own material, which repeat by the base tiling, are sampled the same way, while the material keeps the filter it was given.
 
-On a plain colour layer the texture's **alpha is read as layer height**, not opacity: where two layers overlap, the taller one takes the contact zone. Opaque textures have no height and blend on their blend-map weight alone. A PBR layer takes its height from its height map instead, leaving its colour alpha unused. Layers are also projected triplanarly as the surface turns vertical, and mixed with a coarser tiling rate at a distance to break up repetition.
+On a classic colour layer the texture's **alpha is read as layer height**, not opacity: where two layers overlap, the taller one takes the contact zone. Opaque textures have no height and blend on their blend-map weight alone. A PBR layer takes its height from its height map instead, leaving its colour alpha unused. Layers are also projected triplanarly as the surface turns vertical, and mixed with a coarser tiling rate at a distance to break up repetition.
 
 === "C++"
     ```cpp
@@ -254,7 +300,7 @@ Emission, alpha mode and secondary UV sets have no meaning on a terrain layer an
 
 * void **removeSurfaceLayer**(unsigned int index)
 
-Removes a layer. Blend map channels are positional, so every later layer moves down one channel — onto the paint the removed layer left behind. Only removing the last layer is lossless, which is all the Terrain Editor offers.
+In index mode only the last entry can be removed because IDs are absolute. In classic mode, blend map channels are positional, so every later layer moves down one channel — onto the paint the removed layer left behind. Only removing the last layer is lossless, which is all the Terrain Editor offers.
 
 ---
 
@@ -273,13 +319,13 @@ One painted surface. The maps are separate inputs so an existing material can fi
 | Type | Name | Default | Meaning |
 | --- | --- | --- | --- |
 | bool | pbr | `false` | Off blends only the colour and leaves the rest to the terrain material |
-| [Texture](texture.md) | colorTexture | empty | Surface colour. sRGB-decoded and tinted on a PBR layer; used raw on a colour layer |
+| [Texture](texture.md) | colorTexture | empty | Surface colour. sRGB-decoded and tinted for PBR and indexed materials. Used raw on classic colour layers |
 | [Texture](texture.md) | normalTexture | empty | Tangent-space normal map, projected with the layer |
 | [Texture](texture.md) | roughnessTexture | empty | Read from green, or the only channel of a grayscale map |
 | [Texture](texture.md) | metallicTexture | empty | Read from blue, same fallback |
 | [Texture](texture.md) | occlusionTexture | empty | Read from red; white is unoccluded |
 | [Texture](texture.md) | heightTexture | empty | Biases blending toward this layer where it is taller; never moves geometry |
-| Vector4 | colorFactor | `(1,1,1,1)` | Linear tint multiplied with `colorTexture`. PBR layers only |
+| Vector4 | colorFactor | `(1,1,1,1)` | Linear tint multiplied with `colorTexture`. PBR and indexed layers |
 | float | normalStrength | `1.0` | How far the normal map tilts the surface |
 | float | roughnessFactor | `1.0` | Multiplies `roughnessTexture` |
 | float | metallicFactor | `0.0` | Multiplies `metallicTexture` |

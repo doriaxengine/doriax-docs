@@ -16,6 +16,8 @@ The data behind a [Terrain](terrain.md). In Lua, get it with `terrain:getTerrain
 | --- | --- |
 | `heightMap` | C++ \| Lua |
 | `blendMaps` | C++ \| Lua |
+| `materialIndexMode` | C++ \| Lua |
+| `materialMap` | C++ \| Lua |
 | `surfaceLayers` | C++ \| Lua |
 | `foliageLayers` | C++ \| Lua |
 | `foliageDistanceScale` | C++ \| Lua |
@@ -35,3 +37,5 @@ The data behind a [Terrain](terrain.md). In Lua, get it with `terrain:getTerrain
 | `needUpdateFoliage` | C++ \| Lua |
 
 Change `resolution`, `rootGridSize`, and `levels` with the [Terrain](terrain.md) setters, which rebuild the terrain. Set `needUpdateTexture` after changing the maps or surface layers, and `needUpdateFoliage` after changing `foliageLayers`. In Lua, lists are copies: assign the changed table back.
+
+With `materialIndexMode` enabled, `materialMap` holds RGB material IDs and the first blend map holds the corresponding weights. Set `needUpdateTexture` after changing modes or maps directly. See [Material index mode](../../manual/terrain.md#material-index-mode).

@@ -86,7 +86,7 @@ levels the height range is cut into.
 
 ## Texture Paint
 
-The terrain's ground is a base texture plus up to nine detail **layers**. Layers are
+In classic mode, the ground is a base texture plus up to nine detail **layers**. Layers are
 grouped in threes: each group is weighted by the RGB channels of one blend map, and the
 **Blendmap** row above the list creates the map for the group the selected layer belongs
 to.
@@ -101,7 +101,30 @@ to.
 | **Layers** | Add or remove the last layer, up to nine (three per blend map) |
 | **Normalize** | Fades the other layers sharing the same blend map as you paint. Layers on other blend maps keep their weight |
 
-Painting is a blend-map write, so the layer textures themselves are never modified.
+### Painting indexed materials
+
+1. In **Texture Paint**, turn on **Index mode**. The editor creates any missing
+   **Weight map** and **Material map**. On a new terrain the weight map defaults
+   to four times the tile count on each axis, capped at 8192 pixels.
+2. Click **+** beside **Materials** to add entries, up to 64. Assign a texture
+   or tint, select its thumbnail and paint. **Base** fades all three weights.
+   Strength controls how much of the existing surface the stroke replaces.
+3. If a fourth material cannot be painted, check the tile. A stroke can reuse
+   the least painted slot only if all its weight lies inside the allowed brush
+   area. Enlarge the brush or erase some coverage with **Base**. Slope, height
+   and brush masks protect excluded texels.
+
+Undo and redo keep the two maps together. Only the last material can be removed
+because the map stores numeric IDs.
+
+!!! note "Switching modes"
+    Both modes share the first blend map. A new material map starts with IDs
+    0, 1 and 2, preserving the first three channel assignments. The other blend
+    maps are kept but ignored in index mode. Switching back interprets the
+    current weights as classic channels again. Duplicate the map first if you
+    need to keep the original paint.
+
+Painting leaves the layer textures unchanged.
 
 See [Detail layers](../manual/terrain.md#detail-layers) for how the layers are blended at
 runtime.
