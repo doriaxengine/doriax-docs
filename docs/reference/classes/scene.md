@@ -37,6 +37,7 @@ A `Scene` is the root container for all objects, systems, and resources in a pro
 | --- | --- | --- | --- |
 | Vector4 | [backgroundColor](#backgroundcolor) | `(0,0,0,1)` | C++ \| Lua |
 | [ShadowQuality](#shadowquality) | [shadowQuality](#shadowquality_1) | `LOW` | C++ \| Lua |
+| bool | [clusteredLighting](#clusteredlighting) | `false` | C++ \| Lua |
 | bool | [computeSkinning](#computeskinning) | `false` | C++ \| Lua |
 | bool | [meshLodEnabled](#meshlodenabled-meshlodthreshold) | `false` | C++ \| Lua |
 | float | [meshLodThreshold](#meshlodenabled-meshlodthreshold) | `1.0` | C++ \| Lua |
@@ -298,6 +299,19 @@ scene.shadowQuality = ShadowQuality.MEDIUM
 ```
 
 There is no separate `shadow3DQuality` Lua property; `shadowQuality` is the 3D shadow quality setting.
+
+---
+
+### clusteredLighting
+
+* *Setter:* `void setClusteredLighting(bool enabled)`
+* *Getter:* `bool isClusteredLighting() const`
+
+Set `scene.clusteredLighting = true` in Lua to request [clustered lighting](../../manual/rendering-pipeline.md#clustered-lighting).
+Call `scene:isClusteredLightingActive()` in Lua or `scene.isClusteredLightingActive()` in C++
+to check whether the last draw built a light grid for the main camera. This
+returns false when no extra lights qualified. Individual materials can still
+use the standard lighting shader.
 
 ---
 

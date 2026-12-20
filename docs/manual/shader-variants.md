@@ -177,6 +177,14 @@ includes `gtao`, `gtaoblur` and `gtaoblurcompute`. If you enable GTAO only
 at runtime, include these shaders and the `Gao` variants of lit meshes.
 Keep `gtaoblur` for devices that use the fragment filter.
 
+### Clustered lighting
+
+[Clustered lighting](rendering-pipeline.md#clustered-lighting) adds the
+`clusterlights` compute shader and the `Clu` property on eligible `mesh` and
+`volmesh` variants. The export keeps the standard variants as a fallback.
+If you enable the setting only from a script, include the compute shader
+and matching `Clu` variants manually.
+
 ### Compute skinning
 
 Enabling [Compute Skinning](rendering-pipeline.md#compute-skinning) in the scene

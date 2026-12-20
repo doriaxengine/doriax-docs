@@ -515,7 +515,7 @@ The lighting block also includes these scene-wide performance settings.
 
 | Section | Purpose |
 | --- | --- |
-| **Skinning** | [Compute Skinning](../manual/rendering-pipeline.md#compute-skinning) reuses deformed vertices across rendering passes. Off by default. |
+| **Advanced Settings** | [Clustered Lighting](../manual/rendering-pipeline.md#clustered-lighting) adds up to 32 local lights to lit meshes in the main camera. [Compute Skinning](../manual/rendering-pipeline.md#compute-skinning) reuses deformed vertices across rendering passes. Both options are independent and off by default. |
 | **Mesh Detail (LOD)** | Draw [simplified meshes](../manual/rendering-pipeline.md#mesh-detail-lod) when their geometric error no longer shows. **Enabled** is off by default, and while it is off no levels are built; **Threshold** is the allowed screen-space error in pixels (lower keeps more detail). |
 | **Depth Prepass** | Write [depth before the opaque colour pass](../manual/rendering-pipeline.md#depth-prepass) so each pixel is shaded once. Off by default; pays off with heavy overdraw. |
 

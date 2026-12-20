@@ -148,7 +148,7 @@ sun.setShadows(true);
 
 ### More lights than `MAX_LIGHTS`
 
-The shaders take `MAX_LIGHTS` (6) lights at once, but a scene can hold more. Each frame
+The standard lighting path has `MAX_LIGHTS` (6) slots, but a scene can hold more. Each frame
 the lights with an intensity above zero fill those slots: directional lights first, then
 the point and spot lights nearest the main camera. A light already in a slot counts as 10%
 nearer, so two lights at about the same distance don't swap back and forth as the camera
@@ -163,6 +163,32 @@ Render-to-texture cameras, mirrors, reflecting water and reflection probes pick 
 nearest to their own position the same way, favouring the ones the main camera uses. A
 light that only such a view picks has no shadow or spot mask there.
 
+### Clustered lighting
+
+Enable **Scene → Advanced Settings → Clustered Lighting** for scenes with many local
+lights. This option is off by default. It keeps the standard slots and adds
+up to 32 more lights to built-in lit mesh materials in the main camera.
+Water, custom materials and secondary views use the standard slots.
+
+The renderer takes the nearest remaining point and spot lights whose range
+spheres intersect the camera frustum. They need positive intensity and a
+finite range greater than zero. To reduce flicker near the 32-light limit,
+the renderer treats lights selected for the previous grid as 10% closer
+when ranking eligible candidates. Masked spots require a standard slot.
+Extra lights cast no shadows. For example, a light can start casting shadows
+when it moves close enough to enter a standard slot.
+
+A compute shader divides the view into 16 × 9 tiles and 16 depth slices
+(logarithmic for perspective, linear for orthographic). Each cell stores a
+32-bit mask of lights that could reach it. A fragment checks only the extra
+lights in its cell. Small ranges reduce the number of lights per fragment.
+
+All lit meshes share a 32 × 3 RGBA32F texture containing the light data.
+The renderer uploads it once when building the grid. Each clustered draw
+uses an 80-byte uniform block for projection and grid parameters.
+If compute, RGBA8 storage images or the required shader variants are
+unavailable, meshes keep their standard lighting.
+
 ### Shadow maps
 
 Each shadow-casting light renders a depth map. Engine limits, which the editor compiles
@@ -170,7 +196,7 @@ into the shaders it builds, so an exported project can't change them:
 
 | Constant | Default | Controls |
 | --- | --- | --- |
-| `MAX_LIGHTS` | 6 | Max simultaneous lights |
+| `MAX_LIGHTS` | 6 | Standard light slots per view |
 | `MAX_SHADOW_ATLAS_SLOTS` | 9 | Projective atlas slots (one per spot light or directional cascade) |
 | `MAX_POINT_SHADOW_ATLAS_SLOTS` | 24 | Point atlas slots, `SHADOW_CUBE_FACES` (6) per light |
 | `MAX_POINT_SHADOW_LIGHTS` | 4 | Shadow-casting point lights (derived from the two above) |
@@ -1498,7 +1524,7 @@ scene->setMainViewShaderParameter("SeeThrough", "radius", 2.5f);
 ## Compute skinning
 
 By default the vertex shader blends four bone matrices and deforms each vertex
-in every pass. **Scene → Skinning → Compute Skinning** runs that work once per
+in every pass. **Scene → Advanced Settings → Compute Skinning** runs that work once per
 distinct set of eligible vertex streams when the bone palette changes. Color, depth, shadow and G-buffer
 passes reuse the deformed positions, normals and tangents. Depth and shadow
 shaders can read positions alone. The CPU still updates bones and bounds.
