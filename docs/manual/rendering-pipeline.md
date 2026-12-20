@@ -627,9 +627,11 @@ With compute shaders and RGBA8 storage images, each group of 8 × 8 pixels
 shares an 11 × 11 region of depth and occlusion samples for the blur.
 If compute is unavailable or the shader is still loading, the engine uses a
 fullscreen fragment shader with the same depth weighting. Both paths support
-full and half resolution. In **Auto** mode on Linux with Mesa OpenGL reporting Intel Graphics
-(ARL), Doriax prefers the fragment filter at both resolutions. Vulkan on
-the same device keeps the compute path.
+full and half resolution. On Linux, **Auto** prefers the fragment filter at
+both resolutions when the OpenGL renderer string contains
+`Mesa Intel(R) Graphics (ARL)`. This preference is specific to the tested
+renderer. Arc-branded strings that omit this substring and Vulkan devices
+use the usual compute selection rules.
 
 Set the GTAO filter in the scene inspector or with `scene.setGTAOFilterPath(FilterPath::COMPUTE)`.
 **Compute** overrides the driver preference when supported. **Fragment** always
@@ -818,9 +820,10 @@ or fewer than 65,536 pixels, the rest of the chain uses fragment shaders.
 
 Smaller render targets use the fragment filter throughout. This also applies
 while the compute shader is loading or if the device lacks the required
-storage format. Linux systems with Mesa OpenGL reporting Intel Graphics
-(ARL) use fragment filters for the entire chain because they gave better
-frame throughput on that driver. Vulkan keeps compute for eligible levels.
+storage format. On Linux, **Auto** uses fragment filters for the entire
+chain when the OpenGL renderer string contains `Mesa Intel(R) Graphics (ARL)`.
+This improved frame throughput on the tested device. Other renderer strings
+and Vulkan keep compute for eligible levels.
 Both paths use the same threshold, knee and colour conversion.
 
 The bloom filter has its own scene setting. **Fragment** disables compute.
