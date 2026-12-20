@@ -38,6 +38,7 @@ Control engine properties and define defaults used across the whole project. `En
 | --- | --- | --- | --- |
 | static [Scaling](#scaling) | [scalingMode](#scalingmode) | `FITWIDTH` | C++ \| Lua |
 | static [TextureStrategy](#texturestrategy) | [textureStrategy](#texturestrategy_1) | `NONE` | C++ \| Lua |
+| static int | [vulkanUploadBudgetMiB](#vulkanuploadbudgetmib) | `32` | C++ \| Lua |
 | static int | [maxAnisotropy](#maxanisotropy) | `4` | C++ \| Lua |
 | static bool | [callMouseInTouchEvent](#callmouseintouchevent) | `false` | C++ \| Lua |
 | static bool | [callTouchInMouseEvent](#calltouchinmouseevent) | `false` | C++ \| Lua |
@@ -218,6 +219,24 @@ Controls how the logical canvas is mapped to the physical window. See [Scaling](
 * *Getter:* `static TextureStrategy getTextureStrategy()`
 
 Controls automatic resizing of non-power-of-two textures on hardware that requires it. It applies to textures loaded after it is set. Setting the deprecated `FIT` sets `RESIZE`.
+
+---
+
+### vulkanUploadBudgetMiB
+
+* *Setter:* `static void setVulkanUploadBudgetMiB(int mib)`
+* *Getter:* `static int getVulkanUploadBudgetMiB()`
+
+Sets the Vulkan transient upload budget in MiB per in-flight frame. The
+engine clamps the value to 16–256. The default of 32 MiB reserves 64 MiB
+across two frames. Other graphics backends ignore this value.
+
+Configure it in [Project Settings → Canvas](../../editor/project-settings.md#canvas)
+or before graphics initialization. For example, call
+`Engine::setVulkanUploadBudgetMiB(128)` in the C++ startup function or set
+`Engine.vulkanUploadBudgetMiB = 128` in the exported game's `main.lua`.
+The project value is applied before `main.lua`. Once the view is loaded,
+the setter logs a warning and leaves the current value unchanged.
 
 ---
 

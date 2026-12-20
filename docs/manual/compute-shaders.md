@@ -153,6 +153,22 @@ drawing. For `VERTEX_STORAGE_BUFFER` it returns `false` on platforms without
 compute support, including WebGL 2, and on backends that require separate
 buffer types. In those cases, update a regular vertex buffer on the CPU.
 
+## Vulkan upload memory
+
+The Vulkan backend reserves two host-visible staging buffers. Each uses
+[the configured upload budget](../reference/classes/engine.md#vulkanuploadbudgetmib),
+which defaults to 32 MiB. The driver determines how much of that reservation
+is resident. If uploads exceed the budget between two commits, Doriax logs
+a warning once and sends the excess through a slower copy path that can
+stall the graphics queue.
+
+For indirect mesh particles, allow 116 bytes per particle for the instance
+record and bounds. A million particles take about 111 MiB per update. A
+128 MiB budget covers that emitter in steady state and reserves 256 MiB
+total. Include other emitters, textures and geometry when sizing the budget.
+An occasional warning during startup may be less costly than reserving
+more memory throughout the game.
+
 ## Indirect drawing
 
 A compute shader can prepare draw arguments in a
