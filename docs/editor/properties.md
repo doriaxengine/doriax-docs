@@ -510,10 +510,11 @@ fixed resolution, bloom, tone mapping, default shaders, and post-processing live
 The button beside the scene name shows its type and turns a 2D scene into a 3D one, or
 back — see [Scene types](project-workflow.md#scene-types).
 
-Two scene-wide performance switches sit with the lighting block:
+The lighting block also includes these scene-wide performance settings.
 
 | Section | Purpose |
 | --- | --- |
+| **Skinning** | [Compute Skinning](../manual/rendering-pipeline.md#compute-skinning) reuses deformed vertices across rendering passes. Off by default. |
 | **Mesh Detail (LOD)** | Draw [simplified meshes](../manual/rendering-pipeline.md#mesh-detail-lod) when their geometric error no longer shows. **Enabled** is off by default, and while it is off no levels are built; **Threshold** is the allowed screen-space error in pixels (lower keeps more detail). |
 | **Depth Prepass** | Write [depth before the opaque colour pass](../manual/rendering-pipeline.md#depth-prepass) so each pixel is shaded once. Off by default; pays off with heavy overdraw. |
 

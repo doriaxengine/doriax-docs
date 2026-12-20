@@ -37,6 +37,7 @@ A `Scene` is the root container for all objects, systems, and resources in a pro
 | --- | --- | --- | --- |
 | Vector4 | [backgroundColor](#backgroundcolor) | `(0,0,0,1)` | C++ \| Lua |
 | [ShadowQuality](#shadowquality) | [shadowQuality](#shadowquality_1) | `LOW` | C++ \| Lua |
+| bool | [computeSkinning](#computeskinning) | `false` | C++ \| Lua |
 | bool | [meshLodEnabled](#meshlodenabled-meshlodthreshold) | `false` | C++ \| Lua |
 | float | [meshLodThreshold](#meshlodenabled-meshlodthreshold) | `1.0` | C++ \| Lua |
 | bool | [depthPrepassEnabled](#depthprepassenabled) | `false` | C++ \| Lua |
@@ -105,6 +106,8 @@ A `Scene` is the root container for all objects, systems, and resources in a pro
 | Vector4 | [getBackgroundColor](#setbackgroundcolor) | C++ |
 | void | [setShadowQuality](#shadowquality_1) | C++ |
 | ShadowQuality | [getShadowQuality](#shadowquality_1) | C++ |
+| void | [setComputeSkinning](#computeskinning) | C++ |
+| bool | [isComputeSkinning](#computeskinning) | C++ |
 | void | [setMeshLodEnabled](#meshlodenabled-meshlodthreshold) | C++ |
 | bool | [isMeshLodEnabled](#meshlodenabled-meshlodthreshold) | C++ |
 | void | [setMeshLodThreshold](#meshlodenabled-meshlodthreshold) | C++ |
@@ -295,6 +298,17 @@ scene.shadowQuality = ShadowQuality.MEDIUM
 ```
 
 There is no separate `shadow3DQuality` Lua property; `shadowQuality` is the 3D shadow quality setting.
+
+---
+
+### computeSkinning
+
+* *Setter:* `void setComputeSkinning(bool enabled)`
+* *Getter:* `bool isComputeSkinning() const`
+
+Set `scene.computeSkinning = true` in Lua to request [compute skinning](../../manual/rendering-pipeline.md#compute-skinning).
+The getter reports the scene preference. Each submesh can fall back to vertex
+shader skinning independently.
 
 ---
 

@@ -1266,7 +1266,7 @@ keeps its shadows in step. A shader set on the material or component wins over t
 default, which wins over the built-in. The scene's [post-process passes](#post-processing)
 run shader files too. See [Custom Shaders](../editor/custom-shaders.md).
 
-Built-in skinned variants bind bone matrices through a **storage buffer** (`sbo_skinning`)
+By default, built-in skinned variants bind bone matrices through a **storage buffer** (`sbo_skinning`)
 on Vulkan, Metal, and Direct3D 11, or through an **unfilterable RGBA32F bone texture**
 sampled with `texelFetch` on OpenGL / OpenGL ES. The colour, depth/shadow, and G-buffer
 passes share that path, so large skeletons are not capped by a uniform-block size. Shader
@@ -1465,6 +1465,39 @@ house.setShader("shaders/see_through.glsl");
 scene->setMainViewShaderParameter("SeeThrough", "target", player.getWorldPosition() + Vector3(0, 0.9f, 0));
 scene->setMainViewShaderParameter("SeeThrough", "radius", 2.5f);
 ```
+
+## Compute skinning
+
+By default the vertex shader blends four bone matrices and deforms each vertex
+in every pass. **Scene → Skinning → Compute Skinning** runs that work once per
+distinct set of eligible vertex streams when the bone palette changes. Color, depth, shadow and G-buffer
+passes reuse the deformed positions, normals and tangents. Depth and shadow
+shaders can read positions alone. The CPU still updates bones and bounds.
+
+Hidden meshes and meshes outside all active camera and shadow frusta skip
+the compute pass. An off-screen shadow caster can still need skinning.
+If the pose changes while culled, the next visible frame uses the latest
+pose even if animation has stopped. The CPU still uploads the bone palette.
+
+Try this on characters drawn in several passes and measure frame times on the
+target device. The option defaults to off. Even with a simpler detail level,
+a compute dispatch processes all vertices in the submesh. Blending in the
+vertex shader can be faster, especially with few passes or a small palette.
+
+The extra GPU buffers store four joint indices and weights (32 bytes) and both
+the original and deformed vertex data (32 bytes per attribute). This adds 64
+bytes per vertex for positions alone, 96 with normals, or 128 with normals and
+tangents. At 100,000 vertices the last case costs about 12.2 MiB. Submeshes
+of the same mesh that share these attributes, joint indices, weights and
+normalization share one allocation and dispatch, even across materials.
+Switching off the option releases the buffers at the next draw.
+
+Compute skinning requires a storage buffer for the bone palette. OpenGL and
+OpenGL ES use a bone texture and keep vertex shader skinning. The same fallback
+applies to morph targets, dynamic vertex data, unsupported attribute formats,
+submeshes above one million vertices, a missing or pending shader, and allocation
+or dispatch failures. If a script alone enables the option, include the
+[skinning shader](shader-variants.md#compute-skinning) in the export.
 
 ## Mesh detail (LOD)
 

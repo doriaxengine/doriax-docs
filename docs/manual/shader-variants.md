@@ -177,6 +177,13 @@ includes `gtao`, `gtaoblur` and `gtaoblurcompute`. If you enable GTAO only
 at runtime, include these shaders and the `Gao` variants of lit meshes.
 Keep `gtaoblur` for devices that use the fragment filter.
 
+### Compute skinning
+
+Enabling [Compute Skinning](rendering-pipeline.md#compute-skinning) in the scene
+adds `skinning` to the export. Include it manually if a script enables the option
+at runtime. Keep the usual `Ski` variants of `mesh`, `depth` and `gbuffer` for
+the vertex stage and fallback.
+
 ### Point particles
 
 Scenes containing points include `pointparticles` for
