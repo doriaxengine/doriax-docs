@@ -16,6 +16,7 @@ The old misspelled `getParticlesomponent()` still works.
 | `emitter` | C++ \| Lua |
 | `loop` | C++ \| Lua |
 | [`gpuEnabled`](particles.md#gpuenabled) | C++ \| Lua |
+| [`gpuMinParticles`](particles.md#gpuminparticles) | C++ \| Lua |
 | `localSpace` | C++ \| Lua |
 | `rate` | C++ \| Lua |
 | `maxPerUpdate` | C++ \| Lua |

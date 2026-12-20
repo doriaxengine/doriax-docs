@@ -37,6 +37,7 @@ See [EntityHandle ownership](entityhandle.md#ownership-and-lifetime).
 | bool | [emitter](#emitter) | `true` | C++ \| Lua |
 | bool | [loop](#loop) | `true` | C++ \| Lua |
 | bool | [gpuEnabled](#gpuenabled) | `false` | C++ \| Lua |
+| int | [gpuMinParticles](#gpuminparticles) | `-1` | C++ \| Lua |
 | bool | [gpuActive](#gpuactive) | `false` | C++ \| Lua |
 | bool | [localSpace](#localspace) | `false` | C++ \| Lua |
 | [ParticleEmitterShape](#particleemittershape) | [emitterShape](#emittershape) | `Box` | C++ \| Lua |
@@ -155,6 +156,7 @@ When `true`, particle positions are in local object space — they move with the
 
 Request GPU processing for [Points](points.md) or an instanced mesh in world or
 local space. Set this option when creating the action in each session.
+The engine selects the path using [gpuMinParticles](#gpuminparticles).
 The getter reports the request. Check [gpuActive](#gpuactive) after rendering
 to see which path the engine used.
 
@@ -163,6 +165,7 @@ Points sparks(&scene);
 Particles emitter(&scene);
 emitter.setTarget(&sparks);
 emitter.setGPUEnabled(true);
+emitter.setGPUMinParticles(0); // Request compute even for this small emitter.
 emitter.setVelocityInitializer(Vector3(-2, 4, 0), Vector3(2, 8, 0));
 emitter.setAccelerationInitializer(Vector3(0, -8, 0));
 emitter.setLifeInitializer(1.0f);
@@ -171,7 +174,7 @@ emitter.setColorModifier(0.0f, 1.0f, Vector3(1, 0.9f, 0.4f), Vector3(1, 0.2f, 0)
 emitter.start();
 ```
 
-In Lua, set `emitter.gpuEnabled = true`.
+In Lua, set `emitter.gpuEnabled = true` and `emitter.gpuMinParticles = 0` for this example.
 
 The example uses world space by default. Sparks already in flight keep their
 trajectories as the emitter or its parent moves. Set [localSpace](#localspace)
@@ -238,6 +241,34 @@ instanced graphics variants in **Export → Shaders**.
 
 Pools above 1,000,000 particles use the CPU. The CPU also handles processing
 while a compute shader loads or when compute is unavailable.
+
+---
+
+### gpuMinParticles
+
+* *Setter*: void **setGPUMinParticles**(int count)
+* *Getter*: int **getGPUMinParticles**() const
+
+When [gpuEnabled](#gpuenabled) is true, the default value of `-1` enables
+automatic selection. The engine checks the visible count in the last render
+list. A new burst can therefore spend its first frame on the CPU. Reserving
+a large pool alone does not activate compute.
+
+| Target | Start compute at | Return to CPU below |
+| --- | ---: | ---: |
+| Transparent points | 4,096 | 3,072 |
+| Opaque points on Vulkan | 10,000 | 7,500 |
+| Opaque points on other backends | 4,096 | 3,072 |
+| Mesh instances | 10,000 | 7,500 |
+
+Separate start and stop counts prevent repeated switching as particles
+expire and respawn. These defaults are heuristics based on OpenGL and
+Vulkan measurements on Intel integrated graphics. Profile your scene
+on the target device.
+
+Set a positive value to use the same minimum count in both directions.
+Set `0` to skip the count check. Other [eligibility limits](#gpuenabled)
+still apply. In Lua, assign `emitter.gpuMinParticles` directly.
 
 ---
 
