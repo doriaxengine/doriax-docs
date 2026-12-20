@@ -58,6 +58,7 @@ settings. A part is in the plugin when it has its folder or its section.
 # plugins/Haptics/doriax-plugin.yaml
 name: Haptics
 version: 1.2.0
+minDoriax: 0.9
 android:
   class: com.example.haptics.HapticsPlugin
 ios:
@@ -75,6 +76,11 @@ with a letter, and unique in the project, also ignoring letter case. `version`, 
 is one to three numbers like `1.2.0`; projects that take the plugin from the
 [plugin library](#the-plugin-library) record it. The keys of each section are on the page
 of its part. An export refuses a plugin whose descriptor has a mistake, and says which key.
+
+`minDoriax`, optional, is the oldest Doriax release the plugin works with, also one to
+three numbers. An older release treats it as a mistake in the descriptor: the plugin is left
+out, and the message says which version it asks for. Set it when the plugin uses something
+a release added. Editors built from source between releases don't check it.
 
 ## Calling a plugin
 
