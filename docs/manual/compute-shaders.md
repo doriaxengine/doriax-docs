@@ -153,6 +153,28 @@ drawing. For `VERTEX_STORAGE_BUFFER` it returns `false` on platforms without
 compute support, including WebGL 2, and on backends that require separate
 buffer types. In those cases, update a regular vertex buffer on the CPU.
 
+## Indirect drawing
+
+A compute shader can prepare draw arguments in a
+`BufferType::INDIRECT_STORAGE_BUFFER` created with `BufferUsage::IMMUTABLE`.
+Check that creation succeeds. Initialize the commands with `updateBuffer`
+outside a pass, then dispatch compute to fill the instance counts. Keep
+each count within its allocated vertex range.
+
+For an indexed draw, each command contains five 32-bit words in order
+(element count, instance count, first index, signed base vertex and base
+instance). For a non-indexed draw, use four words (vertex count, instance
+count, first vertex and base instance). Keep base vertex and base instance
+zero for portability. Use `ObjectRender::supportsIndirectDraw()` to check
+the current index buffer offset. After binding the pipeline and uniforms,
+call `drawIndirect(commands, byteOffset)` in the graphics pass with a
+four-byte-aligned offset. Zero instances draw nothing.
+
+[Mesh particles](../reference/classes/particles.md#gpuenabled) use this path
+for the main camera and projective shadows. Frame statistics count submitted
+indirect calls. Instance and triangle totals exclude these calls because the
+engine leaves the counts on the GPU.
+
 ## Write a 2D storage image
 
 A storage image lets a compute shader write texels that a later graphics

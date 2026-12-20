@@ -211,17 +211,26 @@ in **Export → Shaders**.
 
 **Mesh particles**
 
-The CPU simulates motion, applies modifiers and builds the same transforms
-it uses for culling, sorting and level of detail. It uploads one 96-byte
-record per instance in the full batch. Other cameras draw that batch directly.
-For the main camera and each shadow view, the CPU uploads a 4-byte index
-per visible instance. The GPU copies the selected records into draw order.
-This reduces upload traffic for each view. Billboards and motion modifiers
-work with this path.
+The CPU simulates motion, applies modifiers and uploads a 96-byte transform
+and material record per instance. Extra cameras draw that full batch directly.
 
-The 128 MiB output buffer holds **1,398,101 records** across the main camera
-and shadow views. Count a particle once for each of these views that draws
-it. The full batch takes no space in this buffer.
+For an opaque, single-submesh emitter in a distance-sorted view, the GPU can
+build the main camera and shadow draw lists. The CPU supplies a 20-byte
+bounding sphere and scale per instance. The GPU tests the frustum and cull
+distance, selects a detail level and writes the instance counts for
+[indirect draws](../../manual/compute-shaders.md#indirect-drawing).
+Instances within a level have no guaranteed order.
+
+Each view reserves space for the entire batch at each available detail
+level. For example, 10,000 particles with four levels and three shadow
+cascades reserve 160,000 records. If this exceeds the 128 MiB budget, the
+shader is unavailable or the draw requires ordered blending, the CPU
+selects the visible instances and uploads a 4-byte index per selected
+instance per view. The GPU then copies those records into draw order.
+
+This second path fits **1,398,101 records** across the main camera and
+shadow views. Count a particle once for each of these views that draws it.
+The full batch takes no space in this buffer.
 
 | Views drawing every particle | Maximum visible particles per emitter |
 | --- | ---: |
@@ -234,7 +243,7 @@ If the total exceeds the budget, the CPU fills the draw lists for that
 frame. GPU processing resumes when the lists fit again. Buffer allocation
 or dispatch failures keep the emitter on the CPU until it restarts.
 
-For mesh emitters created at runtime, include `meshparticles` and the matching
+For mesh emitters created at runtime, include `meshparticles`, `meshparticles:Cull` and the matching
 instanced graphics variants in **Export → Shaders**.
 
 **Limits for both targets**
