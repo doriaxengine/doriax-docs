@@ -79,6 +79,7 @@ editor tool, runs in every project you open.
 | Function | What it does |
 | --- | --- |
 | `Editor.addMenuItem(path, callback, options)` | Adds an item to the **Plugins** menu. `/` in the path makes submenus, like `"Level Tools/Report Scene"`; each part of the path needs a name. `options` is optional: `{shortcut = "Ctrl+Shift+B"}` gives the item a [shortcut](#shortcuts) |
+| `Editor.addMenuSeparator(path)` | Adds a line after the items a menu has so far. `path` names the submenu, like `"Level Tools"`; without it the line goes in the **Plugins** menu itself. See [Separators](#separators) |
 | `Editor.addWindow(title, draw, open)` | Adds a dockable window. `draw` runs every frame the window shows, with `UI` functions; `open` shows it from the start. The **Plugins** menu has an item to show or hide it |
 | `Editor.openWindow(title)` / `Editor.closeWindow(title)` | Shows or hides one of the plugin's windows |
 
@@ -87,6 +88,22 @@ use the same item path or window title, each one shows its plugin's name, like
 **Report Scene (My Plugin)**. A saved script reloads its own plugin by itself, and
 **Project → Reload Plugins** runs every `main.lua` again and finds plugins added since the
 project opened. Windows that were open stay open across reloads.
+
+### Separators
+
+`Editor.addMenuSeparator` draws a line under the items a menu already has, so the order of
+the calls decides where it goes:
+
+```lua
+Editor.addMenuItem("Level Tools/Report Scene", report)
+Editor.addMenuItem("Level Tools/Align Lights", align)
+Editor.addMenuSeparator("Level Tools")
+Editor.addMenuItem("Level Tools/Settings", settings)
+```
+
+`"Level Tools/"` names the same submenu, and a call without a path puts the line in the
+**Plugins** menu itself. A line shows only between two items: one at the start or the end
+of a menu, or right after another line, is left out.
 
 ### Shortcuts
 
