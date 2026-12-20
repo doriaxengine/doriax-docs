@@ -186,6 +186,10 @@ emitters created at runtime. The sort pass orders depth keys and indices
 in groups of 256, merges them across groups and writes a vertex buffer
 for the usual `points` variants. No CPU readback is required.
 
+Instanced meshes with **GPU Culling** enabled also export `meshparticles:Cull`.
+For instancing enabled entirely at runtime, add this compute variant and
+the matching `Ist` graphics variants manually.
+
 When a particle action targets a mesh, export includes `meshparticles`,
 `meshparticles:Cull` and
 the instanced graphics variants even if the action creates the instance

@@ -1383,8 +1383,9 @@ call. Picking a small subset of the palette per region, deterministically from i
 coordinates, keeps the batches large while the whole map still uses every model.
 
 **Cull Instances** (default on) then filters *inside* the entity. The main camera and each
-shadow atlas slot keep their own instance list: only instances that intersect that view's
-frustum are uploaded, nearest first and grouped by [detail level](#mesh-detail-lod).
+projective shadow atlas slot keep their own instance list. By default the CPU
+selects instances inside each frustum, sorts them nearest first and groups them
+by [detail level](#mesh-detail-lod).
 Mirrors and other render-to-texture cameras still draw the full batch. Turn culling off
 when a shader moves instances away from the bounds the CPU computed — those instances
 would otherwise vanish as soon as their authored positions leave the frustum. With it off
@@ -1396,6 +1397,31 @@ units from the main camera from the same culled views, shadow slots included. Un
 they disappear, and it works with custom shaders and the SSR G-buffer. Hide the pop with
 [fog](#fog) or a distant representation. It follows **Cull Instances**, so turning that
 off disables the distance too.
+
+### GPU culling
+
+For large, opaque, single-submesh batches, enable **GPU Culling** in the
+Instanced Mesh panel and leave **Cull Instances** on. This option defaults
+to off. In a distance-sorted camera, compute shaders select visible instances
+and detail levels for the main camera and projective shadows. The GPU draws
+each group with an [indirect command](compute-shaders.md#indirect-drawing).
+Within a group the order is unspecified.
+
+When only the camera moves, the renderer reuses the uploaded transforms and
+bounds. Editing instances or rebuilding a billboard or fade selection can
+require a new upload. The CPU still computes the bounds of the batch as a
+whole. Additional cameras such as mirrors draw the full batch.
+
+The output buffer reserves 96 bytes per instance, view and available detail
+level, up to 128 MiB per batch. For example, 10,000 instances with four
+levels, one main view and three shadow views reserve about 14.6 MiB before
+growth headroom. Batches exceeding this budget or one million instances
+use CPU selection. The same fallback applies to transparent meshes, meshes
+with multiple submeshes, unsupported draws and missing compute shaders.
+If buffer allocation or compute dispatch fails, the renderer retries GPU
+culling when the instances or their view settings change. Moving the camera
+alone does not trigger a retry. Profile representative scenes before enabling
+this on many small batches.
 
 ## Wind
 

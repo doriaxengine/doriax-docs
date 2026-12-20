@@ -241,6 +241,7 @@ editor shows a warning and writes to the Output panel: instances will not render
 | **Max Instances** | GPU instance-buffer capacity |
 | **Billboard** / **Cylindrical Billboard** | Turn every instance to face the camera |
 | **Cull Instances** | Skip instances outside the camera and shadow views. Turn off for shaders that move instances away from their bounds |
+| **GPU Culling** | Requests [indirect draws](../manual/rendering-pipeline.md#gpu-culling) for opaque single-submesh batches. Off by default. Requires **Cull Instances**. |
 | **Cull Distance** | Drop instances farther than this from the main camera, in world units; `0` = unlimited. A hard cut, so hide it with fog. Needs Cull Instances |
 | **Distance Fade** | Shrink instances between **Fade Start** and **Fade End** (model-space distance) instead of popping. Fade End must be greater than Fade Start |
 

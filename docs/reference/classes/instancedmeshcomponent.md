@@ -17,6 +17,7 @@ The instances of a [Mesh](mesh.md) drawn in a single call. In Lua, `mesh:getInst
 | `instances` | C++ \| Lua |
 | `maxInstances` | C++ \| Lua (read-only) |
 | `numVisible` | C++ \| Lua (read-only) |
+| [`gpuCulling`](mesh.md#gpuculling) | C++ \| Lua |
 | `cullInstances` | C++ \| Lua |
 | `cullDistance` | C++ \| Lua |
 | `distanceFade` | C++ \| Lua |

@@ -73,6 +73,8 @@ See [EntityHandle ownership](entityhandle.md#ownership-and-lifetime).
 | bool | [distanceFade](#distancefade-fadestart-fadeend) | `false` | C++ \| Lua |
 | float | [fadeStart](#distancefade-fadestart-fadeend) | `0` | C++ \| Lua |
 | float | [fadeEnd](#distancefade-fadestart-fadeend) | `0` | C++ \| Lua |
+| bool | [gpuCulling](#gpuculling) | `false` | C++ \| Lua |
+| bool | [gpuCullingActive](#gpucullingactive) | `false` | C++ \| Lua (read-only) |
 | bool | [cullInstances](#cullinstances) | `true` | C++ \| Lua |
 | float | [cullDistance](#culldistance) | `0` | C++ \| Lua |
 
@@ -159,6 +161,9 @@ See [EntityHandle ownership](entityhandle.md#ownership-and-lifetime).
 | float | [getFadeStart](#distancefade-fadestart-fadeend) | C++ |
 | void | [setFadeEnd](#distancefade-fadestart-fadeend) | C++ |
 | float | [getFadeEnd](#distancefade-fadestart-fadeend) | C++ |
+| void | [setGPUCulling](#gpuculling) | C++ |
+| bool | [isGPUCulling](#gpuculling) | C++ |
+| bool | [isGPUCullingActive](#gpucullingactive) | C++ |
 | void | [setCullInstances](#cullinstances) | C++ |
 | bool | [isCullInstances](#cullinstances) | C++ |
 | void | [setCullDistance](#culldistance) | C++ |
@@ -497,6 +502,34 @@ On triangle meshes, instances past `fadeEnd` are also omitted from the draw, unl
 * *Getter:* `bool isCullInstances() const`
 
 When `true` (default), instances outside the main camera or a shadow atlas slot are left out of that view. Turn it off when a shader moves instances away from the bounds the CPU computed; the whole entity then skips frustum culling too. Logs an error if the mesh is not instanced yet. See [Culling granularity](../../manual/rendering-pipeline.md#culling-granularity).
+
+---
+
+### gpuCulling
+
+* *Setter:* `void setGPUCulling(bool enabled)`
+* *Getter:* `bool isGPUCulling() const`
+
+Requests [GPU culling](../../manual/rendering-pipeline.md#gpu-culling) for an
+instanced mesh. Call `createInstancedMesh()` or add an instance before setting
+the property. Keep [cullInstances](#cullinstances) enabled.
+
+```lua
+trees:createInstancedMesh()
+trees.maxInstances = 10000
+trees.gpuCulling = true
+```
+
+---
+
+### gpuCullingActive
+
+* *Getter:* `bool isGPUCullingActive() const`
+
+Read-only as `mesh.gpuCullingActive` in Lua. Reports whether the renderer
+prepared indirect instance draws for this mesh. Check after rendering.
+It stays false during CPU fallback and can be true for mesh particle
+emitters that request compute independently.
 
 ---
 
