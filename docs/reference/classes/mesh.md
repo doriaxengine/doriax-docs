@@ -73,6 +73,8 @@ See [EntityHandle ownership](entityhandle.md#ownership-and-lifetime).
 | bool | [distanceFade](#distancefade-fadestart-fadeend) | `false` | C++ \| Lua |
 | float | [fadeStart](#distancefade-fadestart-fadeend) | `0` | C++ \| Lua |
 | float | [fadeEnd](#distancefade-fadestart-fadeend) | `0` | C++ \| Lua |
+| bool | [occlusionCulling](#occlusionculling) | `false` | C++ \| Lua |
+| bool | [occlusionCullingActive](#occlusioncullingactive) | `false` | C++ \| Lua (read-only) |
 | bool | [gpuCulling](#gpuculling) | `false` | C++ \| Lua |
 | bool | [gpuCullingActive](#gpucullingactive) | `false` | C++ \| Lua (read-only) |
 | bool | [cullInstances](#cullinstances) | `true` | C++ \| Lua |
@@ -161,6 +163,9 @@ See [EntityHandle ownership](entityhandle.md#ownership-and-lifetime).
 | float | [getFadeStart](#distancefade-fadestart-fadeend) | C++ |
 | void | [setFadeEnd](#distancefade-fadestart-fadeend) | C++ |
 | float | [getFadeEnd](#distancefade-fadestart-fadeend) | C++ |
+| void | [setOcclusionCulling](#occlusionculling) | C++ |
+| bool | [isOcclusionCulling](#occlusionculling) | C++ |
+| bool | [isOcclusionCullingActive](#occlusioncullingactive) | C++ |
 | void | [setGPUCulling](#gpuculling) | C++ |
 | bool | [isGPUCulling](#gpuculling) | C++ |
 | bool | [isGPUCullingActive](#gpucullingactive) | C++ |
@@ -530,6 +535,31 @@ Read-only as `mesh.gpuCullingActive` in Lua. Reports whether the renderer
 prepared indirect instance draws for this mesh. Check after rendering.
 It stays false during CPU fallback and can be true for mesh particle
 emitters that request compute independently.
+
+---
+
+### occlusionCulling
+
+* *Setter:* `void setOcclusionCulling(bool enabled)`
+* *Getter:* `bool isOcclusionCulling() const`
+
+Requests [hierarchical depth culling](../../manual/rendering-pipeline.md#occlusion-culling)
+for an instanced mesh. Keep `cullInstances` and `gpuCulling` enabled.
+
+```lua
+trees.gpuCulling = true
+trees.occlusionCulling = true
+```
+
+---
+
+### occlusionCullingActive
+
+* *Getter:* `bool isOcclusionCullingActive() const`
+
+Read-only in Lua. Check after drawing to see whether the renderer prepared
+an occlusion-tested list for the main camera. A value of `true` does not
+guarantee that any instances were hidden.
 
 ---
 

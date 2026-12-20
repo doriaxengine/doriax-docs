@@ -1423,6 +1423,35 @@ culling when the instances or their view settings change. Moving the camera
 alone does not trigger a retry. Profile representative scenes before enabling
 this on many small batches.
 
+### Occlusion culling
+
+Enable **Occlusion Culling** on an instanced mesh with **Cull Instances**
+and **GPU Culling** enabled. It defaults to off. The main camera needs
+depth testing and a packed depth texture from GTAO, SSR or a water depth
+pass in the current frame. The regular **Depth Prepass** alone writes into
+the color pass depth attachment and does not provide this texture.
+
+The renderer builds a two-level hierarchical depth buffer (Hi-Z) once for
+the main camera. Each 4×4 and 32×32 tile stores the farthest depth. The
+compute shader projects an instance's bounding sphere and drops it only
+when the nearest possible depth lies behind every overlapping tile.
+Near-plane crossings and large footprints stay visible. The depth pass,
+shadow maps and other cameras keep their original draw lists.
+
+Use this for opaque, rigid triangle batches with many instances hidden
+behind solid surfaces. Skinned or morphed meshes, custom shader files,
+distance fades, billboard transforms and pixel snapping can bypass this
+step. A missing depth texture, unavailable compute shader or unsupported
+R32F storage image keeps the usual [GPU culling](#gpu-culling) result.
+
+Profile before enabling it. Building the hierarchy and testing visibility
+adds work even if nothing is hidden. At 1920×1080 the hierarchy uses about
+0.56 MiB for a full-resolution depth source. Each batch also needs a separate
+color draw list of 96 bytes per instance per active detail level. When the list
+grows, the renderer reserves about 50% extra capacity within the remaining
+128 MiB batch budget. If the list itself does not fit, the renderer skips
+occlusion culling for that batch.
+
 ## Wind
 
 Wind is a [shader file](shader-files.md#wind). The scene parameter `Wind.velocity` is

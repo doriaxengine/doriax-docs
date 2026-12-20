@@ -194,6 +194,9 @@ in groups of 256, merges them across groups and writes a vertex buffer
 for the usual `points` variants. No CPU readback is required.
 
 Instanced meshes with **GPU Culling** enabled also export `meshparticles:Cull`.
+With [Occlusion Culling](rendering-pipeline.md#occlusion-culling) enabled,
+the export also includes `hiz` and `meshocclusion`. Add both manually if
+only a script enables occlusion culling.
 For instancing enabled entirely at runtime, add this compute variant and
 the matching `Ist` graphics variants manually.
 
