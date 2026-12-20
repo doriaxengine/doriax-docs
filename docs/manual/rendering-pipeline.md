@@ -627,7 +627,13 @@ With compute shaders and RGBA8 storage images, each group of 8 × 8 pixels
 shares an 11 × 11 region of depth and occlusion samples for the blur.
 If compute is unavailable or the shader is still loading, the engine uses a
 fullscreen fragment shader with the same depth weighting. Both paths support
-full and half resolution.
+full and half resolution. In **Auto** mode on Linux with Mesa OpenGL reporting Intel Graphics
+(ARL), Doriax prefers the fragment filter at both resolutions. Vulkan on
+the same device keeps the compute path.
+
+Set the GTAO filter in the scene inspector or with `scene.setGTAOFilterPath(FilterPath::COMPUTE)`.
+**Compute** overrides the driver preference when supported. **Fragment** always
+uses the fullscreen filter. This choice only affects the blur.
 
 GTAO is a scene setting:
 
@@ -805,14 +811,23 @@ scenes drawn as layers.
     on, lights and emissive materials go above 1, and a threshold of about 1 makes only
     those glow.
 
-For render targets with at least 2,073,600 pixels (1920 × 1080), bloom can
+In **Auto** mode, for render targets with at least 2,073,600 pixels (1920 × 1080), bloom can
 use compute shaders for the first reductions. Each 8 × 8 group shares samples
 when halving the image. At the first source level with an odd width or height
 or fewer than 65,536 pixels, the rest of the chain uses fragment shaders.
 
 Smaller render targets use the fragment filter throughout. This also applies
 while the compute shader is loading or if the device lacks the required
-storage format. Both paths use the same threshold, knee and colour conversion.
+storage format. Linux systems with Mesa OpenGL reporting Intel Graphics
+(ARL) use fragment filters for the entire chain because they gave better
+frame throughput on that driver. Vulkan keeps compute for eligible levels.
+Both paths use the same threshold, knee and colour conversion.
+
+The bloom filter has its own scene setting. **Fragment** disables compute.
+**Compute** skips the driver preference and both pixel thresholds. Odd dimensions,
+missing storage support and unavailable shaders still trigger fragment filtering.
+For example, in Lua use `scene.bloomFilterPath = FilterPath.COMPUTE` while
+leaving `scene.gtaoFilterPath = FilterPath.AUTO`.
 
 An export always ships the bloom shaders, so a script can turn bloom on at any time.
 

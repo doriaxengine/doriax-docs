@@ -70,6 +70,8 @@ A `Scene` is the root container for all objects, systems, and resources in a pro
 | float | [bloomRadius](#bloomradius) | `0.7` | C++ \| Lua |
 | bool | [hdrEnabled](#hdrenabled) | `false` | C++ \| Lua |
 | float | [exposure](#exposure) | `1.0` | C++ \| Lua |
+| [FilterPath](#filterpath) | [bloomFilterPath](#bloomfilterpath) | `AUTO` | C++ \| Lua |
+| [FilterPath](#filterpath) | [gtaoFilterPath](#gtaofilterpath) | `AUTO` | C++ \| Lua |
 | [ToneMapping](#tonemapping) | [toneMapping](#tonemapping_1) | `NONE` | C++ \| Lua |
 | bool | [fixedResolutionEnabled](#fixedresolutionenabled) | `false` | C++ \| Lua |
 | unsigned int | [fixedResolutionWidth](#fixedresolutionwidth-fixedresolutionheight) | `640` | C++ \| Lua |
@@ -232,6 +234,12 @@ PCF filter quality of shadow edges, shared by [shadowQuality](#shadowquality) (3
 * **HIGH** — 7×7 taps in 3D / 13 taps in 2D
 
 ---
+
+### FilterPath
+
+`AUTO` selects a filter based on the renderer and resolution. `FRAGMENT` forces
+fragment filtering. `COMPUTE` requests compute with a fragment fallback for
+unsupported levels or unavailable shaders.
 
 ### ToneMapping
 
@@ -699,6 +707,20 @@ Draws the main camera into a float buffer that keeps brightness above white unti
 Linear multiplier of the scene brightness before the tone curve. Default `1.0`.
 
 ---
+
+### bloomFilterPath
+
+* *Setter:* `void setBloomFilterPath(FilterPath path)`
+* *Getter:* `FilterPath getBloomFilterPath()`
+
+Selects the bloom downsampling filter independently of GTAO.
+
+### gtaoFilterPath
+
+* *Setter:* `void setGTAOFilterPath(FilterPath path)`
+* *Getter:* `FilterPath getGTAOFilterPath()`
+
+Selects the GTAO blur filter. Neither setting enables the effect itself.
 
 ### toneMapping
 
