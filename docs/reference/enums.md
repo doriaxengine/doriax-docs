@@ -28,6 +28,7 @@ types. C++-only enums are noted below. See [Engine](classes/engine.md) for `Scal
 | `Joint2DType` / `Joint3DType` | Constraints |
 | `Joint3DMotorState` | Hinge and prismatic motor (`OFF`, `VELOCITY`, `POSITION`, `POSITION_AND_VELOCITY`) |
 | `Character3DGroundState` | What a 3D character stands on (`ON_GROUND`, `ON_STEEP_GROUND`, `NOT_SUPPORTED`, `IN_AIR`) |
+| `Character2DGroundState` | What a 2D character stands on (`ON_GROUND`, `ON_STEEP_GROUND`, `IN_AIR`) |
 | `Ragdoll3DMode` | What a 3D ragdoll's bodies do (`KINEMATIC`, `DYNAMIC`, `POWERED`) |
 | `Ragdoll3DShape` | Shape of a 3D ragdoll part (`CAPSULE`, `BOX`, `SPHERE`) |
 | `Ragdoll2DMode` | What a 2D ragdoll's bodies do (`KINEMATIC`, `DYNAMIC`, `POWERED`) |

@@ -406,6 +406,9 @@ entities that follow the server are not simulated:
   on the client pushes it back.
 - A **3D character** becomes [kinematic](../reference/classes/character3d.md#kinematic):
   it has no gravity and ignores `moveVelocity` and `jump`.
+- A **2D character** becomes [kinematic](../reference/classes/character2d.md#kinematic) the
+  same way. It follows the states it receives and still finds its ground, so `isOnGround`
+  works on the client for animations.
 
 An entity that syncs neither position nor rotation, only [script values](#entity-values),
 keeps its own physics.

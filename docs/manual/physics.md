@@ -57,7 +57,8 @@ Each scene has its own gravity, because each scene has its own physics worlds (s
 
 In the editor, select the scene in the Properties window and set **Gravity** in the
 **Physics** section — 2D scenes edit the 2D world, 3D scenes the 3D world. The value is
-saved with the scene and applied in exported projects.
+saved with the scene and applied in exported projects. A 2D scene also sets its
+[wind](#2d-wind) there.
 
 === "C++"
 
@@ -444,8 +445,8 @@ The simulation advances in fixed steps, 60 per second by default, while frames c
 fast as the display allows. So that a body does not jump once per step and stand still
 in between, its transform is **interpolated**: every frame it is drawn between the body's
 poses at the last two steps. The transform then trails the body by less than one step.
-A [3D character](#3d-characters) and the bones of a [3D ragdoll](#3d-ragdolls) are drawn the
-same way.
+A [2D character](#2d-characters), a [3D character](#3d-characters) and the bones of a
+[3D ragdoll](#3d-ragdolls) are drawn the same way.
 
 - Gameplay logic reads the body: `Body2D`/`Body3D` `getPosition` and `getRotation`.
 - Whatever follows the body on screen, such as a camera, reads the transform
@@ -564,6 +565,143 @@ everyone else. A ragdoll or a cape on them needs the same bits, set on its own c
 The [3D Character tutorial](../tutorials/3d-character.md) builds a level with a ramp, stairs
 and a crate and walks a character over it. See [Character3D](../reference/classes/character3d.md)
 for the whole API, crouching with `setShape` included.
+
+## 2D characters
+
+A platformer hero walks better as a **2D Character** than as a dynamic body, for the same
+reasons as in 3D. Right-click the entity in the Structure panel of a 2D scene and choose
+**Add 2D Character**, or use **New component → 2D Character**. **Create entity → Physics →
+Character 2D** makes a new entity with one. The entity needs no Body2D and cannot have one.
+
+The capsule is not a Box2D body. Each fixed step, once the bodies have moved, the physics
+system moves it through the world with Box2D's mover queries. It stands on the entity origin and
+always stays upright against the scene's 2D gravity. The editor draws it in green, with a mark at
+the feet, and in red when physics cannot move it, such as on an entity with an uneven scale. Put
+the sprite in a child entity with its **Pivot** on **Bottom Center**, so the capsule and the
+picture share the feet, and flip the child to face left.
+
+| Property | Default | What it does |
+| --- | --- | --- |
+| **Height** / **Radius** | `64` / `16` | Size of the capsule in points, caps included, scaled with the entity |
+| **Max Slope** | `45` | Steepest ramp it walks up, in degrees; it slides down steeper ones |
+| **Step Down** | `16` | How far down, in points, it keeps to the ground past ledges and ramp tops, `0` to turn off |
+| **Gravity Factor** | `1` | Scales the scene's 2D gravity |
+| **Air Control** | `1` | `1` steers in the air as on the ground, `0` keeps the momentum of the jump |
+| **Category** / **Mask** | `1` / all | What it is and what it collides with, see [Contacts and filtering](#contacts-and-filtering) |
+
+A script sets the walking velocity, in points per second, and asks for jumps:
+
+=== "Lua"
+
+    ```lua
+    function Player:onUpdate()
+        local character = Character2D(self.scene, self.entity)
+
+        local direction = 0
+        if Input.isKeyPressed(Input.KEY_LEFT) then direction = direction - 1 end
+        if Input.isKeyPressed(Input.KEY_RIGHT) then direction = direction + 1 end
+
+        -- along the ground, kept until changed
+        character.moveVelocity = Vector2(direction * 240, 0)
+
+        if character:isOnGround() and Input.isKeyPressed(Input.KEY_SPACE) then
+            character:jump(460)
+        end
+    end
+    ```
+
+=== "C++"
+
+    ```cpp
+    void Player::onUpdate(){
+        Character2D character(getScene(), getEntity());
+
+        float direction = 0.0f;
+        if (Input::isKeyPressed(D_KEY_LEFT)) direction -= 1.0f;
+        if (Input::isKeyPressed(D_KEY_RIGHT)) direction += 1.0f;
+
+        character.setMoveVelocity(Vector2(direction * 240.0f, 0.0f));
+
+        if (character.isOnGround() && Input::isKeyPressed(D_KEY_SPACE)){
+            character.jump(460.0f);
+        }
+    }
+    ```
+
+The physics system does the rest every fixed step. The character walks along the ground at the
+same speed up and down ramps, and follows it down by **Step Down**. Walls, ceilings and ramps
+steeper than **Max Slope** stop it, and it slides down the steep ones. A low edge rolls under its
+rounded bottom, up to about 4.7 points for the default capsule, and anything higher is a wall to
+jump over. It rides platforms that move or turn, and leaves one with the platform's velocity.
+From the next step **Air Control** steers its speed across: the default of 1 moves it at its own
+walking speed at once, and 0 keeps the platform's speed for the whole jump. A rising platform's
+upward speed always carries into the jump. A jump asked for anywhere but on walkable ground is
+dropped, so a double jump sets `linearVelocity` instead.
+
+What the capsule meets works differently from a body:
+
+- Static, kinematic and dynamic bodies all hold it up and block it, but it never pushes a
+  dynamic body or weighs on it. A crate in the way stops it.
+- A body that moves into it shoves it. A dynamic one never shoves it into the ground or a wall,
+  and passes through it there.
+- Sensors never block it and get no events from it, and rays, bodies and other characters pass
+  through it. To know it reached a place, compare its position with that place.
+- The [2D wind](#2d-wind) never moves it.
+
+Ground detection is as in 3D, with three states instead of four: `ON_GROUND`,
+`ON_STEEP_GROUND` and `IN_AIR`, with no `NOT_SUPPORTED`. Read them with `isOnGround()`,
+`isSupported()` and `getGroundState()`, and use `getGroundNormal()`, `getGroundVelocity()` and
+`getGroundEntity()` for what it stands on. To teleport, set `position` on the character or move the entity's transform.
+
+The [2D Character tutorial](../tutorials/2d-character.md) builds a level with a moving
+platform, a gap to jump and a rope bridge with crates in the wind. See
+[Character2D](../reference/classes/character2d.md) for the whole API and how it differs from
+Character3D.
+
+## 2D wind
+
+Box2D can blow air on 2D bodies. Turn on **Wind Enabled** in the **Physics** section of a 2D
+scene's properties and set **Wind Velocity**, in points per second. Every fixed step, just
+before the world steps, that air blows on each Body2D with **Affected by Wind** on, under
+**Wind** in its properties. **Drag**, **Lift** and **Wake** show once it is on:
+
+| Property | Default | What it does |
+| --- | --- | --- |
+| **Affected by Wind** | off | Whether the scene's wind blows on this body |
+| **Drag** | `1` | How much the body's own motion counts: `1` pushes it until it moves with the air, `0` pushes it the same at any speed |
+| **Lift** | `0` | Push across the air on faces tilted against it, like a kite. Circles get none |
+| **Wake** | off | Wakes a sleeping body, so it answers a wind that changes |
+
+Only dynamic bodies move. The push grows with the square of the speed of the air against the
+body, and with the body's width across it. Light bodies, with a low shape density, blow away
+first, and friction holds a body on the ground until the wind beats it. Each shape is blown on
+its own, so overlapping shapes add up, and nothing shields what is behind it. A wind velocity of
+zero is still air, which slows the bodies moving through it.
+
+For a gust, change the scene's wind from a script. For air that only some bodies feel, like an
+updraft, call `applyWind` on those bodies at every fixed step:
+
+=== "Lua"
+
+    ```lua
+    function Balloon:onFixedUpdate()
+        -- 300 points/s upwards, drag 1, no lift, wakes the body
+        self.body:applyWind(Vector2(0, 300), 1, 0, true)
+    end
+    ```
+
+=== "C++"
+
+    ```cpp
+    void Balloon::onFixedUpdate(){
+        body.applyWind(Vector2(0.0f, 300.0f), 1.0f, 0.0f, true);
+    }
+    ```
+
+It never moves [2D characters](#2d-characters), and it is not the
+[wind that sways meshes](shader-files.md#wind). See
+[applyWind](../reference/classes/body2d.md#applywind) for how Box2D computes the force, and
+[wind2DEnabled / wind2DVelocity](../reference/classes/scene.md#wind2denabled-wind2dvelocity).
 
 ## 3D soft bodies
 
@@ -752,14 +890,17 @@ Collision filters use category and mask bits: what something is and what it coll
 Two collide only when each one's category shares a bit with the other's mask, so either side
 can leave the other out. Put broad gameplay groups into category bits, such as player, enemy,
 world, projectile, and trigger, and use masks to decide which groups interact. Everything starts
-in category 1 with a full mask. In the editor, Body3D, 3D Character, Ragdoll2D, Ragdoll3D and
-SoftBody3D have **Category** and **Mask** grids under **Collision**, and each Body2D shape has its
+in category 1 with a full mask. In the editor, Body3D, 3D Character, 2D Character, Ragdoll2D,
+Ragdoll3D and SoftBody3D have **Category** and **Mask** grids under **Collision**, and each Body2D shape has its
 own pair at the end of its settings, one cell per bit, saved with the scene.
 A change wakes the bodies around, so what rested on something that now leaves it out falls.
 From code they are `setBitsFilter`, `categoryBitsFilter` and `maskBitsFilter` on
 [Body3D](../reference/classes/body3d.md#categorybitsfilter-maskbitsfilter),
 [Character3D](../reference/classes/character3d.md#categorybitsfilter-maskbitsfilter),
-ragdolls, soft bodies and [2D shapes](../reference/classes/body2d.md#setbitsfilter). Unlike
+[Character2D](../reference/classes/character2d.md#categorybitsfilter-maskbitsfilter),
+ragdolls, soft bodies and [2D shapes](../reference/classes/body2d.md#setbitsfilter). A 2D
+character tests the same rule against each shape it meets, but no body tests it, since it is not
+a body. Unlike
 Godot's layers, where one mask taking the other's layer is enough, both masks must agree.
 
 ### What a 3D callback may do
@@ -812,8 +953,8 @@ report the window for helpers called from both.
 ## Raycasts and ground checks
 
 A common need for character controllers is knowing whether a body is **standing on the
-ground**. A [3D Character](#3d-characters) reports it with `isOnGround()`. For a body, such as
-a 2D character or a dynamic ball, you can build a reliable check two ways.
+ground**. A [2D Character](#2d-characters) and a [3D Character](#3d-characters) report it with
+`isOnGround()`. For a body, such as a dynamic ball, you can build a reliable check two ways.
 
 ### Downward raycast (recommended)
 
@@ -1007,7 +1148,8 @@ and joints don't carry over.
 ## Practical guidance
 
 - Prefer primitive collision shapes for dynamic entities.
-- Use a [3D Character](#3d-characters), not a dynamic body, for walking players and NPCs.
+- Use a [2D Character](#2d-characters) or a [3D Character](#3d-characters), not a dynamic body, for walking players and NPCs.
+- Give the [2D wind](#2d-wind) light bodies, and tune it with shape density before the wind speed.
 - Keep visual meshes and collision meshes separate.
 - Use sensors for triggers, pickups, and detection volumes.
 - Use fixed update logic for physics-driven gameplay.

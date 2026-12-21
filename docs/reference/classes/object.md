@@ -93,6 +93,8 @@ description: Object API reference — transform, hierarchy, visibility, billboar
 | void | [removeBody2D](#removebody2d) | C++ \| Lua |
 | [Ragdoll2D](ragdoll2d.md) | [getRagdoll2D](#getragdoll2d) | C++ \| Lua |
 | void | [removeRagdoll2D](#removeragdoll2d) | C++ \| Lua |
+| [Character2D](character2d.md) | [getCharacter2D](#getcharacter2d) | C++ \| Lua |
+| void | [removeCharacter2D](#removecharacter2d) | C++ \| Lua |
 | [Body3D](body3d.md) | [getBody3D](#getbody3d) | C++ \| Lua |
 | void | [removeBody3D](#removebody3d) | C++ \| Lua |
 | [Character3D](character3d.md) | [getCharacter3D](#getcharacter3d) | C++ \| Lua |
@@ -523,6 +525,22 @@ Returns the [Body3D](body3d.md) physics handle for this object. Creates the body
 * `void removeBody3D()`
 
 Destroys the 3D physics body attached to this object.
+
+---
+
+### getCharacter2D
+
+* `Character2D getCharacter2D()`
+
+Returns the [Character2D](character2d.md) handle for this object. Creates the character component if it does not already exist. An object with a [Body2D](body2d.md) cannot have one.
+
+---
+
+### removeCharacter2D
+
+* `void removeCharacter2D()`
+
+Removes the 2D character from this object.
 
 ---
 

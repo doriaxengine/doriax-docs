@@ -56,6 +56,10 @@ description: Body2D API reference — 2D physics body powered by Box2D, shapes, 
 | bool | [bullet](#bullet) | `false` | C++ \| Lua |
 | bool | enabled | `true` | C++ \| Lua |
 | float | [gravityScale](#gravityscale) | `1.0` | C++ \| Lua |
+| bool | [affectedByWind](#affectedbywind-winddrag-windlift-windwake) | `false` | C++ \| Lua |
+| float | [windDrag](#affectedbywind-winddrag-windlift-windwake) | `1` | C++ \| Lua |
+| float | [windLift](#affectedbywind-winddrag-windlift-windwake) | `0` | C++ \| Lua |
+| bool | [windWake](#affectedbywind-winddrag-windlift-windwake) | `false` | C++ \| Lua |
 | float | [mass](#mass-rotationalinertia) | — | C++ \| Lua |
 | float | [rotationalInertia](#mass-rotationalinertia) | — | C++ \| Lua |
 
@@ -104,6 +108,7 @@ description: Body2D API reference — 2D physics body powered by Box2D, shapes, 
 | void | [applyLinearImpulse](#applylinearimpulse-applylinearimpulsetocenter) | C++ \| Lua |
 | void | [applyLinearImpulseToCenter](#applylinearimpulse-applylinearimpulsetocenter) | C++ \| Lua |
 | void | [applyAngularImpulse](#applyangularimpulse) | C++ \| Lua |
+| void | [applyWind](#applywind) | C++ \| Lua |
 | std::vector&lt;Contact2D&gt; | [getBodyContacts](#getbodycontacts-getshapecontacts) | C++ \| Lua |
 | std::vector&lt;Contact2D&gt; | [getShapeContacts](#getbodycontacts-getshapecontacts) | C++ \| Lua |
 | Object | [getAttachedObject](#getattachedobject) | C++ \| Lua |
@@ -239,6 +244,25 @@ Enables continuous collision detection (CCD) for fast-moving objects that might 
 * *Getter:* `float getGravityScale() const`
 
 Multiplier applied to global gravity for this body. `0` means the body is unaffected by gravity; negative values invert gravity.
+
+---
+
+### affectedByWind / windDrag / windLift / windWake
+
+* *Setter:* `void setAffectedByWind(bool)`, `void setWindDrag(float)`, `void setWindLift(float)`, `void setWindWake(bool)`
+* *Getter:* `bool isAffectedByWind() const`, `float getWindDrag() const`, `float getWindLift() const`, `bool isWindWake() const`
+
+How the scene's [2D wind](scene.md#wind2denabled-wind2dvelocity) blows on this body. While the
+scene has it on, every fixed step blows the scene's wind velocity on each body with
+`affectedByWind` on, with that body's `windDrag` and `windLift`, as [applyWind](#applywind)
+would. `windWake` wakes a sleeping body to do it. In the editor they are the
+**Affected by Wind**, **Drag**, **Lift** and **Wake** rows under **Wind** in the Body2D
+properties, and they are read at every fixed step.
+
+Only a dynamic body moves with the wind. A body asleep, like a crate that came to rest against a
+wall, stays asleep without `windWake`, even when the wind turns. Turn it on for bodies that must
+answer a changing wind: they never sleep while the scene wind is on, even in still air, which
+costs a little each step.
 
 ---
 
@@ -579,6 +603,64 @@ Instantaneous velocity changes (Δv = impulse / mass). Prefer impulses over forc
 * `void applyAngularImpulse(float impulse, bool wake)`
 
 Instantaneous angular velocity change.
+
+---
+
+### applyWind
+
+* `void applyWind(Vector2 velocity, float drag, float lift, bool wake)`
+* `void applyWind(size_t shapeIndex, Vector2 velocity, float drag, float lift, bool wake)`
+
+Blows air at `velocity`, in points per second, on every shape of the body, or on the shape at
+`shapeIndex`. It is a force for the next fixed step only, like [applyForce](#applyforce), and its
+force adds to the force of the scene's [wind](scene.md#wind2denabled-wind2dvelocity). The two
+velocities are not added together: blowing the scene's own velocity again pushes twice as hard,
+where air twice as fast would push four times as hard. For air that keeps blowing,
+call it from `onFixedUpdate` at every step. From `onUpdate`, frames without a step would add up
+and a frame with several steps would blow on the first one only.
+
+Box2D pushes each shape with the air that meets it, `velocity - drag * shapeVelocity`. The force
+is `0.5 * 1.225 * width * speed * speed` newtons along that air, where 1.225 kg/m³ is the
+density of air over one meter of depth, `width` is the shape's width across the air in meters
+and `speed` the speed of that air in meters per second. The force acts on the faces that meet the air, so it also turns a
+body that is not centered on it.
+
+- `drag` is how much the body's own motion counts. With `1` the body speeds up until it moves
+  with the air, and with `2` until half its speed. `0` pushes it the same at any speed. A zero
+  `velocity` with `drag` above zero is still air that slows what moves through it.
+- `lift` pushes across the air, by how much a face is tilted against it, like a kite or a sail.
+  A box facing the air square gets none, and a circle never gets any.
+- `wake` wakes a sleeping body. Without it, a sleeping body is left alone.
+
+Only dynamic bodies that are enabled move with it, and only through their circle, capsule and
+polygon shapes, boxes included. Sensors, segments and chains are left out. Each shape is blown on its own, so overlapping shapes add their forces and none
+shields another from the air. A body behind a wall feels the same wind as one in the open.
+[Character2D](character2d.md) characters are not bodies and never move with it. Called while the
+physics world steps, from a contact callback for example, it logs an error and does nothing.
+
+How far the same wind moves a body comes from its mass, so lighter shapes, through a lower
+[density](#setshapedensity-setshapefriction-setshaperestitution), blow away sooner, and friction
+holds a body on the ground until the force beats it. At 64 points per meter, a wind of 256
+points/s (4 m/s) pushes a 48 point box at rest with 7.35 N.
+
+=== "C++"
+
+    ```cpp
+    // a gust from the left, every fixed step while it lasts
+    Body2D body = balloon.getBody2D();
+    body.applyWind(Vector2(320.0f, 0.0f), 1.0f, 0.0f, true);
+    ```
+
+=== "Lua"
+
+    ```lua
+    function Balloon:onFixedUpdate()
+        self.body:applyWind(Vector2(320, 0), 1, 0, true)
+    end
+    ```
+
+It is not the [wind that sways meshes](../../manual/shader-files.md#wind), which only moves
+what is drawn.
 
 ---
 

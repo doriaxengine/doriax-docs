@@ -44,6 +44,7 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 - [BoneComponent](classes/bonecomponent.md)
 - [ButtonComponent](classes/buttoncomponent.md)
 - [CameraComponent](classes/cameracomponent.md)
+- [Character2DComponent](classes/character2dcomponent.md)
 - [Character3DComponent](classes/character3dcomponent.md)
 - [ColorActionComponent](classes/coloractioncomponent.md)
 - [FogComponent](classes/fogcomponent.md)
@@ -234,6 +235,7 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 
 - [Body2D](classes/body2d.md)
 - [Body3D](classes/body3d.md)
+- [Character2D](classes/character2d.md)
 - [Character3D](classes/character3d.md)
 - [Collider3D](classes/collider3d.md)
 - [CollideShapeResult3D](classes/collideshaperesult3d.md)

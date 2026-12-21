@@ -46,7 +46,7 @@ The dialog groups the components into these categories:
 | **User Interface** | UI Base, UI Layout, UI Container, Image, Text, Button, Panel, Scrollbar, Scroll View, Progressbar, Text Edit |
 | **2D Graphics** | Sprite, 2D Light, 2D Occluder, Sprite Animation, Tilemap, Polygon, Mesh Polygon |
 | **Primitives** | Points, Lines, Particles |
-| **Physics** | 2D Physics Body, 3D Physics Body, 2D Joint, 3D Joint, 3D Character, 3D Soft Body, 3D Ragdoll, 2D Ragdoll |
+| **Physics** | 2D Physics Body, 3D Physics Body, 2D Joint, 3D Joint, 2D Character, 3D Character, 3D Soft Body, 3D Ragdoll, 2D Ragdoll |
 | **2D Skeleton** | 2D Bone, 2D IK, 2D Skin |
 | **Animation** | Animation, Action, Timed Action, Alpha / Color / Position / Rotation / Scale Action, Bone, Skin, 3D IK, Keyframe Tracks, Morph / Rotate / Scale / Translate Tracks |
 | **Sound & Script** | Sound, Script |
@@ -510,6 +510,11 @@ fixed resolution, bloom, tone mapping, default shaders, and post-processing live
 
 The button beside the scene name shows its type and turns a 2D scene into a 3D one, or
 back — see [Scene types](project-workflow.md#scene-types).
+
+The **Physics** section sets the scene's [gravity](../manual/physics.md#gravity). In a 2D
+scene it also has **Wind Enabled** and, once that is on, **Wind Velocity**: air in points per
+second that blows on the 2D bodies marked **Affected by Wind** — see
+[2D wind](../manual/physics.md#2d-wind).
 
 The lighting block also includes these scene-wide performance settings.
 

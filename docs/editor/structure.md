@@ -102,13 +102,15 @@ system — see [2D Graphics — 2D lighting](../manual/2d-graphics.md#2d-lightin
 **2D Bone**, which under another bone starts at its end — see
 [2D Skeletons](../manual/2d-skeletons.md).
 
-The **Physics** submenu creates joints, empty bodies, a **Character 3D** and a **Cloth 3D**, a
-subdivided sheet hanging from one edge. An entity's right-click menu has **Add Physics Body**,
-a Body2D or a Body3D by the scene, and in a 3D scene **Add 3D Character**,
+The **Physics** submenu creates joints, empty bodies, a **Character 2D**, a **Character 3D**
+and a **Cloth 3D**, a subdivided sheet hanging from one edge. An entity's right-click menu has
+**Add Physics Body**, a Body2D or a Body3D by the scene. In a 2D scene it has
+**Add 2D Character**, and in a 3D scene **Add 3D Character**,
 **Add 3D Soft Body** for a mesh (a closed one, like a sphere, starts as a ball) and
 **Add 3D Ragdoll** for a skinned model. Each adds the
 component to that entity, such as an imported model — see
-[Physics — 3D characters](../manual/physics.md#3d-characters),
+[Physics — 2D characters](../manual/physics.md#2d-characters),
+[3D characters](../manual/physics.md#3d-characters),
 [3D soft bodies](../manual/physics.md#3d-soft-bodies) and
 [3D ragdolls](../manual/physics.md#3d-ragdolls).
 

@@ -51,6 +51,8 @@ A `Scene` is the root container for all objects, systems, and resources in a pro
 | Vector3 | [ambientLight2DColor](#ambientlight2dcolor) | `(1,1,1)` | C++ \| Lua |
 | [ShadowQuality](#shadowquality) | [shadow2DQuality](#shadow2dquality) | `LOW` | C++ \| Lua |
 | Vector2 | [gravity2D](#gravity2d) | `(0,-9.81)` | C++ \| Lua |
+| bool | [wind2DEnabled](#wind2denabled-wind2dvelocity) | `false` | C++ \| Lua |
+| Vector2 | [wind2DVelocity](#wind2denabled-wind2dvelocity) | `(0,0)` | C++ \| Lua |
 | Vector3 | [gravity3D](#gravity3d) | `(0,-9.81,0)` | C++ \| Lua |
 | bool | [gtaoEnabled](#gtaoenabled) | `false` | C++ \| Lua |
 | float | [gtaoRadius](#gtaoradius) | `0.5` | C++ \| Lua |
@@ -130,6 +132,10 @@ A `Scene` is the root container for all objects, systems, and resources in a pro
 | ShadowQuality | [getShadow2DQuality](#shadow2dquality) | C++ |
 | void | [setGravity2D](#gravity2d) | C++ \| Lua |
 | Vector2 | [getGravity2D](#gravity2d) | C++ |
+| void | [setWind2DEnabled](#wind2denabled-wind2dvelocity) | C++ |
+| bool | [isWind2DEnabled](#wind2denabled-wind2dvelocity) | C++ |
+| void | [setWind2DVelocity](#wind2denabled-wind2dvelocity) | C++ \| Lua |
+| Vector2 | [getWind2DVelocity](#wind2denabled-wind2dvelocity) | C++ |
 | void | [setGravity3D](#gravity3d) | C++ \| Lua |
 | Vector3 | [getGravity3D](#gravity3d) | C++ |
 | void | [setShaderParameter](#shader-parameters) | C++ \| Lua |
@@ -462,6 +468,40 @@ Gravity of the **2D physics world** (Box2D), in meters per second squared. Affec
 
     ```lua
     scene.gravity2D = Vector2(0, -20)
+    ```
+
+---
+
+### wind2DEnabled / wind2DVelocity
+
+* *Setters:* `void setWind2DEnabled(bool enabled)`, `void setWind2DVelocity(Vector2 velocity)`, `void setWind2DVelocity(float x, float y)`
+* *Getters:* `bool isWind2DEnabled() const`, `Vector2 getWind2DVelocity() const`
+
+Air that blows on the **2D physics world**. While it is enabled, every fixed step blows this
+velocity, in points per second, on each [Body2D](body2d.md) with
+[affectedByWind](body2d.md#affectedbywind-winddrag-windlift-windwake) on, with that body's drag
+and lift. A zero velocity is still air: bodies with a drag above zero slow down as they move
+through it. Changes apply from the next fixed step, so a script can blow gusts by changing the
+velocity. In the editor they are **Wind Enabled** and **Wind Velocity** in the **Physics**
+section of a 2D scene's properties. Default off, `(0, 0)`.
+
+Only dynamic bodies move with it, and [Character2D](character2d.md) characters never do. For a
+wind that only some bodies feel, or one that changes from place to place, call
+[applyWind](body2d.md#applywind) on those bodies instead. It is not the
+[wind that sways meshes](../../manual/shader-files.md#wind).
+
+=== "C++"
+
+    ```cpp
+    scene.setWind2DEnabled(true);
+    scene.setWind2DVelocity(Vector2(256, 0));
+    ```
+
+=== "Lua"
+
+    ```lua
+    scene.wind2DEnabled = true
+    scene.wind2DVelocity = Vector2(256, 0)
     ```
 
 ---

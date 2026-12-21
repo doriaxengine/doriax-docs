@@ -153,6 +153,7 @@ Every scene owns rendering and interaction state that affects all entities withi
 | Reflections (SSR) | Screen-space reflections — enable plus distance, thickness, intensity, and glossy blur — see [Rendering Pipeline](rendering-pipeline.md#screen-space-reflections-ssr) |
 | Ambient light (2D) | Flat ambient color and intensity for 2D scenes, with its own 2D shadow quality — see [2D lighting](2d-graphics.md#2d-lighting) |
 | Physics gravity | Per-world gravity in m/s² — 2D (Box2D) and 3D (Jolt) are independent — see [Physics](physics.md#gravity) |
+| Physics wind (2D) | Air in points per second that blows on the 2D bodies marked **Affected by Wind**, off by default — see [2D wind](physics.md#2d-wind) |
 | Fixed resolution | Render the main scene at a fixed internal size and upscale it to the window — see [Multiple Resolutions](multiple-resolutions.md#fixed-resolution) |
 | UI events | Enables/disables UI input processing for the scene |
 | Default shaders | Per-type shader files or graphs (Mesh, UI, Sky, Water, Points, Lines) used by every component of that type without its own — see [Custom Shaders](../editor/custom-shaders.md#scene-default-shaders) |

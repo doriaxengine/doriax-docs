@@ -135,6 +135,7 @@ Press **Stop** when done — the editor restores the scene to its pre-play state
 - Add more sprites and create a tilemap background with the [Tileset Slicer](../editor/tileset-slicer.md).
 - Animate the player with the [Sprite Slicer](../editor/sprite-slicer.md) and
   `SpriteAnimation`.
+- Walk and jump over a gap, a moving platform and a bridge in [2D Character](2d-character.md).
 - Add a HUD overlay using a [UI scene](first-ui-scene.md).
 - Continue with [2D Graphics](../manual/2d-graphics.md), [Input](../manual/input.md),
   and [Physics](../manual/physics.md).

@@ -18,5 +18,13 @@ The data a [Body2D](body2d.md) is built from. In Lua, get it with `body:getBody2
 | `type` | C++ \| Lua |
 | `needReloadBody` | C++ \| Lua |
 | `needUpdateShapes` | C++ \| Lua |
+| `affectedByWind` | C++ \| Lua |
+| `windDrag` | C++ \| Lua |
+| `windLift` | C++ \| Lua |
+| `windWake` | C++ \| Lua |
 
 Set `needReloadBody` to rebuild the body from these fields. To change shapes, or a live body without a rebuild, use the [Body2D](body2d.md) methods.
+
+`affectedByWind`, `windDrag`, `windLift` and `windWake` are how the scene's 2D wind blows on the body, see
+[affectedByWind / windDrag / windLift / windWake](body2d.md#affectedbywind-winddrag-windlift-windwake).
+They default to `false`, `1`, `0` and `false`, and are read at every fixed step, with no reload.
