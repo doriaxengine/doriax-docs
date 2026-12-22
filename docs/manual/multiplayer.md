@@ -488,6 +488,94 @@ Outside the web only `ws://` works.
 A browser stops running a page in a hidden tab. The connection stays open and what the
 server sent meanwhile arrives when the player comes back.
 
+## Other transports {#transports}
+
+In C++, `host` and `connect` also take a **transport** of your own: a class that carries
+the messages over something else, like the relays of Steam or Epic, where players reach
+each other with no port to open. RPCs, entities, script values and events work the same
+over it.
+
+A transport extends `NetworkTransport`. A [C++ plugin](plugins-cpp.md) is a good place for
+it, next to the SDK it uses:
+
+```cpp
+// plugins/Steam/cpp/SteamTransport.h
+#pragma once
+
+#include "NetworkTransport.h"
+
+class SteamTransport : public doriax::NetworkTransport {
+public:
+    ~SteamTransport() override;
+
+    bool listen(uint16_t port, int maxConnections) override;
+    bool connect(const std::string& address, uint16_t port) override;
+    void close() override;
+
+    void poll(std::vector<doriax::NetworkEvent>& events) override;
+    bool send(uint32_t connection, const uint8_t* data, size_t size, doriax::NetworkDelivery delivery) override;
+    void flush() override;
+    void disconnect(uint32_t connection) override;
+};
+```
+
+The plugin gives a new one to each session, and Lua scripts reach it through the plugin:
+
+```cpp
+// plugins/Steam/cpp/SteamPlugin.cpp
+#include "SteamPlugin.h"
+#include "SteamTransport.h"
+#include "Network.h"
+
+SteamPlugin::SteamPlugin() {
+    addMethod("host", [](int maxPeers) {
+        return doriax::Network::host(std::make_unique<SteamTransport>(), maxPeers);
+    });
+    addMethod("connect", [](const std::string& steamId) {
+        return doriax::Network::connect(std::make_unique<SteamTransport>(), steamId);
+    });
+}
+```
+
+```lua
+if hosting then
+    NativePlugin.call("Steam", "host", 4)
+else
+    NativePlugin.call("Steam", "connect", hostId)
+end
+```
+
+The engine calls these methods from its own thread, and none of them may wait:
+
+| Method | What it does |
+| --- | --- |
+| `listen` | Starts to accept connections. `maxConnections` is a few more than `maxPeers`, for the clients that are told the server is full. False when it can't start |
+| `connect` | Starts to connect to the address given to `Network::connect`, in any form the transport understands. False when it can't start; otherwise `poll` tells how it went |
+| `close` | Ends every connection, with no events |
+| `poll` | Adds what happened since the last call to `events`, once per frame |
+| `send` | Sends one whole message, of up to about 1 MB. A `RELIABLE` one has to arrive, in the order sent; an `UNRELIABLE` one may be lost. False when it can't be sent |
+| `flush` | Sends now what `send` queued. Called at the end of each frame |
+| `disconnect` | Ends one connection, after what was already sent to it |
+
+`port` is 0 unless `host` or `connect` receive one.
+
+Each event names its connection by a number the transport chooses and never uses twice:
+
+- `CONNECTED`, on both sides, once messages can be sent.
+- `RECEIVED`, with one message in `data`, as it was sent.
+- `DISCONNECTED`, when the other side left or was lost, or when a client could not connect.
+  The messages that arrived before go first, as the last one may say why.
+
+Some rules keep a transport out of trouble:
+
+- The session does not send a message again when `send` returns false. Log an error for a
+  reliable one, or the RPC is lost in silence.
+- `poll` must not call `Network`, which may delete the transport in the middle of it. When
+  an SDK reports something there, like an accepted invite, send it to the scripts with the
+  plugin's `emit`.
+- The session closes before the plugins get `onDestroy`, so an SDK can shut down there. To
+  remove a plugin while it carries a session, call `Network::close()` first.
+
 ## Versions {#versions}
 
 Builds that can't play together should refuse each other instead of failing later. Set
@@ -531,7 +619,7 @@ read once per frame, so it includes up to a frame of waiting on each side.
 - The server must be reachable from its clients: a public address, or a forwarded
   port. There is no relay and no matchmaking; services like
   [Nakama](https://heroiclabs.com/nakama/) or the platform's own (Steam, Epic) provide
-  them.
+  them, and a [transport](#transports) of your own carries the session over a relay.
 - UDP traffic is not encrypted. WebSocket traffic is when it goes through a TLS proxy.
 - One RPC carries up to about 1 MB, and a Lua function receives up to 64 values.
 - A client that does not finish connecting within 5 seconds is dropped by the server.

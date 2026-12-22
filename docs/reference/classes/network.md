@@ -100,10 +100,14 @@ and how to use it.
 ### host
 
 * static bool **host**(uint16_t port, int maxPeers = 32)
+* static bool **host**(std::unique_ptr&lt;NetworkTransport&gt; transport, int maxPeers = 32, uint16_t port = 0)
 
 Starts a server on the port: UDP, and TCP for the WebSocket connections of web builds.
 False when a port can't be opened, or in a web build, which can't host. Any session
 this peer was in is closed first.
+
+The second form, in C++ only, hosts on a transport of your own. See
+[Other transports](../../manual/multiplayer.md#transports).
 
 ---
 
@@ -119,6 +123,7 @@ code as a multiplayer session. RPCs sent to `SERVER` are called here.
 ### connect
 
 * static bool **connect**(const std::string& address, uint16_t port = 0)
+* static bool **connect**(std::unique_ptr&lt;NetworkTransport&gt; transport, const std::string& address, uint16_t port = 0)
 
 Connects to a server by host name or IP address. False when the attempt can't start,
 as with a name that does not resolve. Otherwise [`onConnected`](#events) or
@@ -128,6 +133,9 @@ Desktop and mobile builds use UDP. Web builds use WebSocket, with `wss://` when 
 page is served over HTTPS. An address that is a `ws://` or `wss://` URL uses WebSocket
 on every platform and may hold the port and a path; outside the web only `ws://`
 works. See [Web builds](../../manual/multiplayer.md#web).
+
+The second form, in C++ only, connects through a transport of your own, which gives the
+address its meaning. See [Other transports](../../manual/multiplayer.md#transports).
 
 ---
 

@@ -124,6 +124,9 @@ addMethod("count", [](const std::vector<doriax::PluginValue>& values) { return s
 `emit(event, values...)` sends an [event](plugins.md#events), from any thread. Methods
 run on the engine thread, and `NativePlugin.call` must come from it too.
 
+A plugin can also carry [multiplayer](multiplayer.md#transports) over its SDK, like the
+relays of Steam.
+
 An exception a method throws is caught and logged, and the call returns nil, except on
 the web: Emscripten builds have no C++ exception support, so a `throw` there ends the
 program.
