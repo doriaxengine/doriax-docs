@@ -239,7 +239,9 @@ With [async loading](../manual/threading-and-async-loading.md) on, the members' 
 textures load on worker threads, so the game keeps running while they appear. To have them
 ready when `loadBundle` runs, start loading the files earlier with
 [`BundleManager::preloadBundle`](../reference/classes/bundlemanager.md#preloadbundle-getpreloadprogress-cancelpreload),
-for example from a larger distance; the instance then only builds its entities.
+for example from a larger distance; the instance then only builds its entities. Preloading
+the scene does not load them: an on-demand instance's files are left out of
+[`preloadScene`](../reference/classes/scenemanager.md#preloadscene-getpreloadprogress-cancelpreload).
 
 On Demand is not the bundle version of a child scene's
 [Start active](../manual/scenes-and-entities.md#start-active) flag. A child scene that starts

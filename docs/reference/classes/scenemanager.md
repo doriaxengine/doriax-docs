@@ -477,7 +477,9 @@ close to the exit door. It returns `false` for an unknown scene.
 
 The files are held until that scene has loaded, or until `cancelPreload`, which frees the
 ones no running scene uses and stops the ones still loading unless a scene asks for them.
-Scenes of the stack that are already running, such as a shared
+The files of bundle instances placed [On Demand](../../editor/bundles.md#instances-loaded-on-demand)
+are left out: [`BundleManager.preloadBundle`](bundlemanager.md#preloadbundle-getpreloadprogress-cancelpreload)
+loads those. Scenes of the stack that are already running, such as a shared
 HUD, are skipped. Calling `loadScene` before the preload finishes is fine: files still
 loading are not loaded twice. `getPreloadProgress` goes from `0` to `1` once the request
 starts at the end of the frame, and is `0` for a scene that was never preloaded. A file that
