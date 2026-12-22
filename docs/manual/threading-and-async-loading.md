@@ -219,6 +219,12 @@ loads the next scene's textures, sounds and models on worker threads while the p
 still in the current one. When `loadScene` runs later, only the scene's entities are
 built, and the loading screen closes almost at once.
 
+A preload waits behind the files the running scenes ask for. With two or more worker threads,
+one of them never takes its files, so a large preload does not delay what appears in the game
+now. Its models also decode their images on a single thread. A file of the preload that a
+scene asks for, such as one `loadScene` needs, moves ahead in the queue, and every file of the
+scene being loaded goes first.
+
 === "Lua"
 
     ```lua
