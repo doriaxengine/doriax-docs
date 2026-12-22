@@ -49,6 +49,11 @@ limit: a single large texture or model can still take longer. Set
 [Engine.resourceLoadingBudget](../reference/classes/engine.md#resourceloadingbudget) to choose
 the slice in milliseconds. Without async loading everything is created as soon as it is needed.
 
+A file that nothing needs any more while it loads, such as one of a deleted scene or an
+unloaded bundle, stops without making the game wait: if it was still queued it never starts,
+and if a worker was already reading it the result is thrown away. A file something else also
+asked for keeps loading.
+
 ## Async thread scope (manual background work, C++)
 
 For your own background work, bracket it with `Engine::AsyncThreadScope` (an RAII

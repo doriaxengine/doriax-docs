@@ -83,7 +83,7 @@ pipeline. All but `cancelAllAsyncModelLoads` are also bound to Lua:
 | `void cancelAsyncModelLoads()` | Stops all pending model loads for this system's scene |
 | `static void cancelAllAsyncModelLoads()` | Stops pending model loads across all scenes |
 
-Cancellation is synchronous: if a worker is already decoding a model, the cancellation
-method waits for that task to finish, removes its pending result, and marks its resource
-build as failed before returning. This guarantees that the worker cannot outlive scene,
-project, or resource-pool teardown.
+Cancellation does not wait: a model still queued never starts, and one a worker is
+already decoding finishes in the background with its result thrown away. Its resource build
+is marked as failed at once. `cancelAllAsyncModelLoads` still waits for the decodes in
+progress, those cancelled before included, as project and engine teardown need.

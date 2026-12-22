@@ -476,7 +476,8 @@ ready and only has to build the scene. Call it early, for example when the playe
 close to the exit door. It returns `false` for an unknown scene.
 
 The files are held until that scene has loaded, or until `cancelPreload`, which frees the
-ones no running scene uses. Scenes of the stack that are already running, such as a shared
+ones no running scene uses and stops the ones still loading unless a scene asks for them.
+Scenes of the stack that are already running, such as a shared
 HUD, are skipped. Calling `loadScene` before the preload finishes is fine: files still
 loading are not loaded twice. `getPreloadProgress` goes from `0` to `1` once the request
 starts at the end of the frame, and is `0` for a scene that was never preloaded.
