@@ -729,10 +729,12 @@ packed depth, view-space normal, roughness/metallic, base colour, and the materi
 ambient occlusion — then runs three fullscreen passes. [Terrain](terrain.md#pbr-layers) evaluates its painted layers in this
 pass too, so a reflective wet patch reflects like one:
 
-1. **March** — reflect the view ray about the G-buffer normal and step it through depth
-   (with a binary-search refine) until it crosses on-screen geometry.
-2. **Glossy blur** *(optional)* — blurs the reflection in proportion to surface roughness,
-   so rough materials get soft reflections while mirrors stay sharp.
+1. **March** — reflect the view ray about the G-buffer normal and step it across the
+   screen, the same number of pixels each time, until it passes behind on-screen geometry
+   (with a binary-search refine). A hit on the back of a surface does not count.
+2. **Glossy blur** — blurs the reflection by the surface roughness, so rough materials get
+   soft reflections while mirrors stay sharp. Surfaces with a roughness of 0.6 or more get
+   none and keep their environment reflection.
 3. **Composite** — recomputes the surface's environment specular (the sky, or its probe
    blended over it) and blends the reflection over it with the correct GGX reflectance
    (including metal tint), darkened by the material's ambient occlusion and GTAO as the
@@ -749,9 +751,9 @@ SSR is a scene setting:
 scene.setSSREnabled(true);
 scene.setSSRMaxDistance(8.0f);   // max ray length in view-space units
 scene.setSSRThickness(0.5f);     // depth-compare tolerance (view-space units)
-scene.setSSRMaxSteps(48);        // linear march sample count (quality vs cost)
+scene.setSSRMaxSteps(48);        // most steps of a ray (quality vs cost)
 scene.setSSRIntensity(1.0f);     // reflection strength multiplier
-scene.setSSRBlur(0.0f);          // glossy blur amount [0..1] (0 = sharp/mirror)
+scene.setSSRBlur(0.0f);          // extra glossy blur [0..1]
 ```
 
 ```lua
@@ -770,18 +772,19 @@ Properties window, plus a **Debug View** dropdown for tuning.
 | --- | --- |
 | **Max Distance** | How far a reflection ray travels in view space before giving up |
 | **Thickness** | Depth tolerance for accepting a hit — smaller is stricter; larger fills gaps but can smear at contacts |
-| **Max Steps** | March sample count — higher gives sharper/longer reflections at more cost; raise it if reflections miss thin contacts. The shader stops at 128 |
+| **Max Steps** | Most steps a ray takes, spread over the pixels it crosses. Raise it if reflections miss thin objects, at more cost. The shader stops at 128 |
 | **Intensity** | Overall reflection strength |
-| **Glossy Blur** | `0` = mirror; raise to blur reflections by surface roughness |
+| **Glossy Blur** | Blurs reflections beyond what the surface roughness asks for. At `0` the roughness alone decides |
 
-With **Glossy Blur** enabled, the compute filter checks regions of 16 × 8 pixels.
+The roughness spreads a reflection by about 1 pixel at 0.1, 4 at 0.2, 9 at 0.3 and 24 at 0.5.
+The filter runs across the screen and then down it, so a wide spread stays cheap.
+Its compute version checks regions of 16 × 8 pixels.
 It includes nearby reflections that can spread into the region, then skips the
 Gaussian filter where no reflection can contribute.
 
 The fragment filter runs while the editor builds the compute shader, if the
 shader or storage format is unavailable, if the compute pass fails, or if a
-script sets **Glossy Blur** above 1. Values at or below 0.001 and debug views
-skip both filters.
+script sets **Glossy Blur** above 1. Debug views skip both filters.
 
 **Debug View** renders one G-buffer channel full-screen: `Reflection` (the raw reflection
 buffer), `Normal`, `Roughness`, `Metallic`, `Albedo`, or `IBL Specular` (the recomputed
@@ -1658,7 +1661,7 @@ scene.depthPrepassEnabled = true
 | Mirrors | Each mirror re-renders the scene once per frame; keep one hero reflection and lower its target resolution if needed |
 | Water | Keep **Subdivisions** as low as the waves allow; Planar Reflection re-renders the scene and Refraction copies it once per frame |
 | GTAO | Adds a depth pre-pass (or reuses the SSR G-buffer) plus an occlusion pass and a depth-aware blur. **Half Resolution** runs them on a quarter of the pixels, the usual choice on integrated and mobile GPUs |
-| SSR | Adds a G-buffer geometry pass plus ray marching, optional glossy blur and compositing. Lower **Max Steps** for cost, and it shares its geometry pass with GTAO when both are on |
+| SSR | Adds a G-buffer geometry pass plus ray marching, a blur by roughness and compositing. Lower **Max Steps** for cost, and it shares its geometry pass with GTAO when both are on |
 | Textures | Use compressed formats (ETC2/BC) on mobile/desktop respectively |
 
 The editor footer reports FPS, frame time, draw calls, and triangles for the last drawn

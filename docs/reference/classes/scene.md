@@ -682,7 +682,7 @@ Depth-compare tolerance (view-space units) for accepting a ray hit. Smaller is s
 * *Setter:* `void setSSRMaxSteps(int maxSteps)`
 * *Getter:* `int getSSRMaxSteps() const`
 
-Linear march sample count. Higher gives sharper, longer reflections (and helps thin contacts register) at more cost. Default `48`.
+Most steps a ray takes across the screen, spread evenly over the pixels it crosses. With fewer steps than pixels, a ray can jump over thin objects; more of them cost more. The shader stops at 128. Default `48`.
 
 ---
 
@@ -700,7 +700,7 @@ Overall reflection strength multiplier applied in the composite. Default `1.0`.
 * *Setter:* `void setSSRBlur(float blur)`
 * *Getter:* `float getSSRBlur() const`
 
-Glossy blur amount in `[0..1]`. `0` keeps mirror-sharp reflections; higher values blur the reflection in proportion to each surface's roughness. Default `0.0`.
+Extra glossy blur in `[0..1]`, in proportion to each surface's roughness. At `0` the roughness alone decides: a mirror stays sharp and the reflection softens as the surface gets rougher. Default `0.0`.
 
 ---
 
