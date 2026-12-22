@@ -118,9 +118,11 @@ file is a fresh import, so the meshes it creates start with the defaults.
 ### Reloading a rearranged model
 
 A model normally rebuilds its child entities on every reload: the old parts are deleted
-and the file creates fresh ones. Re-assigning the **same** model file — the usual step
-after re-exporting from your DCC — keeps what you arranged, in one of two ways depending
-on how the file imports.
+and the file creates fresh ones. Loading the **same** model file again keeps what you
+arranged, in one of two ways depending on how the file imports. The editor does it by itself
+when you export over the file from your DCC (see
+[Importing assets](../editor/resources.md#importing-assets)), and re-assigning the file does
+the same.
 
 **Child-mesh models** (static, or a single skin without clips) whose parts have been
 [rearranged](../editor/structure.md#organizing-the-parts-of-a-model) keep the existing

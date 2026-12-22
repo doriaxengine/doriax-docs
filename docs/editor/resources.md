@@ -83,6 +83,14 @@ tiles, image borders and the sprite frames picked in Play, all given in pixels, 
 again on the new size; materials follow a new transparency. Skyboxes and terrain maps are
 the exception: reopen the scene to see them change.
 
+A GLTF, GLB or OBJ file saved over, or a buffer or image that a `.gltf` links, reloads the
+models of the open scenes that use it, terrain foliage included, and draws its thumbnail
+again. It works as assigning the file again does: an undo step that keeps
+[what you arranged](../manual/3d-graphics.md#reloading-a-rearranged-model). While a scene
+plays the change waits for Stop, and the next Play starts with it. A file that cannot be
+read leaves the model as it was, with an error in the Output panel, and an export stops
+until the file is mended.
+
 !!! tip "File naming"
     Use lowercase, hyphen-or-underscore-separated file names without spaces. Consistent
     naming avoids case-sensitivity issues on Linux and Android and makes asset paths
