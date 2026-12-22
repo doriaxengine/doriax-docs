@@ -39,12 +39,15 @@ While resources load, the entity is created immediately and the resource appears
 its data is ready. Query `Engine.getQueuedResourceCount()` to see how many resources
 are still pending.
 
-Decoding runs on the workers, but a texture is created on the GPU from the main thread. When
-many finish together, as when a part of the world spawns, each frame spends up to a quarter of
-its time creating them (never less than 4 ms) and leaves the rest for the next frames, which
-keeps the frame rate steady while they appear one after another. While a
-[loading scene](#loading-screens) is up they are all created at once, since it covers the
-wait. Without async loading every texture is created as soon as it is needed.
+Decoding runs on the workers, but the main thread still creates textures on the GPU and builds
+the entities of parsed models. When many finish together, as when a part of the world spawns,
+they share a slice of each frame and the rest wait for the next frames, so they appear one
+after another instead of in one long frame. The slice is a quarter of the frame time the
+game runs at, between 1 and 4 ms, and 12 ms while
+[loadScene](../reference/classes/scenemanager.md#loadscene) loads a stack. It is not a hard
+limit: a single large texture or model can still take longer. Set
+[Engine.resourceLoadingBudget](../reference/classes/engine.md#resourceloadingbudget) to choose
+the slice in milliseconds. Without async loading everything is created as soon as it is needed.
 
 ## Async thread scope (manual background work, C++)
 

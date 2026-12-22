@@ -62,6 +62,7 @@ Control engine properties and define defaults used across the whole project. `En
 | static [GraphicBackend](#graphicbackend) | [graphicBackend](#graphicbackend_1) | — | C++ \| Lua |
 | static bool | [openGL](#opengl) | — | C++ \| Lua |
 | static bool | [asyncLoading](#asyncloading) | `false` | C++ \| Lua |
+| static float | [resourceLoadingBudget](#resourceloadingbudget) | `0` | C++ \| Lua |
 | static [CursorType](#cursortype) | [mouseCursor](#mousecursor) | `ARROW` | C++ \| Lua |
 | static [MouseMode](#mousemode) | [mouseMode](#mousemode_1) | `NORMAL` | C++ \| Lua |
 | static Framebuffer* | [framebuffer](#framebuffer) | — | C++ \| Lua |
@@ -439,6 +440,29 @@ Returns `true` when any OpenGL backend (GLCORE, GLES3) is active.
 Enable background resource loading. When active, GPU resource creation must be committed on the main thread via [commitThreadQueue](#startasyncthread-committhreadqueue-endasyncthread-isasyncthread).
 
 The editor always loads asynchronously, Play included, while an exported game starts with it off. Turn it on from a script so both behave the same and a [loading screen](scenemanager.md#setloadingscene-getloadingsceneid) keeps animating.
+
+---
+
+### resourceLoadingBudget
+
+* *Setter:* `static void setResourceLoadingBudget(float milliseconds)`
+* *Getter:* `static float getResourceLoadingBudget()`
+
+Milliseconds of each frame the main thread spends on resources that finished loading in the background: creating textures and building models. What does not fit waits for the next frames. It is not a hard limit: each texture or model is made whole, so a large one can take longer. Only applies with [asyncLoading](#asyncloading) on.
+
+`0`, the default, picks a quarter of the frame time the game runs at, between 1 and 4 ms, and 12 ms while [loadScene](scenemanager.md#loadscene) loads a stack. A positive value is used as it is, also during `loadScene`. A negative value creates everything at once.
+
+=== "Lua"
+
+    ```lua
+    Engine.resourceLoadingBudget = 2
+    ```
+
+=== "C++"
+
+    ```cpp
+    Engine::setResourceLoadingBudget(2.0f);
+    ```
 
 ---
 
