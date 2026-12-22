@@ -62,7 +62,7 @@ Two operations change what is on screen:
 * static void **registerScene**(uint32_t id, const std::string& name, std::function&lt;void()&gt; loadFactory)
 * static void **registerScene**(uint32_t id, const std::string& name, std::function&lt;void()&gt; loadFactory, const std::vector&lt;uint32_t&gt;& sceneIds)
 * static void **registerScene**(uint32_t id, const std::string& name, std::function&lt;void()&gt; loadFactory, std::function&lt;void()&gt; addFactory)
-* static void **registerScene**(uint32_t id, const std::string& name, std::function&lt;void()&gt; loadFactory, std::function&lt;void()&gt; addFactory, const std::vector&lt;uint32_t&gt;& sceneIds, std::function&lt;SceneResources()&gt; resources = nullptr)
+* static void **registerScene**(uint32_t id, const std::string& name, std::function&lt;void()&gt; loadFactory, std::function&lt;void()&gt; addFactory, const std::vector&lt;uint32_t&gt;& sceneIds, std::function&lt;ResourceList()&gt; resources = nullptr)
 
 Registers a named scene stack with the functions that build it. A stack has two of them because coming up *as the world* and coming up *on top of the world* are different jobs.
 
@@ -74,7 +74,7 @@ A stack registered without an add factory can still be loaded. It can only be ad
 
 The optional `sceneIds` vector lists the scenes that come up **together** with this one — the stack's *active* scenes. It is what `addChildScene` puts on screen, the stack's own scene first so it sits below the layers it owns. A braced list works in C++ (`{1, 2}`), and the stack's own id is added when the list leaves it out.
 
-The optional **`resources`** function lists the files the scene loads — its `textures`, `sounds` and `models` — for [`preloadScene`](#preloadscene-getpreloadprogress-cancelpreload). Exported games and the editor's Play pass it for every scene.
+The optional **`resources`** function returns a `ResourceList` of the files the scene loads — its `textures`, `sounds` and `models` — for [`preloadScene`](#preloadscene-getpreloadprogress-cancelpreload). Exported games and the editor's Play pass it for every scene. `SceneResources` is the old name of `ResourceList` and still works.
 
 === "C++"
     ```cpp
@@ -480,7 +480,8 @@ ones no running scene uses and stops the ones still loading unless a scene asks 
 Scenes of the stack that are already running, such as a shared
 HUD, are skipped. Calling `loadScene` before the preload finishes is fine: files still
 loading are not loaded twice. `getPreloadProgress` goes from `0` to `1` once the request
-starts at the end of the frame, and is `0` for a scene that was never preloaded.
+starts at the end of the frame, and is `0` for a scene that was never preloaded. A file that
+fails to load is logged and counts as done, so `1` does not mean that every file is there.
 
 Preloading needs [async loading](engine.md#asyncloading) to stay smooth. Without it, one
 file loads per frame on the main thread and models are skipped. Preloading only loads
