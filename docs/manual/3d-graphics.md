@@ -343,7 +343,7 @@ and receive shadows in real time.
 | Spot | Flashlights, cones, and focused effects |
 
 A scene can have any number of lights, but only six are used at once: past that,
-directional lights come first, then the ones nearest the camera (see
+directional lights come first, then the ones that light the most of the camera's view (see
 [Rendering Pipeline — More lights than `MAX_LIGHTS`](rendering-pipeline.md#more-lights-than-max_lights)).
 Directional lights support cascaded shadow maps. Tune edge smoothness with
 `Scene::setShadowQuality` (`NONE` / `LOW` / `MEDIUM` / `HIGH` PCF filtering).

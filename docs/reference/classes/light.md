@@ -13,7 +13,7 @@ Represents a light source in a 3D scene. Doriax supports three light types — d
 
 Shadows are opt-in per-light and render via a shadow map. Cascaded shadow maps (CSM) are available for directional lights to spread shadow quality across a large view distance.
 
-The standard path has `MAX_LIGHTS` (6) slots. When more lights compete for those slots, the renderer selects directional lights first, then the point and spot lights nearest the camera. See [Rendering Pipeline — More lights than `MAX_LIGHTS`](../../manual/rendering-pipeline.md#more-lights-than-max_lights). [Clustered lighting](../../manual/rendering-pipeline.md#clustered-lighting) adds up to 32 local lights for lit meshes in the main camera.
+The standard path has `MAX_LIGHTS` (6) slots. When more lights compete for those slots, the renderer selects directional lights first, then the point and spot lights that light the most of the camera's view. See [Rendering Pipeline — More lights than `MAX_LIGHTS`](../../manual/rendering-pipeline.md#more-lights-than-max_lights). [Clustered lighting](../../manual/rendering-pipeline.md#clustered-lighting) adds up to 32 local lights for lit meshes in the main camera.
 
 ### Properties
 

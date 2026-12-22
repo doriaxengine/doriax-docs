@@ -150,17 +150,26 @@ sun.setShadows(true);
 
 The standard lighting path has `MAX_LIGHTS` (6) slots, but a scene can hold more. Each frame
 the lights with an intensity above zero fill those slots: directional lights first, then
-the point and spot lights nearest the main camera. A light already in a slot counts as 10%
-nearer, so two lights at about the same distance don't swap back and forth as the camera
+the point and spot lights whose **Range** reaches what the main camera sees, starting with
+those that light the most of it, then the others. A light is taken as bright up to half its
+range, so a lamp ahead goes before a farther one of the same range, and one beside or behind
+the camera counts less the farther it is outside the view. Among equals the nearest goes
+first. The intensity does not count, so a flickering torch keeps its slot. A light already in
+a slot counts as 10% nearer, so two similar lights don't swap back and forth as the camera
 moves. A light at intensity `0` takes no slot, so switching it off frees one for another
 light.
+
+When more than six reach the view, a light that loses its slot fades out in a quarter of a
+second before the next one fades in, so no lamp jumps on or off. Set the **Range** of each
+lamp to what it really lights: a light with no range reaches every view, and is chosen as if
+its range were 10.
 
 Shadow atlas slots then go to the shadow-casting lights among the selected ones. The
 shader variants still follow every light in the scene, so a light moving in or out of the
 selection never rebuilds a shader.
 
 Render-to-texture cameras, mirrors, reflecting water and reflection probes pick the lights
-nearest to their own position the same way, favouring the ones the main camera uses. A
+for their own view and position the same way, favouring the ones the main camera uses. A
 light that only such a view picks has no shadow or spot mask there.
 
 ### Clustered lighting
