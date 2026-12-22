@@ -355,8 +355,9 @@ select the spot light and assign an image to **Light → Mask**. No separate sha
 needed: an assigned mask automatically becomes the complete light shape, and clearing it
 restores the circular cone.
 
-Mask alpha controls light intensity when the image contains transparency; otherwise the
-engine uses luminance (black is unlit and white is fully lit). The **Angle Cone** property
+The light takes the colors of the image, multiplied by its own: black is unlit, white is the
+light's color, and a stained-glass window casts its panes. When the image contains
+transparency, its alpha alone sets the intensity and its colors are left out. The **Angle Cone** property
 sets the vertical projection angle, while the image aspect ratio sets its width. The scene
 gizmo and spot shadow frustum use that same orientation and aspect ratio.
 

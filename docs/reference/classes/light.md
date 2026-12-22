@@ -192,7 +192,7 @@ When a [spotMask](#spotmask) is assigned, `outerConeAngle` controls the mask's v
 
 An optional image projected by a `SPOT` light. It replaces the default circular cone attenuation, allowing shapes such as windows, logos, arrows, and soft-edged patterns without a separate spot-shape setting. The `spotMask` property only reads the current mask in either language; `setSpotMask` and `clearSpotMask` are the write path, Lua included.
 
-For an image with transparency, alpha controls the light intensity. Otherwise, the image luminance is used. Black produces no light, white produces full light, and intermediate values produce partial intensity. The source aspect ratio is preserved, and spot-light shadows use the same projection frame and aspect ratio.
+The light takes the colors of the image, multiplied by its own color: black produces no light, white produces full light. For an image with transparency, alpha alone controls the light intensity. The source aspect ratio is preserved, and spot-light shadows use the same projection frame and aspect ratio.
 
 Camera/framebuffer textures are not supported as spot masks. Call `clearSpotMask()` to return to the normal inner/outer circular cone.
 
