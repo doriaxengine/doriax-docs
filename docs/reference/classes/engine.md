@@ -379,13 +379,15 @@ Current frames-per-second estimate. Computed from the **raw** (unclamped) frame 
 
 * *Getter:* `static const FrameStats& getFrameStats()`
 
-Draw counters for the last completed `systemDraw`: GPU submissions, not CPU work. C++ only — Lua can read [framerate](#framerate) but not these fields.
+Draw counters for the last completed `systemDraw`, GPU submissions, and the main thread's loading time of the last frame. C++ only — Lua can read [framerate](#framerate) but not these fields.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `drawCalls` | `uint32_t` | `draw` submissions issued that frame |
 | `instances` | `uint32_t` | Sum of the instance counts passed to those draws |
 | `triangles` | `uint64_t` | Triangle estimate from the primitive type and the index/vertex count, multiplied by the instance count (`1` when the draw is not instanced) |
+| `loadingTime` | `float` | Milliseconds the main thread spent loading resources in the last frame, the time the [loading budget](#resourceloadingbudget) counts |
+| `longestLoad` | `float` | Milliseconds of the longest single load in it, such as one model built or one texture created |
 
 The editor footer shows `drawCalls` and `triangles` next to FPS. The
 [`benchmark`](../../editor/command-line.md#benchmark-measure-scene-fps) command averages
