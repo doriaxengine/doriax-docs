@@ -44,6 +44,7 @@ and the audio system reads their Transform to compute spatial attenuation.
 | **Pitch / speed** | `sound.speed` | `setSpeed(float)` | 1.0 = normal, 2.0 = double speed |
 | **Pan** | `sound.pan` | `setPan(float)` | –1.0 = full left, 0 = center, +1.0 = full right |
 | **Seek** | `seek(seconds)` | same | Jump to a position in the audio |
+| **Streaming** | `sound.streaming` | `setStreaming(bool)` | Decode while playing, for [music](#background-music) |
 | **3D mode** | `sound.sound3D` | `setSound3D(bool)` | Enable spatialization (or pass `true` to the constructor) |
 | **Attenuation** | `sound.attenuationModel`, `sound.minDistance`, `sound.maxDistance` | `setAttenuationModel()`, `setMinDistance()`, `setMaxDistance()` | Distance-based volume falloff |
 | **Doppler effect** | `sound.dopplerFactor` | `setDopplerFactor(float)` | Pitch shift from relative motion |
@@ -143,11 +144,23 @@ effects:
 
     ```lua
     music = Sound(scene)
+    music.streaming = true
     music:loadSound("audio/music_level1.ogg")
     music.looping = true
     music.volume = 0.4
     music:play()
     ```
+
+**Streaming** (the Streaming box of the Sound component) keeps the file compressed in memory
+and decodes it while it plays, instead of decoding it all when it loads. A five-minute stereo
+track takes about 101 MiB decoded. Streamed it loads quickly and only takes the size of its
+file: about 5 to 10 MiB as OGG or MP3, but 50 MiB as a 16-bit WAV. Decoding as it plays costs
+the audio thread a little each frame, so keep streaming for music and long ambiences: short
+effects that play often cost less to play decoded. Prefer OGG for streamed music that seeks or
+loops back to a late point: to get there, an MP3 is decoded from its start. Set `streaming`
+before the sound loads, a loaded one keeps how it was loaded.
+Streamed sounds are not [preloaded](threading-and-async-loading.md#preloading-the-next-scene)
+with their scene or bundle, since reading their file is quick.
 
 A scene's sounds stop when the scene is deleted, looping ones included, so each level
 can own its music and a scene switch ends it. Music meant to carry on across scenes goes

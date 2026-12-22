@@ -44,6 +44,7 @@ Keep newly created owning handles alive while you need their entities. See
 | float | [pan](#pan) | `0.0` | C++ \| Lua |
 | bool | [looping](#looping) | `false` | C++ \| Lua |
 | double | [loopingPoint](#loopingpoint) | `0.0` | C++ \| Lua |
+| bool | [streaming](#streaming) | `false` | C++ \| Lua |
 | bool | [protectVoice](#protectvoice) | `false` | C++ \| Lua |
 | float | [minDistance](#mindistance-maxdistance) | `1.0` | C++ \| Lua |
 | float | [maxDistance](#mindistance-maxdistance) | `1000.0` | C++ \| Lua |
@@ -145,6 +146,17 @@ When `true`, the clip restarts from [loopingPoint](#loopingpoint) after it finis
 * *Getter*: double **getLoopingPoint**() const
 
 Position in **seconds** at which the clip restarts when [looping](#looping) is `true`. Defaults to `0.0` (beginning of the clip).
+
+---
+
+### streaming
+
+* *Setter*: void **setStreaming**(bool streaming)
+* *Getter*: bool **isStreaming**() const
+
+If `true`, the file stays compressed in memory and is decoded while it plays, for music and
+other long sounds. Set it before the sound loads. See
+[Background music](../../manual/audio.md#background-music).
 
 ---
 

@@ -17,6 +17,7 @@ description: SoundComponent API reference (C++ and Lua).
 | `handle` | C++ \| Lua (read-only) |
 | `state` | C++ \| Lua (read-only) |
 | `filename` | C++ \| Lua |
+| `streaming` | C++ \| Lua |
 | `loaded` | C++ \| Lua (read-only) |
 | `loadFailed` | C++ \| Lua (read-only) |
 | `enableClocked` | C++ \| Lua |
