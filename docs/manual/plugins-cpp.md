@@ -145,6 +145,9 @@ program.
 | `onPause()` / `onResume()` | The app was paused or resumed, as `Engine::onPause` and `onResume`; in the editor, Play was paused or resumed |
 | `onDestroy()` | Play stopped, or the app is closing |
 
+In the editor, an exception or a crash in one of them is logged and stops Play. An exported
+app ends there, as with any C++ code.
+
 ## Building
 
 ### In the editor
