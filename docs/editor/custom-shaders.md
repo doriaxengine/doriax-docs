@@ -182,10 +182,10 @@ section of its properties.
 | Checkbox | Before the shader name in the **Shader** row. Enables or disables the pass without removing it |
 | **Shader** row | The controls of any other Shader row |
 
-The engine ships eleven passes ready to use, listed by the **Engine shaders** button of
+The engine ships twelve passes ready to use, listed by the **Engine shaders** button of
 the Shader row: vignette, film grain, scanlines, chromatic aberration, CRT, VHS, depth of
-field, outline, pixelate, color adjustments and sharpen. [Post-process files](../manual/shader-files.md#post-process-files) describes their
-values.
+field, outline, pixelate, color adjustments, sharpen and anti-aliasing.
+[Post-process files](../manual/shader-files.md#post-process-files) describes their values.
 
 Every change is undoable, and the chain is saved with the scene. An agent connected
 through the [MCP server](mcp-server.md), or the AI Chat, edits the same chain:

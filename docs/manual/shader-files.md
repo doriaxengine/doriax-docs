@@ -582,11 +582,18 @@ one per pass, and several can run one after another:
 | `shaders/pixelate.glsl` | `pixelSize` (4), `colorLevels` (0), `dither` (0) | Large square pixels, with fewer shades and ordered dithering if asked; `pixelate(uv, color, pixelSize, colorLevels, dither)` |
 | `shaders/color_adjustments.glsl` | `brightness` (1), `contrast` (1), `saturation` (1), `hueShift` (0), `tint` (white) | Brightness, contrast, saturation, hue and tint, worked on the colors as the screen shows them; `colorAdjustments(color, brightness, contrast, saturation, hueShift, tint)` |
 | `shaders/sharpen.glsl` | `strength` (0.5) | Brings out fine detail, less where the contrast is already high, so edges do not get halos; `sharpen(uv, color, strength)` |
+| `shaders/antialiasing.glsl` | `threshold` (0.125), `softness` (0.75) | Smooths jagged edges, on geometry, in textures and in what a shader draws, in one pass over the finished image as FXAA does; `antialias(uv, color, threshold, softness)` |
 
 Sizes in pixels, like the depth of field's `blur`, are for a view 1080 pixels high and
 scale with the view, so the look holds at any window size and with a fixed game
 resolution. Grain, scanline scroll and the VHS tape move with `Engine.time`, which stands
 still in the editor outside Play.
+
+Put the anti-aliasing first in the chain, before a pass that adds detail or resizes pixels:
+grain, scanlines and large pixels are edges to it too, and it would soften them. It sees
+one frame only, so it smooths the steps of an edge but cannot bring back a wire thinner
+than a pixel that breaks up in the distance. It costs a few texture reads where the image
+is even and up to about forty along an edge.
 
 The depth of field keeps everything within `focusRange` of `focusDistance` sharp, and the
 blur grows to `blur` over the next `falloff` units. It reads the scene depth, so it is
