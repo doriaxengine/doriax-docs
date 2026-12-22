@@ -27,6 +27,7 @@ The data behind [Fog](fog.md). In Lua, get it with `fog:getFogComponent()`.
 | [`volumetricTemporal`](fog.md#volumetrictemporal) | C++ \| Lua |
 | [`volumetricDistance`](fog.md#volumetricdistance) | C++ \| Lua |
 | [`volumetricAnisotropy`](fog.md#volumetricanisotropy) | C++ \| Lua |
+| [`volumetricQuality`](fog.md#volumetricquality) | C++ \| Lua |
 
 `color` is linear here, while the [Fog](fog.md) setter takes sRGB.
 

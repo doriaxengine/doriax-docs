@@ -356,8 +356,9 @@ calculation. Both are off by default.
 
 ### Volumetric fog
 
-To see shafts of light between columns or through a window, enable **Volumetric Fog**
-on the [Fog](../reference/classes/fog.md) component. Add a directional light and
+To see shafts of light between columns or through a window, a halo around a lamp or the
+beam of a spot light, enable **Volumetric Fog** on the
+[Fog](../reference/classes/fog.md) component. For shafts, add a directional light and
 enable its shadows. Place an object that casts shadows between the light and the
 visible fog. Without shadows the light scatters evenly through regions of equal
 density along parallel rays.
@@ -386,6 +387,7 @@ directional light is active.
     fog.setVolumetricTemporal(true);
     fog.setVolumetricDistance(60.0f);
     fog.setVolumetricAnisotropy(0.4f);
+    fog.setVolumetricQuality(FogQuality::MEDIUM);
     ```
 
 === "Lua"
@@ -397,6 +399,7 @@ directional light is active.
     fog.volumetricTemporal = true
     fog.volumetricDistance = 60
     fog.volumetricAnisotropy = 0.4
+    fog.volumetricQuality = FogQuality.MEDIUM
     ```
 
 - **Volume Distance** sets the depth of the grid in world units along the camera
@@ -405,16 +408,37 @@ directional light is active.
 - **Anisotropy** controls how much brighter the light looks when facing its
   source. At zero, scattering is equal in every direction. The renderer clamps
   the value to the range from 0 to 0.95.
+- **Volume Quality** sets how many cells the grid has. Shafts cut by leaves, ribs or the
+  bars of a window need the finer ones.
 
 The first active directional light with positive intensity supplies the color
-and brightness of the shafts. Setting the scene's `LightState` to `OFF` removes
-the shafts and preserves the haze. **Fog Color** and **Sky Blend** control the
+and brightness of the shafts.
+
+Point and spot lights light the fog too: a lamp gets a halo, a spot light a beam in
+the shape of its cone or of its [mask](3d-graphics.md#projected-spot-light-masks), with the
+colors of the mask. Their shadows cut the beam when the light casts them. The fog takes
+the lamps that [light the main camera's view](#more-lights-than-max_lights), and with
+[Clustered Lighting](#clustered-lighting) all of its lamps. Within a cell the light of a
+lamp is averaged along the sightline, so a small lamp far away keeps its brightness.
+How much a lamp shows depends on its intensity, its range and the density around it.
+
+Setting the scene's `LightState` to `OFF` removes the shafts and halos and preserves the
+haze. **Fog Color** and **Sky Blend** control the
 background haze independently. [Height fog](#height-fog) affects both the
 haze and the shafts. All three distance models use world units in the main
 volumetric pass, including materials that fall back to an analytic shader.
 
-The main camera uses a 128 × 72 × 64 grid of volume cells called *froxels*.
-The 3D texture uses 4.5 MiB in RGBA16F. A compute pass integrates light from the
+The main camera uses a grid of volume cells called *froxels*:
+
+| Volume Quality | Cells | RGBA16F texture |
+| --- | --- | ---: |
+| Low (default) | 128 × 72 × 64 | 4.5 MiB |
+| Medium | 192 × 108 × 96 | 15.2 MiB |
+| High | 256 × 144 × 128 | 36 MiB |
+
+The work of the compute pass grows with the number of cells: Medium has 3.4 times the
+cells of Low, High eight times. Changing the quality at runtime creates the textures
+again, so set it when a scene loads. The pass integrates light from the
 eye for perspective views or the near plane for orthographic views. Secondary
 cameras and planar reflections use analytic fog. UI and underwater views skip
 the volume. Devices without compute or compatible 3D storage images keep analytic fog.
@@ -427,7 +451,7 @@ directional shadows. The renderer allocates the two history textures when
 it first uses directional shadows for fog and releases them after 60 unused
 frames. Turning temporal reprojection off releases them immediately.
 
-| Fog textures | Format | GPU memory |
+| Fog textures at Low quality | Format | GPU memory |
 | --- | --- | ---: |
 | Integrated volume | RGBA16F | 4.5 MiB |
 | Two visibility histories | RGBA8 | 2 × 2.25 MiB |

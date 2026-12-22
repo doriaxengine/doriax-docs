@@ -30,6 +30,7 @@ Linear, exponential and squared-exponential fog all support [height fog](../../m
 | bool | [volumetricTemporal](#volumetrictemporal) | `true` | C++ \| Lua |
 | float | [volumetricDistance](#volumetricdistance) | `100.0` | C++ \| Lua |
 | float | [volumetricAnisotropy](#volumetricanisotropy) | `0.5` | C++ \| Lua |
+| [FogQuality](#fogquality) | [volumetricQuality](#volumetricquality) | `LOW` | C++ \| Lua |
 
 ### Methods
 
@@ -49,6 +50,7 @@ Linear, exponential and squared-exponential fog all support [height fog](../../m
 | void | [setVolumetricTemporal](#volumetrictemporal) | C++ |
 | void | [setVolumetricDistance](#volumetricdistance) | C++ |
 | void | [setVolumetricAnisotropy](#volumetricanisotropy) | C++ |
+| void | [setVolumetricQuality](#volumetricquality) | C++ |
 | [FogComponent](fogcomponent.md) | `getFogComponent` | Lua |
 
 ## Enumerations
@@ -58,6 +60,12 @@ Linear, exponential and squared-exponential fog all support [height fog](../../m
 * **LINEAR** — Fog increases linearly between `linearStart` and `linearEnd` distances. Full opacity at `linearEnd`.
 * **EXPONENTIAL** — Fog uses the formula `exp(-density * d)`. Grows gradually regardless of distance bounds.
 * **EXPONENTIALSQUARED** — Fog uses `exp(-(density * d)²)`. More concentrated near objects, faster roll-off.
+
+### FogQuality
+
+* **LOW** — 128 × 72 × 64 volume cells, 4.5 MiB.
+* **MEDIUM** — 192 × 108 × 96 cells, 15.2 MiB.
+* **HIGH** — 256 × 144 × 128 cells, 36 MiB.
 
 ---
 
@@ -164,8 +172,9 @@ zero. At zero the density is uniform and distances remain in world units while
 * *Setter*: void **setVolumetricEnabled**(bool volumetricEnabled)
 * *Getter*: bool **getVolumetricEnabled**() const
 
-Enables light scattering from the first active directional light with positive
-intensity. Its shadows shape the shafts. See [volumetric fog](../../manual/rendering-pipeline.md#volumetric-fog)
+Enables light scattering in the fog: from the first active directional light with positive
+intensity, whose shadows shape the shafts, and from the point and spot lights that light
+the view, as halos and beams with their shadows and masks. See [volumetric fog](../../manual/rendering-pipeline.md#volumetric-fog)
 for camera support, examples and export requirements.
 
 ---
@@ -201,3 +210,14 @@ analytic fog continues with the accumulated light from that slice.
 Controls the angular distribution of scattered light. Zero scatters equally in
 all directions. Higher values concentrate the light toward its source. The
 renderer clamps this value to the range from 0 to 0.95.
+
+---
+
+### volumetricQuality
+
+* *Setter*: void **setVolumetricQuality**([FogQuality](#fogquality) volumetricQuality)
+* *Getter*: [FogQuality](#fogquality) **getVolumetricQuality**() const
+
+Cells of the volume. More of them show finer shafts, through leaves or the bars of a
+window, for more GPU time and memory. A change creates the fog textures again, so the
+scene shows analytic fog for a moment.
