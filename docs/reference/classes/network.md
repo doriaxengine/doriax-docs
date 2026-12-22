@@ -100,7 +100,7 @@ and how to use it.
 ### host
 
 * static bool **host**(uint16_t port, int maxPeers = 32)
-* static bool **host**(std::unique_ptr&lt;NetworkTransport&gt; transport, int maxPeers = 32, uint16_t port = 0)
+* static bool **host**(std::unique_ptr&lt;NetworkTransport&gt; transport, uint16_t port = 0, int maxPeers = 32)
 
 Starts a server on the port: UDP, and TCP for the WebSocket connections of web builds.
 False when a port can't be opened, or in a web build, which can't host. Any session

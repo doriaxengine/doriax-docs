@@ -529,7 +529,7 @@ The plugin gives a new one to each session, and Lua scripts reach it through the
 
 SteamPlugin::SteamPlugin() {
     addMethod("host", [](int maxPeers) {
-        return doriax::Network::host(std::make_unique<SteamTransport>(), maxPeers);
+        return doriax::Network::host(std::make_unique<SteamTransport>(), 0, maxPeers);
     });
     addMethod("connect", [](const std::string& steamId) {
         return doriax::Network::connect(std::make_unique<SteamTransport>(), steamId);
@@ -557,7 +557,7 @@ The engine calls these methods from its own thread, and none of them may wait:
 | `flush` | Sends now what `send` queued. Called at the end of each frame |
 | `disconnect` | Ends one connection, after what was already sent to it |
 
-`port` is 0 unless `host` or `connect` receive one.
+`port` is 0 unless `host` or `connect` receive one, for transports that have ports.
 
 Each event names its connection by a number the transport chooses and never uses twice:
 

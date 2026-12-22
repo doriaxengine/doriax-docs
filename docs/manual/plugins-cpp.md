@@ -141,7 +141,7 @@ program.
 | Method | When |
 | --- | --- |
 | `onCreate()` | The class was registered: in Play when it starts, in exports before `main.lua` and `init()` run. `getName()` works from here on |
-| `onUpdate()` | Every frame, before the scripts update, for SDKs that need a regular call |
+| `onUpdate()` | Every frame, before the scripts update, for SDKs that need a regular call. It goes on while the app is paused, as long as frames run; the editor stops them soon after Play pauses |
 | `onPause()` / `onResume()` | The app was paused or resumed, as `Engine::onPause` and `onResume`; in the editor, Play was paused or resumed |
 | `onDestroy()` | Play stopped, or the app is closing |
 

@@ -128,6 +128,10 @@ and the generated code of a build adds the classes of the project's
 [C++ plugins](../../manual/plugins-cpp.md) with it. The engine clears them when it shuts
 down.
 
+Before removing or replacing a plugin that carries the session with its own
+[transport](../../manual/multiplayer.md#transports), call
+[`Network::close()`](network.md#close).
+
 ---
 
 ### getPlugin
