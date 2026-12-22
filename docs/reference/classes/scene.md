@@ -940,7 +940,7 @@ Setting the chain rebuilds the passes on the next frame, unless only uniform val
     ```cpp
     PostProcessPass sharpen;
     sharpen.shader = "shaders/sharpen.glsl";
-    sharpen.setUniform("amount", 0.5f);
+    sharpen.setUniform("strength", 0.5f);
 
     scene.setPostProcessPasses({sharpen});
     ```
@@ -950,7 +950,7 @@ Setting the chain rebuilds the passes on the next frame, unless only uniform val
     ```lua
     local sharpen = PostProcessPass()
     sharpen.shader = "shaders/sharpen.glsl"
-    sharpen:setUniform("amount", 0.5)
+    sharpen:setUniform("strength", 0.5)
 
     scene.postProcessPasses = {sharpen}
     ```
