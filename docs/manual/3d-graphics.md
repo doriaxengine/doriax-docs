@@ -348,6 +348,11 @@ directional lights come first, then the ones nearest the camera (see
 Directional lights support cascaded shadow maps. Tune edge smoothness with
 `Scene::setShadowQuality` (`NONE` / `LOW` / `MEDIUM` / `HIGH` PCF filtering).
 
+A directional light draws its shadows as far as its **Range**, or up to the camera's far
+plane when the range is `0`. If distant objects have no shadow, raise the range; if near
+shadows look blurry, lower it. Turn **Automatic** off in the light's shadow camera to set
+the near and far distances yourself.
+
 ### Projected spot-light masks
 
 A spot light uses a circular inner/outer cone by default. To project an arbitrary shape,

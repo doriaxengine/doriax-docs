@@ -9,7 +9,7 @@ description: Light API reference (C++ and Lua).
 
 ## Description
 
-Represents a light source in a 3D scene. Doriax supports three light types — directional, point, and spot — all sharing the same `Light` class. The light type determines which properties have effect: a directional light uses `direction` and an unlimited `range`, a point light radiates in all directions with a finite `range`, and a spot light uses `direction` with either cone angles or an optional projected mask.
+Represents a light source in a 3D scene. Doriax supports three light types — directional, point, and spot — all sharing the same `Light` class. The light type determines which properties have effect: a directional light uses `direction` and lights everything however far it is, a point light radiates in all directions with a finite `range`, and a spot light uses `direction` with either cone angles or an optional projected mask.
 
 Shadows are opt-in per-light and render via a shadow map. Cascaded shadow maps (CSM) are available for directional lights to spread shadow quality across a large view distance.
 
@@ -20,18 +20,19 @@ The standard path has `MAX_LIGHTS` (6) slots. When more lights compete for those
 | Type | Name | Default | Langs |
 | --- | --- | --- | --- |
 | [LightType](#lighttype) | [type](#type) | `DIRECTIONAL` | C++ \| Lua |
-| Vector3 | [direction](#direction) | `(0,-1,0)` | C++ \| Lua |
+| Vector3 | [direction](#direction) | `(0,0,0)` | C++ \| Lua |
 | Vector3 | [color](#color) | `(1,1,1)` | C++ \| Lua |
-| float | [range](#range) | `10.0` | C++ \| Lua |
+| float | [range](#range) | `0` | C++ \| Lua |
 | float | [intensity](#intensity) | `1.0` | C++ \| Lua |
-| float | [innerConeAngle](#innerconeangle-outerconeangle) | `10°` | C++ \| Lua |
-| float | [outerConeAngle](#innerconeangle-outerconeangle) | `45°` | C++ \| Lua |
+| float | [innerConeAngle](#innerconeangle-outerconeangle) | `80°` | C++ \| Lua |
+| float | [outerConeAngle](#innerconeangle-outerconeangle) | `100°` | C++ \| Lua |
 | [Texture](texture.md) | [spotMask](#spotmask) | empty | C++ \| Lua (read-only) |
 | bool | [shadows](#shadows) | `false` | C++ \| Lua |
 | float | [bias](#bias) | `0.002` | C++ \| Lua |
+| float | [normalBias](#normalbias) | `2.0` | C++ \| Lua |
 | unsigned int | [shadowMapSize](#shadowmapsize) | `2048` | C++ \| Lua |
 | float | [cameraNear](#cameranear-camerafar) | `0.1` | C++ \| Lua |
-| float | [cameraFar](#cameranear-camerafar) | `100.0` | C++ \| Lua |
+| float | [cameraFar](#cameranear-camerafar) | `10.0` | C++ \| Lua |
 | bool | [automaticShadowCamera](#automaticshadowcamera) | `true` | C++ \| Lua |
 | unsigned int | [numCascades](#numcascades) | `3` | C++ \| Lua |
 | bool | [cascadeBlend](#cascadeblend) | `false` | C++ \| Lua |
@@ -62,6 +63,8 @@ The standard path has `MAX_LIGHTS` (6) slots. When more lights compete for those
 | bool | [isShadows](#shadows) | C++ |
 | void | [setBias](#bias) | C++ \| Lua |
 | float | [getBias](#bias) | C++ |
+| void | [setNormalBias](#normalbias) | C++ \| Lua |
+| float | [getNormalBias](#normalbias) | C++ |
 | void | [setShadowMapSize](#shadowmapsize) | C++ \| Lua |
 | unsigned int | [getShadowMapSize](#shadowmapsize) | C++ |
 | void | [setShadowCameraNearFar](#cameranear-camerafar) | C++ \| Lua |
@@ -137,7 +140,9 @@ The RGB color of the emitted light, in sRGB. Each channel ranges from `0.0` to `
 * *Setter*: void **setRange**(float range)
 * *Getter*: float **getRange**() const
 
-The maximum distance (in world units) at which the light has any effect. Relevant for `POINT` and `SPOT` lights. `DIRECTIONAL` lights have an infinite range and ignore this value.
+The maximum distance (in world units) at which a `POINT` or `SPOT` light has any effect. `0` sets no limit.
+
+A `DIRECTIONAL` light reaches everything. There, `range` is how far from the camera its shadows are drawn while [automaticShadowCamera](#automaticshadowcamera) is on, and `0` draws them up to the camera's far plane. A shorter distance gives sharper shadows, because the same shadow maps cover less ground.
 
 ---
 
@@ -158,7 +163,7 @@ A multiplier applied to the light's [color](#color). `1.0` is the default. Highe
 * *Setter*: void **setOuterConeAngle**(float outer)
 * *Getter*: float **getOuterConeAngle**() const
 
-Define the shape of a `SPOT` light. The angle is specified in degrees (or radians if `Engine::useDegrees` is `false`).
+Define the shape of a `SPOT` light. Each angle is the whole opening of its cone, in degrees (or radians if `Engine::useDegrees` is `false`).
 
 * **innerConeAngle** — the full-brightness cone. Everything inside this angle receives 100 % of the light.
 * **outerConeAngle** — the penumbra edge. Light fades to zero between the inner and outer angle.
@@ -238,6 +243,15 @@ The shadow-map depth bias added to prevent self-shadowing artefacts (shadow acne
 
 ---
 
+### normalBias
+
+* *Setter*: void **setNormalBias**(float normalBias)
+* *Getter*: float **getNormalBias**() const
+
+Moves the shadow lookup along the surface normal, in shadow-map texels. It removes the stripes that surfaces almost parallel to the light show, where [bias](#bias) alone would need a value high enough to detach the shadows. Used by `DIRECTIONAL` and `SPOT` lights.
+
+---
+
 ### shadowMapSize
 
 * *Setter*: void **setShadowMapSize**(unsigned int size)
@@ -257,7 +271,7 @@ The resolution of the shadow map texture in pixels (e.g. `512`, `1024`, `2048`).
 
 The near and far clip planes of the shadow-map camera. Tighten these around the scene geometry to maximise shadow-map precision. `setShadowCameraNearFar()` sets both at once.
 
-Has no effect when [automaticShadowCamera](#automaticshadowcamera) is `true`.
+Setting a new value turns [automaticShadowCamera](#automaticshadowcamera) off, because the automatic camera replaces both planes every frame.
 
 ---
 
@@ -266,7 +280,7 @@ Has no effect when [automaticShadowCamera](#automaticshadowcamera) is `true`.
 * *Setter*: void **setAutomaticShadowCamera**(bool automatic)
 * *Getter*: bool **isAutomaticShadowCamera**() const
 
-When `true`, the engine automatically fits the shadow-map camera frustum around the visible scene each frame, optimising shadow quality. Disable this if you need manual control over [cameraNear / cameraFar](#cameranear-camerafar).
+When `true`, the near plane of the shadow-map camera comes from the scene camera and the far plane from the light's [range](#range), or from the scene camera when the range is `0`. Turn it off to set [cameraNear / cameraFar](#cameranear-camerafar) yourself.
 
 ---
 
