@@ -25,7 +25,7 @@ window:
 
 | Draws | Where the row is |
 | --- | --- |
-| Meshes, models, sprites, tilemaps | In each material, with its maps: every submesh has its own shader. Terrain takes none, though each of its foliage layers has a row in the [Terrain Editor](terrain-editor.md#foliage) |
+| Meshes, models, sprites, tilemaps, terrains | In each material, with its maps: every submesh has its own shader. Each foliage layer of a terrain has a row in the [Terrain Editor](terrain-editor.md#foliage) |
 | UI (Image, Text, Polygon and the like), Points, Lines, Sky, Water | In the component |
 | A post-process pass | In the pass, see [Post-process passes](#post-process-passes) |
 | Everything of a type in a scene | In the scene's [Default Shaders](#scene-default-shaders) |
@@ -115,9 +115,8 @@ undoable, and nothing is rebuilt: a value only rewrites a uniform block.
 
 ### Setting values from scripts
 
-`Mesh` and everything derived from it (`Shape`, `Model`, `Sprite`, `Tilemap`; `Terrain`
-ignores a shader), `Image`, `Text`, `Polygon`, `Points`, `Lines`, `SkyBox` and `Water`
-expose:
+`Mesh` and everything derived from it (`Shape`, `Model`, `Sprite`, `Tilemap`, `Terrain`),
+`Image`, `Text`, `Polygon`, `Points`, `Lines`, `SkyBox` and `Water` expose:
 
 | Method | Meaning |
 | --- | --- |

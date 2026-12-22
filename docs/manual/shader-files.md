@@ -71,7 +71,7 @@ shader file can call the engine's helpers and share code with other files of the
 
 | Draws | Slot | Fields |
 | --- | --- | --- |
-| Meshes, models, sprites, tilemaps | The material, so each submesh has its own | `shader`, `shaderUniforms`, `shaderTextures` |
+| Meshes, models, sprites, tilemaps, terrains | The material, so each submesh has its own | `shader`, `shaderUniforms`, `shaderTextures` |
 | UI, Points, Lines, Sky, Water | The component | `shader`, `shaderUniforms`, `shaderTextures` |
 | A post-process pass | The pass | `shader`, `uniforms`, `textures` |
 | A terrain's foliage layer | The layer, for all its instances | `shader` |
@@ -79,9 +79,9 @@ shader file can call the engine's helpers and share code with other files of the
 
 A component without a shader of its own uses the scene default of its type, and without
 one the engine's built-in shader; a foliage layer without one that sways uses
-`shaders/wind.glsl` instead. Terrain builds its vertices in its own shader and takes no
-shader file, though its foliage layers do. See [Custom Shaders](../editor/custom-shaders.md) for
-the editor side.
+`shaders/wind.glsl` instead. A terrain takes only the shader of its own material, never the
+scene default, see [Shader files on terrain](terrain.md#shader-files). See
+[Custom Shaders](../editor/custom-shaders.md) for the editor side.
 
 Projects from v0.8.5 gave a component, a scene default or a post-process pass a fork, a copy
 of the engine's shaders named under `customShader`, `customDepthShader` and

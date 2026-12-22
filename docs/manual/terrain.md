@@ -140,6 +140,27 @@ detail tiling, so one layer can tile finer than its neighbours.
 Painted layers are written to the G-buffer as well, so screen-space reflections see the
 same normal, roughness, metallic and occlusion the lit surface shades with.
 
+## Shader files
+
+A mesh [shader file](shader-files.md) in the terrain's **Material** changes how the terrain
+is drawn. `getSurface` runs after the painted layers and starts from what they give, so it can
+add to them, like snow on the flat ground above a height:
+
+```glsl
+#pragma shader mesh
+#pragma stage fragment
+
+void getSurface(FragmentContext context, inout Surface surface){
+    float snow = smoothstep(80.0, 120.0, context.worldPosition.y) * smoothstep(0.6, 0.8, context.normal.y);
+    surface.baseColor = mix(surface.baseColor, vec3(0.9), snow);
+    surface.roughness = mix(surface.roughness, 0.8, snow);
+}
+```
+
+The grid stores no UVs, so `uv1` and `uv2` stay 0: map textures by `worldPosition`. A
+`getVertexOffset` moves only what is drawn; collisions, height queries and foliage keep the
+heightmap. The scene's default mesh shader leaves terrains out.
+
 ## Foliage
 
 A terrain can carry foliage layers: a mesh, a painted density map, and the rules for
