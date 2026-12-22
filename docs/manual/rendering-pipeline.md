@@ -1152,6 +1152,10 @@ and **Steepness**. They are computed in world space, so scaling the entity never
 them, and longer waves travel faster, as they do on deep water. Steepness is lowered
 automatically where the crests would fold over.
 
+A wave has to span about four cells of the grid to move it. On a large water with few cells
+the shorter waves only shade the surface, as the ripples do, instead of showing up as a
+longer wave that flickers. The properties of the Water say so when it happens.
+
 Small **ripples** come from a tiling normal map (a built-in one unless you assign your
 own), sampled in two layers that drift across each other.
 
@@ -1191,7 +1195,8 @@ Effects), from the [wake](../reference/classes/waterexclusion.md#wakefoam-wakewa
 moving Water Exclusion, and from whitecaps, set by **Crest Foam**. Dense foam covers the
 surface; as it thins it opens into cells, leaving a web along their edges that breaks into
 flecks. The cells are about a third of a meter across and blend into an even cover where
-they would be smaller than a pixel.
+they would be smaller than a pixel. A shore line narrower than two pixels, as along a hull
+seen from afar, spreads over them and gets fainter.
 
 Whitecaps are short streaks along the crests. They run with the longest wave, come and go,
 leave thinner foam behind them, and gather where rougher patches drift through. Their size
@@ -1241,7 +1246,10 @@ is drawn after it.
 ### Underwater
 
 When the main camera goes below the surface, inside the water's area, the surface seen
-from below shows the sky only through a bright window overhead, and the rest of the scene
+from below shows what is above it through a bright window overhead. Outside that window it
+is a mirror: it reflects the bottom, fading into the deep colour with the water in between.
+Both read the scene copy of the [refraction](#refraction) with **Depth Effects** on, so they
+show what the camera has on screen, and the sky or the deep colour elsewhere. The rest of the scene
 fades into the water with distance, using the same shallow colour, deep colour, and
 **Depth Fade**. With Depth Effects off the fade is even, as if everything were Depth Fade
 away. The fade is a fullscreen pass, which the water's shader file can recolor with

@@ -121,7 +121,8 @@ keeps the water out of a boat, a cabin, or a cave.
 
 `size` is the width (X) and depth (Z) of the surface, centered on the entity and scaled by
 its transform. `subdivisions` is the number of grid cells along each side, capped at
-`512`. Short waves need more cells to keep their shape; the grid has
+`512`. A wave needs about four cells to move the surface at its full height; below that it
+moves it less, down to two cells, where it only shades it. The grid has
 `(subdivisions + 1)²` vertices, so raise it only as far as the waves need. Changing either
 rebuilds the grid.
 
@@ -182,8 +183,9 @@ Wave changes take effect on the next frame without a reload.
 * *Getters*: **getNormalScale**(), **getNormalStrength**(), **getRippleSpeed**()
 
 Small ripples come from a tiling normal map, sampled twice in two layers that drift across
-each other. An empty path restores the built-in ripple map. Give a custom map a
-mipmap filter so distant ripples do not shimmer.
+each other. An empty path restores the built-in ripple map. A custom map left at the
+default Linear filter is sampled with mipmaps, so distant ripples do not shimmer; the
+detail they lose there widens the sun highlight instead.
 
 `normalScale` is the world size of one tile, `normalStrength` how much the ripples bend
 the lighting and reflections, and `rippleSpeed` how fast the layers drift (world units per
@@ -289,6 +291,11 @@ the water with distance, using the same [colours and depth fade](#shallowcolor-d
 unless the camera is in a [WaterExclusion](waterexclusion.md).
 With [depthEffects](#deptheffects) off the fade is even, as if everything were
 `depthFade` away.
+
+With [refraction](#refraction-refractiondistortion) and depth effects on, the surface seen
+from below shows a boat or a pier above the water, and mirrors the bottom outside the
+window overhead, as far as the camera has them on screen. See
+[Rendering Pipeline — Underwater](../../manual/rendering-pipeline.md#underwater).
 
 ---
 

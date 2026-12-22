@@ -432,7 +432,7 @@ Under the **Shader** and **Underwater Shader** rows, the fields are grouped into
 | Section | Property | Purpose |
 | --- | --- | --- |
 | **Surface** | **Size** | Width (X) and depth (Z) of the surface, centred on the entity and scaled by its transform. |
-| | **Subdivisions** | Grid cells along each side (16–512). Short waves need more cells to keep their shape. |
+| | **Subdivisions** | Grid cells along each side (16–512). A wave needs about four of them to move the surface, a shorter one only shades it. |
 | **Color** | **Shallow Color** | Colour of shallow water. With Refraction or Underwater, also the tint of the scene seen through it. |
 | | **Deep Color** | Colour the water turns to as it deepens. |
 | | **Depth Fade** | Depth where the deep colour takes over. Shallower water is lighter and clearer. |
@@ -441,7 +441,7 @@ Under the **Shader** and **Underwater Shader** rows, the fields are grouped into
 | | **Speed** | Multiplier on the wave travel speed. |
 | | **Direction** | Angle around Y the waves travel toward, in degrees. `0` is `+X`. |
 | | **Steepness** | `0` gives round waves, `1` sharp crests. Lowered where the waves would fold over. |
-| **Ripples** | **Normal Map** | Tiling normal map of the small ripples; the built-in one when empty. Use a mipmap filter so distant ripples do not shimmer. |
+| **Ripples** | **Normal Map** | Tiling normal map of the small ripples; the built-in one when empty. One left at Linear is sampled with mipmaps, so distant ripples do not shimmer. |
 | | **Tile Size** | World size of one tile of the normal map. |
 | | **Strength** | How much the ripples bend the lighting and reflections. |
 | | **Speed** | How fast the ripple layers drift. |
