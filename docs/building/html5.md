@@ -128,8 +128,11 @@ See [Build Script — Web builds](build-script.md#web-builds).
 
 ## Thread support
 
-Thread support is disabled by default for Emscripten builds. Enable it only when your
-hosting environment supports the required cross-origin isolation headers:
+Thread support is disabled by default for Emscripten builds. Without it, **Async Loading**
+loads a few files per frame on the main thread, see
+[Web builds without threads](../manual/threading-and-async-loading.md#web-builds-without-threads).
+Enable it only when your hosting environment supports the required cross-origin isolation
+headers:
 
 ```bash
 emcmake cmake -S engine -B build-web -G "Ninja" \

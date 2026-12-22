@@ -54,6 +54,20 @@ unloaded bundle, stops without making the game wait: if it was still queued it n
 and if a worker was already reading it the result is thrown away. A file something else also
 asked for keeps loading.
 
+### Web builds without threads
+
+A web build without thread support has no workers, so `Engine.asyncLoading` reads `false`
+there. Async loading still works, on the main thread: reading and decoding files
+also goes into the frame's slice, so the textures, sounds and models of a scene, a preload
+or a bundle load a few per frame while the game keeps rendering and taking input.
+`Engine::isDeferredLoading()` (C++) tells whether loads wait for later frames this way.
+
+Each file is still read and decoded in one go, so these can take longer than a frame:
+
+- one large texture, sound or model, which is parsed and built in the same frame;
+- a shader the first time a material with it is drawn;
+- the entities and scripts of a scene that `loadScene` builds, as on every platform.
+
 ## Async thread scope (manual background work, C++)
 
 For your own background work, bracket it with `Engine::AsyncThreadScope` (an RAII
@@ -140,9 +154,9 @@ own loaders can participate by calling `ResourceProgress.startBuild(id, type, na
 | Desktop (Windows, Linux, macOS) | Full `std::thread` support; thread pool fully functional |
 | Android | Full thread support via POSIX threads |
 | iOS | Full thread support via POSIX threads |
-| HTML5 (Emscripten) | Threads require `SharedArrayBuffer` and COOP/COEP headers on the server. Without pthreads, the engine defines `NO_THREAD_SUPPORT` and runs single-threaded |
+| HTML5 (Emscripten) | Threads require `SharedArrayBuffer` and COOP/COEP headers on the server. Without pthreads, the engine defines `NO_THREAD_SUPPORT` and runs single-threaded, and async loading [spreads the loads over frames](#web-builds-without-threads) |
 
-For web, always test async loading with pthreads enabled in your deployment environment.
+For web, test async loading in the build you deploy, with or without pthreads.
 
 ## Practical rules
 
@@ -167,7 +181,8 @@ in [Project Settings → General → Loading](../editor/project-settings.md#load
    and scripts are built on the main thread, so the game freezes for that moment with the
    loading scene on screen.
 3. With async loading on, the new scene's textures, sounds and models stream in on worker
-   threads while the loading scene keeps animating. Once they are loaded,
+   threads, or a few per frame on the web without threads, while the loading scene keeps
+   animating. Once they are loaded,
    `Engine.onSceneLoaded` fires and the loading scene is removed, or fades out first if a
    script [holds the load](../reference/classes/scenemanager.md#holdloading-releaseloading).
 
@@ -223,7 +238,9 @@ A preload waits behind the files the running scenes ask for. With two or more wo
 one of them never takes its files, so a large preload does not delay what appears in the game
 now. Its models also decode their images on a single thread. A file of the preload that a
 scene asks for, such as one `loadScene` needs, moves ahead in the queue, and every file of the
-scene being loaded goes first.
+scene being loaded goes first. On the web without threads, a preload reads its files on the
+main thread in what is left of each frame's slice, after the running scenes, and parses
+its models too, so `1` means the files are ready.
 
 === "Lua"
 

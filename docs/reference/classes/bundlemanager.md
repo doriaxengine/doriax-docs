@@ -291,6 +291,8 @@ every file is there.
 The preload works like [`SceneManager.preloadScene`](scenemanager.md#preloadscene-getpreloadprogress-cancelpreload):
 it waits behind the files the running scenes ask for, and without
 [async loading](engine.md#asyncloading) one file loads per frame and models are skipped.
+On the web without threads, async loading reads them on the main thread within the
+[loading budget](engine.md#resourceloadingbudget).
 Exported games and the editor's Play list the files of every bundle they register.
 
 === "Lua"

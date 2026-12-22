@@ -93,6 +93,7 @@ Control engine properties and define defaults used across the whole project. `En
 | static const FrameStats& | [getFrameStats](#framestats) | C++ |
 | static void | [setMaxResourceLoadingThreads](#setmaxresourceloadingthreads) | C++ \| Lua |
 | static size_t | [getQueuedResourceCount](#getqueuedresourcecount) | C++ \| Lua |
+| static bool | [isDeferredLoading](#asyncloading) | C++ |
 | static void | [clearPools](#clearpools) | C++ |
 | static void | [clearUnusedPools](#clearunusedpools) | C++ |
 | static void | [clearAllSubscriptions](#clearallsubscriptions) | C++ \| Lua |
@@ -441,6 +442,8 @@ Enable background resource loading. When active, GPU resource creation must be c
 
 The editor always loads asynchronously, Play included, while an exported game starts with it off. Turn it on from a script so both behave the same and a [loading screen](scenemanager.md#setloadingscene-getloadingsceneid) keeps animating.
 
+A web build without thread support has no workers: the getter returns `false` there, and turning it on makes loads wait for later frames on the main thread instead. `static bool isDeferredLoading()` (C++) returns the setting itself. See [Web builds without threads](../../manual/threading-and-async-loading.md#web-builds-without-threads).
+
 ---
 
 ### resourceLoadingBudget
@@ -448,7 +451,7 @@ The editor always loads asynchronously, Play included, while an exported game st
 * *Setter:* `static void setResourceLoadingBudget(float milliseconds)`
 * *Getter:* `static float getResourceLoadingBudget()`
 
-Milliseconds of each frame the main thread spends on resources that finished loading in the background: creating textures and building models. What does not fit waits for the next frames. It is not a hard limit: each texture or model is made whole, so a large one can take longer. Only applies with [asyncLoading](#asyncloading) on.
+Milliseconds of each frame the main thread spends on resources that finished loading in the background: creating textures and building models. What does not fit waits for the next frames. It is not a hard limit: each texture or model is made whole, so a large one can take longer. Only applies with [asyncLoading](#asyncloading) on. On the web without threads it also covers reading and decoding the files.
 
 `0`, the default, picks a quarter of the frame time the game runs at, between 1 and 4 ms, and 12 ms while [loadScene](scenemanager.md#loadscene) loads a stack. A positive value is used as it is, also during `loadScene`. A negative value creates everything at once.
 

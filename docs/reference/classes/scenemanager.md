@@ -486,7 +486,9 @@ starts at the end of the frame, and is `0` for a scene that was never preloaded.
 fails to load is logged and counts as done, so `1` does not mean that every file is there.
 
 Preloading needs [async loading](engine.md#asyncloading) to stay smooth. Without it, one
-file loads per frame on the main thread and models are skipped. Preloading only loads
+file loads per frame on the main thread and models are skipped. On the web without
+threads, async loading reads the files, models included, on the main thread within the
+[loading budget](engine.md#resourceloadingbudget). Preloading only loads
 files: building the scene's entities still happens in `loadScene`. In the editor's Play, a
 scene that is not open is read from its file first, which takes a moment.
 
