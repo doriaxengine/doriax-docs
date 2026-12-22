@@ -570,9 +570,9 @@ Some rules keep a transport out of trouble:
 
 - The session does not send a message again when `send` returns false. Log an error for a
   reliable one, or the RPC is lost in silence.
-- `poll` must not call `Network`, which may delete the transport in the middle of it. When
-  an SDK reports something there, like an accepted invite, send it to the scripts with the
-  plugin's `emit`.
+- `poll` must not call `Network`, which may delete the transport in the middle of it. Run
+  the callbacks of an SDK in the plugin's [`onUpdate`](plugins-cpp.md#lifecycle) instead:
+  one that reports an accepted invite can call `Network::connect` there.
 - The session closes before the plugins get `onDestroy`, so an SDK can shut down there. To
   remove a plugin while it carries a session, call `Network::close()` first.
 

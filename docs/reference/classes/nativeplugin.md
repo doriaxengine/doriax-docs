@@ -166,6 +166,7 @@ with `emit`.
 | void | **emit**(const std::string& event, Values&&... values) |
 | const std::string& | **getName**() const |
 | virtual void | **onCreate**() |
+| virtual void | **onUpdate**() |
 | virtual void | **onDestroy**() |
 | virtual void | **onPause**() |
 | virtual void | **onResume**() |

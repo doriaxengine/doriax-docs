@@ -69,6 +69,7 @@ public:
     SteamPlugin();
 
     void onCreate() override;
+    void onUpdate() override;
     void onDestroy() override;
 
 private:
@@ -90,6 +91,10 @@ SteamPlugin::SteamPlugin() {
 
 void SteamPlugin::onCreate() {
     if (!SteamAPI_Init()) emit("failed", "Steam is not running");
+}
+
+void SteamPlugin::onUpdate() {
+    SteamAPI_RunCallbacks();
 }
 
 void SteamPlugin::onDestroy() {
@@ -136,6 +141,7 @@ program.
 | Method | When |
 | --- | --- |
 | `onCreate()` | The class was registered: in Play when it starts, in exports before `main.lua` and `init()` run. `getName()` works from here on |
+| `onUpdate()` | Every frame, before the scripts update, for SDKs that need a regular call |
 | `onPause()` / `onResume()` | The app was paused or resumed, as `Engine::onPause` and `onResume`; in the editor, Play was paused or resumed |
 | `onDestroy()` | Play stopped, or the app is closing |
 
