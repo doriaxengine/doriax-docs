@@ -158,7 +158,7 @@ compile after two fixes, and tells you why.
   after two minutes fails, and the agent is told to try again.
 - A call the client gives up on before it starts, for example when you cancel it, is
   dropped. One already running is asked to stop early where the action supports it, as an
-  export or an asset download does.
+  export or an asset download does. A save goes on, only its answer is dropped.
 
 !!! note "Scenes are edited through the tools, not on disk"
     The editor holds open scenes and `project.yaml` in memory and writes them back when it
@@ -170,11 +170,18 @@ compile after two fixes, and tells you why.
 ## Saving an agent's work
 
 Agents save with `save_scene`, `save_all_scenes` and `save_project`, like the AI Chat.
+`save_scene` and `save_all_scenes` answer once the files are written, so what the agent does
+next, such as an export, finds them. A save that fails, for example on a read-only folder, is
+reported as an error, and one still going on after five minutes as well, though it does not
+stop.
+
 Two saves would need a dialog that only you can answer, so the tools take a path instead:
 
 - **A scene that was never saved.** `save_scene` with a project-relative `path`, such as
-  `scenes/Level1.scene`, saves it there. Without one, and with `save_all_scenes`, which
-  takes no paths, the editor opens the **Save Scene** dialog for you.
+  `scenes/Level1.scene`, saves it there. Without one the tool refuses. A child scene without
+  a file stops the save of its parent too, and `save_all_scenes`, which takes no paths,
+  refuses while one of the scenes it would save has no file. Nothing is written then, and
+  the answer names each of these scenes with its id, for the agent to save first.
 - **A [temporary project](project-workflow.md#creating-a-project).** `save_project` with
   an absolute `path` moves the project out of the system temp folder, as **Save Project**
   does, into a directory that is empty or does not exist yet. An optional `name` renames
@@ -244,7 +251,7 @@ token applies from the next request, so every connected client needs the new com
 | Calls fail with *The editor was busy* | A project load or a scene save took longer than two minutes. Try again once it finishes |
 | `open_project` or `create_project` fails over unsaved work | The editor does not drop work to switch projects. Let the agent save it, or save or discard it yourself; see [Opening and creating projects](#opening-and-creating-projects) |
 | `open_project` says the project is already open in another Doriax editor | A project opens in one editor at a time. Close it in that editor first, or connect the agent to that editor's server |
-| A **Save Scene** dialog opens while an agent works | The agent saved a scene that has no file yet without a `path`. Answer the dialog, or ask the agent to pass `path` to `save_scene` |
+| Saving fails with *have no file yet* | The scenes it names, or child scenes of the one being saved, were never saved. The agent has to save each one with `save_scene`, its `scene_id` and a `path` |
 | The agent still lists tools that **Allow Changes** removed, or misses ones it added | Clients keep the tool list they read when they connected. Reconnect the client |
 
 ## Protocol details

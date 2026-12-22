@@ -71,7 +71,7 @@ All modes share these settings:
 
 | Setting | Meaning |
 | --- | --- |
-| **Target / Destination Directory** | Where the output goes. Source Code requires an empty directory; Desktop and Web overwrite existing files in the destination |
+| **Target / Destination Directory** | Where the output goes. With files in it, the window asks before replacing the ones of the same name. The others stay, and a source file left by an earlier Source Code export can break the build, so an empty directory is safer there |
 | **Start Scene** | Scene loaded when the exported game launches |
 | **Shaders** | The shader variants compiled into the build (pre-filled from your scenes; add or remove entries as needed) |
 
