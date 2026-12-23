@@ -454,7 +454,7 @@ A web build without thread support has no workers: the getter returns `false` th
 * *Setter:* `static void setResourceLoadingBudget(float milliseconds)`
 * *Getter:* `static float getResourceLoadingBudget()`
 
-Milliseconds of each frame the main thread spends on resources that finished loading in the background: creating textures and building models. What does not fit waits for the next frames. It is not a hard limit: each texture or model is made whole, so a large one can take longer. Only applies with [asyncLoading](#asyncloading) on. On the web without threads it also covers reading and decoding the files.
+Milliseconds of each frame the main thread spends on resources that finished loading in the background: creating textures and building models. What does not fit waits for the next frames. It is not a hard limit: a texture over 8 MiB goes in parts, but each model is built whole, so a large one can take longer. Only applies with [asyncLoading](#asyncloading) on. On the web without threads it also covers reading and decoding the files.
 
 `0`, the default, picks a quarter of the frame time the game runs at, between 1 and 4 ms, and 12 ms while [loadScene](scenemanager.md#loadscene) loads a stack. A positive value is used as it is, also during `loadScene`. A negative value creates everything at once.
 

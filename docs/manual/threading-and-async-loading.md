@@ -38,9 +38,10 @@ built without the editor, turn it on at startup:
     ```
 
 While resources load, the entity is created immediately and the resource appears when
-its data is ready. An object on screen that gets another texture keeps the old one until the
-new one is ready. Query `Engine.getQueuedResourceCount()` to see how many resources
-are still pending.
+its data is ready. An object on screen that gets other textures keeps the old ones until all
+the new ones of its material are ready. One that gets its first texture or its first normal
+map is hidden until it loads. Query `Engine.getQueuedResourceCount()` to see how many
+resources are still pending.
 
 Decoding runs on the workers, but the main thread still creates textures on the GPU and builds
 the entities of parsed models. When many finish together, as when a part of the world spawns,
