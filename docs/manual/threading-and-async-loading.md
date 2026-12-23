@@ -38,7 +38,8 @@ built without the editor, turn it on at startup:
     ```
 
 While resources load, the entity is created immediately and the resource appears when
-its data is ready. Query `Engine.getQueuedResourceCount()` to see how many resources
+its data is ready. An object on screen that gets another texture keeps the old one until the
+new one is ready. Query `Engine.getQueuedResourceCount()` to see how many resources
 are still pending.
 
 Decoding runs on the workers, but the main thread still creates textures on the GPU and builds
@@ -46,8 +47,9 @@ the entities of parsed models. When many finish together, as when a part of the 
 they share a slice of each frame and the rest wait for the next frames, so they appear one
 after another instead of in one long frame. The slice is a quarter of the frame time the
 game runs at, between 1 and 4 ms, and 12 ms while
-[loadScene](../reference/classes/scenemanager.md#loadscene) loads a stack. It is not a hard
-limit: a single large texture or model can still take longer. Set
+[loadScene](../reference/classes/scenemanager.md#loadscene) loads a stack. A texture over
+8 MiB is sent to the GPU in parts, over several frames. The slice is not a hard
+limit: a single large model can still take longer. Set
 [Engine.resourceLoadingBudget](../reference/classes/engine.md#resourceloadingbudget) to choose
 the slice in milliseconds. Without async loading everything is created as soon as it is needed.
 
