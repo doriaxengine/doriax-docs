@@ -25,9 +25,8 @@ In 3D scenes:
 | **Frame the whole scene** | **Home** key |
 | **Preset views** | Numpad **1** front, **3** right, **7** top and **9** bottom, with Ctrl for the opposite side |
 
-Without a middle button, turn on
-[Emulate 3 Button Mouse](editor-settings.md#general) in the Editor Settings: Alt + drag
-then does what the middle button does, with Shift to pan and Ctrl to zoom.
+Without a middle button, turn on [Emulate 3 Button Mouse](editor-settings.md#general) and
+use Alt + left button in its place.
 
 2D and UI scenes have no orbit. Drag with the middle button, Alt + left button, Space +
 left button or the hand tool to pan, and use the mouse wheel to zoom at the cursor.
