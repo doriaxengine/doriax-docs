@@ -327,7 +327,8 @@ when the scenes are deleted.
 Seconds a load waits without progress before it gives up. Default `5`. It applies to the
 loading scene's own resources before the switch, and to the new stack after it, which logs
 a warning naming what did not load. The clock restarts every time another resource
-finishes, so a slow load that keeps moving is never cut short.
+finishes, and stands still while the main thread itself reads and builds files, so a slow
+load that keeps moving is never cut short.
 
 ---
 

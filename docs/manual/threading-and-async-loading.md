@@ -59,7 +59,8 @@ asked for keeps loading.
 A web build without thread support has no workers, so `Engine.asyncLoading` reads `false`
 there. Async loading still works, on the main thread: reading and decoding files
 also goes into the frame's slice, so the textures, sounds and models of a scene, a preload
-or a bundle load a few per frame while the game keeps rendering and taking input.
+or a bundle load a few per frame while the game keeps rendering and taking input. A sound
+that is asked to play goes ahead of them, one per frame, so it is not heard late.
 `Engine::isDeferredLoading()` (C++) tells whether loads wait for later frames this way.
 
 Each file is still read and decoded in one go, so these can take longer than a frame:
