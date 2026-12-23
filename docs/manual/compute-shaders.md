@@ -165,7 +165,7 @@ stall the graphics queue.
 Textures and meshes that were just loaded go through the same buffers. They
 take at most three quarters of the budget, which leaves the rest for the
 updates of the frame. With [async loading](threading-and-async-loading.md),
-textures past that share wait for the next frames, and one over 8 MiB is
+textures past that share wait for the next frames, and most over 8 MiB are
 sent in parts. Meshes past it take the slower path with no warning, so a
 higher budget makes heavy scenes start with fewer stalls. Without async
 loading, a texture larger than that share takes the slower path too. With
