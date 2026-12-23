@@ -229,7 +229,8 @@ Controls automatic resizing of non-power-of-two textures on hardware that requir
 * *Setter:* `static void setVulkanUploadBudgetMiB(int mib)`
 * *Getter:* `static int getVulkanUploadBudgetMiB()`
 
-Sets the Vulkan transient upload budget in MiB per in-flight frame. The
+Sets the Vulkan upload budget in MiB per in-flight frame, for buffers and
+textures updated in the frame and for new textures and meshes. The
 engine clamps the value to 16–256. The default of 32 MiB reserves 64 MiB
 across two frames. Other graphics backends ignore this value.
 

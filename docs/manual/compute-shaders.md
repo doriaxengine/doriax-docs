@@ -162,6 +162,15 @@ is resident. If uploads exceed the budget between two commits, Doriax logs
 a warning once and sends the excess through a slower copy path that can
 stall the graphics queue.
 
+Textures and meshes that were just loaded go through the same buffers. They
+take at most three quarters of the budget, which leaves the rest for the
+updates of the frame. With [async loading](threading-and-async-loading.md),
+textures past that share wait for the next frames. Meshes past it, and a
+texture larger than all of it, take the slower path with no warning, so a
+higher budget makes heavy scenes start with fewer stalls. With its mipmaps,
+a 2048 × 2048 texture takes 22 MiB, which fits the default budget. A
+4096 × 4096 one takes 86 MiB, which needs a budget of 128 MiB.
+
 For indirect mesh particles, allow 116 bytes per particle for the instance
 record and bounds. A million particles take about 111 MiB per update. A
 128 MiB budget covers that emitter in steady state and reserves 256 MiB
