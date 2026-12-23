@@ -149,7 +149,8 @@ cells across each ring: with more of them the waves reach farther and cost more,
 triangles get thin toward the horizon, where some pixels are shaded more than once.
 
 The water covers the same area, and each camera, mirror, and capture gets its own rings.
-[getHeight](#getheight-getnormal) and buoyancy are the same with either grid.
+On a large water the even grid leaves out the waves shorter than about four of its cells, also
+for [getHeight](#getheight-getnormal) and buoyancy, so turning this on can change the heights.
 
 === "C++"
 
@@ -241,8 +242,8 @@ The waves are Fourier transforms done on the worker threads, for what is drawn, 
 [heights](#getheight-getnormal), and what floats. `waveResolution` is the texels across
 their three maps: `64`, `128`, or `256`. More of them repeat farther away and keep finer
 waves, and each step costs four times the one before: at `128`, about 3 ms of one core per
-frame. The web has no worker threads, so prefer `64` there. An ocean is best with the
-[adaptive grid](#adaptivegrid).
+frame. A web build without threads does it on the main thread, so prefer `64` there. An
+ocean is best with the [adaptive grid](#adaptivegrid).
 
 === "C++"
 
