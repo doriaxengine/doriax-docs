@@ -478,6 +478,8 @@ Upright cylinder collider. Less stable than capsules on uneven ground; prefer ca
 
 Creates a convex hull from the mesh vertices (no-argument form) or from explicit vertices. Must be convex; Jolt computes the hull automatically.
 
+An exported game holds up to [`MAX_SHAPE_VERTICES_3D`](../build-options.md#engine-capacity-macros) explicit vertices, 64 by default. Of a longer list it keeps the ones farthest out.
+
 ---
 
 ### createMeshShape
