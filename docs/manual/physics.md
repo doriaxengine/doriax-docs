@@ -370,7 +370,7 @@ API you use depends on where your code runs.
 | Where | Continuous movement | Teleport |
 | --- | --- | --- |
 | `onFixedUpdate` | `setLinearVelocity` / `applyForce` | `Body2D`/`Body3D` `setPosition` |
-| `onUpdate` | not recommended for bodies | `Object::setPosition` also works |
+| `onUpdate`, input events | not recommended for bodies | `Object::setPosition` also works |
 
 !!! warning "Transform positions and rotations written in onFixedUpdate are discarded"
 
