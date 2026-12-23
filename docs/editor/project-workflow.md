@@ -237,11 +237,13 @@ Changing either directory migrates the project in one step:
   directories stay even when empty, and so does a linked folder, whose target may hold
   other files;
 - if any file cannot be moved, every move is undone and the directories are left
-  unchanged, so the project is never half-migrated.
+  unchanged, so the project is never half-migrated;
+- the undo history of the scenes is cleared, since its steps hold the old paths.
 
 Before it moves anything, the editor checks that the change can finish, and refuses it
 with the reason in an alert when:
 
+- a model is still loading, or a scene is playing, loading or saving;
 - a different file is already where a moved file would go. An identical copy is fine, and
   the reference points at it. Otherwise move or rename one of the two first;
 - a move would leave the new directory through a symbolic link;
