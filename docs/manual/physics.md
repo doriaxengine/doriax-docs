@@ -172,6 +172,12 @@ bits follow steep terrain closer and use more memory. See
 [Body3D — setShapeBuildQuality](../reference/classes/body3d.md#setshapebuildquality) and
 [setShapeBitsPerSample](../reference/classes/body3d.md#setshapebitspersample).
 
+A hull, mesh or height field made from a model or a terrain waits for its file. While
+[`loadScene`](../reference/classes/scenemanager.md#loadscene) loads a scene, its 3D bodies and
+characters hold still until all these shapes are ready, so nothing falls through a ground that
+is still loading. A body added later, by a bundle for example, joins when its file is ready
+and the others keep moving meanwhile.
+
 ```cpp
 Body3D body = object.getBody3D();
 body.createCapsuleShape(0.8f, 0.25f);
