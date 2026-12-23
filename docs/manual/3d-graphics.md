@@ -139,6 +139,8 @@ pairing goes:
 3. Nodes without a name, and parts you renamed in the editor, fall back to the saved
    index.
 
+The joints and other nodes of a model are paired in the same way.
+
 A part left without a node stays in the scene as a plain entity and no longer belongs to
 the model (a warning names it in the log); delete it or keep it as you see fit. A new
 node in the file gets a new part under the model root. Kept parts keep the transform
@@ -287,12 +289,11 @@ Because only the edited fields are pinned, re-exporting the model from your DCC 
 propagates everything else. Change a texture in Blender and re-export: meshes where you
 only tweaked base colour pick up the new texture and keep your colour.
 
-Overrides are matched to the primitive they came from by its GLTF node and material name
-(the material name alone for OBJ), not by position. Reordering nodes or primitives in the
-source file therefore keeps each edit on the right geometry. When that identity no longer
-resolves to exactly one primitive — the node or material was renamed or removed, or two of
-them now share a name — the override is dropped instead of applied to whichever geometry
-took the old slot. Re-apply the edit after that kind of re-export.
+Overrides follow the part they were made on. When the file changes, a part is found again
+by the name of its node, or by its place in the file if the node was renamed, so nodes can
+be added, removed and reordered. Inside a part, primitives are told apart by their order
+alone, and an OBJ or a merged model is a single part: re-apply the edits there after a
+re-export that adds, removes or reorders them.
 
 Assigning a **different** model file to the entity is a fresh import and clears the
 overrides. Reloading the same file — **Merge static model** or **Restore model mesh
