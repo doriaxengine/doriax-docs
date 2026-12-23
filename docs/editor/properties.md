@@ -446,6 +446,9 @@ Under the **Shader** and **Underwater Shader** rows, the fields are grouped into
 | | **Steepness** | `0` gives round waves, `1` sharp crests. Lowered where the waves would fold over. |
 | | **Spread** | *(Ocean)* How far the waves turn from the direction. `0` for long even crests, `1` for waves that run every way. |
 | | **Resolution** | *(Ocean)* Texels across the maps of the waves (64, 128, 256). More of them repeat farther away and cost four times as much each step. |
+| **Surf** | **Height** | Height of the waves that come in, break, and run up the beaches of the terrains, `0` for none. Best with Depth Effects and Refraction. |
+| | **Period** | *(Surf)* Seconds between two waves. High ones take longer. |
+| | **Ground Layers** | *(Surf)* The entity layers whose meshes are ground for the surf too. For what stands still, not for boats. |
 | **Ripples** | **Normal Map** | Tiling normal map of the small ripples; the built-in one when empty. One left at Linear is sampled with mipmaps, so distant ripples do not shimmer. |
 | | **Tile Size** | World size of one tile of the normal map. |
 | | **Strength** | How much the ripples bend the lighting and reflections. |

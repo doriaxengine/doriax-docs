@@ -161,6 +161,7 @@ its hooks are compiled into every variant of that name.
 | 3 | `Shw` | Shadow maps |
 | 4 | `Rfr` | Refraction |
 | 5 | `Oce` | Ocean waves (**Type**) |
+| 6 | `Srf` | Surf (its **Height** above 0) |
 
 `Fog` and `Shw` follow the scene: a [Water](../reference/classes/water.md) sets them when
 the scene has a Fog component, or a shadow-casting light and **Receive Shadows** on. The

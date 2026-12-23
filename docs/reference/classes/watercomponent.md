@@ -34,6 +34,9 @@ The data behind [Water](water.md). In Lua, get it with `water:getWaterComponent(
 | `waveSteepness` | C++ \| Lua |
 | `waveSpread` | C++ \| Lua |
 | `waveResolution` | C++ \| Lua |
+| `surfHeight` | C++ \| Lua |
+| `surfPeriod` | C++ \| Lua |
+| `groundMask` | C++ \| Lua |
 | `normalTexture` | C++ \| Lua |
 | `normalScale` | C++ \| Lua |
 | `normalStrength` | C++ \| Lua |

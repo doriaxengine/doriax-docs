@@ -67,6 +67,9 @@ keeps the water out of a boat, a cabin, or a cave.
 | [WaterWaveType](../enums.md) | [waveType](#wavetype-wavespread-waveresolution) | `WaterWaveType::SIMPLE` | C++ \| Lua |
 | float | [waveSpread](#wavetype-wavespread-waveresolution) | `0.5` | C++ \| Lua |
 | unsigned int | [waveResolution](#wavetype-wavespread-waveresolution) | `128` | C++ \| Lua |
+| float | [surfHeight](#surfheight-surfperiod-groundmask) | `0.0` | C++ \| Lua |
+| float | [surfPeriod](#surfheight-surfperiod-groundmask) | `6.0` | C++ \| Lua |
+| uint32_t | [groundMask](#surfheight-surfperiod-groundmask) | `0` | C++ \| Lua |
 | float | [normalScale](#ripples) | `4.0` | C++ \| Lua |
 | float | [normalStrength](#ripples) | `0.4` | C++ \| Lua |
 | float | [rippleSpeed](#ripples) | `0.3` | C++ \| Lua |
@@ -255,6 +258,48 @@ frame. The web has no worker threads, so prefer `64` there. An ocean is best wit
     water.waveType = WaterWaveType.OCEAN
     water.waveHeight = 1.2
     water.waveLength = 18
+    ```
+
+---
+
+### surfHeight / surfPeriod / groundMask
+
+* *Setter*: void **setSurfHeight**(float surfHeight)
+* *Getter*: float **getSurfHeight**() const
+* *Setter*: void **setSurfPeriod**(float surfPeriod)
+* *Getter*: float **getSurfPeriod**() const
+* *Setter*: void **setGroundMask**(uint32_t groundMask)
+* *Getter*: uint32_t **getGroundMask**() const
+
+The waves that come in on a beach: they rise, break into foam, run up the sand, and slide
+back, leaving it wet. `surfHeight` is the height they break with, `0` for none, and
+`surfPeriod` the seconds between two of them. High waves come from farther away and take
+longer, so their period has a minimum: 3.6 seconds for half a unit, 5.1 for one.
+
+The water follows the ground of the scene's [terrains](terrain.md) by itself.
+`groundMask` adds the meshes of these [layers](object.md#layers), as a beach that is a
+model. It is for what stands still, not for boats or characters.
+
+The surf comes to a shore with about 66 times its height of open water in front of it, and
+goes out where the ground is steep: cliffs, ponds, and narrow rivers have none. In shallow
+water it takes the place of the waves of the open sea. It is part of the
+[heights](#getheight-getnormal), so what floats rides on it. The wet sand and the water
+over it look best with [depthEffects](#deptheffects) and
+[refraction](#refraction-refractiondistortion). See
+[Rendering Pipeline — Surf](../../manual/rendering-pipeline.md#surf).
+
+=== "C++"
+
+    ```cpp
+    water.setSurfHeight(0.5f);
+    water.setGroundMask(1 << 3); // the beach is a mesh of layer 3
+    ```
+
+=== "Lua"
+
+    ```lua
+    water.surfHeight = 0.5
+    water.groundMask = 1 << 3 -- the beach is a mesh of layer 3
     ```
 
 ---

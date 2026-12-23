@@ -1218,12 +1218,33 @@ to the eye instead of sparkling. **Resolution** is the texels across a tile. At 
 maps take about 3 ms of one core per frame and 1 MB of upload, at 64 a quarter of that, and
 at 256 four times as much. The web build has no worker threads, so prefer 64 there.
 
-The engine evaluates the same waves on the CPU, the ocean included, so
+The engine evaluates the same waves on the CPU, the ocean and the surf included, so
 [Water.getHeight](../reference/classes/water.md#getheight-getnormal) and the
 [buoyancy](physics.md#buoyancy) of 3D bodies follow the surface the next frame draws.
 
 In the editor the waves hold still while the scene is stopped or paused and move during
 Play. An exported game always animates them.
+
+### Surf
+
+**Surf Height** brings waves to the beaches: they rise as they near the shore, break into
+foam, run up the sand, and slide back, leaving it wet. No two are alike, nor is one along
+the beach, and the first ones reach the side the waves come from.
+
+The water needs to know where the ground is. It looks at the terrains of the scene, and at
+the meshes of its **Ground Layers**, from above, and makes three maps around the main
+camera, 128, 512, and 2048 units wide: how far the shore is, how deep the water, and how
+steep the beach. The maps are made on the worker threads, when the camera leaves their
+middle, when the water level moves, and when the ground changes, as while a terrain is
+sculpted.
+
+Where the waves go follows from the maps. They need open water in front of the beach, about
+66 times their height, and they fade where the ground is steeper than about 20 degrees,
+until none is left at 40, so a cliff, a pond, or a narrow river has none. The waves of the
+open sea calm down in the shallows, and leave the beach to the surf. The wet sand is drawn
+by the water, which covers a few units of the beach: with **Refraction** and **Depth
+Effects** it darkens the ground it finds there and leaves alone what stands on it. Without
+them it works from the maps, with the color of the water alone.
 
 ### Reflection and lighting
 
@@ -1337,6 +1358,7 @@ bodies inside them.
 | --- | --- |
 | Grid | `(Subdivisions + 1)²` vertices, displaced in the vertex shader. Adaptive Grid: about as many however large the water is, in a few draws per ring that skip what is out of view. Its triangles get thin toward the horizon, where some pixels are shaded more than once: fewer Subdivisions make it cheaper |
 | Ocean | The Fourier transforms on the worker threads and the upload of their maps, once per frame |
+| Surf | The shore maps when the camera or the ground moves, and a wave sum per vertex and fragment near a beach |
 | Planar Reflection | The visible scene drawn once more, at half resolution |
 | Refraction | One copy of the scene per frame, and the main pass split around it |
 | Depth Effects | A depth pre-pass, only when GTAO, SSR, and post-process depth are all off |
@@ -1345,6 +1367,10 @@ bodies inside them.
 
 Each water compiles its own [shader variant](shader-variants.md#water) from the features
 it uses, and the scene can set a default water shader like it does for other types.
+
+Surf and volumetric fog together take 229 uniform vectors in the fragment shader, and
+OpenGL ES 3 and WebGL 2 guarantee only 224: test a scene with both on the phones it is
+made for.
 
 ## Shaders
 
