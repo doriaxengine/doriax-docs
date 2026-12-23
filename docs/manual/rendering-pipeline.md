@@ -1216,7 +1216,7 @@ plane without a visible pattern. The vertex shader moves the grid with them and 
 fragment shader lights it, both from mipmaps that match the distance, so a far sea is calm
 to the eye instead of sparkling. **Resolution** is the texels across a tile. At 128 the
 maps take about 3 ms of one core per frame and 1 MB of upload, at 64 a quarter of that, and
-at 256 four times as much. The web build has no worker threads, so prefer 64 there.
+at 256 four times as much. A web build without threads has no workers, so prefer 64 there.
 
 The engine evaluates the same waves on the CPU, the ocean and the surf included, so
 [Water.getHeight](../reference/classes/water.md#getheight-getnormal) and the
