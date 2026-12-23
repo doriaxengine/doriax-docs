@@ -1193,6 +1193,13 @@ A wave has to span about four cells of the grid to move it. On a large water wit
 the shorter waves only shade the surface, as the ripples do, instead of showing up as a
 longer wave that flickers. The properties of the Water say so when it happens.
 
+**Adaptive Grid** is the answer for a lake or a sea. The surface becomes rings of cells
+around each camera: the inner ones are small enough for the shortest wave, and every ring
+has cells twice as large as the one inside it. Kilometres of water take about as many
+vertices as a pond, and the waves in front of the camera keep their shape. The rings stand
+still in the world while the camera moves, and change from one size to the next little by
+little, so nothing jumps.
+
 Small **ripples** come from a tiling normal map (a built-in one unless you assign your
 own), sampled in two layers that drift across each other.
 
@@ -1313,7 +1320,7 @@ bodies inside them.
 
 | Feature | Extra work |
 | --- | --- |
-| Grid | `(Subdivisions + 1)²` vertices, displaced in the vertex shader |
+| Grid | `(Subdivisions + 1)²` vertices, displaced in the vertex shader. Adaptive Grid: about as many however large the water is, in a few draws per ring that skip what is out of view. Its triangles get thin toward the horizon, where some pixels are shaded more than once: fewer Subdivisions make it cheaper |
 | Planar Reflection | The visible scene drawn once more, at half resolution |
 | Refraction | One copy of the scene per frame, and the main pass split around it |
 | Depth Effects | A depth pre-pass, only when GTAO, SSR, and post-process depth are all off |

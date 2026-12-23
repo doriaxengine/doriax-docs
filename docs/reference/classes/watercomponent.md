@@ -22,6 +22,7 @@ The data behind [Water](water.md). In Lua, get it with `water:getWaterComponent(
 | `shaderTextures` | C++ |
 | `size` | C++ \| Lua |
 | `subdivisions` | C++ \| Lua |
+| `adaptiveGrid` | C++ \| Lua |
 | `shallowColor` | C++ \| Lua |
 | `deepColor` | C++ \| Lua |
 | `depthFade` | C++ \| Lua |
@@ -57,4 +58,4 @@ The data behind [Water](water.md). In Lua, get it with `water:getWaterComponent(
 | `needUpdateTexture` | C++ \| Lua |
 | `needReload` | C++ \| Lua |
 
-The colors are linear here, while the [Water](water.md) setters take sRGB. Set `needReload` after changing `size`, `subdivisions`, or `shader`, and `needUpdateTexture` after replacing `normalTexture`. `shader` is the water's [shader file](water.md#shader), the scene default when empty; `shaderUniforms` and `shaderTextures` hold its parameter values and textures by name; [setShaderUniform](water.md#setshaderuniform) and [setShaderTexture](water.md#setshadertexture) set them, also from Lua.
+The colors are linear here, while the [Water](water.md) setters take sRGB. Set `needReload` after changing `size`, `subdivisions`, `adaptiveGrid`, or `shader`, and `needUpdateTexture` after replacing `normalTexture`. `shader` is the water's [shader file](water.md#shader), the scene default when empty; `shaderUniforms` and `shaderTextures` hold its parameter values and textures by name; [setShaderUniform](water.md#setshaderuniform) and [setShaderTexture](water.md#setshadertexture) set them, also from Lua.

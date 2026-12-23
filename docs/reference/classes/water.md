@@ -55,6 +55,7 @@ keeps the water out of a boat, a cabin, or a cave.
 | --- | --- | --- | --- |
 | [Vector2](vector2.md) | [size](#size-subdivisions) | `Vector2(50, 50)` | C++ \| Lua |
 | unsigned int | [subdivisions](#size-subdivisions) | `128` | C++ \| Lua |
+| bool | [adaptiveGrid](#adaptivegrid) | `false` | C++ \| Lua |
 | [Vector3](vector3.md) | [shallowColor](#shallowcolor-deepcolor-depthfade) | `Vector3(0.20, 0.62, 0.62)` | C++ \| Lua |
 | [Vector3](vector3.md) | [deepColor](#shallowcolor-deepcolor-depthfade) | `Vector3(0.02, 0.13, 0.22)` | C++ \| Lua |
 | float | [depthFade](#shallowcolor-deepcolor-depthfade) | `3.0` | C++ \| Lua |
@@ -124,7 +125,39 @@ its transform. `subdivisions` is the number of grid cells along each side, cappe
 `512`. A wave needs about four cells to move the surface at its full height; below that it
 moves it less, down to two cells, where it only shades it. The grid has
 `(subdivisions + 1)²` vertices, so raise it only as far as the waves need. Changing either
-rebuilds the grid.
+rebuilds the grid. A lake or a sea that is wide for its waves takes the
+[adaptive grid](#adaptivegrid) instead.
+
+---
+
+### adaptiveGrid
+
+* *Setter*: void **setAdaptiveGrid**(bool adaptiveGrid)
+* *Getter*: bool **isAdaptiveGrid**() const
+
+Draws the surface as rings of cells around each camera instead of one even grid: the ones
+near it are small enough for the shortest wave, and each ring has cells twice as large as
+the one inside it. The number of vertices stays about the same however large the water is,
+so a sea of kilometres has real waves in front of the camera. `subdivisions` becomes the
+cells across each ring: with more of them the waves reach farther and cost more, as the
+triangles get thin toward the horizon, where some pixels are shaded more than once.
+
+The water covers the same area, and each camera, mirror, and capture gets its own rings.
+[getHeight](#getheight-getnormal) and buoyancy are the same with either grid.
+
+=== "C++"
+
+    ```cpp
+    water.setSize(4000.0f, 4000.0f);
+    water.setAdaptiveGrid(true);
+    ```
+
+=== "Lua"
+
+    ```lua
+    water:setSize(4000, 4000)
+    water.adaptiveGrid = true
+    ```
 
 ---
 

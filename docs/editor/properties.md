@@ -433,7 +433,8 @@ Under the **Shader** and **Underwater Shader** rows, the fields are grouped into
 | Section | Property | Purpose |
 | --- | --- | --- |
 | **Surface** | **Size** | Width (X) and depth (Z) of the surface, centred on the entity and scaled by its transform. |
-| | **Subdivisions** | Grid cells along each side (16–512). A wave needs about four of them to move the surface, a shorter one only shades it. |
+| | **Subdivisions** | Grid cells along each side (16–512). A wave needs about four of them to move the surface, a shorter one only shades it. With Adaptive Grid, the cells across each ring (32–256). |
+| | **Adaptive Grid** | Draws rings of cells around each camera, small near it and larger with the distance, so a water of any size keeps its waves. |
 | **Color** | **Shallow Color** | Colour of shallow water. With Refraction or Underwater, also the tint of the scene seen through it. |
 | | **Deep Color** | Colour the water turns to as it deepens. |
 | | **Depth Fade** | Depth where the deep colour takes over. Shallower water is lighter and clearer. |
