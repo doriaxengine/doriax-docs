@@ -442,7 +442,7 @@ Returns `true` when any OpenGL backend (GLCORE, GLES3) is active.
 
 Enable background resource loading. When active, GPU resource creation must be committed on the main thread via [commitThreadQueue](#startasyncthread-committhreadqueue-endasyncthread-isasyncthread).
 
-The editor always loads asynchronously, Play included, while an exported game starts with it off. Turn it on from a script so both behave the same and a [loading screen](scenemanager.md#setloadingscene-getloadingsceneid) keeps animating.
+The editor always loads asynchronously, Play included. An exported game turns it on at startup unless **Async Loading** is off in [Project Settings](../../editor/project-settings.md#loading), so both behave the same and a [loading screen](scenemanager.md#setloadingscene-getloadingsceneid) keeps animating. A game built without the editor starts with it off.
 
 A web build without thread support has no workers: the getter returns `false` there, and turning it on makes loads wait for later frames on the main thread instead. `static bool isDeferredLoading()` (C++) returns the setting itself. See [Web builds without threads](../../manual/threading-and-async-loading.md#web-builds-without-threads).
 

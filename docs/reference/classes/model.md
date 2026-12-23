@@ -78,6 +78,11 @@ Loads a 3D model file from disk. Doriax automatically detects the format based o
 
 Returns `true` on success. On failure, check the log for details.
 
+The model is built when the call returns, also with [async loading](engine.md#asyncloading),
+so its animations and bones can be used on the next line. A large file stops the game while
+it is read, unless a scene or bundle [preload](bundlemanager.md#preloadbundle-getpreloadprogress-cancelpreload)
+read it before.
+
 === "C++"
     ```cpp
     Model character(&scene);

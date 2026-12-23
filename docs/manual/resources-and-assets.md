@@ -109,9 +109,13 @@ Most high-level objects accept a file path and load the resource automatically:
     ```
 
 These calls are valid at any time, not just while a scene is being built, so models,
-textures, and sounds can be swapped in during gameplay. Set `Engine.asyncLoading = true`
-to move the parsing and decoding onto worker threads and keep the frame from stalling;
-see [Threading & Async Loading](threading-and-async-loading.md).
+textures, and sounds can be swapped in during gameplay. With
+[async loading](threading-and-async-loading.md), on by default in new projects, worker
+threads read and decode textures and sounds, which appear once they are ready. The model
+calls return with the model built, so a large file stops the game for a moment, unless
+[`preloadBundle`](../reference/classes/bundlemanager.md#preloadbundle-getpreloadprogress-cancelpreload)
+or [`preloadScene`](../reference/classes/scenemanager.md#preloadscene-getpreloadprogress-cancelpreload)
+has read it already.
 
 ## Vector images (SVG)
 

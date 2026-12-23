@@ -72,7 +72,10 @@ scene can also cover startup when the [Splash Screen](#splash-screen) is off.
 | **Loading Scene** | None | UI scene shown during a transition until the new scene has loaded. Only saved scenes can be chosen |
 | **Loading Delay** | `0 s` | How long the loading scene covers the old scene before it is replaced: time for a fade in and for a click sound to finish |
 | **Loading Timeout** | `5 s` | How long a load waits without progress before it gives up |
-| **Async Loading** | Off | Exported games load textures, models and sounds on worker threads, so the loading scene keeps animating and its progress moves. The editor always loads this way. Web builds without thread support load a few files per frame on the main thread instead |
+| **Async Loading** | On | Exported games load textures, sounds and the models of scenes and bundles on worker threads, so the game keeps running and the loading scene keeps animating. The editor always loads this way. Web builds without thread support load a few files per frame on the main thread instead. Turned off, the game stops while each file loads. Projects from v0.8.5 keep it off until you turn it on |
+
+With **Async Loading** on and no loading scene or splash screen, the new scene is on screen
+while it loads, and its objects appear as they become ready.
 
 See [Loading screens](../manual/threading-and-async-loading.md#loading-screens) for how a
 transition runs and how the loading scene can animate its progress and fade out.

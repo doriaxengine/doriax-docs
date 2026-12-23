@@ -91,9 +91,10 @@ data the runtime parses. See
 ## Can I load assets at runtime?
 
 Yes, for media. Models, textures, sounds, and fonts can be loaded or swapped from any path
-at any point during gameplay, with `Engine.asyncLoading = true` moving the work to worker
-threads and [`ResourceProgress`](../reference/classes/resourceprogress.md) reporting how
-far along it is. Lua scripts also load at runtime through the `lua://` root.
+at any point during gameplay. With
+[async loading](../manual/threading-and-async-loading.md), textures and sounds load on
+worker threads and [`ResourceProgress`](../reference/classes/resourceprogress.md) reports
+how far along they are. Lua scripts also load at runtime through the `lua://` root.
 
 Those same paths work in a packed native export through engine loaders and `Data`. A
 direct `File` handle cannot open a packed entry.

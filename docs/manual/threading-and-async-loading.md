@@ -17,9 +17,11 @@ main thread continues rendering a loading screen or animating a progress indicat
 
 ## Automatic async resource loading
 
-The simplest way to use threading is to enable **async loading** and let the engine
-handle the rest. When enabled, the resource pools (textures, models, sounds, shaders)
-load data on a worker thread pool automatically:
+The simplest way to use threading is **async loading**: the resource pools (textures,
+models, sounds, shaders) load data on a worker thread pool and the engine handles the rest.
+New projects have it on for their exported games, set by **Async Loading** in
+[Project Settings → General → Loading](../editor/project-settings.md#loading). In a game
+built without the editor, turn it on at startup:
 
 === "Lua"
 
@@ -176,19 +178,19 @@ For web, test async loading in the build you deploy, with or without pthreads.
 ## Loading screens
 
 `SceneManager` shows a loading screen for you. Pick a UI scene as the **Loading Scene**
-in [Project Settings → General → Loading](../editor/project-settings.md#loading), turn on
-**Async Loading** there, and a transition with `loadScene` works as follows.
+in [Project Settings → General → Loading](../editor/project-settings.md#loading), and a
+transition with `loadScene` works as follows.
 
 1. The loading scene appears on top of the running scene, which keeps running below it but
    no longer gets UI input.
 2. After the loading delay, the old scene is replaced behind it. The new scene's entities
    and scripts are built on the main thread, so the game freezes for that moment with the
    loading scene on screen.
-3. With async loading on, the new scene's textures, sounds and models stream in on worker
-   threads, or a few per frame on the web without threads, while the loading scene keeps
-   animating. Once they are loaded,
-   `Engine.onSceneLoaded` fires and the loading scene is removed, or fades out first if a
-   script [holds the load](../reference/classes/scenemanager.md#holdloading-releaseloading).
+3. The new scene's textures, sounds and models stream in on worker threads, or a few per
+   frame on the web without threads, while the loading scene keeps animating. Once they are
+   loaded, `Engine.onSceneLoaded` fires and the loading scene is removed, or fades out first
+   if a script [holds the load](../reference/classes/scenemanager.md#holdloading-releaseloading).
+   With **Async Loading** off they all load in the first frame, which stops the animation.
 
 By default the loading scene also covers the first load. To show a logo instead at
 startup, enable [Splash Screen](../editor/project-settings.md#splash-screen). Later
