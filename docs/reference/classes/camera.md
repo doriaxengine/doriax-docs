@@ -39,14 +39,14 @@ description: Camera API reference — orthographic and perspective projection, t
 | --- | --- | --- | --- |
 | [CameraType](#cameratype) | [type](#type) | `CAMERA_PERSPECTIVE` | C++ \| Lua |
 | bool | [autoResize](#autoresize) | `true` | C++ \| Lua |
-| float | [nearClip](#nearclip-farclip) | `0.1` | C++ \| Lua |
-| float | [farClip](#nearclip-farclip) | `1000.0` | C++ \| Lua |
+| float | [nearClip](#nearclip-farclip) | `0.2` | C++ \| Lua |
+| float | [farClip](#nearclip-farclip) | `200.0` | C++ \| Lua |
 | float | [leftClip](#leftclip-rightclip-bottomclip-topclip) | — | C++ \| Lua |
 | float | [rightClip](#leftclip-rightclip-bottomclip-topclip) | — | C++ \| Lua |
 | float | [bottomClip](#leftclip-rightclip-bottomclip-topclip) | — | C++ \| Lua |
 | float | [topClip](#leftclip-rightclip-bottomclip-topclip) | — | C++ \| Lua |
 | float | [aspect](#aspect) | — | C++ \| Lua |
-| float | [yfov](#yfov) | `43.0°` (0.75 radians) | C++ \| Lua |
+| float | [yfov](#yfov) | `42.97°` (0.75 radians) | C++ \| Lua |
 | Vector3 | [target](#target) | `(0,0,0)` | C++ \| Lua |
 | Vector3 | [up](#up) | `(0,1,0)` | C++ \| Lua |
 | bool | [renderToTexture](#rendertotexture) | `false` | C++ \| Lua |
