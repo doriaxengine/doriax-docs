@@ -200,7 +200,8 @@ Whether the sky (and scene background colour) appears in runtime captures.
 * void **setTexture**(const std::string& texture)
 
 Assigns the authored cubemap used by `STATIC` probes — six face image paths, or a single
-cross-layout image. Authored cubemaps are GGX-prefiltered like the sky environment, so
+image: a cross of the faces or a 2:1 panorama, as [Texture.setCubeMap](texture.md#setcubemap)
+takes them. Authored cubemaps are GGX-prefiltered like the sky environment, so
 rough surfaces get correct blurry reflections.
 
 ---

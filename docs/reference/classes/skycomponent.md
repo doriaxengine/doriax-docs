@@ -20,6 +20,7 @@ The data behind a [SkyBox](skybox.md). In Lua, get it with `sky:getSkyComponent(
 | `shaderTextures` | C++ |
 | `texture` | C++ \| Lua |
 | `color` | C++ \| Lua |
+| `intensity` | C++ \| Lua |
 | `rotation` | C++ \| Lua |
 | `visible` | C++ \| Lua |
 | `needUpdateEnvironment` | C++ \| Lua |

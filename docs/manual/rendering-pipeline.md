@@ -531,8 +531,9 @@ space for normal maps).
 
 Typical workflow:
 
-1. Add a Sky entity and assign a cubemap (HDR or LDR), or a sky shader file. A shader
-   sky is drawn into a cube map first, and again whenever what it reads changes.
+1. Add a Sky entity and assign a cubemap or a panorama (`.hdr` or 8-bit), or a sky shader
+   file. A shader sky is drawn into a cube map first, and again whenever what it reads
+   changes.
 2. Select meshes that should reflect the environment (metal, glass, wet stone, etc.).
 3. Enable **Receive IBL** on those meshes in the Properties window, or call
    `setReceiveIBL(true)` (Lua: `mesh.receiveIBL = true`) in code.

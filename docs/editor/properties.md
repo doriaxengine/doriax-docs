@@ -372,8 +372,9 @@ The **Sky** component controls the scene cubemap background and the IBL environm
 | Property | Purpose |
 | --- | --- |
 | **Visible** | Draw the sky in the viewport. When off, the sky is hidden but still feeds IBL to meshes with **Receive IBL** enabled. |
-| **Texture** | Cubemap source (six faces or bundled layout). Changing it rebuilds IBL maps. |
+| **Texture** | Cubemap source: six faces, or a single image that is a cross of them (4:3 or 3:4) or a panorama (2:1). A `.hdr` image keeps what is brighter than white. Changing it rebuilds IBL maps. |
 | **Color** | Tint multiplied with the sky texture. |
+| **Intensity** | Multiplies the light of the sky, as drawn and on what it lights. It is the exposure of a `.hdr` image. |
 | **Rotation** | Rotate the sky around the Y axis. |
 
 Use **Default sky** to restore the built-in editor cubemap.

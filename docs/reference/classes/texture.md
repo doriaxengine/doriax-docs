@@ -254,7 +254,14 @@ Manually assigns a cache key without providing pixel data. Useful for referencin
 
 * void **setCubeMap**(const std::string& path)
 
-Convenience overload that treats `path` as a directory containing six face images in the conventional naming format (`front`, `back`, `left`, `right`, `up`, `down`). Exact naming depends on the engine's convention.
+Loads the six faces of a cube map from a single image, told by its shape:
+
+| Shape | Layout |
+| --- | --- |
+| 4:3 or 3:4 | A horizontal or vertical cross of the six faces. |
+| 2:1 | A panorama (equirectangular), with `-Z` in its middle. |
+
+Any other shape is an error. A `.hdr` image keeps its high dynamic range.
 
 ---
 

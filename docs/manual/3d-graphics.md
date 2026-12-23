@@ -387,12 +387,19 @@ Add atmosphere to your scenes with:
 ### Sky and reflections
 
 A **Sky** entity provides the scene background and the lighting environment for IBL.
-Assign a cubemap texture (six faces or a single cross layout). Meshes that should pick up
-sky reflections and indirect colour need **Receive IBL** enabled on their Mesh
+Assign six face images, or a single one: a cross of the six faces (4:3 or 3:4), or a
+**panorama** twice as wide as it is tall, the format most HDRI libraries offer. Meshes that
+should pick up sky reflections and indirect colour need **Receive IBL** enabled on their Mesh
 component — see [Rendering Pipeline — IBL](rendering-pipeline.md#image-based-lighting-ibl).
 
+A `.hdr` image keeps the light that is brighter than white, so its sun, lamps, and bright
+clouds light the scene and shine in reflections, as they did where the picture was taken.
+**Intensity** is its exposure: it multiplies the light of the sky, as drawn and on what it
+lights. A sky casts no shadows, so add a directional light that comes from where the image
+has its sun, and turn the sky with **Rotation** to match them.
+
 Use **Visible** on the Sky component when you want IBL without drawing the sky dome
-(for example, a studio HDR used only for reflections). The sky texture still generates
+(for example, a studio `.hdr` used only for reflections). The sky texture still generates
 irradiance and prefiltered maps either way.
 
 IBL gives soft, environment-wide reflections suited to curved and rough surfaces. For a

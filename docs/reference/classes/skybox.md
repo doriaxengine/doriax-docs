@@ -22,8 +22,9 @@ the scene (not yet exposed on the `SkyBox` script class):
 | Field | Default | Purpose |
 | --- | --- | --- |
 | **visible** | `true` | Draw the sky background. When `false`, the sky is hidden but IBL maps are still built from the texture or the shader. |
-| **texture** | — | Cubemap source (six faces or single file). |
-| **color** | white | Linear RGBA tint. |
+| **texture** | — | Cubemap source: six faces, or a single cross or 2:1 panorama. |
+| **color** | white | RGBA tint, in sRGB. |
+| **intensity** | `1` | Multiplies the light of the texture. |
 | **rotation** | `0` | Y-axis rotation in degrees. |
 
 Use **Visible = false** for invisible HDR environments that only drive reflections.
@@ -34,6 +35,7 @@ Use **Visible = false** for invisible HDR environments that only drive reflectio
 | --- | --- |
 | `color` | C++ \| Lua |
 | `alpha` | C++ \| Lua |
+| [`intensity`](#intensity) | C++ \| Lua |
 | `rotation` | C++ \| Lua |
 | [`shader`](#shader) | C++ \| Lua |
 
@@ -83,10 +85,39 @@ Use **Visible = false** for invisible HDR environments that only drive reflectio
     sky.rotation = 15
     ```
 
+A single image fills the whole sky too: a cross of the six faces, or a panorama twice as
+wide as it is tall. A `.hdr` one also lights the scene with what is brighter than white:
+
+=== "C++"
+
+    ```cpp
+    sky.setTexture("sky/harbour.hdr");
+    sky.setIntensity(0.8f);
+    ```
+
+=== "Lua"
+
+    ```lua
+    sky:setTexture("sky/harbour.hdr")
+    sky.intensity = 0.8
+    ```
+
 Enable **Receive IBL** on meshes that should reflect this environment. See
 [Rendering Pipeline — IBL](../../manual/rendering-pipeline.md#image-based-lighting-ibl).
 
 ## Method details
+
+---
+
+### intensity
+
+* *Setter:* `void setIntensity(float intensity)`
+* *Getter:* `float getIntensity() const`
+
+Multiplies the light of the sky: the sky as drawn, the reflections and ambient light of the
+meshes, and what water mirrors. It is the exposure of a `.hdr` image; `1` leaves the texture
+as it is. To change the light the sky gives and not how it looks, use the scene's
+[Sky Lighting](../../manual/rendering-pipeline.md#image-based-lighting-ibl) instead.
 
 ---
 

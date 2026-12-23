@@ -7,6 +7,10 @@ description: TextureData API reference (C++ and Lua).
 CPU pixel buffer for textures. Copying one with `dataOwned` set duplicates its pixels, so
 the copy outlives the original. Any other copy points at the same pixels.
 
+A `.hdr` image loads as `ColorFormat::RGB9E5`, four bytes a pixel that keep what is brighter
+than white. `convertHDRToRGBA` turns it into 8 bits a channel for code that reads the pixels
+of any image: what was brighter than white becomes white.
+
 ## Properties
 
 | Name | Languages |
@@ -27,6 +31,7 @@ the copy outlives the original. Any other copy points at the same pixels.
 | `crop` | C++ \| Lua |
 | `fitSize` | C++ \| Lua |
 | `flipVertical` | C++ \| Lua |
+| `convertHDRToRGBA` | C++ \| Lua |
 | `getColorComponent` | C++ \| Lua |
 | `getWidth` | C++ \| Lua |
 | `getHeight` | C++ \| Lua |
