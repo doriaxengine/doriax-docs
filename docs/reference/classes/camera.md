@@ -46,7 +46,7 @@ description: Camera API reference — orthographic and perspective projection, t
 | float | [bottomClip](#leftclip-rightclip-bottomclip-topclip) | — | C++ \| Lua |
 | float | [topClip](#leftclip-rightclip-bottomclip-topclip) | — | C++ \| Lua |
 | float | [aspect](#aspect) | — | C++ \| Lua |
-| float | [yfov](#yfov) | `60.0°` | C++ \| Lua |
+| float | [yfov](#yfov) | `43.0°` (0.75 radians) | C++ \| Lua |
 | Vector3 | [target](#target) | `(0,0,0)` | C++ \| Lua |
 | Vector3 | [up](#up) | `(0,1,0)` | C++ \| Lua |
 | bool | [renderToTexture](#rendertotexture) | `false` | C++ \| Lua |

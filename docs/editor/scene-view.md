@@ -64,6 +64,7 @@ and **Editor camera** sections.
 | **Snap to grid** | All scene types | Snap transforms to the configured grid spacing |
 | **Snap tile** | 2D / UI | Snap Tilemap tiles to their own width and height so they pack edge-to-edge |
 | **Snap rotation** / **Rotation step** | All scene types | Snap rotations to the configured step (degrees) |
+| **Editor camera FOV** | 3D | Vertical field of view of the editor camera, from 10 to 120 degrees. Higher values widen the view and strengthen the perspective |
 | **Editor camera near** / **Editor camera far** | 3D | Clip planes of the editor camera |
 
 **Snap tile** takes priority over **Snap to grid** while you move or resize an
