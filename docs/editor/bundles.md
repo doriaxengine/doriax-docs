@@ -71,6 +71,8 @@ The bundle owns the component data. All instances read from it, so:
   override for this instance and stops following the bundle.
 - **Revert to Bundle** on an overridden component discards the local values and
   re-links it to the bundle.
+- **While the scene plays**, an edit stays in its own instance and **Stop** takes it
+  back, as with any other entity. Stop the scene to change which entities are members.
 
 In the Properties window, a component that still follows the bundle has a cube icon and
 a blue header; once it is made unique it is drawn like any other component.

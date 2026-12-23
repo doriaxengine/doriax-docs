@@ -369,7 +369,8 @@ behind them:
 
 The list refreshes twice a second, so a new entity can take up to half a second to
 appear. One the game destroys disappears at once and leaves the selection, and **Stop**
-removes the rest.
+removes the rest. An entity you create yourself while playing is drawn as usual, and it
+stays after **Stop**.
 
 Terrain [foliage](../manual/terrain.md#foliage) chunks are engine data and are never
 listed. Only the scene you pressed Play on lists runtime entities; a child scene expanded
