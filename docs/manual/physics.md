@@ -806,6 +806,9 @@ pushes it aside, except the cloth on its own model. In the editor they run only 
 and stopping gives the mesh its rest shape back. See [SoftBody3D](../reference/classes/softbody3d.md)
 for the whole API.
 
+Looking for collisions is most of what a small cloth costs, more so over a terrain or a large
+mesh. For a flag or a curtain that touches nothing, clear its whole **Mask** under **Collision**.
+
 ## 3D ragdolls
 
 A ragdoll puts a body on each main bone of a skinned model, joined to its parent's body by a
