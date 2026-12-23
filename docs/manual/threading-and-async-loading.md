@@ -40,8 +40,12 @@ built without the editor, turn it on at startup:
 While resources load, the entity is created immediately and the resource appears when
 its data is ready. An object on screen that gets other textures keeps the old ones until all
 the new ones of its material are ready. One that gets its first texture or its first normal
-map is hidden until it loads. Query `Engine.getQueuedResourceCount()` to see how many
-resources are still pending.
+map is hidden until it loads. Pixels that a script gives to a texture show in that same frame.
+Query `Engine.getQueuedResourceCount()` to see how many resources are still pending.
+
+A script that sets another file in every frame is faster than the loading, and the object
+shows only the files that had time to load. Pack the images of such an animation in a
+[sprite sheet](../editor/sprite-sheets.md).
 
 Decoding runs on the workers, but the main thread still creates textures on the GPU and builds
 the entities of parsed models. When many finish together, as when a part of the world spawns,
@@ -65,7 +69,8 @@ A web build without thread support has no workers, so `Engine.asyncLoading` read
 there. Async loading still works, on the main thread: reading and decoding files
 also goes into the frame's slice, so the textures, sounds and models of a scene, a preload
 or a bundle load a few per frame while the game keeps rendering and taking input. A sound
-that is asked to play goes ahead of them, one per frame, so it is not heard late.
+that is asked to play goes ahead of them, one per frame, so it is not heard late. A file that
+replaces the texture of an object on screen does not wait either: it is read in that same frame.
 `Engine::isDeferredLoading()` (C++) tells whether loads wait for later frames this way.
 
 Each file is still read and decoded in one go, so these can take longer than a frame:
