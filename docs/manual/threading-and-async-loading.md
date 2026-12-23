@@ -54,9 +54,11 @@ the entities of parsed models. When many finish together, as when a part of the 
 they share a slice of each frame and the rest wait for the next frames, so they appear one
 after another instead of in one long frame. The slice is a quarter of the frame time the
 game runs at, between 1 and 4 ms, and 12 ms while
-[loadScene](../reference/classes/scenemanager.md#loadscene) loads a stack. An image
-file whose pixels take over 8 MiB is sent to the GPU in parts, which can take several frames.
-The slice is not a hard limit: a single large model or cube map can still take longer. Set
+[loadScene](../reference/classes/scenemanager.md#loadscene) loads a stack. With worker
+threads, most image files whose pixels take over 8 MiB are sent to the GPU in parts, which can
+take several frames. The slice is not a hard limit: a single large model or cube map can still
+take longer, and so can a large image that keeps its pixels on the CPU, that is read again, or
+that loads in a web build without threads. Set
 [Engine.resourceLoadingBudget](../reference/classes/engine.md#resourceloadingbudget) to choose
 the slice in milliseconds. Without async loading everything is created as soon as it is needed.
 

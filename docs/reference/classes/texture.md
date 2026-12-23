@@ -191,6 +191,8 @@ Frees the CPU-side pixel data as soon as the texture reaches the GPU. `true` by 
 
 Sets the file path for a 2D texture. The file is not loaded immediately; loading is deferred to the first time the texture is needed for rendering.
 
+Setting the path it already has reads the file again when no other texture uses it, so set it only when it changes, not in every frame.
+
 === "C++"
     ```cpp
     Texture tex;
