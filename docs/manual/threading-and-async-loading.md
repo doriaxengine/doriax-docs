@@ -41,9 +41,10 @@ While resources load, the entity is created immediately and the resource appears
 its data is ready. An object on screen that gets other textures keeps the old ones until all
 the new ones of its material are ready. One that gets its first texture or its first normal
 map is hidden until it loads. Pixels that a script gives to a texture show in that same frame.
-`Engine.getQueuedResourceCount()` tells how many files still wait for a worker, without the ones
-being read or on their way to the GPU. To know when a scene is ready, use
-[onSceneLoaded](../reference/classes/engine.md#onsceneloaded).
+`Engine.getQueuedResourceCount()` tells how many loads still wait for a worker, without the ones
+being read or on their way to the GPU. It counts files, and the
+[detail levels](rendering-pipeline.md#mesh-detail-lod) that meshes still have to build. To know
+when a scene is ready, use [onSceneLoaded](../reference/classes/engine.md#onsceneloaded).
 
 A script that sets another file in every frame is faster than the loading, and the object
 shows only the files that had time to load. Pack the images of such an animation in a

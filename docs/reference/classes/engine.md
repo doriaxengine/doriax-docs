@@ -759,7 +759,7 @@ Sets the maximum number of worker threads used for background asset loading.
 
 * `static size_t getQueuedResourceCount()`
 
-Returns the number of files still waiting for a background thread. The ones being read or on their way to the GPU are not counted, and a web build without threads always returns `0`.
+Returns the number of loads still waiting for a background thread: files, and the [detail levels](../../manual/rendering-pipeline.md#mesh-detail-lod) that meshes still have to build. The ones being read or on their way to the GPU are not counted, and a web build without threads always returns `0`.
 
 ---
 
