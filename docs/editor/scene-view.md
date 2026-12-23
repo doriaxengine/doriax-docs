@@ -13,15 +13,24 @@ component changes made in the Properties window immediately.
 
 ## Navigation
 
+In 3D scenes:
+
 | Action | Input |
 | --- | --- |
-| **Orbit** | Right-click drag (3D) |
-| **Pan** | Middle-click drag, or Shift + right-click drag |
-| **Zoom** | Mouse wheel |
+| **Orbit** | Middle-button drag, or Alt + left-button drag away from the gizmo |
+| **Pan** | Shift + middle-button drag, or a drag with the hand tool |
+| **Zoom** | Mouse wheel, or Ctrl + middle-button drag |
+| **Look around** | Right-button drag. While you hold it, **W** **A** **S** **D** move the camera, **E** and **Q** raise and lower it, Shift moves faster, and the wheel changes the speed |
 | **Focus on selection** | **F** key |
-| **Reset camera** | Home key or double-click empty space |
+| **Frame the whole scene** | **Home** key |
+| **Preset views** | Numpad **1** front, **3** right, **7** top and **9** bottom, with Ctrl for the opposite side |
 
-In 2D mode the camera is orthographic; orbit is replaced with a simple pan.
+Without a middle button, turn on
+[Emulate 3 Button Mouse](editor-settings.md#general) in the Editor Settings: Alt + drag
+then does what the middle button does, with Shift to pan and Ctrl to zoom.
+
+2D and UI scenes have no orbit. Drag with the middle button, Alt + left button, Space +
+left button or the hand tool to pan, and use the mouse wheel to zoom at the cursor.
 
 ## Gizmo tools
 
@@ -34,8 +43,10 @@ Select a gizmo mode from the toolbar or with the keyboard:
 | **Scale** | R | Resize entities uniformly or per axis |
 | **Object2D** | — | Manipulate 2D objects in canvas space (position and size) and [UI anchors](#ui-scene-editing) |
 
-Hold **Ctrl** while transforming to snap to the configured grid interval. Hold **Alt**
-to move in world space instead of local space.
+Press **T** to switch between world and local space. Hold **Alt** when you start to drag
+the gizmo to duplicate the selection and move the copy; in 3D scenes
+[Emulate 3 Button Mouse](editor-settings.md#general) turns this off. Hold **Ctrl** while
+rotating to turn **Snap rotation** off for that drag, or on when it is off.
 
 ## Viewport settings
 
@@ -74,7 +85,7 @@ tiled content that should sit flush without relying on the global grid.
 ## Selection
 
 Click an entity in the viewport to select it; the Properties window updates
-immediately. Hold **Ctrl** and click to add to or remove from a multi-selection.
+immediately. Hold **Shift** and click to add more entities to the selection.
 
 Selection respects the [Structure panel](structure.md#tree-marks-and-collapse) expand
 state: if the hit entity is under a **collapsed** parent, the editor selects that
