@@ -292,14 +292,14 @@ over it look best with [depthEffects](#deptheffects) and
 
     ```cpp
     water.setSurfHeight(0.5f);
-    water.setGroundMask(1 << 3); // the beach is a mesh of layer 3
+    water.setGroundMask(1 << 3); // the beach is a mesh of layer 4
     ```
 
 === "Lua"
 
     ```lua
     water.surfHeight = 0.5
-    water.groundMask = 1 << 3 -- the beach is a mesh of layer 3
+    water.groundMask = 1 << 3 -- the beach is a mesh of layer 4
     ```
 
 ---

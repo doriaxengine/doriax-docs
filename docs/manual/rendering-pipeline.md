@@ -1238,6 +1238,12 @@ steep the beach. The maps are made on the worker threads, when the camera leaves
 middle, when the water level moves, and when the ground changes, as while a terrain is
 sculpted.
 
+What is ground is up to you, as the water cannot tell a beach from a boat. A terrain counts
+by itself. A beach that is a model goes on a [layer](#render-layers) of its own, set in its
+Transform, and the same layer is turned on in **Ground Layers**. Leave layer 1 off, since
+every object starts on it, boats included. Piers and bridges stay out as well: seen from
+above, they would be land. The water's properties warn while the scene has no ground.
+
 Where the waves go follows from the maps. They need open water in front of the beach, about
 66 times their height, and they fade where the ground is steeper than about 20 degrees,
 until none is left at 40, so a cliff, a pond, or a narrow river has none. The waves of the
