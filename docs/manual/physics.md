@@ -914,8 +914,8 @@ Godot's layers, where one mask taking the other's layer is enough, both masks mu
 3D contact events run *while Jolt is stepping*, unlike the 2D begin/end/sensor/hit events,
 which Box2D queues and the engine dispatches once the step is over (`preSolve2D` and
 `shouldCollide2D` are the 2D exceptions: they are filter hooks called mid-step).
-They run on Jolt's worker threads, but only one callback runs at a time, so callbacks can
-share script state without locks.
+They run on Jolt's worker threads, or on the main thread while few bodies are awake, but
+only one callback runs at a time, so callbacks can share script state without locks.
 
 Read bodies there — positions, velocities, contact points, ray casts — but do not change
 them. Jolt's other threads are still working on the same bodies, so setting a velocity,
