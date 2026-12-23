@@ -9,7 +9,7 @@ description: Water API reference (C++ and Lua) — a water surface with Gerstner
 
 ## Description
 
-A water surface: a flat grid at the entity's height, displaced by Gerstner waves and
+A water surface: a flat grid at the entity's height, displaced by waves and
 shaded with scrolling ripples, sky or planar reflections, refraction of the scene behind
 it, shore and crest foam, and a fade seen from below the surface. Constructing a `Water`
 attaches a `WaterComponent` to the entity. Water has its own render path, so it is not a
@@ -64,6 +64,9 @@ keeps the water out of a boat, a cabin, or a cave.
 | float | [waveSpeed](#waves) | `1.0` | C++ \| Lua |
 | float | [waveDirection](#waves) | `0.0` | C++ \| Lua |
 | float | [waveSteepness](#waves) | `0.6` | C++ \| Lua |
+| [WaterWaveType](../enums.md) | [waveType](#wavetype-wavespread-waveresolution) | `WaterWaveType::SIMPLE` | C++ \| Lua |
+| float | [waveSpread](#wavetype-wavespread-waveresolution) | `0.5` | C++ \| Lua |
+| unsigned int | [waveResolution](#wavetype-wavespread-waveresolution) | `128` | C++ \| Lua |
 | float | [normalScale](#ripples) | `4.0` | C++ \| Lua |
 | float | [normalStrength](#ripples) | `0.4` | C++ \| Lua |
 | float | [rippleSpeed](#ripples) | `0.3` | C++ \| Lua |
@@ -193,7 +196,8 @@ in the light scattered by the water.
 * *Setter*: void **setWaveSteepness**(float waveSteepness)
 * *Getters*: **getWaveHeight**(), **getWaveLength**(), **getWaveSpeed**(), **getWaveDirection**(), **getWaveSteepness**()
 
-The surface is the sum of four Gerstner waves derived from these values:
+The surface is the sum of four Gerstner waves derived from these values, or thousands of
+waves with the [ocean](#wavetype-wavespread-waveresolution) type:
 
 | Property | Meaning |
 | --- | --- |
@@ -204,6 +208,54 @@ The surface is the sum of four Gerstner waves derived from these values:
 | `waveSteepness` | `0` gives round waves, `1` sharp crests. It is lowered automatically where the waves would fold over. |
 
 Wave changes take effect on the next frame without a reload.
+
+---
+
+### waveType / waveSpread / waveResolution
+
+* *Setter*: void **setWaveType**(WaterWaveType waveType)
+* *Getter*: WaterWaveType **getWaveType**() const
+* *Setter*: void **setWaveSpread**(float waveSpread)
+* *Getter*: float **getWaveSpread**() const
+* *Setter*: void **setWaveResolution**(unsigned int waveResolution)
+* *Getter*: unsigned int **getWaveResolution**() const
+
+`waveType` is how the waves are made, from the same [height, length, speed, direction, and
+steepness](#waves):
+
+| Value | Waves |
+| --- | --- |
+| `WaterWaveType::SIMPLE` | The sum of four waves. It costs almost nothing, and suits lakes, rivers, and stylized seas. |
+| `WaterWaveType::OCEAN` | Thousands of waves of every length, as the wind raises them on the open sea. |
+
+In an ocean `waveHeight` is how far the highest crests rise, `waveLength` the length of the
+main waves, and `waveDirection` where the wind blows. [crestFoam](#foamcolor-shorefoam-crestfoam)
+whitens the crests where the water is squeezed the most, so the foam rides on them.
+`waveSpread` turns the waves away from the direction: `0` gives long even crests, `1` waves
+that run every way.
+
+The waves are Fourier transforms done on the worker threads, for what is drawn, the
+[heights](#getheight-getnormal), and what floats. `waveResolution` is the texels across
+their three maps: `64`, `128`, or `256`. More of them repeat farther away and keep finer
+waves, and each step costs four times the one before: at `128`, about 3 ms of one core per
+frame. The web has no worker threads, so prefer `64` there. An ocean is best with the
+[adaptive grid](#adaptivegrid).
+
+=== "C++"
+
+    ```cpp
+    water.setWaveType(WaterWaveType::OCEAN);
+    water.setWaveHeight(1.2f);
+    water.setWaveLength(18.0f);
+    ```
+
+=== "Lua"
+
+    ```lua
+    water.waveType = WaterWaveType.OCEAN
+    water.waveHeight = 1.2
+    water.waveLength = 18
+    ```
 
 ---
 

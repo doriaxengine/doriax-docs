@@ -438,11 +438,14 @@ Under the **Shader** and **Underwater Shader** rows, the fields are grouped into
 | **Color** | **Shallow Color** | Colour of shallow water. With Refraction or Underwater, also the tint of the scene seen through it. |
 | | **Deep Color** | Colour the water turns to as it deepens. |
 | | **Depth Fade** | Depth where the deep colour takes over. Shallower water is lighter and clearer. |
-| **Waves** | **Height** | How far the crests rise above the water level. |
-| | **Length** | Length of the longest wave. Longer waves also travel faster. |
+| **Waves** | **Type** | Simple sums four waves. Ocean sums thousands of them, as the wind raises them on the open sea. |
+| | **Height** | How far the crests rise above the water level. |
+| | **Length** | Length of the longest wave, or of the main waves of an ocean. Longer waves also travel faster. |
 | | **Speed** | Multiplier on the wave travel speed. |
 | | **Direction** | Angle around Y the waves travel toward, in degrees. `0` is `+X`. |
 | | **Steepness** | `0` gives round waves, `1` sharp crests. Lowered where the waves would fold over. |
+| | **Spread** | *(Ocean)* How far the waves turn from the direction. `0` for long even crests, `1` for waves that run every way. |
+| | **Resolution** | *(Ocean)* Texels across the maps of the waves (64, 128, 256). More of them repeat farther away and cost four times as much each step. |
 | **Ripples** | **Normal Map** | Tiling normal map of the small ripples; the built-in one when empty. One left at Linear is sampled with mipmaps, so distant ripples do not shimmer. |
 | | **Tile Size** | World size of one tile of the normal map. |
 | | **Strength** | How much the ripples bend the lighting and reflections. |

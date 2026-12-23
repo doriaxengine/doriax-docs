@@ -26,11 +26,14 @@ The data behind [Water](water.md). In Lua, get it with `water:getWaterComponent(
 | `shallowColor` | C++ \| Lua |
 | `deepColor` | C++ \| Lua |
 | `depthFade` | C++ \| Lua |
+| `waveType` | C++ \| Lua |
 | `waveHeight` | C++ \| Lua |
 | `waveLength` | C++ \| Lua |
 | `waveSpeed` | C++ \| Lua |
 | `waveDirection` | C++ \| Lua |
 | `waveSteepness` | C++ \| Lua |
+| `waveSpread` | C++ \| Lua |
+| `waveResolution` | C++ \| Lua |
 | `normalTexture` | C++ \| Lua |
 | `normalScale` | C++ \| Lua |
 | `normalStrength` | C++ \| Lua |

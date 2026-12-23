@@ -43,6 +43,7 @@ types. C++-only enums are noted below. See [Engine](classes/engine.md) for `Scal
 | `FogType` | Fog mode |
 | `ReflectionProbeMode` | Reflection probe source (`STATIC`, `DYNAMIC`) |
 | `ReflectionProbeUpdateMode` | Dynamic probe capture policy (`ON_LOAD`, `ON_MOVE`, `INTERVAL`, `MANUAL`) |
+| `WaterWaveType` | How the [waves](classes/water.md#wavetype-wavespread-waveresolution) of a water are made (`SIMPLE`, `OCEAN`) |
 | `WaterExclusionShape` | Volume keeping water out (`BOX`, `SPHERE`, `HULL`) |
 | `LightState` / `UIEventState` | Scene flags |
 | `ShaderType` | Scene default shader types for [Scene.setDefaultShaderUniform](classes/scene.md#setdefaultshaderuniform) (`MESH`, `UI`, `SKYBOX`, `POINTS`, `LINES`, `WATER`) |

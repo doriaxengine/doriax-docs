@@ -1203,7 +1203,22 @@ little, so nothing jumps.
 Small **ripples** come from a tiling normal map (a built-in one unless you assign your
 own), sampled in two layers that drift across each other.
 
-The engine evaluates the same waves on the CPU, so
+#### Ocean
+
+With **Type** set to **Ocean** the surface is no longer four waves but thousands, with the
+lengths and directions a wind raises on the open sea. The same Height, Length, Direction,
+and Steepness shape it, **Spread** turns the waves away from the wind, and Crest Foam
+whitens the crests where the water is squeezed the most.
+
+Each frame the worker threads transform the waves into maps of the surface: three tiles of
+different sizes and angles, the shorter waves in the smaller ones, that repeat over the
+plane without a visible pattern. The vertex shader moves the grid with them and the
+fragment shader lights it, both from mipmaps that match the distance, so a far sea is calm
+to the eye instead of sparkling. **Resolution** is the texels across a tile. At 128 the
+maps take about 3 ms of one core per frame and 1 MB of upload, at 64 a quarter of that, and
+at 256 four times as much. The web build has no worker threads, so prefer 64 there.
+
+The engine evaluates the same waves on the CPU, the ocean included, so
 [Water.getHeight](../reference/classes/water.md#getheight-getnormal) and the
 [buoyancy](physics.md#buoyancy) of 3D bodies follow the surface the next frame draws.
 
@@ -1321,6 +1336,7 @@ bodies inside them.
 | Feature | Extra work |
 | --- | --- |
 | Grid | `(Subdivisions + 1)²` vertices, displaced in the vertex shader. Adaptive Grid: about as many however large the water is, in a few draws per ring that skip what is out of view. Its triangles get thin toward the horizon, where some pixels are shaded more than once: fewer Subdivisions make it cheaper |
+| Ocean | The Fourier transforms on the worker threads and the upload of their maps, once per frame |
 | Planar Reflection | The visible scene drawn once more, at half resolution |
 | Refraction | One copy of the scene per frame, and the main pass split around it |
 | Depth Effects | A depth pre-pass, only when GTAO, SSR, and post-process depth are all off |
