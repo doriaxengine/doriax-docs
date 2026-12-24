@@ -84,7 +84,7 @@ subscribers goes to the handler that was installed before, such as the editor's
 | `onMouseMove/Scroll` | `void(float, float, int)` | Position or scroll offsets plus modifiers |
 | `onMouseEnter/Leave` | `void()` | Pointer enters/leaves view |
 | `onKeyDown/Up` | `void(int, bool, int)` | Key, repeat flag, modifiers |
-| `onCharInput` | `void(wchar_t)` | Text input codepoint |
+| `onCharInput` | `void(wchar_t)` | Text input codepoint, a string with the character in Lua |
 | `onGamepadConnect/Disconnect` | `void(int)` | Gamepad id connected/disconnected |
 | `onGamepadButtonDown/Up` | `void(int, int)` | Gamepad id, button index |
 | `onGamepadAxisMove` | `void(int, int, float)` | Gamepad id, axis index, value `-1`…`1` |

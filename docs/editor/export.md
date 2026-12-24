@@ -128,7 +128,7 @@ even in a [command-line export](command-line.md#shader-variants-from-scenes).
 If the editor cannot verify the list after a scene or one of its bundles changes, the
 export warning names the affected scenes. Open each one, let it finish drawing and
 save it. For objects created by scripts, run the scene in Play and make sure those
-objects appear before stopping. The game exits if it needs a missing variant.
+objects appear before stopping. The exported project exits if it needs a missing variant.
 Changes to model or material files can go undetected. See
 [Where the set comes from](../manual/shader-variants.md#where-the-set-comes-from).
 

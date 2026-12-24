@@ -52,7 +52,7 @@ saved while still loading, export warns when it cannot verify the list from the
 scene's components.
 
 ```
-Shader keys of Level1 may be out of date, and the game exits if it needs a missing shader. Open and save these scenes in the editor to update them.
+Shader keys of Level1 may be out of date, and the exported project exits if it needs a missing shader. Open and save these scenes in the editor to update them.
 ```
 
 Open the scene, wait for it to finish drawing and save it. If a script creates

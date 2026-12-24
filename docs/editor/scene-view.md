@@ -40,7 +40,7 @@ Select a gizmo mode from the toolbar or with the keyboard:
 | **Translate** | W | Move selected entities along axes or planes |
 | **Rotate** | E | Rotate selected 3D entities |
 | **Scale** | R | Resize entities uniformly or per axis |
-| **Object2D** | — | Manipulate 2D objects in canvas space (position and size) and [UI anchors](#ui-scene-editing) |
+| **Object2D** | Q, in 2D scenes | Manipulate 2D objects in canvas space (position and size) and [UI anchors](#ui-scene-editing) |
 
 Press **T** to switch between world and local space. Hold **Alt** when you start to drag
 the gizmo to duplicate the selection and move the copy. Hold **Ctrl** while rotating to
