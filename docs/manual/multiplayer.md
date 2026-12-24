@@ -256,7 +256,7 @@ can't accept connections.
 
 ## Entities that follow the server {#entities}
 
-Add a **Network** component to an entity (**Add Component → Network**) and the clients
+Add a **Network** component to an entity (**New component → Network**) and the clients
 show it where the server has it. The server sends its position and rotation, and scale
 when **Sync Scale** is on, and each client moves the entity smoothly between the states
 it receives. Only the server moves such an entity: a client that moves it is overwritten
@@ -267,8 +267,9 @@ Two kinds of entity follow the server:
 - **Entities saved in a scene**, which every peer already has when it loads the scene. A
   door or a platform only needs the component.
 - **Bundles created with `Network.spawn`**, for what appears during the game: players,
-  bullets, pickups. The root of the bundle has the component, and the server creates the
-  instance in its scene and in the same scene of every client.
+  bullets, pickups. The entity you save as a bundle has the component, and the server creates
+  the instance in its scene and in the same scene of every client. When no scene holds an
+  instance of the bundle, tick it in **Project → Bundles**, so that it is there to spawn.
 
 === "Lua"
 
@@ -447,10 +448,10 @@ simulated again, so the scene keeps working offline.
 
 - Of the components, only the transform is sent. Animations and colors go through
   [script values](#entity-values) or RPCs.
-- In a bundle only the root follows; its children move with it.
+- In a bundle only the entity with the component follows; its children move with it.
 - A spawned bundle is created at the root of the scene, not under a parent.
-- A body on a child of a bundle is still simulated on the client. Keep the body on the
-  root.
+- A body on a child of that entity is still simulated on the client. Keep the body on the
+  entity itself.
 - A client does not predict its own player: it sees it after the trip to the server.
 
 ## Dedicated server {#dedicated-server}

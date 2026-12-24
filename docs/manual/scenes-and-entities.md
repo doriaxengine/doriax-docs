@@ -155,7 +155,7 @@ Every scene owns rendering and interaction state that affects all entities withi
 | Physics gravity | Per-world gravity in m/s² — 2D (Box2D) and 3D (Jolt) are independent — see [Physics](physics.md#gravity) |
 | Physics wind (2D) | Air in points per second that blows on the 2D bodies marked **Affected by Wind**, off by default — see [2D wind](physics.md#2d-wind) |
 | Fixed resolution | Render the main scene at a fixed internal size and upscale it to the window — see [Multiple Resolutions](multiple-resolutions.md#fixed-resolution) |
-| UI events | Enables/disables UI input processing for the scene |
+| UI events | Whether the scene's widgets take the pointer: on in UI scenes and off in the others until a script sets `scene.enableUIEvents` (not in the editor) |
 | Default shaders | Per-type shader files or graphs (Mesh, UI, Sky, Water, Points, Lines) used by every component of that type without its own — see [Custom Shaders](../editor/custom-shaders.md#scene-default-shaders) |
 | Canvas size | Logical resolution for 2D and UI scenes |
 
@@ -426,8 +426,8 @@ save systems:
 
 | Query | Returns |
 | --- | --- |
-| `SceneManager.getCurrentSceneName()` | Name of the most recently loaded scene |
-| `SceneManager.getCurrentSceneId()` | ID of the most recently loaded scene |
+| `SceneManager.currentSceneName` (C++ `getCurrentSceneName()`) | Name of the most recently loaded scene |
+| `SceneManager.currentSceneId` (C++ `getCurrentSceneId()`) | ID of the most recently loaded scene |
 | `SceneManager.getSceneNames()` | All registered scene names |
 | `SceneManager.getSceneId(name)` | Numeric ID for a name (`0` if unknown) |
 | `SceneManager.loading` | `true` from `loadScene` until the new scene has loaded and any splash or loading scene has closed |

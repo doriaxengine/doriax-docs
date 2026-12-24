@@ -224,7 +224,9 @@ calling `addChild` on the parent. Button click handlers live on the `ButtonCompo
 
 ## UI events and input
 
-UI widgets receive pointer and touch events automatically. The `Button` fires `onPress`
+The widgets of a UI scene receive pointer and touch events automatically. In a 2D or 3D scene
+they get none until a script sets `scene.enableUIEvents = UIEventState.ENABLED`
+(`scene->enableUIEvents()` in C++). The `Button` fires `onPress`
 and `onRelease`; `TextEdit` fires `onChange` when the text changes; `Scrollbar` fires
 `onChange` with the new scroll value.
 

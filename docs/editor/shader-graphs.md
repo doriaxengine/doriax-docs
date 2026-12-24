@@ -62,7 +62,8 @@ unsaved edits.
 | Undo, redo | Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z, or the Edit menu. Each gesture or typed value is one step |
 
 A link joins only types that convert: a number into a number or a vector, a vector into
-one of its size or a shorter one (into a single number, split it first), a texture into
+one of its size or a shorter one (into a single number, split it first), a `vec3` into a
+`vec4` or a color, a texture into
 its own type, a bool into a bool, and never back into a node that feeds the link. Pins are colored
 by type. Positions snap to a grid of 10.
 
@@ -86,7 +87,8 @@ Drag a parameter from the list onto the canvas: a value becomes a **Parameter** 
 texture a **Sample Texture** node set to it. The Texture setting of a sample node, and the
 Parameter setting of a Parameter node, list the parameters that fit.
 
-Values are set where the graph is used, as for any shader: in the material's or the
+Properties shows the parameters that a node uses. Values are set where the graph is used, as
+for any shader: in the material's or the
 component's [Parameters](custom-shaders.md#editing-values), or with `setShaderUniform`
 and `setShaderTexture` from scripts.
 

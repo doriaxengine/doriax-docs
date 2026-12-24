@@ -5,7 +5,7 @@ description: NetworkComponent API reference (C++).
 # NetworkComponent
 
 Makes an entity follow the server on every client. Add it in the editor with
-**Add Component → Network**. See
+**New component → Network**. See
 [Entities that follow the server](../../manual/multiplayer.md#entities).
 
 ## Properties

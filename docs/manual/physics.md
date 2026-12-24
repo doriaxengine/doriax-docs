@@ -229,7 +229,8 @@ implied), so give shapes a category bit so the callback can tell a coin from a s
     coin:setCategoryBitsFilter(0x0010)
     ```
 
-Two sensors never report each other, and ray casts ignore sensor shapes.
+Two sensors never report each other, and ray casts ignore sensor shapes. 3D ray casts do hit
+3D sensors: leave them out with a category of their own.
 
 ### 3D sensors
 

@@ -16,8 +16,9 @@ buttons that call its functions while the scene plays.
 | C++ subclass / ScriptBase | `DPROPERTY` macro before a member | `ScriptParser` (editor) |
 | Lua script | `properties` table in returned module | `ProjectUtils::loadLuaScriptProperties` |
 
-At runtime, `ScriptProperty::syncToMember()` (C++) or direct field injection (Lua)
-applies Properties values before `init()` runs.
+At runtime, direct field injection applies Properties values before `init()` runs in Lua. In
+C++ `ScriptProperty::syncToMember()` applies them after the constructor, where members still
+have the defaults of the header: read them from the first update on.
 
 ![DPROPERTY declarations in a C++ header and the fields they create in the Properties window](../assets/screenshots/editor-code-dproperty.png)
 

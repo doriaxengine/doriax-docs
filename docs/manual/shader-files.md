@@ -480,7 +480,7 @@ fragment hooks as `varyings.name`. A file takes at most four, packed by the buil
 ## The engine's shader files
 
 The engine ships shader files under `shaders/`: five for meshes, two for
-[skies](#sky-files) and eleven for [post-process passes](#post-process-files). The Shader row lists the ones of its type, and
+[skies](#sky-files) and twelve for [post-process passes](#post-process-files). The Shader row lists the ones of its type, and
 its copy button puts one into the project to change it. Each calls a function of
 `effects/`, which a file of your own can call too, to combine them:
 

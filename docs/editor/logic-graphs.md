@@ -43,9 +43,9 @@ A graph is written as Lua unless you ask for C++:
 
 - **Project Settings** → [Build](project-settings.md#build) → **Logic Graphs** sets what
   the project's graphs are written as.
-- The list at the right of a graph's toolbar sets it for that graph: **Project** takes
-  the project's setting, **Lua** and **C++** keep the graph to one whatever the project
-  says.
+- The list at the right of a graph's toolbar sets it for that graph: **Default** takes
+  the project's setting, which it names, **Lua** and **C++** keep the graph to one whatever
+  the project says.
 
 The graph, its variables and the way it is attached stay the same in both, and changing
 the language keeps the values set in Properties.

@@ -33,9 +33,13 @@ Pin types:
 An input that nothing feeds takes its constant, set in the inspector, or its default. A
 default such as `uv1` reads that field of the hook's context, as the matching Input node
 would. Where a node runs: *any* runs in the stage that reads it; *vertex* and *fragment*
-nodes only in that stage. A vertex value read by fragment nodes reaches them through a
-varying the graph adds. A [function](../editor/shader-graphs.md#functions) takes every node,
-and the graph that calls it decides where each runs.
+nodes only in that stage. What only a fragment knows is refused in Vertex Offset whatever the
+node says: the bitangent, the view direction, the camera's near and far, the screen position,
+the material, the built-in color and the light. The UV of Screen Position is for meshes,
+post-process passes and the Underwater Color of water; the others have its pixel. A vertex
+value read by fragment nodes reaches them through a varying the graph adds. A
+[function](../editor/shader-graphs.md#functions) takes every node, and the graph that calls it
+decides where each runs.
 """
 
 

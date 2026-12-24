@@ -18,7 +18,7 @@ dialogs, and a live output panel for compile and export messages.
 
 | Workflow | Notes |
 | --- | --- |
-| **Lua scripts** | Fast iteration — script-only changes take effect immediately in play mode without rebuilding |
+| **Lua scripts** | Fast iteration — nothing to build, so a change is there the next time you press Play |
 | **C++ scripts** | Compiled at export/build time for native performance; require a rebuild to take effect |
 | **GLSL shaders** | Edit [shader files](../manual/shader-files.md) (`.glsl`); saving recompiles the shaders that use them and refreshes the viewport. See [Custom Shaders](custom-shaders.md) |
 | **Script templates** | Create new Lua or C++ script files from boilerplate using the **New Script** dialog |
@@ -70,6 +70,8 @@ the **gear**, opens the menu of events a script can subscribe to:
 | **Physics 2D**, **Physics 3D** | Contacts, sensors, body activation, and collision filters, for every body in the scene |
 | **Animation** | `onPostAnimation`, every frame once the scene's clips have posed their bones, to pose bones over them |
 | **AdMob**, **In-App Purchase**, **Web Portal** | Results of the [monetization services](../manual/monetization.md): ads loaded, shown and rewarded, purchases, portal ads and cloud saves. They belong to the class, so any script can add them |
+| **Network** | Connections of a [multiplayer](../manual/multiplayer.md) session, on the server and on a client |
+| **Plugin** | Events that a [native plugin](../manual/plugins.md) sends |
 
 ![The Add event menu with the Engine events](../assets/screenshots/code-events-menu.png)
 

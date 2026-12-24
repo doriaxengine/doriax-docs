@@ -59,7 +59,7 @@ and mixed writing directions. With **Rich Text** off, the brackets show as they 
 - A value goes after `=`, and options after a space: `[color=gold]`, `[wave amp=30 freq=2]`. Quotes
   are needed only for a value with spaces: `[font="fonts/My Font.ttf"]`.
 - A tag the text does not know, or one that closes nothing, stays visible as it was written. The
-  Properties panel lists them under the text box, so a typing mistake is easy to spot.
+  Properties panel lists them under the fields of the text, so a typing mistake is easy to spot.
 - Tags left open end with the text.
 - `[lb]` and `[rb]` write a `[` and a `]`.
 

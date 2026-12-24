@@ -43,7 +43,8 @@ regular part and adjust the rects in the component's **Sprite Frames** list afte
    `frame_1`, …. Frames are numbered left to right, top to bottom.
 4. Check the **Preview**: it shows how many frames the grid produces over a thumbnail of
    the sheet. Expand **Frame Details** to see each frame's name and rect in pixels.
-   Cells that run past the edge of the sheet are clipped to it.
+   Cells that run past the edge of the sheet are clipped to it, and **Skip empty cells**
+   leaves out the ones with nothing drawn.
 5. Click **Apply**. The sprite's frame list is replaced with the new frames, as one
    undoable step.
 

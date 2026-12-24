@@ -42,7 +42,7 @@ The dialog groups the components into these categories:
 | Category | Components |
 | --- | --- |
 | **Core** | Transform |
-| **Rendering** | Mesh, Light, Camera, Sky, Fog, Mirror, Reflection Probe, Water, Model, Terrain, Instanced Mesh |
+| **Rendering** | Mesh, Light, Camera, Sky, Fog, Mirror, Reflection Probe, Water, Water Exclusion, Model, Terrain, Instanced Mesh |
 | **User Interface** | UI Base, UI Layout, UI Container, Image, Text, Button, Panel, Scrollbar, Scroll View, Progressbar, Text Edit |
 | **2D Graphics** | Sprite, 2D Light, 2D Occluder, Sprite Animation, Tilemap, Polygon, Mesh Polygon |
 | **Primitives** | Points, Lines, Particles |
@@ -228,7 +228,7 @@ yourself; a model rebuilds its skins when it loads.
 ## Instanced Mesh
 
 **Instanced Mesh** draws many copies of the *same entity's* mesh geometry with per-instance
-transforms. Add it from **Add Component**, then populate the instance list in Properties
+transforms. Add it from **New component**, then populate the instance list in Properties
 or from script via `Mesh::createInstancedMesh` / `addInstance`.
 
 Instancing only uses geometry on the entity that owns the component. If a Model still
@@ -432,7 +432,7 @@ The **Water** component draws an animated water surface at the entity's height. 
 Transform. See [Rendering Pipeline — Water](../manual/rendering-pipeline.md#water) for how
 each feature is drawn and what it costs.
 
-Under the **Shader** and **Underwater Shader** rows, the fields are grouped into sections:
+Under the **Shader** row, the fields are grouped into sections:
 
 | Section | Property | Purpose |
 | --- | --- | --- |

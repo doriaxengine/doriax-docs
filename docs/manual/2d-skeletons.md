@@ -162,7 +162,7 @@ still leave a joint open. **Friction** under Joints is the torque the joints res
 with, which keeps a limp ragdoll from flopping.
 
 The parts of one ragdoll never collide with each other, and collide with the rest of the world
-by its category and mask bits, set from code or in the scene file. They raise no contact or
+by the **Category** and **Mask** of the component. They raise no contact or
 sensor events. To find what a strike hit, cast a 2D ray with the 2D body filter, which returns
 the bone of the part it meets, or put a kinematic [2D body](physics.md#2d-physics) with sensor
 shapes on an entity under the bone: it follows the bone and reports its contacts.
