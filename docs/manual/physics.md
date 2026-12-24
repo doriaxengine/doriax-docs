@@ -200,8 +200,9 @@ draws sensor shapes in orange — or set it from code with
 [Body2D — setShapeSensor](../reference/classes/body2d.md#setshapesensor). A sensor never
 pushes anything; its overlaps arrive through `beginSensorContact2D` / `endSensorContact2D`
 on the [PhysicsSystem](../reference/classes/physicssystem.md), which name the sensor first
-and the visitor second. A sensor always reports its overlaps (its **sensor events** are
-implied), so give shapes a category bit so the callback can tell a coin from a spike:
+and the visitor second. The visitor's shape is only reported with its **Sensor Events** on,
+which are off by default: tick them on the hero's shape. Give shapes a category bit so the
+callback can tell a coin from a spike:
 
 === "C++"
 
@@ -212,6 +213,7 @@ implied), so give shapes a category bit so the callback can tell a coin from a s
     coin.setCategoryBitsFilter(0x0010);
 
     // on the hero
+    Body2D(scene, getEntity()).setShapeSensorEvents(true);
     REGISTER_EVENT(scene->getSystem<PhysicsSystem>()->beginSensorContact2D, onSensor);
 
     void Hero::onSensor(Body2D sensor, unsigned long shape, Body2D visitor, unsigned long) {
@@ -227,10 +229,13 @@ implied), so give shapes a category bit so the callback can tell a coin from a s
     coin:createCircleShape(Vector2(0, 0), 22)
     coin.shapeSensor = true
     coin:setCategoryBitsFilter(0x0010)
+
+    -- on the hero
+    hero:getBody2D().shapeSensorEvents = true
     ```
 
-Two sensors never report each other, and ray casts ignore sensor shapes. 3D ray casts do hit
-3D sensors: leave them out with a category of their own.
+Two sensors never report each other. Ray casts do hit sensors, in 2D and in 3D: leave them out
+with a category of their own.
 
 ### 3D sensors
 

@@ -436,7 +436,7 @@ Creates a vertical capsule (hemisphere-capped cylinder). Standard character cont
     Body3D body = player.getBody3D();
     body.createCapsuleShape(0.9f, 0.3f);   // 1.8 m tall, 0.3 m radius
     body.setType(BodyType::DYNAMIC);
-    body.setAllowedDOFs2DPlane();           // constrain to XZ plane
+    body.setAllowedDOFs2DPlane();           // keep it on the XY plane
     body.load();
     ```
 
@@ -516,7 +516,7 @@ Creates a height-field collider sized to the terrain mesh in the entity. Used wi
 Constrain which degrees of freedom the body can move in.
 
 * **setAllowedDOFsAll** — All 6 DOF (default).
-* **setAllowedDOFs2DPlane** — Restricts to translation on X/Z and rotation on Y. Use for top-down or side-view games.
+* **setAllowedDOFs2DPlane** — Restricts to translation on X/Y and rotation on Z, for side-view games.
 * **setAllowedDOFs(translationX, translationY, translationZ, rotationX, rotationY, rotationZ)** — Fine-grained control per axis.
 
 Locking all three rotation axes is the usual way to keep a character upright; drive its

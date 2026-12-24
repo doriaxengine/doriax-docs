@@ -234,7 +234,7 @@ When `true`, the body cannot rotate. Useful for top-down characters that should 
 * *Setter:* `void setBullet(bool bullet)`
 * *Getter:* `bool isBullet() const`
 
-Enables continuous collision detection (CCD) for fast-moving objects that might tunnel through thin geometry in a single time step.
+Enables continuous collision detection (CCD) against moving bodies, for a small fast object that would pass through them in a single time step. Static bodies stop every body without it. Two bullets don't see each other, and a fast body can still pass a bullet, so use a [ray](ray.md) for a projectile that must hit.
 
 ---
 
@@ -323,7 +323,7 @@ Creates a rounded rectangle (box with chamfered corners). `radius` specifies the
 
 * `int createPolygonShape(std::vector<Vector2> vertices)`
 
-Creates a convex hull from the given vertices. Box2D requires the shape to be convex; provide vertices in counter-clockwise order.
+Creates a convex hull from 3 to 8 vertices, the most a polygon of Box2D has. With more of them, or without an area, there is no hull and the log tells it.
 
 ---
 
@@ -473,13 +473,13 @@ Both have the same two overloads as friction, and are fields of each shape in th
 * `bool isShapeSensor(size_t index) const`
 
 Turns a shape into a **sensor**: an overlap-only shape that never pushes anything and is
-reported through `beginSensorContact2D` / `endSensorContact2D` instead of the contact
-events. Pickups, triggers and hurt zones are the typical use. A sensor always has its
-[sensor events](#setshapeenablehitevents-setshapecontactevents-setshapepresolveevents-setshapesensorevents)
-enabled, so the callbacks arrive without further setup; two sensors never report each
-other. The flag is also a checkbox on the shape in the editor (**Sensor**) and the
-`shapeSensor` property in Lua. Box2D has no live toggle for it, so changing it rebuilds the
-body's shapes on the next physics step.
+reported through `beginSensorContact2D` / `endSensorContact2D` instead of the contact events.
+Pickups, triggers and hurt zones are the typical use. The shape that enters it needs its
+[sensor
+events](#setshapeenablehitevents-setshapecontactevents-setshapepresolveevents-setshapesensorevents)
+on, which are off by default; two sensors never report each other. The flag is also a checkbox
+on the shape in the editor (**Sensor**) and the `shapeSensor` property in Lua. Box2D has no
+live toggle for it, so changing it rebuilds the body's shapes on the next physics step.
 
 === "C++"
 
@@ -509,7 +509,7 @@ Enable specific collision event callbacks for a shape. See [PhysicsSystem events
 * **PreSolveEvents** — Fired before the physics impulse is resolved, as `preSolve2D`; allows modifying or cancelling the collision. It runs every step for an awake body, even one resting still, so a filter that changes its answer (drop through a platform while holding down) takes effect at once. Turning the flag on or off also works at once, on contacts that already touch and from inside a physics callback. For this Doriax turns off Box2D's contact reuse, so every touching contact is updated each step.
 * **SensorEvents** — Lets the shape be reported when it overlaps a sensor shape. It does *not* turn the shape itself into a sensor, and it does not change the collision response. A [sensor](#setshapesensor) always has them on: `isShapeSensorEvents` returns `true` for it and the editor hides the box.
 
-Hit, contact and pre-solve events are off by default, both in code and in the shape's **Enable Hit Events**, **Contact Events** and **PreSolve Events** boxes in the editor. Box2D reports one for a pair of shapes only when at least one of the two has it on, so subscribing to `beginContact2D` alone reports nothing until a shape turns **ContactEvents** on.
+All four are off by default, both in code and in the shape's **Enable Hit Events**, **Contact Events**, **PreSolve Events** and **Sensor Events** boxes in the editor. Box2D reports a hit, contact or pre-solve event for a pair of shapes only when at least one of the two has it on, so subscribing to `beginContact2D` alone reports nothing until a shape turns **ContactEvents** on.
 
 ---
 
