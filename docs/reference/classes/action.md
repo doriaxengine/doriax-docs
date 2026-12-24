@@ -49,7 +49,7 @@ An action operates on a *target* object. When started, the action applies its ef
 * *Setter*: void **setSpeed**(float speed)
 * *Getter*: float **getSpeed**() const
 
-Playback speed multiplier. `1.0` is normal speed, `2.0` plays twice as fast, `0.5` in slow motion. Negative values play the action in reverse (where supported by the subclass).
+Playback speed multiplier. `1.0` is normal speed, `2.0` plays twice as fast, `0.5` in slow motion. Negative values take the action back to its start, where it stays; a looping one doesn't go round.
 
 ---
 

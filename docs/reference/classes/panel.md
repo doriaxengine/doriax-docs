@@ -29,7 +29,7 @@ All child UI elements placed inside the panel are automatically clipped to the p
 | int | [headerMarginBottom](#header) | `0` | C++ \| Lua |
 | int | [minWidth](#minwidth-minheight) | `0` | C++ \| Lua |
 | int | [minHeight](#minwidth-minheight) | `0` | C++ \| Lua |
-| int | [resizeMargin](#resizemargin) | `6` | C++ \| Lua |
+| int | [resizeMargin](#resizemargin) | `5` | C++ \| Lua |
 | bool | [canMove](#windowproperties) | `true` | C++ \| Lua |
 | bool | [canResize](#windowproperties) | `true` | C++ \| Lua |
 | bool | [canBringToFront](#windowproperties) | `true` | C++ \| Lua |

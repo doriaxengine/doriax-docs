@@ -28,7 +28,7 @@ See [EntityHandle ownership](entityhandle.md#ownership-and-lifetime).
 
 | Type | Name | Default | Langs |
 | --- | --- | --- | --- |
-| float | [duration](#duration) | `1.0` | C++ \| Lua |
+| float | [duration](#duration) | `0` | C++ \| Lua |
 | bool | [loop](#loop) | `false` | C++ \| Lua |
 | bool | [pingPong](#pingpong) | `false` | C++ \| Lua |
 

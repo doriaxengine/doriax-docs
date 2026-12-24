@@ -295,19 +295,20 @@ stays open, the next of those presses moves the focus to the first button. A des
 focus with it, so focus another one after rebuilding a menu's buttons. To let go of the focus,
 call `setFocus(NULL_ENTITY)` on the [UISystem](../reference/classes/uisystem.md).
 
-When more than one UI scene is shown, the topmost scene with a focusable button gets the
-keys, so a pause menu over the HUD takes them first. Without a focused button there, they go
-to gameplay and not to a menu under it. Turn off **Focusable** on a button the focus shouldn't
+When more than one UI scene is shown, the topmost scene with a focusable button gets the keys,
+so a pause menu over the HUD takes them first. Without a focused button there, they go to
+gameplay and not to a menu under it. Turn off **Focusable** on a button the focus shouldn't
 reach or that shouldn't cover a menu, like a HUD button in the same scene as a menu or in a
 scene over it. Otherwise clicking it while the menu has the focus moves the focus there, and
-it keeps the keys after the menu closes. A TextEdit being typed in keeps the
-arrow keys and Enter for its own text, even when another scene has buttons, and they come back
-to the focused button once it's done. The keys and buttons that the UI uses don't reach
-`onKeyDown`, `onKeyUp`, `onGamepadButtonDown`, and `onGamepadButtonUp` while
-`ignoreEventsHandledByUI` is on, and neither does `onGamepadAxisMove` while the left stick
-moves the focus. When the stick starts moving the focus, `onGamepadAxisMove` gets it back at
-rest, so gameplay doesn't keep the last tilt, and once no menu takes it anymore, gameplay gets
-it back as it is. `Input.isKeyPressed` and the other polling functions still see everything.
+it keeps the keys after the menu closes. A TextEdit being typed in keeps the arrow keys and
+Enter for its own text, even when another scene has buttons, and they come back to the focused
+button once it's done. The keys and buttons that the UI uses, also the ones that type a
+character in a TextEdit, don't reach `onKeyDown`, `onKeyUp`, `onGamepadButtonDown`, and
+`onGamepadButtonUp` while `ignoreEventsHandledByUI` is on, and neither does
+`onGamepadAxisMove` while the left stick moves the focus. When the stick starts moving the
+focus, `onGamepadAxisMove` gets it back at rest, so gameplay doesn't keep the last tilt, and
+once no menu takes it anymore, gameplay gets it back as it is. `Input.isKeyPressed` and the
+other polling functions still see everything.
 
 ## 9-patch scaling
 

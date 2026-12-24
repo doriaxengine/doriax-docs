@@ -18,6 +18,8 @@ Updates actions, animations, and particles.
 | `particleActionReset` | C++ \| Lua |
 | `getDuration` | C++ \| Lua |
 | `getFrameDuration` | C++ \| Lua |
+| `setTimeScale` / `getTimeScale` | C++ |
+| `timeScale` | Lua |
 
 `actionStart(entity, newRun)` resumes a paused action. With `newRun` true, the default, a
 stopped action starts over from its `startOffset`, or from a random point with `randomStart`.
@@ -25,6 +27,9 @@ stopped action starts over from its `startOffset`, or from a random point with `
 `getDuration(entity)` returns an action's length in seconds, and `getFrameDuration(frame)`
 the length of one [ActionFrame](actionframe.md) of an animation. `particleActionReset(entity)`
 stops a particle action and clears its particles.
+
+`timeScale` is the speed of every action, animation and particle of the scene: `1` by default,
+`0.5` for slow motion, and `0` to hold them. Physics and scripts keep their time.
 
 ## Events
 

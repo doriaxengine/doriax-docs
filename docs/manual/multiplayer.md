@@ -425,7 +425,9 @@ with an RPC:
 
     -- on the server
     Network.registerRpc("jump", function(sender)
-        Character3D(self.scene, players[sender]):jump(5)
+        -- what was saved as the bundle is under the root that spawn returns
+        local player = self.scene:findEntity("Player", players[sender])
+        Character3D(self.scene, player):jump(5)
     end)
     ```
 
@@ -437,7 +439,9 @@ with an RPC:
 
     // on the server
     Network::registerRpc("jump", [this](int sender){
-        Character3D(getScene(), players[sender]).jump(5);
+        // what was saved as the bundle is under the root that spawn returns
+        Entity player = getScene()->findEntity("Player", players[sender]);
+        Character3D(getScene(), player).jump(5);
     });
     ```
 

@@ -102,7 +102,7 @@ Logs a `VERBOSE`-level message. Typically compiled out in release; use for high-
 
 * `static void debug(const char* text, ...)`
 
-Logs a `DEBUG`-level message. Use for state dumps, object creation, and lifecycle tracking during active development.
+Logs a `DEBUG`-level message. Only debug builds have them: the released editor and release exports print nothing. Use [print](#print) to see a message in Play.
 
 === "C++"
 

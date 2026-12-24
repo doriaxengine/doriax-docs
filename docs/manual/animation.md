@@ -35,7 +35,7 @@ code-friendly, and do not require the timeline editor.
 | [`ScaleAction`](../reference/classes/scaleaction.md) | Entity scale |
 | [`ColorAction`](../reference/classes/coloraction.md) | Material or UI element color |
 | [`AlphaAction`](../reference/classes/alphaaction.md) | Opacity / alpha |
-| [`TimedAction`](../reference/classes/timedaction.md) | Callback after a duration or on each loop |
+| [`TimedAction`](../reference/classes/timedaction.md) | None: a value from 0 to 1 for a script, with `onStop` after the duration |
 | [`SpriteAnimation`](../reference/classes/spriteanimation.md) | Sprite atlas frame sequence |
 | [`Animation`](../reference/classes/animation.md) | Skeletal or keyframe clip |
 | [`Particles`](../reference/classes/particles.md) | Particle system playback |

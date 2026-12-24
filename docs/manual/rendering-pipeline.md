@@ -799,8 +799,8 @@ scene.ssrIntensity = 1.0
 scene.ssrBlur = 0.0
 ```
 
-In the editor the same controls live under **Scene → Screen-Space Reflections (SSR)** in the
-Properties window, plus a **Debug View** dropdown for tuning.
+In the editor the same controls live under **Scene → Reflections (SSR)** in the Properties
+window, plus a **Debug View** dropdown for tuning. **Max Steps** is only set in code.
 
 | Parameter | Effect |
 | --- | --- |

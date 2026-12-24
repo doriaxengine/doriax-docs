@@ -284,7 +284,9 @@ Called when this element gains or loses keyboard focus.
 * *Property*: FunctionSubscribe<void(float,float)\> **onPointerLeave**
 * *Callback*: void(float x, float y)
 
-Called when the mouse pointer enters or leaves the element boundary.
+Called when the mouse pointer enters or leaves the element boundary. In this and the other
+pointer events, `x` and `y` are canvas units from the top left corner of the element, not
+turned or scaled with it.
 
 === "C++"
     ```cpp

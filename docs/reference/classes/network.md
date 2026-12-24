@@ -287,10 +287,11 @@ The values are `nil`, booleans, integers, numbers, strings, `Vector2`, `Vector3`
 * static Entity **spawn**(const std::string& bundle, Scene* scene, int owner = SERVER)
 
 On the server, creates an instance of a bundle in the scene and in the same scene of
-every client. The root of the bundle needs a
-[NetworkComponent](networkcomponent.md). Returns the root, or no entity when this peer
-is not the server. Destroying the instance destroys it on the clients too. See
-[Entities that follow the server](../../manual/multiplayer.md#entities).
+every client. The entity saved as the bundle needs a
+[NetworkComponent](networkcomponent.md). Returns the root of the instance, with that
+entity under it, or no entity when this peer is not the server. Destroying the instance
+destroys it on the clients too. See [Entities that follow the
+server](../../manual/multiplayer.md#entities).
 
 ---
 
