@@ -289,6 +289,16 @@ ancestors, so you can see where each one sits.
 
 ![Filtering the Structure panel by name](../assets/screenshots/structure-search.png)
 
+## Selecting several entities
+
+Click a row to select it, **Ctrl+click** to add or remove one, and **Shift+click** to
+select every row from the last one you clicked. A child leaves the selection when its
+parent is in it, since what you do to the parent includes it.
+
+**Duplicate** and **Delete** in an entity's right-click menu act on the whole selection
+when the row you clicked is part of it, like **Ctrl+D** and the **Delete** key. On a row
+outside the selection they act on that row only.
+
 ## Renaming
 
 Right-click an entity or the scene root and edit the **Name** field at the top of its
@@ -365,6 +375,7 @@ behind them:
   all read-only.
 - It cannot be renamed, deleted, duplicated, dragged, given children, set as the main
   camera, or saved into a bundle.
+- **Delete** on a selection that includes it removes only the other entities.
 - It can be picked in the [Scene view](scene-view.md#selection) only while the camera is
   [detached](scene-view.md#detached-camera); otherwise select it here.
 
