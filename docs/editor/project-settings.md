@@ -131,14 +131,14 @@ Controls the OS window desktop builds create at startup.
 | **Window Width / Height** | Canvas size | Initial window size in pixels, and the size restored when leaving fullscreen |
 | **Window Resizable** | Enabled | Whether the player can resize the window. Exported Windows and macOS builds are always resizable |
 | **Window Title** | Project name | Title-bar text; leave empty to use the project name |
-| **Icon** | None | Application icon for desktop builds. Square PNG, 256×256 or larger recommended |
+| **Icon** | None | Application icon for Windows and Linux builds. Square PNG, 256×256 or larger recommended |
 | **VSync** | Enabled | Synchronize Play mode and supported desktop builds to the display refresh rate |
 
-The **Icon** is the desktop icon for all three desktop platforms: it is embedded into
-the Windows executable, used as the window and taskbar icon on Linux and Windows, and
-becomes the dock icon on macOS. Apple *bundle* icons and Android launcher icons are
-separate settings on the [Platforms](#platforms) tab. A file inside the project is
-stored as a project-relative path, so the setting survives moving the project folder.
+The **Icon** is the desktop icon on Windows and Linux: it is embedded into the Windows
+executable and used as the window and taskbar icon on both. Apple *bundle* icons, also
+the one of the macOS dock, and Android launcher icons are separate settings on the
+[Platforms](#platforms) tab. A file inside the project is stored as a project-relative
+path, so the setting survives moving the project folder.
 
 See [Project Workflow — VSync](project-workflow.md#vsync) and
 [Window](project-workflow.md#window) for the per-backend behavior tables, and

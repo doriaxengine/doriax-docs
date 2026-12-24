@@ -410,7 +410,8 @@ larger recommended) and desktop exports use it automatically:
   settings](project-settings.md#linux); install it with
   `cp MyProject.desktop ~/.local/share/applications/` to get the icon in menus and
   docks — and on **Wayland**, where windows only receive icons through that entry.
-- **macOS** — dock icon at runtime.
+- **macOS** — not used: the dock shows the bundle icon of the [macOS
+  settings](project-settings.md#macos).
 
 Apple bundles and Android launchers use their own icon settings on the [Platforms
 tab](project-settings.md#platforms) instead, because they need asset catalogs and
@@ -554,6 +555,9 @@ the instance are emitted against that vector instead of an entity id, because me
 are only assigned when the factory runs. Scene entities keep the ids they have in the
 editor; bundle members do not.
 
+`<name>` is the path of the bundle with `_` for what C++ doesn't take. A path with accents or
+letters of other scripts also gets a hash at the end, so that two of them stay apart.
+
 Large inline meshes still increase the generated source size, executable size, and C++
 compile time. Prefer a GLTF or OBJ asset for multi-megabyte geometry that does not need
 to be stored directly in the scene.
@@ -578,6 +582,9 @@ different MSL for macOS and iOS.
 
 On Windows, Direct3D 11 shaders are also compiled to bytecode, so the game does not
 compile them each time it starts. Exports made on Linux or macOS keep the HLSL source.
+
+Direct3D 11 has no point size, so it draws each [Points](../reference/classes/points.md)
+sprite as a single pixel. For particles on that backend, target an instanced mesh.
 
 ### Choosing backends
 
