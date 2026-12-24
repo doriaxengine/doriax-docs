@@ -222,7 +222,7 @@ The same settings can be made from code, at startup:
     -- LoadingScreen.lua, on the Loading scene
     function LoadingScreen:onUpdate()
         if not SceneManager.loading then return end
-        self.bar.width = 360 * SceneManager.loadingProgress
+        self.bar.width = math.floor(360 * SceneManager.loadingProgress)
     end
     ```
 

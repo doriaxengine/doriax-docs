@@ -45,6 +45,9 @@ Jolt 3D joint constraint.
   `motorTargetVelocity`. Move the target a little each step at that velocity for a smooth
   path that does not lag behind.
 
+The two bodies of a 3D joint still collide with each other, unlike those of a 2D joint. Leave
+a gap between a door and its frame, or keep them apart with their category and mask.
+
 ## Motors
 
 A **hinge** or **prismatic** joint can drive its bodies: a door that swings shut, a lift that
@@ -97,9 +100,10 @@ and `0` while the joint is not built.
     lift.setMotorState(Joint3DMotorState::VELOCITY);
     lift.setMotorTargetVelocity(1.0f);
 
-    // later, in onFixedUpdate: stop at the top
-    if (lift.getCurrentPosition() >= 12.0f){
-        lift.setMotorState(Joint3DMotorState::OFF);
+    // later, in onFixedUpdate: hold at the top
+    if (lift.getCurrentPosition() >= 11.9f){
+        lift.setMotorTargetPosition(12.0f);
+        lift.setMotorState(Joint3DMotorState::POSITION);
     }
     ```
 
@@ -117,8 +121,9 @@ and `0` while the joint is not built.
     lift.motorState = Joint3DMotorState.VELOCITY
     lift.motorTargetVelocity = 1
 
-    -- later, in onFixedUpdate: stop at the top
-    if lift:getCurrentPosition() >= 12 then
-        lift.motorState = Joint3DMotorState.OFF
+    -- later, in onFixedUpdate: hold at the top
+    if lift:getCurrentPosition() >= 11.9 then
+        lift.motorTargetPosition = 12
+        lift.motorState = Joint3DMotorState.POSITION
     end
     ```

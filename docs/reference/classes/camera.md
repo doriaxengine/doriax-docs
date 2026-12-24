@@ -372,7 +372,7 @@ Configures the camera for perspective (3D) projection.
 
 ### getDirection / getRight
 
-* `Vector3 getDirection() const` — Local forward vector in camera space.
+* `Vector3 getDirection() const` — Local axis that points away from the view, `(0, 0, 1)` for a camera looking down -Z. Negate it for the way the camera looks.
 * `Vector3 getRight() const` — Local right vector in camera space.
 
 Use `getWorldDirection()`, `getWorldUp()`, `getWorldRight()` for world-space equivalents.

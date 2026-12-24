@@ -30,8 +30,15 @@ properties and methods, and `isCharacter3D()` tells them apart. A ragdoll part a
         if (other.isCharacter3D()){
             other.getCharacter3D().jump(8.0f);
         }else if (other.isBody3D()){
-            other.getBody3D().applyImpulse(Vector3(0, 4, 0));
+            launched.push_back(other.getEntity()); // bodies can't change during the step
         }
+    }
+
+    void Spring::onFixedUpdate(){
+        for (Entity body : launched){
+            Body3D(getScene(), body).setLinearVelocity(Vector3(0, 8, 0));
+        }
+        launched.clear();
     }
     ```
 
@@ -44,8 +51,15 @@ properties and methods, and `isCharacter3D()` tells them apart. A ragdoll part a
         if other:isCharacter3D() then
             other:jump(8)
         else
-            other:applyImpulse(Vector3(0, 4, 0))
+            table.insert(self.launched, other) -- bodies can't change during the step
         end
+    end
+
+    function Spring:onFixedUpdate()
+        for _, body in ipairs(self.launched) do
+            body.linearVelocity = Vector3(0, 8, 0)
+        end
+        self.launched = {}
     end
     ```
 

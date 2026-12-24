@@ -356,7 +356,7 @@ bar, ease the drawn width toward it.
     ```lua
     function LoadingScreen:onUpdate()
         if not SceneManager.loading then return end
-        self.bar.width = 360 * SceneManager.loadingProgress
+        self.bar.width = math.floor(360 * SceneManager.loadingProgress)
     end
     ```
 

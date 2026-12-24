@@ -446,6 +446,7 @@ public:
 
 ```cpp
 #include "PlayerMover.h"
+#include "Input.h"
 
 using namespace doriax;
 
@@ -494,6 +495,8 @@ public:
 
 ```cpp
 #include "ScoreTracker.h"
+
+using namespace doriax;
 
 ScoreTracker::ScoreTracker(Scene* scene, Entity entity) : ScriptBase(scene, entity) {
     REGISTER_ENGINE_EVENT(onUpdate);
