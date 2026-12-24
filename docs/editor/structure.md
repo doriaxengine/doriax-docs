@@ -51,7 +51,8 @@ is drawn from the parent's editor camera, so its entities line up with the paren
 follow the view as you move it. You can select them by clicking in the Scene view, and in
 3D **F**, **Home**, and a double-click in this panel frame them like the parent's own
 entities. A selected entity of the child is outlined; the gizmo to move it is in the child
-scene's own tab. A child of another type, such as a UI scene used as a HUD, keeps its own camera and
+scene's own tab. So are the icons of its lights, cameras and sounds and the outlines of its
+bones and occluders: select those entities in this panel. A child of another type, such as a UI scene used as a HUD, keeps its own camera and
 stays fixed on screen. A running game always draws each child scene from its own camera,
 and so does **View Through Camera**; see
 [Cameras of child scenes](../manual/scenes-and-entities.md#cameras-of-child-scenes).
