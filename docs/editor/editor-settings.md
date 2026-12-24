@@ -22,7 +22,6 @@ The dialog is a modal with six tabs and an **OK** / **Cancel** footer.
 | **Default Export Directory** | Not set | Pre-fills the output folder in the Export Window for projects that have no remembered export directory yet |
 | **Script Editor** | Built-in Editor | Where Lua and C++ scripts open: the built-in editor, VS Code, Visual Studio, CLion or a command of yours |
 | **Editor VSync** | Enabled | VSync for the editor's own frames |
-| **Emulate 3 Button Mouse** | Disabled | Alt + left button works as the middle button in 3D scenes |
 | **UI Scale** | `100%` | Size of the editor text and panels, on top of the display scale the system reports |
 
 The default export directory is only a starting point: once you export a project, the
@@ -38,11 +37,6 @@ it found it, or that it found none. **Custom Command** takes a command line with
 project's own [VSync](project-settings.md#window) setting instead, so the two never apply
 at once. Toggling takes effect on the next frame with no restart, and an idle editor
 waits on the window system either way, so disabling it does not make the editor spin.
-
-**Emulate 3 Button Mouse** is for trackpads and mice without a middle button. In 3D scenes
-Alt + left-button drag orbits, with Shift it pans and with Ctrl it zooms. It also orbits
-when the drag starts on a gizmo, where it no longer
-[duplicates the selection](scene-view.md#gizmo-tools).
 
 **UI Scale** goes from 50% to 300% and multiplies the display scale your system reports.
 On a screen the system scales to 150%, the default 100% keeps the editor at 150%, and 120%

@@ -17,7 +17,7 @@ In 3D scenes:
 
 | Action | Input |
 | --- | --- |
-| **Orbit** | Middle-button drag, or Alt + left-button drag away from the gizmo |
+| **Orbit** | Middle-button drag |
 | **Pan** | Shift + middle-button drag, or a drag with the hand tool |
 | **Zoom** | Mouse wheel, or Ctrl + middle-button drag |
 | **Look around** | Right-button drag. While you hold it, **W** **A** **S** **D** move the camera, **E** and **Q** raise and lower it, Shift moves faster, and the wheel changes the speed |
@@ -25,8 +25,8 @@ In 3D scenes:
 | **Frame the whole scene** | **Home** key |
 | **Preset views** | Numpad **1** front, **3** right, **7** top and **9** bottom, with Ctrl for the opposite side |
 
-Without a middle button, turn on [Emulate 3 Button Mouse](editor-settings.md#general) and
-use Alt + left button in its place.
+On a trackpad or a mouse without a middle button, use Alt + left button in its place, also
+with Shift or Ctrl. Start the drag away from the gizmo, where Alt duplicates the selection.
 
 2D and UI scenes have no orbit. Drag with the middle button, Alt + left button, Space +
 left button or the hand tool to pan, and use the mouse wheel to zoom at the cursor.
@@ -43,9 +43,8 @@ Select a gizmo mode from the toolbar or with the keyboard:
 | **Object2D** | — | Manipulate 2D objects in canvas space (position and size) and [UI anchors](#ui-scene-editing) |
 
 Press **T** to switch between world and local space. Hold **Alt** when you start to drag
-the gizmo to duplicate the selection and move the copy; in 3D scenes
-[Emulate 3 Button Mouse](editor-settings.md#general) turns this off. Hold **Ctrl** while
-rotating to turn **Snap rotation** off for that drag, or on when it is off.
+the gizmo to duplicate the selection and move the copy. Hold **Ctrl** while rotating to
+turn **Snap rotation** off for that drag, or on when it is off.
 
 ## Viewport settings
 
