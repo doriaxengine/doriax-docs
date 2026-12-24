@@ -164,9 +164,9 @@ shortcuts use **Command** instead of Ctrl.
 | **F** / **Home** | Frame selection / all objects (3D) |
 | **F1** | Open the documentation |
 
-Duplicate and Delete follow the selection: with a tile or a tilemap instance selected
-they act on that, otherwise on the selected entities, and Delete also removes a selected
-child scene reference. F2 jumps to the name field in the
+Duplicate and Delete follow the selection: with a tile selected they act on the tile,
+otherwise on the selected entities. Delete also removes a selected instance of an
+[Instanced Mesh](properties.md#instanced-mesh) or child scene reference. F2 jumps to the name field in the
 [Properties window](properties.md#selecting-an-entity) for the selected entity, or for the
 scene when nothing is selected. In the [Resources window](resources.md#context-menu), F2
 renames the selected file and Ctrl+D duplicates the selected files. They are ignored while

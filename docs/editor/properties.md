@@ -246,6 +246,10 @@ editor shows a warning and writes to the Output panel: instances will not render
 | **Cull Distance** | Drop instances farther than this from the main camera, in world units; `0` = unlimited. A hard cut, so hide it with fog. Needs Cull Instances |
 | **Distance Fade** | Shrink instances between **Fade Start** and **Fade End** (model-space distance) instead of popping. Fade End must be greater than Fade Start |
 
+With the entity selected, click an instance in the viewport to select it, move it with the
+gizmo, or remove it with **Delete**. Billboard instances are picked and outlined as they
+face the view, while the gizmo keeps the entity's axes.
+
 A clone mark next to the entity in Structure indicates the instance count. See
 [Rendering Pipeline — GPU instancing](../manual/rendering-pipeline.md#gpu-instancing).
 

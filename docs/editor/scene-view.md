@@ -85,16 +85,25 @@ tiled content that should sit flush without relying on the global grid.
 Click an entity in the viewport to select it; the Properties window updates
 immediately. Hold **Shift** and click to add more entities to the selection.
 
-Hidden entities (**Visible** off, on them or on a parent) are skipped by clicks and by the
-selection rectangle; select them in the [Structure panel](structure.md).
+Drag from an empty spot to draw a selection box. It replaces the selection with the
+entities that fit entirely inside it.
+
+Clicks and the selection box skip hidden entities, those with **Visible** off on them or on
+a parent. Select them in the [Structure panel](structure.md).
+
+With the camera inside an object, such as a room, a click picks what the room holds before
+the room itself.
 
 Selection respects the [Structure panel](structure.md#tree-marks-and-collapse) expand
 state: if the hit entity is under a **collapsed** parent, the editor selects that
-visible ancestor instead of a hidden child. Expand the parent in Structure when you
-need to pick a specific child mesh or node (common with multi-node and animated models).
+ancestor instead of the child. Expand the parent in Structure when you need to pick a
+specific child mesh or node (common with multi-node and animated models).
 
 For fine-grained selection in dense scenes, use the **Structure panel** — clicking a
 row there selects the entity without needing to click through overlapping objects.
+
+Once an [Instanced Mesh](properties.md#instanced-mesh) entity is selected, a click on one of
+its instances selects that instance.
 
 Entities the game creates while playing can only be picked in the viewport while the
 camera is [detached](#detached-camera); otherwise select them in the
