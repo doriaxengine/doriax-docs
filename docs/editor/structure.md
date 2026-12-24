@@ -297,7 +297,9 @@ parent is in it, since what you do to the parent includes it.
 
 **Duplicate** and **Delete** in an entity's right-click menu act on the whole selection
 when the row you clicked is part of it, like **Ctrl+D** and the **Delete** key. On a row
-outside the selection they act on that row only.
+outside the selection they act on that row only. The menu always acts on entities: with a
+tile or an instance selected in the Scene view, only the
+[keys](index.md#keyboard-shortcuts) act on that tile or instance.
 
 ## Renaming
 
@@ -375,7 +377,8 @@ behind them:
   all read-only.
 - It cannot be renamed, deleted, duplicated, dragged, given children, set as the main
   camera, or saved into a bundle.
-- **Delete** on a selection that includes it removes only the other entities.
+- **Delete** and **Duplicate** on a selection that includes it act only on the other
+  entities.
 - It can be picked in the [Scene view](scene-view.md#selection) only while the camera is
   [detached](scene-view.md#detached-camera); otherwise select it here.
 
