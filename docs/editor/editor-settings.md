@@ -181,8 +181,6 @@ path.
 | `emsdk.path` | The Emscripten SDK override |
 | `export.default_dir` | The default export directory |
 | `editor.ui_scale` | The UI scale as a multiplier, `1.25` for 125% |
-| `project_builds` | Per project: compiler kit and parallel build jobs, keyed by the absolute path of its `project.yaml` |
-| `project_exports` | Per project and export mode: the last output directory used |
 | `ai_assistant` | The AI Chat's provider, model, approval mode, custom endpoints and limits |
 | `mcp_server` | The MCP server's `enabled`, `port` and `allow_changes` |
 | `debug_adapter` | The External Debugger's `enabled` and `port` |
@@ -191,22 +189,23 @@ API keys and the MCP token never go to `settings.yaml`. They are kept in `ai_key
 the same folder, obfuscated with a key derived from that folder's path, so the file does
 not work when copied to another machine.
 
-The per-project entries are keyed by path, so moving a project through **Save Project
-As** re-keys them and your toolchain choice follows the project on this machine.
+The compiler kit, the parallel build jobs and the last output directory of each export mode
+belong to one project on one machine. They are in the project's `.doriax/user/build.yaml`,
+which moves with the project and is not committed.
 
 !!! note "Build jobs are edited in the Export Window"
-    The parallel job count lives in the same `project_builds` entry as the compiler, but
-    it is edited in the Export Window's **Desktop** mode as **Build Jobs**. The value
-    applies to Play builds too. See
+    The parallel job count is stored with the compiler, but it is edited in the Export
+    Window's **Desktop** mode as **Build Jobs**. The value applies to Play builds too. See
     [Parallel builds](../manual/cpp-build-setup.md#parallel-builds).
 
 ## Migrating from older projects
 
 Editors before this dialog kept the compiler kit and job count in `project.yaml` as
 `cmakeCCompiler`, `cmakeCxxCompiler`, `cmakeGenerator` and `cmakeBuildJobs`. Opening such
-a project copies those values into `project_builds` once, and never over an entry this
-machine already has. The keys stay in the old file until the project is saved again, so
-an older editor can still read it.
+a project copies those values into its `.doriax/user/build.yaml` once, and never over values
+that are there. The keys stay in the old file until the project is saved again, so
+an older editor can still read it. Editors that kept them in `settings.yaml`, as
+`project_builds` and `project_exports`, are read the same way.
 
 ## See also
 
