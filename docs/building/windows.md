@@ -30,8 +30,9 @@ cmake --build build --config Release --target doriax-editor
 Visual Studio is a **multi-config** generator, so the resulting `doriax-editor`
 executable is placed under a configuration subdirectory such as `build/Release/`.
 
-The Windows runtime defaults to Direct3D 11 for standalone projects. You can request
-OpenGL Core instead with `-DGRAPHIC_BACKEND=glcore` when configuring a runtime build.
+The Windows runtime defaults to OpenGL Core for standalone projects. You can request
+Direct3D 11 with `-DGRAPHIC_BACKEND=d3d11`, or [Vulkan](#vulkan-backend), when configuring
+a runtime build.
 
 !!! tip "Faster builds with Ninja"
     If you have Ninja installed you can use it instead of the Visual Studio generator:
