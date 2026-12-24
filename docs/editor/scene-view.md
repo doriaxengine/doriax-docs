@@ -89,15 +89,17 @@ Drag from an empty spot to draw a selection box. It replaces the selection with 
 entities that fit entirely inside it.
 
 Clicks and the selection box skip hidden entities, those with **Visible** off on them or on
-a parent. Select them in the [Structure panel](structure.md).
+a parent, icons hidden in the [viewport settings](#viewport-settings), and disabled occluders.
+Select them in the [Structure panel](structure.md).
 
-With the camera inside an object, such as a room, a click picks what the room holds before
-the room itself.
+With the camera inside an object, such as a room, a click picks what the room holds. A click
+on one of its walls picks the room, not what is behind the wall.
 
 Selection respects the [Structure panel](structure.md#tree-marks-and-collapse) expand
 state: if the hit entity is under a **collapsed** parent, the editor selects that
-ancestor instead of the child. Expand the parent in Structure when you need to pick a
-specific child mesh or node (common with multi-node and animated models).
+ancestor instead of the child. The selection box does the same. Expand the parent in
+Structure when you need to pick a specific child mesh or node (common with multi-node and
+animated models).
 
 For fine-grained selection in dense scenes, use the **Structure panel** — clicking a
 row there selects the entity without needing to click through overlapping objects.
@@ -224,7 +226,8 @@ occluders, each point gets a small handle:
   handle to switch points.
 
 Standalone occluder entities (no sprite) are selected by clicking anywhere inside the
-polygon's bounds. See [2D Graphics — 2D shadows](../manual/2d-graphics.md#2d-shadows).
+polygon's bounds, while the occluder is enabled. See
+[2D Graphics — 2D shadows](../manual/2d-graphics.md#2d-shadows).
 
 ### 2D physics shapes
 
