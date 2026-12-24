@@ -85,6 +85,9 @@ tiled content that should sit flush without relying on the global grid.
 Click an entity in the viewport to select it; the Properties window updates
 immediately. Hold **Shift** and click to add more entities to the selection.
 
+Hidden entities (**Visible** off, on them or on a parent) are skipped by clicks and by the
+selection rectangle; select them in the [Structure panel](structure.md).
+
 Selection respects the [Structure panel](structure.md#tree-marks-and-collapse) expand
 state: if the hit entity is under a **collapsed** parent, the editor selects that
 visible ancestor instead of a hidden child. Expand the parent in Structure when you
