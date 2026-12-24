@@ -85,13 +85,23 @@ away. Until the whole animation ends:
 
 - An action that does not loop plays to its own end and keeps its last value there, even
   in a shorter frame.
-- A looping timed action or keyframe track repeats, also after its frame.
+- A looping timed action, sprite animation or keyframe track repeats, also after its frame.
 - A looping nested `Animation` repeats while its frame lasts and keeps the pose it has at
-  the end. Give its frame an explicit duration to choose how long: a walk of half a second
-  in a frame of four seconds plays eight times. In an auto frame, or one shorter than its
-  cycle, it plays once.
+  the end, what loops inside it included. Give its frame an explicit duration to choose how
+  long: a walk of half a second in a frame of four seconds plays eight times. In an auto
+  frame, or one shorter than its cycle, it plays once.
+- Particles have no pose to keep: inside a looping nested `Animation` they go on until the
+  whole animation ends.
 
-A later frame of the same channel takes the target over from an earlier one.
+Because the result stays, let only one action change each property of a target. Two frames
+that change the same one do not take turns:
+
+- Keyframe tracks are averaged by weight, with the value an earlier one kept too.
+- Between two timed actions, or two sprite animations, which one wins depends on the
+  order of their entities, not of their frames.
+- A keyframe track wins over a timed action.
+
+To move a target twice, put both moves in the keys of one track.
 
 ## Creating a clip
 
