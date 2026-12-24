@@ -310,6 +310,12 @@ menu bound to **Escape** works and no editor shortcut fires (see
 restored to the pre-play snapshot. Entities spawned by scripts during play are removed even
 if they never appeared in the Structure panel. Pending sprite frame selections from play are
 cleared so they cannot overwrite the restored texture rectangles after Stop.
+
+Play has undo steps of its own. While the scene runs, **Undo** takes back only what you
+changed since Play, and **Stop** drops those steps with the changes: **Undo** then goes on
+from the last change before Play. An entity you made while playing stays, so delete it if you
+do not want it.
+
 Use play mode for fast local iteration; export to a real build for platform-specific
 testing.
 
