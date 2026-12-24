@@ -123,9 +123,10 @@ The other way around, an entity of the scene can point at a member of an instanc
 action whose **Target** is one part of a character, an animation that plays an action
 from inside the bundle, or a script property. The reference is to that member of that one
 instance, nested instances included, and the scene file keeps it, so it is still set when
-the scene is opened again and in a build. In a build, an
-[On Demand](#instances-loaded-on-demand) instance is the exception: the reference starts
-empty. If the member is later removed from the bundle, set the reference again.
+the scene is opened again and in a build. An [On Demand](#instances-loaded-on-demand)
+instance is the exception: in Play and in a build its members are only made by
+`loadBundle`, and the reference does not point at them. If the member is later removed
+from the bundle, set the reference again.
 
 ## Adding and removing member entities
 
