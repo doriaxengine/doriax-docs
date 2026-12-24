@@ -373,18 +373,16 @@ leaving fullscreen restores the configured window size.
 
 **Save** (**Ctrl+S**) saves one thing: the script you last edited if the Code Editor had
 focus, otherwise the selected scene. **Save All** (**Ctrl+Shift+S**) saves every changed
-scene and script *and* writes `project.yaml`, which is what commits settings changes —
-the settings dialogs apply to the open project immediately but do not write the file
-themselves. **Save Project As** moves the project to another folder, taking its
-machine-local editor settings with it.
+scene and script *and* writes `project.yaml`. The settings dialogs write that file
+themselves when you press **OK**. **Save Project As** copies the project to another folder,
+with its machine-local editor settings, and goes on there; the old folder stays as it was.
+A temporary project is moved instead.
 
 Scenes, bundles, and `project.yaml` are written to a temporary file that then replaces the
 old one, so a save that fails (a full disk, a read-only folder) leaves the previous file
 intact.
 
 - Save scenes after structural edits (**Ctrl+S**).
-- Use **Save All** after changing project or export settings, so `project.yaml` is
-  written.
 - Keep generated export output outside the source project folder.
 - Commit human-authored files (scenes, scripts, assets) and `project.yaml`; the editor
   writes the `.gitignore` that excludes the rest — see

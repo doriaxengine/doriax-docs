@@ -43,9 +43,8 @@ The editor window is divided into a set of resizable panels:
 ![The View menu toggles each panel](../assets/screenshots/menu-view.png)
 
 **Save** writes the one thing you were last working on — the focused script or graph, or
-the selected scene. **Save All** writes every changed scene and script *and* `project.yaml`,
-which is how settings changes are committed to disk. On a project that has never been
-saved, both ask where the project should live first.
+the selected scene. **Save All** writes every changed scene and script *and* `project.yaml`.
+On a project that has never been saved, both ask where the project should live.
 
 **Empty Project Trash** permanently deletes the project's trashed files and asks for
 confirmation first. **Remove Scene from Project** drops a scene from the project, after

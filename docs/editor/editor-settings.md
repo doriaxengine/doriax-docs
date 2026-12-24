@@ -104,7 +104,7 @@ leaving the dialog. See [Building for HTML5](../building/html5.md) for installin
 
 ## AI
 
-Two collapsible sections: **AI Chat**, open by default, and **MCP Server** below it. The
+Two collapsible sections: **AI Chat**, and **MCP Server** below it, open by default. The
 chat's gear button, and its prompts to add a key, open the dialog on this tab.
 
 ![The AI tab of Editor Settings](../assets/screenshots/editor-settings-ai.png)

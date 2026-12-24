@@ -12,7 +12,7 @@ what each platform adds on top of that. Every value on this dialog is saved in
 Machine-specific settings — the compiler, the CMake and Emscripten paths, the default
 export folder — are **not** here. They live in [Editor Settings](editor-settings.md).
 
-The dialog is a modal with seven tabs and an **OK** / **Cancel** footer: nothing is
+The dialog is a modal with eight tabs and an **OK** / **Cancel** footer: nothing is
 written until you press OK. Settings that differ from their default show a small
 restore arrow next to the label; click it to put the default back. Hover the **(?)**
 marker at the end of a row for the setting's description.
@@ -463,8 +463,8 @@ Platforms tab keeps a clean file.
 
 Two things that used to live in `project.yaml` no longer do: the compiler kit
 (`cmakeCCompiler`, `cmakeCxxCompiler`, `cmakeGenerator`) and the parallel job count
-(`cmakeBuildJobs`). They are machine-specific, so they moved to the editor's
-`settings.yaml` — see [Editor Settings](editor-settings.md). Opening an older project
+(`cmakeBuildJobs`). They are machine-specific, so they moved to the project's
+`.doriax/user/build.yaml`, which is not committed. Opening an older project
 migrates those four values automatically, once, and never over settings the current
 machine already has.
 
