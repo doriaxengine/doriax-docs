@@ -22,8 +22,8 @@ It assumes you have done [First 3D Scene](first-3d-scene.md).
 
 ## 1. Create the project
 
-1. Choose **File → New Project**, then **File → Save All**. Name the scene `main` and save
-   the project in an empty directory.
+1. Choose **File → New Project**, then **File → Save All**. Save the project in an empty
+   directory and name the scene `main`.
 2. Copy a rigged glTF character with idle, walk and jump clips into the project. This
    tutorial uses `person.glb` from the
    [Character Control example](https://github.com/doriaxengine/charactercontrol), whose clips

@@ -23,9 +23,9 @@ By the end of this tutorial you will have:
 
 1. Open the editor and choose **File → New Project** to start with a fresh temporary
    project and its initial 3D scene.
-2. Choose **File → Save All**. The editor asks where the new scene goes — name it
-   `main` — and then where the project itself lives: enter a project name and select an
-   empty directory.
+2. Choose **File → Save All**. The editor asks where the project itself lives — enter a
+   project name and select an empty directory — and then where the scene goes: name it
+   `main`.
 
 ## 2. Set up the camera
 
@@ -50,7 +50,7 @@ lights come from **+ → Create entity → Light → Directional**, **Point**, o
 1. Select **Sun**.
 2. Change its **Direction** so shadows fall at a diagonal; it starts at
    `(-0.2, -0.5, 0.3)`.
-3. Set **Intensity** to `2.0` and choose a warm white **Color** (`1.0, 0.95, 0.8`).
+3. Set **Intensity** to `2.0` and choose a warm white **Color** (`255, 242, 204`).
 4. Keep **Shadows → Enabled** on so the model casts a shadow onto the floor.
 
 The scene's **Global Illumination** (select nothing to see the scene settings) starts
@@ -58,8 +58,8 @@ at an intensity of `0.2`, which keeps shadowed areas from going completely black
 
 ## 4. Import and place a model
 
-1. Copy a GLTF file into your project's `assets/` folder (or drag one from your OS
-   file manager into the Resources Browser).
+1. Copy a GLTF file into your project's folder (or drag one from your OS file manager
+   into the Resources Browser).
 2. In the **Resources Browser**, drag the GLTF file into the scene view — a Model
    entity is created automatically.
 3. Use the **Translate gizmo** (W) to move the model to the origin.

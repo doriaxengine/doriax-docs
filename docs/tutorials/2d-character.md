@@ -23,8 +23,8 @@ It assumes you have done [First 2D Scene](first-2d-scene.md).
 ## 1. Create the project
 
 1. Choose **File → New Project**, then **Scene → New Scene → 2D Scene**.
-2. Choose **File → Save All**. Name the scene `Level` and save the project in an empty
-   directory.
+2. Choose **File → Save All**. Save the project in an empty directory and name the scene
+   `Level`.
 3. In **Project → Project Settings → Canvas**, keep the canvas at `1280 × 720`.
 
 The level is 3200 points long, and the 2D physics world works at 64 points per meter, so a
@@ -37,7 +37,7 @@ Each block is a sprite with a static body:
 1. Choose **+ → Create entity → 2D → Sprite** and rename it.
 2. Set its **Position**, then its **Width** and **Height** under Sprite. Its **Pivot** stays
    on **Bottom Left**, so the position is the block's bottom-left corner. Pick a color with
-   **Base Color** under Mesh.
+   **Base Color**, in the **Material** of Submesh 0 under Mesh.
 3. Click **New component → 2D Physics Body**, keep the shape type on **Polygon** and click
    **Add Shape**. The box takes the size the sprite has at that moment, so set the size first.
    The body stays **Static**.

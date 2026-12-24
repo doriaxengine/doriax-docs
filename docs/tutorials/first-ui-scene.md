@@ -25,6 +25,9 @@ By the end of this tutorial you will have:
    (`main` or `level_01`).
 2. Choose **Scene → New Scene → UI Scene**.
 3. Save it as `scenes/hud.scene`.
+4. A scene's name is not its file name, and a new scene is called `New Scene`. With nothing
+   selected, rename this one to `HUD` in the Properties window, and the gameplay scene to
+   `Main`: scripts load a scene by its name.
 
 A new UI scene starts empty and draws through a built-in UI camera that frames the
 project's canvas.
@@ -70,7 +73,8 @@ Add a label inside the panel:
 
 1. Right-click the panel and choose **Create child → UI → Text**.
 2. Enable **Use Anchors** and set **Preset** to **Center**.
-3. Set **Text** to `Score: 1250`.
+3. Set **Text** to `Score: 1250` and, over a light panel, a dark **Color**: a new text is
+   white.
 
 Add a restart button:
 
@@ -182,7 +186,7 @@ If the UI is not visible:
   `addSceneLayer`, not `setScene`.
 - [ ] The canvas size and scaling mode are set correctly.
 - [ ] The UI scene camera is orthographic.
-- [ ] UI events are enabled on the scene (the scene's `enableUIEvents` setting).
+- [ ] No script turns off the UI events of the scene (`enableUIEvents`).
 
 ## 8. Next steps
 
