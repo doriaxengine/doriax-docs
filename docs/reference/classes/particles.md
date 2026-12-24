@@ -32,9 +32,9 @@ See [EntityHandle ownership](entityhandle.md#ownership-and-lifetime).
 | Type | Name | Default | Langs |
 | --- | --- | --- | --- |
 | unsigned int | [maxParticles](#maxparticles) | `100` | C++ \| Lua |
-| int | [rate](#rate) | `10` | C++ \| Lua |
-| int | [maxPerUpdate](#maxperupdate) | `10` | C++ \| Lua |
-| bool | [emitter](#emitter) | `true` | C++ \| Lua |
+| int | [rate](#rate) | `5` | C++ \| Lua |
+| int | [maxPerUpdate](#maxperupdate) | `100` | C++ \| Lua |
+| bool | [emitter](#emitter) | `false` | C++ \| Lua |
 | bool | [loop](#loop) | `true` | C++ \| Lua |
 | bool | [gpuEnabled](#gpuenabled) | `false` | C++ \| Lua |
 | int | [gpuMinParticles](#gpuminparticles) | `-1` | C++ \| Lua |
@@ -127,7 +127,7 @@ Caps the number of new particles spawned in a single update tick. Prevents a ver
 * *Setter*: void **setEmitter**(bool emitter)
 * *Getter*: bool **isEmitter**() const
 
-When `true`, the particle system actively spawns new particles at the configured [rate](#rate). Set to `false` to stop new emissions while allowing existing particles to finish their lifetime.
+When `true`, the particle system actively spawns new particles at the configured [rate](#rate). `start()` turns it on. Set to `false` to stop new emissions while allowing existing particles to finish their lifetime.
 
 ---
 
@@ -136,7 +136,7 @@ When `true`, the particle system actively spawns new particles at the configured
 * *Setter*: void **setLoop**(bool loop)
 * *Getter*: bool **isLoop**() const
 
-When `true`, the particle system restarts automatically after all particles have died. When `false`, the system stops after the first complete emission cycle.
+When `true`, emission never ends and the [bursts](#addburst-setbursts-clearbursts) repeat. When `false`, it ends once [maxParticles](#maxparticles) are alive or, with a [rate](#rate) of `0`, after the last burst; the action stops when the last particle dies.
 
 ---
 
@@ -378,7 +378,7 @@ Spawns particles on a flat circle in the XZ plane. `innerRadius` creates a ring.
 
 * void **setConePositionInitializer**(float angle, float height)
 
-Spawns particles inside a cone. `angle` is the half-angle of the cone (in degrees or radians depending on `Engine::useDegrees`), and `height` is its vertical extent.
+Spawns particles inside a cone. `angle` is the half-angle of the cone in degrees, and `height` is its vertical extent.
 
 ---
 
@@ -387,7 +387,7 @@ Spawns particles inside a cone. `angle` is the half-angle of the cone (in degree
 * void **setPositionModifier**(float fromTime, float toTime, Vector3 fromPosition, Vector3 toPosition)
 * void **setPositionModifier**(float fromTime, float toTime, Vector3 fromPosition, Vector3 toPosition, EaseType functionType)
 
-Adds a position offset over the particle's normalised lifetime (0 = birth, 1 = death). The `fromTime` and `toTime` values are in the `[0, 1]` range. An optional [EaseType](timedaction.md#easetype) controls interpolation.
+Moves the particle from one position to the other between `fromTime` and `toTime`, in **seconds** of its life, in place of its velocity. The other modifiers take their times the same way: before `fromTime` the particle keeps its value, and after `toTime` it keeps the last one. An optional [EaseType](timedaction.md#easetype) controls interpolation.
 
 ---
 
@@ -398,12 +398,12 @@ Adds a position offset over the particle's normalised lifetime (0 = birth, 1 = d
 * void **setBursts**(std::vector&lt;ParticleBurst&gt; bursts)
 * void **clearBursts**()
 
-Bursts spawn a fixed number of particles at a specific time (in seconds) during the emitter's cycle, independent of [rate](#rate). Useful for explosions.
+Bursts spawn a fixed number of particles at a specific time (in seconds) during the emitter's cycle, on top of the [rate](#rate). For a single explosion set the rate to `0`.
 
 === "C++"
     ```cpp
     Particles explosion(&scene);
-    explosion.setEmitter(false);
+    explosion.setRate(0);
     explosion.addBurst(0.0f, 50, 80);  // spawn 50–80 particles at t=0
     explosion.setLoop(false);
     explosion.start();
@@ -412,7 +412,7 @@ Bursts spawn a fixed number of particles at a specific time (in seconds) during 
 === "Lua"
     ```lua
     local explosion = Particles(scene)
-    explosion.emitter = false
+    explosion.rate = 0
     explosion:addBurst(0.0, 50, 80)
     explosion.loop = false
     explosion:start()
@@ -434,7 +434,7 @@ Sets the initial velocity (units per second) at birth. The range form picks a ra
 * void **setVelocityModifier**(float fromTime, float toTime, Vector3 fromVelocity, Vector3 toVelocity)
 * void **setVelocityModifier**(float fromTime, float toTime, Vector3 fromVelocity, Vector3 toVelocity, EaseType functionType)
 
-Interpolates the particle's velocity offset over its normalised lifetime. Times are in the `[0, 1]` range.
+Interpolates the particle's velocity between two times of its life, in seconds.
 
 ---
 
@@ -452,7 +452,7 @@ Sets a constant per-particle acceleration (like gravity) applied from birth. Use
 * void **setAccelerationModifier**(float fromTime, float toTime, Vector3 fromAcceleration, Vector3 toAcceleration)
 * void **setAccelerationModifier**(float fromTime, float toTime, Vector3 fromAcceleration, Vector3 toAcceleration, EaseType functionType)
 
-Animates the per-particle acceleration offset over its normalised lifetime.
+Interpolates the particle's acceleration between two times of its life, in seconds.
 
 ---
 
@@ -470,7 +470,7 @@ Sets the particle's initial linear-space RGB colour. The range form randomises c
 * void **setColorModifier**(float fromTime, float toTime, Vector3 fromColor, Vector3 toColor)
 * void **setColorModifier**(float fromTime, float toTime, Vector3 fromColor, Vector3 toColor, EaseType functionType)
 
-Lerps colour over the particle's normalised lifetime. Times are in `[0, 1]`.
+Interpolates the colour between two times of the particle's life, in seconds.
 
 ---
 
@@ -513,7 +513,7 @@ Sets the initial opacity for each particle. `1.0` = fully opaque, `0.0` = invisi
 * void **setAlphaModifier**(float fromTime, float toTime, float fromAlpha, float toAlpha)
 * void **setAlphaModifier**(float fromTime, float toTime, float fromAlpha, float toAlpha, EaseType functionType)
 
-Animates opacity over the particle's normalised lifetime. For a fade-out effect, use `fromTime=0, toTime=1, fromAlpha=1, toAlpha=0`.
+Interpolates the opacity between two times of the particle's life, in seconds. To fade out a particle that lives 2 seconds, use `fromTime=0, toTime=2, fromAlpha=1, toAlpha=0`.
 
 ---
 
@@ -522,7 +522,7 @@ Animates opacity over the particle's normalised lifetime. For a fade-out effect,
 * void **setSizeInitializer**(float size)
 * void **setSizeInitializer**(float minSize, float maxSize)
 
-Sets the initial uniform size of each particle in world units.
+Sets the initial uniform size of each particle in world units. The graphics driver limits how many pixels a point can have on the screen, often 255 or 2048 but sometimes less, so large point particles stop growing near the camera.
 
 ---
 
@@ -531,7 +531,7 @@ Sets the initial uniform size of each particle in world units.
 * void **setSizeModifier**(float fromTime, float toTime, float fromSize, float toSize)
 * void **setSizeModifier**(float fromTime, float toTime, float fromSize, float toSize, EaseType functionType)
 
-Animates particle size over its normalised lifetime.
+Interpolates the size between two times of the particle's life, in seconds.
 
 ---
 
@@ -613,4 +613,4 @@ Sets the initial scale at birth. Use the `Vector3` overload for non-uniform scal
 * void **setScaleModifier**(float fromTime, float toTime, Vector3 fromScale, Vector3 toScale)
 * void **setScaleModifier**(float fromTime, float toTime, Vector3 fromScale, Vector3 toScale, EaseType functionType)
 
-Animates the particle's scale over its normalised lifetime. Useful for particles that shrink as they die.
+Interpolates the particle's scale between two times of its life, in seconds. Useful for particles that shrink as they die.

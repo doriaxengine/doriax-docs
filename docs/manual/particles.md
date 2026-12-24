@@ -4,8 +4,10 @@ description: Particle systems in Doriax — emitters, initializers, modifiers, b
 
 # Particles
 
-Doriax includes a CPU-simulated particle system for effects such as fire, smoke, sparks,
-rain, explosions, and magic. A particle system has two parts:
+Doriax includes a particle system for effects such as fire, smoke, sparks, rain, explosions,
+and magic. The CPU simulates it, or partly the GPU with
+[gpuEnabled](../reference/classes/particles.md#gpuenabled) set in a script. A particle system
+has two parts:
 
 | Part | Role |
 | --- | --- |
@@ -18,7 +20,7 @@ at the render target with `setTarget`, configure, and `start()`.
 ## Creating particles in the editor
 
 In the **Structure panel**, right-click a render-target entity (such as a Points entity)
-and choose **Create → Particles**. The editor creates an entity with `ActionComponent` +
+and choose **Create child → Particles**. The editor creates an entity with `ActionComponent` +
 `ParticlesComponent` and wires its action target to the parent. Tune emission settings in
 the **Properties window**.
 
@@ -42,7 +44,7 @@ the **Properties window**.
     particles:setSpherePositionInitializer(0.5)                 -- emit within a sphere
     particles:setVelocityInitializer(Vector3(-1, 2, -1), Vector3(1, 4, 1))
     particles:setAccelerationInitializer(Vector3(0, -9.8, 0))   -- gravity
-    particles:setSizeInitializer(10, 30)
+    particles:setSizeInitializer(0.1, 0.3)                      -- units of the scene
 
     -- Fade out between 1s and 2s of each particle's life
     particles:setAlphaModifier(1.0, 2.0, 1.0, 0.0)
@@ -66,7 +68,7 @@ the **Properties window**.
     particles.setSpherePositionInitializer(0.5f);
     particles.setVelocityInitializer(Vector3(-1, 2, -1), Vector3(1, 4, 1));
     particles.setAccelerationInitializer(Vector3(0, -9.8f, 0));
-    particles.setSizeInitializer(10.0f, 30.0f);
+    particles.setSizeInitializer(0.1f, 0.3f);
     particles.setAlphaModifier(1.0f, 2.0f, 1.0f, 0.0f);
 
     particles.start();
