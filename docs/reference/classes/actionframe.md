@@ -19,4 +19,5 @@ description: ActionFrame API reference (C++ and Lua).
 `duration` is how long the frame lasts, in seconds. A value of `0` (the default) means
 **auto**: the frame follows the action's own duration — a `SpriteAnimation` lasts as
 long as its frame sequence, a `TimedAction` uses its duration, a nested `Animation`
-its own total length.
+its own total length. A looping `Animation` in a frame longer than one cycle
+repeats until the frame ends.

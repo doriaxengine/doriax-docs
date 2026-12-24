@@ -78,6 +78,21 @@ back and forth, use the checkbox next to **Duration** in the Properties window
 resolved duration read-only; unchecking freezes the current resolved value as an
 editable number.
 
+### When a frame ends
+
+The end of a frame sets how long the animation is; it does not take the action's result
+away. Until the whole animation ends:
+
+- An action that does not loop plays to its own end and keeps its last value there, even
+  in a shorter frame.
+- A looping timed action or keyframe track repeats, also after its frame.
+- A looping nested `Animation` repeats while its frame lasts and keeps the pose it has at
+  the end. Give its frame an explicit duration to choose how long: a walk of half a second
+  in a frame of four seconds plays eight times. In an auto frame, or one shorter than its
+  cycle, it plays once.
+
+A later frame of the same channel takes the target over from an earlier one.
+
 ## Creating a clip
 
 1. In the **Structure panel**, create an **Animation** entity (**Create entity →
