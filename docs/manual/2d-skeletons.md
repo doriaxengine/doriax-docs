@@ -155,8 +155,11 @@ it. A part marked **Kinematic** follows the animation in every mode: with the pe
 a powered ragdoll stays up and only its limbs react. Under a part that falls, a kinematic part
 holds where the animation puts it, so a hand on a ledge stays and the body hangs from it.
 A part switched to kinematic while the ragdoll falls holds where it is until the animation moves
-it. **Friction** under Joints is the torque the joints resist turning with, which keeps a limp
-ragdoll from flopping.
+it. The parts stay on their joints: one that a hard hit or a fast kinematic part leaves behind is
+put back on its joint after the step, past anything in the way, so a character swung around by an
+arm does not come apart. Two kinematic parts further apart than the bones between them reach
+still leave a joint open. **Friction** under Joints is the torque the joints resist turning
+with, which keeps a limp ragdoll from flopping.
 
 The parts of one ragdoll never collide with each other, and collide with the rest of the world
 by its category and mask bits, set from code or in the scene file. They raise no contact or

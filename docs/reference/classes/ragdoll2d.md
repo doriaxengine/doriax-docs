@@ -158,7 +158,8 @@ Replaces the parts with a capsule along every named bone under the entity. Bones
 A kinematic part follows the animation in every mode, as a pelvis that keeps a hit character up.
 Under a part that falls it holds where the animation puts it, the bodies above it taken at their
 animated pose, so a hand on a ledge stays and the body hangs from it. Switched while the ragdoll
-falls, it holds where it is until the animation moves it.
+falls, it holds where it is until the animation moves it. However fast it moves, the other parts
+stay on their joints: one left behind is put back on its joint after the step.
 
 ---
 
