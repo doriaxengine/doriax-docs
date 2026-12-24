@@ -398,8 +398,8 @@ the same counters over a measured run.
 
     ```cpp
     const Engine::FrameStats& stats = Engine::getFrameStats();
-    Log::info("draws %u  tris %llu", stats.drawCalls,
-              (unsigned long long)stats.triangles);
+    Log::print("draws %u  tris %llu", stats.drawCalls,
+               (unsigned long long)stats.triangles);
     ```
 
 ---

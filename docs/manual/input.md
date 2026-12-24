@@ -516,8 +516,8 @@ input:
 === "C++"
 
     ```cpp
-    System::showVirtualKeyboard();   // text argument defaults to L""
-    System::hideVirtualKeyboard();
+    System::instance().showVirtualKeyboard();   // text argument defaults to L""
+    System::instance().hideVirtualKeyboard();
     ```
 
 A tap on a [TextEdit](../reference/classes/textedit.md) opens the keyboard. It closes when

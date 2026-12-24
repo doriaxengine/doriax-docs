@@ -35,7 +35,7 @@ Converts a linear colour to sRGB display-encoded space. Use this when you need t
 === "C++"
     ```cpp
     // Convert the material base colour to sRGB for display
-    Vector3 displayColor = Color::linearTosRGB(material.baseColorFactor);
+    Vector4 displayColor = Color::linearTosRGB(material.baseColorFactor);
     ```
 
 === "Lua"

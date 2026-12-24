@@ -87,7 +87,7 @@ Logs a `VERBOSE`-level message. Typically compiled out in release; use for high-
 === "C++"
 
     ```cpp
-    Log::verbose("Frame %d: entity count = %zu", frame, scene.getEntityCount());
+    Log::verbose("Frame %d: entity count = %zu", frame, scene.getEntityList().size());
     ```
 
 === "Lua"

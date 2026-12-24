@@ -96,7 +96,7 @@ The `Body2D` overloads exist only when the build has 2D physics, and the `Body3D
     Ray ray = camera.screenToRay(mouseX, mouseY);
     RayReturn hit = ray.intersects(scene, RayFilter::BODY_3D, entity);
     if (hit) {
-        Log::print("Hit body at distance: " + std::to_string(hit.distance));
+        Log::print("Hit body at distance: %f", hit.distance);
     }
 
     // Ignore several bodies
