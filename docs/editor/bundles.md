@@ -128,6 +128,18 @@ instance is the exception: in Play and in a build its members are only made by
 `loadBundle`, and the reference starts empty. If the member is later removed
 from the bundle, set the reference again.
 
+### Textures that show a camera
+
+A texture of a member can
+[use a camera as its source](../manual/rendering-pipeline.md#framebuffers-and-render-to-texture).
+When that camera is a member of the same bundle, the link is shared like any reference
+inside the bundle and each instance shows its own camera, in the editor and in a build,
+also an instance made while running. A camera outside the bundle is one camera of the
+scene, and every instance placed there shows it.
+
+A bundle from v0.8.5 keeps the id it saved for a camera of its own, which may be no camera
+now: choose the camera on the texture again.
+
 ## Adding and removing member entities
 
 Right-click entities in the Structure panel to change what belongs to the bundle:
@@ -271,9 +283,11 @@ Some limits:
 - Entities you placed under a member, rather than under the root, go with the members and do
   not come back with `loadBundle`; the export skips them and warns. Put them under the root, or
   add them to the bundle.
-- A camera render-to-texture link with a member at either end is not set up, and a main camera
-  that is a member leaves the scene on its default camera; the export warns about both. Set
-  them from a script once the instance is loaded, for example with `scene->setCamera(camera)`.
+- A camera render-to-texture link between the scene and a member is not set up, and a main
+  camera that is a member leaves the scene on its default camera; the export warns about both.
+  Set them from a script once the instance is loaded, for example with
+  `scene->setCamera(camera)`. A link between two members
+  [comes with the bundle](#textures-that-show-a-camera).
 - The option counts on an instance placed directly in a scene. One nested in another bundle
   comes and goes with the bundle that holds it.
 
