@@ -137,8 +137,10 @@ inside the bundle and each instance shows its own camera, in the editor and in a
 also an instance made while running. A camera outside the bundle is one camera of the
 scene, and every instance placed there shows it.
 
-A bundle from v0.8.5 keeps the id it saved for a camera of its own, which may be no camera
-now: choose the camera on the texture again.
+Bundle the camera and its texture together. When the camera is
+[added](#adding-and-removing-member-entities) to a bundle that already has the texture, every
+instance keeps showing that first camera: clear the texture and choose the camera again. A
+bundle from v0.8.5 with both needs the same, since it saved an id that may be no camera now.
 
 ## Adding and removing member entities
 
