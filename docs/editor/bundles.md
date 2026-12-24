@@ -117,6 +117,15 @@ Per-instance references are not yet persisted across scene reloads: unless the
 component is a local override (**Make Unique**), the field comes back as **None**
 when the scene is reopened and needs to be reassigned.
 
+### References to a member from the scene
+
+The other way around, an entity of the scene can point at a member of an instance: an
+action whose **Target** is one part of a character, an animation that plays an action
+from inside the bundle, or a script property. The reference is to that member of that one
+instance, nested instances included, and the scene file keeps it, so it is still set when
+the scene is opened again and in a build. If the member is later removed from the bundle,
+set the reference again.
+
 ## Adding and removing member entities
 
 Right-click entities in the Structure panel to change what belongs to the bundle:
