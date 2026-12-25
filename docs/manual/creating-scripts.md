@@ -409,7 +409,7 @@ Register events inside `init()` so `self` and resolved references are ready.
 ### Cleanup
 
 `LuaBinding::cleanupLuaScripts(scene)` runs on scene unload, and
-`cleanupLuaScripts(scene, entity)` for each entity `destroyBundle` removes:
+`cleanupLuaScripts(scene, entity)` for each entity destroyed:
 
 1. Remove all `FunctionSubscribe` callbacks whose tag contains the script instance
    address (`Engine::removeSubscriptionsByTag` and `Scene::removeSubscriptionsByTag`).
@@ -519,6 +519,10 @@ its entry is disabled, and deleted when the scene unloads or
 [`destroyBundle`](../reference/classes/bundlemanager.md#destroybundle) removes the instance.
 A script that destroys its own bundle is therefore deleted during that call: return right
 after it without touching a member.
+
+`destroyEntity` ends the events of the entity's scripts at once, as removing its
+`ScriptComponent` does, but does not delete the object of a C++ script. Spawn what comes and
+goes, such as bullets, from a bundle.
 
 ## Property sync at runtime
 

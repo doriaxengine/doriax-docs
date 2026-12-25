@@ -273,9 +273,9 @@ function MenuButton:onPress()
 end
 ```
 
-Cleanup is also automatic in Lua: when the scene unloads, or `destroyBundle` removes the
-script's entity, all subscriptions tagged with the script instance are removed — there is
-no `UNREGISTER_*` to call.
+Cleanup is also automatic in Lua: when the scene unloads, or the script's entity is
+destroyed, all subscriptions tagged with the script instance are removed — there is no
+`UNREGISTER_*` to call.
 
 ### Physics event (Lua)
 
@@ -430,6 +430,7 @@ curves by subscribing to an `Ease` instance.
 | --- | --- |
 | C++ script destructor | Call matching `UNREGISTER_*` macros |
 | Lua script unload | `cleanupLuaScripts` removes tags containing instance pointer |
+| Entity destroyed | The events of its C++ and Lua scripts end |
 | Bundle instance destroyed | `destroyBundle` stops its C++ and Lua scripts as a scene unload does |
 | Scene unload | `Scene::removeSubscriptionsByTag`, including the `PhysicsSystem` events |
 | Component callbacks | `Engine::clearComponentSubscriptions(scene)` |
