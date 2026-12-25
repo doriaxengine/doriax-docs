@@ -8,7 +8,7 @@ Doriax ships with a complete visual editor built for creators. Design scenes, wr
 code, animate characters, manage resources, and test your game from one unified
 environment.
 
-![Doriax editor with a 3D pirate adventure scene](../assets/screenshots/editor-pirate-adventure.png)
+![Doriax editor with a 3D scene of an alley at night](../assets/screenshots/editor-night-alley.png)
 
 ## Core panels
 

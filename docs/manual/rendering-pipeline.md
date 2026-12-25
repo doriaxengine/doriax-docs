@@ -286,7 +286,7 @@ contribution — ambient light is never shadowed. See
 
 ## Fog
 
-![Linear fog fading distant houses, with the FogComponent settings](../assets/screenshots/editor-fog.png)
+![Linear fog fading a distant castle and cliffs, with the FogComponent settings](../assets/screenshots/editor-fog.png)
 
 The [Fog](../reference/classes/fog.md) component supports three distance models.
 

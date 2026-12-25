@@ -368,6 +368,8 @@ becomes a field here.
 See [Custom Shaders](custom-shaders.md) for the full workflow, scene defaults and
 post-process passes.
 
+![The Post-processing section with one pass and its parameters](../assets/screenshots/properties-postprocess.png)
+
 ## Sky component
 
 The **Sky** component controls the scene cubemap background and the IBL environment:

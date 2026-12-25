@@ -8,7 +8,7 @@ Doriax renders large outdoor landscapes with a heightmap-based `Terrain` object.
 terrain is a continuous-LOD quadtree, so the polygon count on screen stays roughly
 constant regardless of terrain size, with detail concentrated near the camera.
 
-![A rainforest terrain with PBR layers, foliage, and a river](../assets/screenshots/editor-rainforest.png)
+![A cove terrain with grass, soil and rock layers, foliage, and the sea](../assets/screenshots/editor-cove.png)
 
 ## Terrain anatomy
 

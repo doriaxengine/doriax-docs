@@ -100,7 +100,7 @@ and efficient open-source game engine with an integrated editor for creating 2D 
 
 ## The editor
 
-![Doriax editor with a 3D pirate adventure scene](assets/screenshots/editor-pirate-adventure.png)
+![Doriax editor with a 3D scene of an alley at night](assets/screenshots/editor-night-alley.png)
 
 Doriax ships with a complete visual editor: design scenes, edit 2D tilemaps, animate
 characters, write code, and test your game in play mode — all from one unified
