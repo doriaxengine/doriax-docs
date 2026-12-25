@@ -33,7 +33,7 @@ The editor window is divided into a set of resizable panels:
 | Menu | Contents |
 | --- | --- |
 | **File** | New Project, Open Project (**Ctrl+O**), Recent Projects, Save (**Ctrl+S**), Save All (**Ctrl+Shift+S**), Save Project As, Export Project, Exit |
-| **Edit** | [Search](#search-everywhere) (**Ctrl+K**), Undo, Redo, Duplicate, Delete, and [Editor Settings](editor-settings.md) |
+| **Edit** | [Search](#search) (**Ctrl+K**), Undo, Redo, Duplicate, Delete, and [Editor Settings](editor-settings.md) |
 | **View** | Show or hide each panel, Detachable Windows, Reset Layout |
 | **Project** | [Project Settings](project-settings.md), Manage Scenes, Bundles, Reload Plugins, Empty Project Trash |
 | **Scene** | New Scene (3D / 2D / UI), Run, [Debug](code-editor.md#debugging-scripts), Pause, Resume, Stop, [Detach Camera](scene-view.md#detached-camera), [Full Screen](scene-view.md#full-screen), Remove Scene from Project |
@@ -50,9 +50,9 @@ On a project that has never been saved, both ask where the project should live.
 confirmation first. **Remove Scene from Project** drops a scene from the project, after
 offering to save it if it has unsaved changes.
 
-## Search Everywhere
+## Search
 
-Press **Ctrl+K** or choose **Edit → Search** to open **Search Everywhere**.
+Press **Ctrl+K** or choose **Edit → Search** to open the search window.
 Start typing, then choose a filter to narrow the results. For example, search for
 `LightComponent` and select **Components** to find the entities that use it, or
 select **Engine** to find its definition in the SDK.
@@ -64,7 +64,7 @@ select **Engine** to find its definition in the SDK.
 | **Entities** and **Components** | Entities in open scenes and the components attached to them |
 | **Text** | Matching lines in project files, including unsaved edits in the [Code Editor](code-editor.md) |
 | **Engine** | File paths and matching lines in the engine SDK, excluding `libs` and `workspaces` |
-| **Commands** | Enabled menu commands, including those added by plugins |
+| **Commands** | Enabled menu commands by name or shortcut, including those added by plugins |
 
 Use **↑** and **↓** to select a match while you keep typing. Press **Enter** or
 double-click to open the selection or run a command. A text match opens at the
@@ -140,7 +140,7 @@ shortcuts use **Command** instead of Ctrl.
 
 | Shortcut | Action |
 | --- | --- |
-| **Ctrl+K** | Open [Search Everywhere](#search-everywhere) |
+| **Ctrl+K** | Open [Search](#search) |
 | **Ctrl+F** | [Search project files](resources.md#search-in-resources) when Resources has focus |
 | **Ctrl+O** | Open project |
 | **Ctrl+S** | Save the current scene or script |

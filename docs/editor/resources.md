@@ -29,8 +29,8 @@ folders contain `player.png`, try `sprites/player.png` to narrow the list.
 - Press **Esc** or click **×** to close the search and return to the folder you
   were browsing.
 
-For file contents, scenes, entities, components, or editor commands, use
-[Search Everywhere](index.md#search-everywhere) (**Ctrl+K**).
+For file contents, scenes, entities, components, or editor commands, use the
+editor's [Search](index.md#search) (**Ctrl+K**).
 
 ## Supported resource types
 
