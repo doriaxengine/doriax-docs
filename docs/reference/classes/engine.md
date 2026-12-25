@@ -503,7 +503,7 @@ Use `CAPTURED` for first-person cameras, free-look controls, and any interaction
     ```
 
 !!! note
-    `CONFINED` needs cursor confinement from the platform (desktop GLFW 3.4+); where it isn't available it falls back to `NORMAL`. Browser builds implement `CAPTURED` with the Pointer Lock API, so it may only take effect after a user gesture such as a click.
+    `CONFINED` works on Windows and Linux; macOS, browsers and mobile fall back to `NORMAL`. Browser builds implement `CAPTURED` with the Pointer Lock API, so it may only take effect after a user gesture such as a click.
 
 ---
 
@@ -670,7 +670,7 @@ Returns the size [Integer Scale](#integerscalerendersize) renders the main scene
 
 Sets the mouse position in logical canvas coordinates and updates `Input.getMousePosition()`.
 
-On desktop GLFW builds this also moves the OS cursor. On platforms that do not expose cursor warping, the engine still updates its internal input position, and the next real mouse event may replace it with the platform-reported position.
+On desktop builds this also moves the OS cursor. On platforms that do not expose cursor warping, the engine still updates its internal input position, and the next real mouse event may replace it with the platform-reported position.
 
 === "Lua"
 

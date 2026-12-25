@@ -174,7 +174,7 @@ To place the cursor manually, pass logical canvas coordinates:
     );
     ```
 
-Desktop GLFW builds also move the OS cursor. On platforms that do not expose cursor warping, the engine updates its internal input position and the next real mouse event may replace it.
+Desktop builds also move the OS cursor. On platforms that do not expose cursor warping, the engine updates its internal input position and the next real mouse event may replace it.
 
 ### Mouse button constants
 

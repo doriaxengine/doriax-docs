@@ -8,7 +8,6 @@ description: Build Doriax from source on Windows.
 
 - [CMake](https://cmake.org/download/) 3.20 or newer, added to `PATH`
 - **Visual Studio 2022** with Desktop development with C++
-- [GLFW](https://www.glfw.org/) 3.4 development package, or SDL2 if building with `-DAPI_BACKEND=sdl`
 - Python 3 for generated editor API suggestion files
 
 ## 2. Clone the repository

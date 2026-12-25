@@ -41,7 +41,7 @@ Each target platform provides its own concrete `System` subclass; the engine inj
 | bool | [isTouchDevice](#istouchdevice) | C++ \| Lua |
 | std::string | [getSystemLanguage](#getsystemlanguage) | C++ \| Lua |
 | void | [showVirtualKeyboard](#showvirtualkeyboard) | C++ \| Lua |
-| void | [hideVirtualKeyboard](#showvirtualkeyboard) | C++ \| Lua |
+| void | [hideVirtualKeyboard](#hidevirtualkeyboard) | C++ \| Lua |
 | void | [setClipboardText](#setclipboardtext-getclipboardtext) | C++ \| Lua |
 | std::string | [getClipboardText](#setclipboardtext-getclipboardtext) | C++ \| Lua |
 | bool | [isFullscreen](#isfullscreen-requestfullscreen-exitfullscreen) | C++ \| Lua |
@@ -187,8 +187,9 @@ Use it while the player has not picked a language in the game, and keep that pic
 ### showVirtualKeyboard
 
 * `virtual void showVirtualKeyboard(std::wstring text = L"")`
+* `void showVirtualKeyboard(const std::string& text)`
 
-Displays the platform's on-screen keyboard with `text` as the initial input buffer. Has no effect on desktop platforms. On iOS/Android, raises the software keyboard and fires `Engine::onCharInput` for each key typed.
+Displays the platform's on-screen keyboard with `text` as the initial input buffer, which Lua always passes: `""` for none. Has no effect on desktop platforms. On iOS/Android, raises the software keyboard and fires `Engine::onCharInput` for each key typed.
 
 === "C++"
 
@@ -201,6 +202,14 @@ Displays the platform's on-screen keyboard with `text` as the initial input buff
     ```lua
     System.showVirtualKeyboard("Enter name")
     ```
+
+---
+
+### hideVirtualKeyboard
+
+* `virtual void hideVirtualKeyboard()`
+
+Hides the on-screen keyboard.
 
 ---
 
@@ -284,7 +293,7 @@ Control the OS window of desktop builds at runtime. `maximizeWindow()`/`restoreW
 
 Note that `setWindowSize()` takes *window* coordinates while [getScreenWidth/getScreenHeight](#getscreenwidth-getscreenheight) report *framebuffer* pixels — on HiDPI/scaled displays these differ by the content scale, so the two do not round-trip 1:1.
 
-Platform support: fully implemented on GLFW-based desktop builds (generated desktop projects and Linux exports). Windows/macOS Sokol exports support only `setWindowTitle()` — the other calls are no-ops there. On web, `setWindowTitle()` sets the browser tab title and the rest are no-ops. All are no-ops on mobile.
+Platform support: Windows, macOS and Linux builds have all of them. On web, `setWindowTitle()` sets the browser tab title and the rest are no-ops. All are no-ops on mobile.
 
 === "C++"
 

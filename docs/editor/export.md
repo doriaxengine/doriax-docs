@@ -631,8 +631,7 @@ Desktop and Web modes run the Linux/Windows/macOS and Emscripten toolchains for 
 ## VSync in desktop exports
 
 The project-level **VSync** option is written into exported desktop CMake projects.
-With VSync disabled, Linux GLFW, Windows/Linux Sokol OpenGL, and Windows Direct3D 11
-builds use swap interval `0`. Vulkan builds prefer Immediate presentation, use Mailbox
+With VSync disabled, OpenGL and Direct3D 11 builds use swap interval `0`. Vulkan builds prefer Immediate presentation, use Mailbox
 when Immediate is unavailable, and fall back to the always-supported FIFO mode when
 required by the driver or surface.
 
@@ -649,10 +648,9 @@ skipped and gamepads are released and not read.
 ## Window settings in desktop exports
 
 The project-level **Window** settings (mode, size, resizable, title) are written into
-exported desktop CMake projects the same way. Linux GLFW builds honor all of them.
-Windows and macOS Sokol builds honor the size, title, and fullscreen mode, but have no
-maximized or non-resizable window support. Web, Android, and iOS exports ignore window
-settings entirely — the game always fills the browser canvas or the device screen. See
+exported desktop CMake projects the same way, and Linux, Windows and macOS builds honor all
+of them. Web, Android, and iOS exports ignore window settings entirely — the game always
+fills the browser canvas or the device screen. See
 [Project Workflow — Window](project-workflow.md#window) for the full behavior table.
 
 ## Exporting from the command line

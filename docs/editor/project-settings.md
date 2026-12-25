@@ -129,7 +129,7 @@ Controls the OS window desktop builds create at startup.
 | --- | --- | --- |
 | **Window Mode** | Windowed | Initial window state: `Windowed`, `Maximized`, or `Fullscreen` |
 | **Window Width / Height** | Canvas size | Initial window size in pixels, and the size restored when leaving fullscreen |
-| **Window Resizable** | Enabled | Whether the player can resize the window. Exported Windows and macOS builds are always resizable |
+| **Window Resizable** | Enabled | Whether the player can resize the window |
 | **Window Title** | Project name | Title-bar text; leave empty to use the project name |
 | **Icon** | None | Application icon for Windows and Linux builds. Square PNG, 256×256 or larger recommended |
 | **VSync** | Enabled | Synchronize Play mode and supported desktop builds to the display refresh rate |

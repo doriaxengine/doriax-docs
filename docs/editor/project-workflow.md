@@ -309,8 +309,7 @@ projects without the field default to enabled.
 | Runtime path | VSync off behavior |
 | --- | --- |
 | Editor Play mode | Uncaps the editor render loop while a scene is running; editing frames follow **Editor Settings → Editor VSync** instead |
-| Generated standalone GLFW build | Uses swap interval `0` |
-| Exported Linux GLFW, Windows/Linux Sokol OpenGL, or Windows Direct3D 11 build | Uses swap interval `0` |
+| Debug Scene, and exported OpenGL or Direct3D 11 builds | Uses swap interval `0` |
 | Exported Vulkan build | Prefers Immediate presentation, then Mailbox; falls back to FIFO if neither is supported by the system |
 | Exported macOS Metal build | Remains synchronized; the generated CMake project prints a warning |
 
@@ -348,7 +347,7 @@ create at startup:
 | **Window Width / Height** | Canvas size | Initial window size in pixels, and the size restored when leaving fullscreen |
 | **Window Resizable** | Enabled | Whether the player can resize the window |
 | **Window Title** | Project name | Title-bar text; leave empty to use the project name |
-| **Icon** | None | Application icon for desktop builds — see [Project Settings → Window](project-settings.md#window) |
+| **Icon** | None | Application icon for Windows and Linux builds — see [Project Settings → Window](project-settings.md#window) |
 
 The values are saved as `windowMode`, `windowWidth`, `windowHeight`,
 `windowResizable`, and `windowTitle` in `project.yaml` and travel with the project.
@@ -363,9 +362,7 @@ leaving fullscreen restores the configured window size.
 | Runtime path | Behavior |
 | --- | --- |
 | Editor Play mode | Not affected — Play renders inside the editor viewport |
-| Generated standalone GLFW build | All settings honored |
-| Exported Linux GLFW build | All settings honored |
-| Exported Windows/macOS Sokol build | Size, title, and fullscreen honored; `Maximized` falls back to windowed and the window is always resizable |
+| Debug Scene, and exported Linux, Windows and macOS builds | All settings honored |
 | Exported macOS Xcode (apple backend) build | Uses the storyboard-defined window; project window settings are not applied |
 | Web, Android, iOS | Ignored — the game always fills the browser canvas or the device screen |
 
