@@ -216,6 +216,8 @@ return Door
 | `options` | No | List of names, which makes an `int` or `string` property a [dropdown](#lua-dropdowns-and-buttons) |
 | `button` | No | `true` makes it a [button](#lua-dropdowns-and-buttons) that calls the function `name`; it needs no `type` |
 
+The default of a vector or a color is `Vector3(0, 1, 0)`, or just its numbers: `{ 0, 1, 0 }`.
+
 ### Supported Lua type strings
 
 | Lua `type` value | Stored `ScriptPropertyType` |
