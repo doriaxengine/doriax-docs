@@ -263,10 +263,13 @@ with a download icon beside its name. The members come and go with
     ```
 
 With [async loading](../manual/threading-and-async-loading.md) on, the members' models and
-textures load on worker threads, so the game keeps running while they appear. To have them
-ready when `loadBundle` runs, start loading the files earlier with
+textures load on worker threads, so the game keeps running while they appear. A body whose
+shape comes from a model or a height map waits for that file too, so a character put on the
+region at once can fall through its ground. To have everything ready when `loadBundle` runs,
+start loading the files earlier with
 [`BundleManager::preloadBundle`](../reference/classes/bundlemanager.md#preloadbundle-getpreloadprogress-cancelpreload),
-for example from a larger distance; the instance then only builds its entities. Preloading
+for example from a larger distance; once its progress is `1`, the instance only builds its
+entities, and its ground holds from the first physics step. Preloading
 the scene does not load them: an on-demand instance's files are left out of
 [`preloadScene`](../reference/classes/scenemanager.md#preloadscene-getpreloadprogress-cancelpreload).
 

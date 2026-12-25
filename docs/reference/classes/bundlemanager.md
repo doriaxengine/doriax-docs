@@ -246,7 +246,9 @@ entity that is not an on-demand instance or whose bundle is not registered. `unl
 stops the members' scripts and removes them with anything parented under them since; the
 root, its components, its own scripts and the children its scene gave it stay, so the
 instance can be loaded again. `isBundleLoaded` answers whether the members are there: always
-for an instance placed without On Demand or spawned with `createBundle`.
+for an instance placed without On Demand or spawned with `createBundle`. Their models,
+textures and the bodies made from them can still be loading, unless the bundle was
+[preloaded](#preloadbundle-getpreloadprogress-cancelpreload).
 
 [`destroyBundle`](#destroybundle) on a loaded instance removes the root as well.
 
