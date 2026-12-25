@@ -34,13 +34,19 @@ An input that nothing feeds takes its constant, set in the inspector, or its def
 default such as `uv1` reads that field of the hook's context, as the matching Input node
 would. Where a node runs: *any* runs in the stage that reads it; *vertex* and *fragment*
 nodes only in that stage. What only a fragment knows is refused in Vertex Offset whatever the
-node says: the bitangent, the view direction, the camera's near and far, the screen position,
-the material, the built-in color and the light. The UV of Screen Position is for meshes,
-post-process passes and the Underwater Color of water; the others have its pixel. A vertex
-value read by fragment nodes reaches them through a varying the graph adds. A
+node says: Tangent, View Direction, Camera, Screen Position, Material, Built-in Color,
+Built-in Texture and Light. The UV of Screen Position is for meshes, post-process passes and
+the Underwater Color of water; the others have its pixel. A vertex value read by fragment
+nodes reaches them through a varying the graph adds. A
 [function](../editor/shader-graphs.md#functions) takes every node, and the graph that calls it
 decides where each runs.
 """
+
+# words of the descriptions that lead to the manual
+LINKS = {
+    "a rich text": "a [rich text](../manual/rich-text.md#your-own-effects)",
+    "[fx]": "`[fx]`",
+}
 
 
 def value(item):
@@ -77,7 +83,10 @@ def node_section(node):
     stage = "" if node["id"].startswith("output/") else f" · {node['stage']} stage"
     lines.append(f"`{node['id']}`{stage} · {fits(node)}")
     lines.append("")
-    lines.append(node["description"])
+    description = node["description"]
+    for words, link in LINKS.items():
+        description = description.replace(words, link)
+    lines.append(description)
     lines.append("")
     inputs = node.get("inputs", [])
     if inputs:
