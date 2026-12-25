@@ -75,8 +75,8 @@ the **Properties window**.
     ```
 
 !!! note "Lua properties vs. C++ setters"
-    Emitter settings (`rate`, `loop`, `emitter`, `localSpace`, `maxPerUpdate`,
-    `emitterShape`) are **properties** in Lua and `set…()` methods in C++. The
+    Emitter settings (`rate`, `loop`, `maxParticles`, `emitter`, `localSpace`,
+    `maxPerUpdate`, `emitterShape`) are **properties** in Lua and `set…()` methods in C++. The
     initializer/modifier calls use the same `set…` form in both languages.
 
 ## Initializers and modifiers
@@ -159,7 +159,8 @@ follow the emitter's transform (right for auras and shields attached to a charac
 
 - Prefer `Points` targets for small, camera-facing particles — they are the cheapest
   to render. Use instanced-mesh targets only when particles need real geometry.
-- Keep `maxParticles` as low as the effect allows; the simulation is CPU-side.
+- Keep `maxParticles` as low as the effect allows; without `gpuEnabled` the CPU simulates
+  every one.
 - Use `maxPerUpdate` to cap spawn spikes after frame hitches.
 - Reuse one emitter with bursts rather than creating emitters per explosion.
 

@@ -461,7 +461,7 @@ Interpolates the particle's acceleration between two times of its life, in secon
 * void **setColorInitializer**(Vector3 color)
 * void **setColorInitializer**(Vector3 minColor, Vector3 maxColor)
 
-Sets the particle's initial linear-space RGB colour. The range form randomises colour per particle.
+Sets the particle's initial sRGB colour. The range form randomises colour per particle.
 
 ---
 

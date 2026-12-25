@@ -301,7 +301,8 @@ server](../../manual/multiplayer.md#entities).
 * static bool **isOwner**(Scene* scene, Entity entity)
 
 The peer an entity was spawned for: 1, the server, for an entity of the scene, and 0
-for an entity without a NetworkComponent. `isOwner` is true when it is this peer.
+for an entity without a NetworkComponent. The root that [spawn](#spawn) returns gives the
+owner of its instance. `isOwner` is true when it is this peer.
 
 ---
 

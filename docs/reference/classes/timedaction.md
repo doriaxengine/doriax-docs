@@ -115,4 +115,4 @@ Apply an easing curve to the tween. See [EaseType](#easetype) for available valu
 * float **getValue**() const
 * float **getTime**() const
 
-`getValue()` returns the current eased output value in `[0, 1]`. `getTime()` returns the current elapsed time in seconds.
+`getValue()` returns the current eased output value in `[0, 1]`. `getTime()` returns the progress before the easing, also in `[0, 1]`; [getTimeCount](action.md#gettimecount) has the seconds.

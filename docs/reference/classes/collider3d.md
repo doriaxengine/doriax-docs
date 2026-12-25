@@ -50,7 +50,7 @@ properties and methods, and `isCharacter3D()` tells them apart. A ragdoll part a
         local other = colliderA.entity == self.entity and colliderB or colliderA
         if other:isCharacter3D() then
             other:jump(8)
-        else
+        elseif other:isBody3D() then
             table.insert(self.launched, other) -- bodies can't change during the step
         end
     end

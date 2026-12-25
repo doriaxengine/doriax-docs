@@ -114,7 +114,7 @@ Minimum dimensions when [canResize](#windowproperties) is `true`.
 * *Setter*: void **setResizeMargin**(int resizeMargin)
 * *Getter*: int **getResizeMargin**() const
 
-The width in pixels of the invisible hit area at the panel edges that triggers resize drag. Default is `6`.
+The width in pixels of the invisible hit area at the panel edges that triggers resize drag. Default is `5`.
 
 ---
 

@@ -45,12 +45,12 @@ In Lua, the global `print()` function is also available as an alias for `Log.pri
 
 ## Log levels
 
-The engine filters messages based on the build configuration (defined in `System.h`):
+Each message carries a level (defined in `System.h`):
 
 | Macro | Level | Description |
 | --- | --- | --- |
-| `D_LOG_VERBOSE` | 1 | Detailed trace information; typically disabled in release builds. |
-| `D_LOG_DEBUG` | 2 | Debug-level messages useful during development. |
+| `D_LOG_VERBOSE` | 1 | Detailed trace information. |
+| `D_LOG_DEBUG` | 2 | Messages useful during development, only in debug builds. |
 | `D_LOG_WARN` | 3 | Non-fatal warnings that may indicate incorrect usage. |
 | `D_LOG_ERROR` | 4 | Errors that require attention; may terminate the operation. |
 
@@ -82,7 +82,7 @@ Writes a plain message to the log with no severity prefix. Use for general infor
 
 * `static void verbose(const char* text, ...)`
 
-Logs a `VERBOSE`-level message. Typically compiled out in release; use for high-frequency trace output such as per-frame diagnostics.
+Logs a `VERBOSE`-level message, in release builds too. Use for detailed trace output.
 
 === "C++"
 

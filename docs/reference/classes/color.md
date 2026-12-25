@@ -52,7 +52,7 @@ Converts a linear colour to sRGB display-encoded space. Use this when you need t
 * static Vector4 **sRGBToLinear**(float r, float g, float b, float a)
 * static Vector4 **sRGBToLinear**(Vector4 srgbIn)
 
-Converts an sRGB colour to linear space. Use this before assigning a colour from a design tool or a hex code to a [Material](material.md) or light property.
+Converts an sRGB colour to linear space. Use this before writing a colour from a design tool or a hex code to a component, such as the `baseColorFactor` of a [Material](material.md). The `setColor` of a mesh, a light or a UI object takes sRGB and converts it.
 
 === "C++"
     ```cpp
@@ -64,6 +64,6 @@ Converts an sRGB colour to linear space. Use this before assigning a colour from
 === "Lua"
     ```lua
     local linearOrange = Color.sRGBToLinear(1.0, 0.502, 0.251)
-    -- Prefer assigning in C++ or via mesh:setColor; Material fields are read-only in Lua.
-    mesh:setColor(Vector4(linearOrange, 1.0))
+    -- Material fields are read-only in Lua, and setColor converts by itself
+    mesh:setColor(1.0, 0.502, 0.251)
     ```

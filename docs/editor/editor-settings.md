@@ -104,7 +104,7 @@ leaving the dialog. See [Building for HTML5](../building/html5.md) for installin
 
 ## AI
 
-Two collapsible sections: **AI Chat**, and **MCP Server** below it, open by default. The
+Two collapsible sections: **AI Chat**, and **MCP Server** below it, which starts open. The
 chat's gear button, and its prompts to add a key, open the dialog on this tab.
 
 ![The AI tab of Editor Settings](../assets/screenshots/editor-settings-ai.png)
@@ -129,7 +129,7 @@ model picker lists every provider and endpoint that is ready to use.
 
 Runs the editor's [MCP server](mcp-server.md), which lets AI agents outside the editor —
 Claude Code, Codex, Gemini CLI — use the AI Chat's tools on the open project. That page
-covers connecting a client and the security model. The section starts collapsed.
+covers connecting a client and the security model.
 
 | Setting | Default | Effect |
 | --- | --- | --- |

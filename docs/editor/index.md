@@ -158,6 +158,7 @@ shortcuts use **Command** instead of Ctrl.
 | **F10** / **F11** / **Shift+F11** | Step Over / Step Into / Step Out, while a script is stopped at a breakpoint |
 | **F8** | Detach or re-attach the camera while running ([Detached camera](scene-view.md#detached-camera)) |
 | **F11** | Show the running scene over the whole editor window, or go back ([Full screen](scene-view.md#full-screen)) |
+| **Q** | 2D gizmo (2D scenes) |
 | **W** / **E** / **R** | Move / Rotate / Scale gizmo |
 | **T** | Toggle local / global transforms |
 | **F** / **Home** | Frame selection / all objects (3D) |
