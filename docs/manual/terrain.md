@@ -57,7 +57,8 @@ Three things shape how the layers meet on screen:
 - **Height blending.** A classic color layer's alpha is read as *layer height*, not opacity.
   Where two layers overlap, the taller one takes the contact zone — gravel settles between
   cobbles instead of cross-fading into them. Fully opaque textures have no height and blend
-  on their blend-map weight alone.
+  on their blend-map weight alone. The base texture always counts as full height, so a low
+  layer painted at less than full strength gives way to it.
 - **Triplanar projection on slopes.** A flat top-down projection stretches over a cliff, so
   as the surface turns vertical the layers fade into side projections taken along X and Z.
 - **Distance tile break.** Past a few tiles of distance a second, coarser tiling rate fades
