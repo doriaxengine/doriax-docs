@@ -649,8 +649,9 @@ skipped and gamepads are released and not read.
 
 The project-level **Window** settings (mode, size, resizable, title) are written into
 exported desktop CMake projects the same way, and Linux, Windows and macOS builds honor all
-of them. Web, Android, and iOS exports ignore window settings entirely — the game always
-fills the browser canvas or the device screen. See
+of them, except the macOS app built with Xcode, which keeps its own window. Web, Android,
+and iOS exports ignore window settings entirely — the game always fills the browser canvas
+or the device screen. See
 [Project Workflow — Window](project-workflow.md#window) for the full behavior table.
 
 ## Exporting from the command line

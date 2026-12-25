@@ -257,7 +257,7 @@ A [TextEdit](textedit.md) copies, cuts and pastes by itself, and so does a
 * `virtual void requestFullscreen()`
 * `virtual void exitFullscreen()`
 
-Query and control fullscreen mode. On desktop platforms, `requestFullscreen()` typically toggles borderless fullscreen; on web, it requests the Fullscreen API. Has no effect on mobile (always fullscreen).
+Query and control fullscreen mode. On desktop platforms, `requestFullscreen()` typically toggles borderless fullscreen; on web, it requests the Fullscreen API. Has no effect on mobile (always fullscreen), nor in the macOS app built with Xcode.
 
 Whether a desktop build *starts* fullscreen is a project setting (see [Project Workflow — Window](../../editor/project-workflow.md#window)); `exitFullscreen()` restores the window size configured there.
 
@@ -293,7 +293,7 @@ Control the OS window of desktop builds at runtime. `maximizeWindow()`/`restoreW
 
 Note that `setWindowSize()` takes *window* coordinates while [getScreenWidth/getScreenHeight](#getscreenwidth-getscreenheight) report *framebuffer* pixels — on HiDPI/scaled displays these differ by the content scale, so the two do not round-trip 1:1.
 
-Platform support: Windows, macOS and Linux builds have all of them. On web, `setWindowTitle()` sets the browser tab title and the rest are no-ops. All are no-ops on mobile.
+Platform support: Windows, macOS and Linux builds have all of them. On web, `setWindowTitle()` sets the browser tab title and the rest are no-ops. All are no-ops on mobile and in the macOS app built with Xcode, which keeps its own window.
 
 === "C++"
 
