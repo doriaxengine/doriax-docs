@@ -269,8 +269,9 @@ The **Mesh** component exposes rendering flags beyond per-submesh material slots
 | **Sort Offset** | Shown while **Transparent** is on or the mesh's shader reads the scene. Brings the mesh nearer in the transparent draw order, in world units, so a higher value draws it over the others. See [Mesh.sortOffset](../reference/classes/mesh.md#sortoffset). |
 
 Effects such as wind, see-through or a dissolve are [shader files](custom-shaders.md#the-shader-row)
-given to the mesh's materials; the mesh's **Vertex Offset** section keeps **Max Offset**, the
-longest distance they move a vertex.
+given to the mesh's materials. While one of them moves vertices, the mesh shows a
+**Vertex Offset** section with **Max Offset**, the longest distance they move a vertex; turn
+its checkbox off for no limit.
 
 Each **Submesh** section contains a **Material** row with a shaded preview sphere. The
 preview reflects the current **Receive IBL** setting so you can see environment

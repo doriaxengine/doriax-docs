@@ -47,8 +47,9 @@ drawing with the built-in shader while the Output window shows the error, with t
 and for a graph the node. A graph [function](shader-graphs.md#functions) goes in no slot:
 other graphs call it.
 
-A mesh's **Vertex Offset** section keeps **Max Offset**, the longest distance its vertex hooks
-move a vertex, which culling also widens the bounds by; see
+A mesh whose shader has `getVertexOffset` shows a **Vertex Offset** section with **Max Offset**,
+the longest distance it moves a vertex, which culling also widens the bounds by; its checkbox
+turns the limit on. See
 [Vertex offsets](../manual/shader-files.md#vertex-offsets).
 
 !!! note "glTF models"

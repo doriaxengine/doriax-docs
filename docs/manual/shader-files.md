@@ -112,7 +112,8 @@ skinning, morph targets and instancing and before the instance distance fade.
 The mesh's **Max Offset** (`vertexOffsetMax`, in the **Vertex Offset** section of the mesh) is
 the longest offset: longer ones are clamped to it, and culling widens the mesh bounds and
 each instance's sphere by it, so moved geometry is not cut at the screen edge or out of a
-shadow cascade. At 0 nothing is clamped and the bounds stay those of the mesh data.
+shadow cascade. With its checkbox off (0 in code) nothing is clamped and the bounds stay
+those of the mesh data.
 Lighting keeps the normals of the unmoved surface.
 
 `getClipPosition` receives the projected position and returns it changed, after the
