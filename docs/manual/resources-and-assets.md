@@ -59,7 +59,7 @@ A path handed to the engine is resolved against a root, chosen by its scheme:
 | `asset://`, or no scheme | Assets directory | Textures, models, sounds, fonts |
 | `lua://` | Lua directory | Lua modules and script entries |
 | `shader://` | Compiled shader directory | `.sdat` shader data |
-| `data://` | Writable user data directory | Saves and settings |
+| `data://` | Writable [user data directory](../reference/classes/system.md#getuserdatapath) | Saves and settings |
 
 Both project directories are set in
 [Project Settings](../editor/project-workflow.md#assets-and-lua-directories) and default to
@@ -264,10 +264,10 @@ what `open` returns when a missing file matters. See
 [File — Failed opens](../reference/classes/file.md#failed-opens).
 
 File paths follow the same roots as the rest of the engine: a relative path resolves
-against the assets directory, and absolute paths are used as given. On mobile and web,
-write-accessible directories are separate from read-only resource paths — use
-`System.getUserDataPath()` (`data://`) for player save data, and `System.getAssetPath()`
-for read-only bundled assets.
+against the assets directory, and absolute paths are used as given. A project can write to
+one directory, separate from its read-only assets — use `System.getUserDataPath()`
+(`data://`) for player save data, and `System.getAssetPath()` for bundled assets. A
+`data://` file opened for writing makes the folders of its path.
 
 ## User settings
 

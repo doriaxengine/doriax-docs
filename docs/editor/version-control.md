@@ -36,7 +36,7 @@ machine-specific — the shader cache, the engine library — come from
 | --- | --- |
 | `user/workspace.yaml` | Your open tabs and their order, the selected scene, each scene's editor camera and viewport guides, the terrain brush, [touch simulation](scene-view.md#touch-simulation) and the play view's [aspect ratio](scene-view.md#aspect-ratio) |
 | `user/build.yaml` | The compiler kit, build jobs and export folders for this machine |
-| `user/rundata/` | Whatever the game writes through `data://` while you Play, so a playtest never dirties the working tree |
+| `user/rundata/` | Whatever the game writes through `data://` while you Play or Debug, so a playtest never dirties the working tree |
 | `LocalPaths.cmake` | The machine-specific paths `CMakeLists.txt` includes |
 | `engine-api/`, `generated/`, `scene_scripts.cpp` | The engine API snapshot and generated C++ glue |
 | `lua-api/` | Definitions of the project's Lua scripts for lua-language-server, see [IDE Integration](ide-integration.md) |

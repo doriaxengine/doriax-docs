@@ -362,7 +362,7 @@ Returns the root path for read-only assets bundled with the project: the project
 === "C++"
 
     ```cpp
-    std::string path = System::instance().getAssetPath() + "textures/sprite.png";
+    std::string path = System::instance().getAssetPath() + "/textures/sprite.png";
     ```
 
 ---
@@ -371,12 +371,25 @@ Returns the root path for read-only assets bundled with the project: the project
 
 * `virtual std::string getUserDataPath()`
 
-Returns a writable per-user data directory (Documents on iOS, internal storage on Android, `%AppData%` on Windows, `~/.local/share` on Linux). Use for save files and configuration.
+Returns the writable folder for the project's saves and settings, the root of `data://` paths:
+
+| Where it runs | Folder |
+| --- | --- |
+| Windows | `%AppData%\<id>` |
+| macOS | `~/Library/Application Support/<id>` |
+| Linux | `~/.local/share/<id>`, or `$XDG_DATA_HOME/<id>` when that is set |
+| Android, iOS, and a macOS app built with Xcode | The app's own storage |
+| Web | `/datafs`, which the browser keeps |
+| Editor and [Debug](../../editor/code-editor.md#debugging-scripts) | The project's `.doriax/user/rundata` |
+
+`<id>` is the [application identifier](#persistent-keyvalue-storage). When its folder can't be made, the path is the working directory.
+
+Desktop builds made before v0.9 kept these files in the working directory. A `data://` file that isn't in the new folder is still read from there, and saved to the new one. Code that builds a path from this function looks only in the new folder.
 
 === "C++"
 
     ```cpp
-    std::string savePath = System::instance().getUserDataPath() + "save.dat";
+    std::string savePath = System::instance().getUserDataPath() + "/save.dat";
     ```
 
 ---
@@ -407,9 +420,9 @@ Returns the directory holding the files the editor makes from assets, the glTF c
 
 ### Persistent key–value storage
 
-The system exposes a simple cross-platform persistent store backed by `NSUserDefaults` (iOS/macOS), `SharedPreferences` (Android), `localStorage` (Web), and a JSON file (desktop/Linux/Windows).
+The system exposes a simple cross-platform persistent store backed by `NSUserDefaults` (iOS, and a macOS app built with Xcode), `SharedPreferences` (Android), `localStorage` (Web), and the file `data://UserSettings.xml` (other desktop builds).
 
-On the web, keys are stored as `<id>/<key>`, where `<id>` is the [application identifier](../../editor/project-settings.md#application), so games on the same site keep separate values. While the identifier is the default `com.yourcompany.project`, the project name is used instead, so set one before publishing. Characters other than ASCII letters, digits, `.`, and `-` are written as `_` and their hex code, so `My Game` becomes `My_20Game`. Keys saved by builds before v0.8.1 are still read.
+On the web, keys are stored as `<id>/<key>`, where `<id>` is the [application identifier](../../editor/project-settings.md#application), so games on the same site keep separate values. It also names the desktop [data folder](#getuserdatapath). While the identifier is the default `com.yourcompany.project`, the project name is used instead, so set one before publishing. Characters other than ASCII letters, digits, `.`, and `-` are written as `_` and their hex code, so `My Game` becomes `My_20Game`. Keys saved by builds before v0.8.1 are still read.
 
 **Getters** return the stored value or `defaultValue` if the key does not exist:
 

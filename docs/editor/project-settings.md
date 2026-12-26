@@ -88,7 +88,7 @@ four values; leaving an override empty inherits from here.
 | Setting | Default | Used for |
 | --- | --- | --- |
 | **Name** | The project name | The name every platform shows to the player |
-| **Identifier** | `com.yourcompany.project` | Reverse-DNS id behind the Apple bundle identifiers, the Android package name, and the [web saves](../reference/classes/system.md#persistent-keyvalue-storage) |
+| **Identifier** | `com.yourcompany.project` | Reverse-DNS id behind the Apple bundle identifiers, the Android package name, and the [web saves](../reference/classes/system.md#persistent-keyvalue-storage). Also names the [folder of the desktop saves](../reference/classes/system.md#getuserdatapath). A change after publishing leaves the players' saves behind |
 | **Version** | `1.0` | The version shown to the player |
 | **Build** | `1` | Apple build number and Android version code. Increase it for every release |
 

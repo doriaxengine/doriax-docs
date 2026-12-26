@@ -393,8 +393,9 @@ destination/
 └── MyProject.desktop    ← (Linux launcher entry)
 ```
 
-Run the executable from that folder — it resolves the loose `assets/` and `lua/`
-directories, or `resources.pak`, relative to its working directory.
+Keep them together: the executable looks for the loose `assets/` and `lua/` directories, or
+`resources.pak`, in its own folder, wherever it is started from. Saves go to the player's
+[data folder](../reference/classes/system.md#getuserdatapath), not here.
 
 ### Application icon
 

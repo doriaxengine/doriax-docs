@@ -8,7 +8,7 @@ description: UserSettings API reference (C++ and Lua).
 
 ## Description
 
-A cross-platform key-value store for persistent user preferences. Values survive app restarts and are stored in a platform-appropriate location (e.g. `SharedPreferences` on Android, `NSUserDefaults` on iOS, a settings file on desktop platforms).
+A cross-platform key-value store for persistent user preferences. Values survive app restarts and are stored in a platform-appropriate location (e.g. `SharedPreferences` on Android, `NSUserDefaults` on iOS, a settings file in the [data folder](system.md#getuserdatapath) on desktop platforms).
 
 Supported value types: `bool`, `int`, `long`, `float`, `double`, `std::string`, and `Data`.
 

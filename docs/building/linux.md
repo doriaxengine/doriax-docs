@@ -81,7 +81,8 @@ In a Source Code export, `python3 doriax.py` runs both commands. See
 `-DDORIAX_HEADLESS=ON` builds the project without window, graphics and sound, for a
 machine that only hosts a [multiplayer](../manual/multiplayer.md#dedicated-server)
 session. It needs no X11, OpenGL or Vulkan packages, and takes an export made for the
-OpenGL backend.
+OpenGL backend. The server finds `assets/` and `lua/` in its own folder and keeps the files it
+writes there, wherever it is started from.
 
 ```bash
 cmake -S . -B build-server -DCMAKE_BUILD_TYPE=Release -DDORIAX_HEADLESS=ON
