@@ -40,7 +40,8 @@ switch `mode`, or a part's `kinematic`, on a built ragdoll without a rebuild, se
 ## Ragdoll3DPart
 
 One body of the ragdoll, on a bone, joined to the part of the nearest parent bone that has one.
-The part of the topmost bone, the pelvis of a character, has no joint.
+Parts with none above them are joined to the largest of them, which has no joint: the pelvis or
+the torso of a character.
 
 | Name | Default | Description |
 | --- | --- | --- |
