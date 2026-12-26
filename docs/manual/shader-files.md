@@ -360,7 +360,7 @@ finished image of a scene, where `color` is the previous pass at this pixel. Its
 | Function | Returns |
 | --- | --- |
 | `vec4 sceneColor(vec2 uv)` | The previous pass, linear |
-| `float sceneDepth(vec2 uv)` | Distance from the eye in world units, the far plane where nothing was drawn |
+| `float sceneDepth(vec2 uv)` | Distance from the eye to the opaque meshes, in world units, the far plane where there is none. Water and transparent meshes are not in it |
 | `vec3 sceneNormal(vec2 uv)` | World space, from the G-buffer that screen-space reflections draw; needs SSR on |
 | `float sceneOcclusion(vec2 uv)` | GTAO, 1 without it |
 

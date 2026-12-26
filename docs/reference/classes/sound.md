@@ -274,7 +274,7 @@ Returns the `Object` component of this sound entity. Use this to set the world-s
 * void **pause**()
 * void **stop**()
 
-Control the playback state of the sound. `play()` starts or resumes from the current position, `pause()` freezes playback at the current position, and `stop()` resets the position to the beginning.
+Control the playback state of the sound. `play()` starts or resumes from the current position, `pause()` freezes playback at the current position, and `stop()` resets the position to the beginning. `play()` on a sound that is already playing starts it again. Each `Sound` plays once at a time: use one more `Sound` with the same file to hear it twice at once.
 
 ---
 
@@ -301,7 +301,7 @@ Jump to a specific position in **seconds** within the audio clip. Has no effect 
 * bool **isPaused**()
 * bool **isStopped**()
 
-Query the current playback state.
+Query the current playback state. A sound that reaches its end is stopped.
 
 ---
 

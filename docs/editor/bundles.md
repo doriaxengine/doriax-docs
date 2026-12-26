@@ -155,6 +155,8 @@ Right-click entities in the Structure panel to change what belongs to the bundle
 
 ![The right-click menu of a bundle member](../assets/screenshots/structure-bundle-menu.png)
 
+The clips and tracks that act on an entity go in and out of the bundle with it.
+
 New entities created under a bundle root from the Structure create menu can join the
 bundle directly. Nested bundle instances have matching *(nested)* menu entries to
 control membership in the outer bundle.

@@ -16,7 +16,8 @@ Each frame, the engine runs the following phases in order:
    matrix.
 2. **Frustum culling** — Renderables outside the camera frustum are excluded. Terrain
    and tilemaps cull below entity level: only the terrain nodes and tilemap chunks that
-   the camera can see are submitted. [Terrain foliage](terrain.md#foliage) is batched into
+   the camera can see are submitted, and to the shadow maps the terrain nodes that can
+   cast into its view. [Terrain foliage](terrain.md#foliage) is batched into
    chunks around the camera and culled the same way, with instances scaling in over the
    last quarter of the layer's draw distance instead of popping. Instanced meshes keep a
    [per-view instance list](#culling-granularity) for the main camera and each shadow
