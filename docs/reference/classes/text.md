@@ -50,7 +50,7 @@ Text is shaped before it is drawn, so scripts that need contextual glyph forms w
 
 | Type | Name | Langs |
 | --- | --- | --- |
-| bool | [createText](#createtext) | C++ |
+| bool | [createText](#createtext) | C++ \| Lua |
 | void | [appendText](#appendtext) | C++ \| Lua |
 | std::string | [getPlainText](#getplaintext) | C++ \| Lua |
 | std::string | [escapeTags](#escapetags) (static) | C++ \| Lua |
@@ -373,9 +373,26 @@ Controls the local-space pivot point. `pivotBaseline` moves the pivot to the tex
 
 * bool **createText**()
 
-Lays the text out and builds its geometry now, on the CPU; the renderer uploads it when it draws. This method is **C++ only** and
-is normally optional because the UI system builds and rebuilds text automatically.
-Use it when C++ code needs the geometry immediately.
+Lays the text out and builds its geometry now, on the CPU; the renderer uploads it when it draws. It
+is normally optional because the UI system builds and rebuilds text automatically, once a frame.
+Use it when a script needs the size of a new text right away, as `getWidth()` still returns the old one
+until then:
+
+=== "Lua"
+
+    ```lua
+    text.text = "Game over"
+    text:createText()
+    local width = text.width
+    ```
+
+=== "C++"
+
+    ```cpp
+    text.setText("Game over");
+    text.createText();
+    unsigned int width = text.getWidth();
+    ```
 
 ---
 

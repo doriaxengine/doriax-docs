@@ -81,6 +81,8 @@ Convenience presets for common anchor configurations:
 
 Pixel dimensions of the UI element. Only used when the anchor configuration does not stretch the element.
 
+A [Text](text.md) that sizes itself has the size of a new string from the next frame, or as soon as [createText](text.md#createtext) is called.
+
 ---
 
 ### anchorPoints
