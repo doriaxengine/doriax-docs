@@ -222,7 +222,7 @@ launch or attach with a `project` argument, which the extension always sends and
 client can add, is refused by an editor that has another project open. See
 [Command-Line Tools](command-line.md#debug-debug-from-an-ide).
 
-### Languages made into Lua
+### Languages made into Lua or C++
 
 Lua made from another language can carry a source map, of version 3: a `.lua.map` file
 beside the script, as TypeScriptToLua writes with `"sourceMap": true`, or a last line
@@ -234,6 +234,11 @@ their files and lines. In the Code Editor, a file of a
 takes breakpoints. A breakpoint on a line with no Lua moves to the next line that has
 some, and the IDE marks it there. The maps are read again at each run, after
 [`beforePlay`](../manual/editor-extensions.md#before-play) builds.
+
+C++ made from another language needs no map: a line as `#line 12 "/home/me/Game/src/Enemy.hx"`,
+with the whole path of the file, says which one the C++ after it comes from. Breakpoints in
+the files of a [script type made into C++](../manual/editor-extensions.md#scripts-made-into-c)
+go to the C++ debugger, which stops at those lines.
 
 ## Lua scripts
 

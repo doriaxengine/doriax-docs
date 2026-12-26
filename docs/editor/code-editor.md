@@ -203,9 +203,9 @@ runs. Things to know:
 - Lua runs slower while the debugger watches each line.
 - A breakpoint inside a coroutine stops there, but a step that leaves the coroutine
   continues to the next breakpoint.
-- A script made into Lua from another language, such as TypeScript, takes breakpoints in
-  its own file when a source map ties it to its Lua: see
-  [Languages made into Lua](ide-integration.md#languages-made-into-lua).
+- A script made from another language, such as TypeScript, takes breakpoints in its own
+  file when a source map ties it to its Lua or, for a plugin's script type, `#line` to its
+  C++: see [Languages made into Lua or C++](ide-integration.md#languages-made-into-lua-or-c).
 - An IDE such as VS Code can debug the scene too:
   [Debugging scripts from an IDE](ide-integration.md#debugging-scripts-from-an-ide).
 

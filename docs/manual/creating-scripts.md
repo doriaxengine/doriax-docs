@@ -67,8 +67,8 @@ to the `.lua` file, the `.logic` graph (or the C++ header and source) and click
    does a [plugin's script type](editor-extensions.md#script-types), such as
    **TypeScript Script (.ts)**, for its files.
 3. Click the pencil button on the new entry to open **Edit Script Details** and set the
-   class name, then pick the **Header File** and **Source File** (or the `.lua` file, a
-   `.logic` graph or a plugin's script, for Lua scripts) from your project.
+   class name, then pick the **Header File** and **Source File** (or the `.lua` file or
+   `.logic` graph of a Lua script, or a plugin's script) from your project.
 
 Use this flow to reuse one script across many entities, or to wire up files you wrote
 outside the editor.

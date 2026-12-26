@@ -13,7 +13,7 @@ servers and CI want. `benchmark` opens a window, times a scene, prints JSON, and
 doriax-editor export    --project <path> --out <dir> [options]
 doriax-editor shaders   --out <dir> --shader <spec> [options]
 doriax-editor shaders   --out <dir> --compute <file.comp> [options]
-doriax-editor ide       --project <path>
+doriax-editor ide       --project <path> [--trust]
 doriax-editor benchmark --project <path> [--scene <scene>] [options]
 doriax-editor debug     --project <path> [--trust]
 doriax-editor --project <path>
@@ -320,6 +320,14 @@ outside the editor, as after a `git pull`, is built as it is now. It also compil
 scenes use, which the project built by the preset only reads. A fresh clone is then ready
 for an IDE or for the `doriax` preset, without opening the editor. See
 [IDE Integration](ide-integration.md).
+
+The editor parts of [plugins](../manual/editor-extensions.md) run too, when the project is
+trusted on this computer or with `--trust`. Their
+[`beforePlay`](../manual/editor-extensions.md#before-play) runs as when the start scene plays,
+and the command waits for the programs it starts, so the
+[scripts plugins make](../manual/editor-extensions.md#script-types) from other languages are
+built first. A build that stops Play, or a script with no Lua or C++ after it, ends the
+command with an error.
 
 The shaders of meshes held in the scene file, UI, particles, lines and the sky come from
 the scene itself. Those of models, terrains and foliage are only known once the editor

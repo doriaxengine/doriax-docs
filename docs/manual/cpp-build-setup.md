@@ -197,8 +197,9 @@ folder inside your project and it becomes two things at once:
 | **Include root** | Headers under it are included by the path *below* the folder, so the full path from the project root is no longer needed |
 | **Compile root** | Every `.cpp` under it is compiled, even when no entity references it |
 
-Only the folders you add behave this way — the rest of the project is untouched, and a
-project with no script directories builds exactly as before.
+Only the folders you add behave this way, and the one where a plugin writes its
+[scripts made into C++](editor-extensions.md#scripts-made-into-c) — the rest of the project is
+untouched, and a project with no script directories builds exactly as before.
 
 This lets you lay out code in modules and include across them by short path. With
 `Source/Public` added as a root, a header at `Source/Public/Player/Script.h` becomes:

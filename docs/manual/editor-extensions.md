@@ -395,7 +395,7 @@ Several files dropped together each get a call, at the same point.
 
 The code editor colors Lua, C++, shaders and CMake files. `Editor.addLanguage(language)`
 teaches it the words of another language, for the files a plugin brings, such as those it
-compiles into Lua scripts:
+compiles into scripts:
 
 ```lua
 Editor.addLanguage({
@@ -423,39 +423,41 @@ Editor.addLanguage({
 Every field but `name` and `extensions` can be left out. It colors the files and suggests
 its words; completion of the engine's classes stays with Lua and C++. Its files take
 breakpoints, which stop where a source map ties them to Lua: see
-[Languages made into Lua](../editor/ide-integration.md#languages-made-into-lua). When two
-plugins have the same extension, the first that loads keeps it, and a file open in the code
-editor takes a language as its plugin loads or reloads.
+[Languages made into Lua or C++](../editor/ide-integration.md#languages-made-into-lua-or-c).
+When two plugins have the same extension, the first that loads keeps it, and a file open in
+the code editor takes a language as its plugin loads or reloads.
 
 ### Scripts made from other files
 
-A plugin that compiles a language into Lua scripts says which file each script comes from,
-so the editor sends people to that one:
+A plugin that compiles a language into Lua or C++ scripts of the project says which file
+each script comes from, so the editor sends people to that one:
 
 ```lua
 Editor.setScriptSource("scripts/*.lua", "ts/*.ts")
 ```
 
-`Editor.setScriptSource(script, source)` takes a Lua script and the file it is made from, as
-paths from the project folder. Both can have one `*`, or neither has: it stands for the same
-part of both, of one character or more, folders included. While the source exists, the
-ScriptComponent shows the script with the source's language, as **Box [TypeScript]**, or its
-extension, as **Box [ts]**, when no plugin added that language; its button opens the source,
-and the code editor opens the script read only, with a button to the source, as a change
-there would be lost at the next build. A script open with unsaved changes stays editable until
-it is saved. The code editor follows a source that comes or goes within a second.
+`Editor.setScriptSource(script, source)` takes a script and the file it is made from, as
+paths from the project folder; the header and the source of a C++ script take a call each.
+Both paths can have one `*`, or neither has: it stands for the same part of both, of one
+character or more, folders included. While the source exists, the ScriptComponent shows the
+script with the source's language, as **Box [TypeScript]**, or its extension, as
+**Box [ts]**, when no plugin added that language; its button opens the source, and the code
+editor opens the script read only, with a button to the source, as a change there would be
+lost at the next build. A script open with unsaved changes stays editable until it is saved.
+The code editor follows a source that comes or goes within a second.
 
 A script that matches a path and a pattern takes the path, and of two patterns the longer
 one. Calling it again with the same script replaces its source, and with no source the script
-is its own again. When the plugin stops, its scripts are Lua scripts again. To build the
+is its own again. When the plugin stops, so are all its scripts. To build the
 scripts before the scene runs them, use [`beforePlay`](#before-play). A source map beside
-each script, as TypeScriptToLua writes with `"sourceMap": true`, lets breakpoints go in the
-sources: see [Languages made into Lua](../editor/ide-integration.md#languages-made-into-lua).
+each Lua script, as TypeScriptToLua writes with `"sourceMap": true`, lets breakpoints go in
+the sources: see
+[Languages made into Lua or C++](../editor/ide-integration.md#languages-made-into-lua-or-c).
 
 ### Script types
 
-A plugin can also make the files of its language scripts of their own, with their Lua
-hidden: they are attached to entities as they are, as logic graphs are, created from
+A plugin can also make the files of its language scripts of their own, with their Lua or
+C++ hidden: they are attached to entities as they are, as logic graphs are, created from
 **New Script** and from the **New** menu of the Resources panel, and picked from
 **+ Add Script** of the ScriptComponent.
 
@@ -496,6 +498,7 @@ end)
 | `name` | The language, shown in the menus and on the ScriptComponent, as **Box [TypeScript]** |
 | `extensions` | Its extension, as `".ts"`, or a list of them. Those of the editor's own files, as `.lua`, `.logic` or C++, and those of another script type raise an error, of this plugin or another |
 | `template` | Optional: the text of a new script, where `$NAME` is its name |
+| `target` | Optional: what the plugin makes of a script, `"lua"` when left out, or `"cpp"`: see [Scripts made into C++](#scripts-made-into-c) |
 
 The engine runs what a script returns, as it does with a Lua script: a table with its
 `init` and `properties`. TypeScriptToLua makes `export default` a field named `default` of
@@ -519,16 +522,56 @@ An export ships each script as its Lua, under the script's path with `.lua`, eve
 plugin leaves its sources out, and of the other Lua files of `.doriax/scripts`, those the
 exported Lua requires by name, as `require("lualib_bundle")`, and those they require in
 turn. A file an older build left there ships only when one requires it, and a Lua file of
-the project's own of the same name comes first. A script with no Lua yet stops the export,
-and so does one with the name of a Lua script beside it. A folder the plugin leaves out, as
-`node_modules`, goes with its scripts. Renaming or deleting a script in the editor deletes
-its Lua, which the next build writes again. A script of a plugin that does not run, as in a
-project not trusted on this computer, has no Lua: Play says so in the Output window and runs
-the scene without it, and Debug and exports stop.
+the project's own of the same name comes first. A script with the name of a Lua script
+beside it stops the export. A folder the plugin leaves out, as `node_modules`, goes with its
+scripts. Renaming or deleting a script in the editor deletes its Lua, which the next build
+writes again. A script with no Lua yet, or whose plugin does not run, as in a project not
+trusted on this computer, stops Debug, exports and the
+[`ide` command](../editor/command-line.md#ide-write-the-ide-files); Play says so in the Output
+window and runs the scene without it.
 
 A plugin uses either this or [`setScriptSource`](#scripts-made-from-other-files) for a
-language: a script type attaches the sources, and `setScriptSource` keeps the Lua in the
-project, where entities have it.
+language: a script type attaches the sources, and `setScriptSource` keeps the Lua or C++ in
+the project, where entities have it.
+
+#### Scripts made into C++
+
+A type with `target = "cpp"` is for a language compiled into C++, as Haxe with Reflaxe/C++.
+Its files are attached as C++ scripts, from any folder of the project:
+
+```lua
+Editor.addScriptType({
+    name = "Haxe",
+    extensions = {".hx"},
+    target = "cpp",
+})
+```
+
+The plugin writes a header for each script, and a source beside it unless the header has all
+the code, to the same `Editor.scriptOutputPath()`, at the path the script has in the project
+folder: `src/Enemy.hx` runs `.doriax/scripts/src/Enemy.h` and `.doriax/scripts/src/Enemy.cpp`.
+The header has a class as that of any
+[C++ script](creating-scripts.md#c-script-class-scriptbase), outside any namespace, with its
+`(doriax::Scene*, doriax::Entity)` constructor and the
+[`DPROPERTY`](script-properties.md) lines the ScriptComponent shows, each right before its
+member.
+
+The class has the name of the file, so two scripts of a project cannot share one, even in
+different folders. What a C++ name cannot have becomes a `_`, one for several together and
+none at the ends: `Big - Enemy.hx` has the class `Big_Enemy`. A name that starts with a digit
+gets a `_` before it, and a C++ keyword one after it.
+
+While the plugin runs, the output folder is one more
+[script directory](cpp-build-setup.md#script-directories) of the project. Play, Debug and
+exports, the Xcode ones too, compile every `.cpp` in it, such as a runtime the scripts share,
+but for folders named `build` or with a dot first, and find its headers by their path there,
+as `#include "hxrt/Runtime.h"`. So a build should make no `main` function, delete the files of
+sources that are gone, and write only the ones that changed: a file written again compiles
+again.
+
+The rest is as with Lua: `beforePlay` and `beforeExport` run the build, the properties come
+from the header once it is there, and a script with no C++ yet stops Debug and exports.
+Exports ship the C++, and not the scripts.
 
 ## Leaving files out of exports
 
@@ -858,6 +901,10 @@ reason in the Output window, and the programs it still waits for. **Stop** while
 stops them too, and their functions are not called. `Editor.stopPlay` also stops a scene that
 plays, or runs with the debugger, and returns `false` when none does.
 
+The [`ide` command](../editor/command-line.md#ide-write-the-ide-files), which an IDE runs
+before it builds the project, calls `beforePlay` too, with the start scene and `play`, and no
+`playStarted` after it.
+
 `main.lua` runs when the project opens, so there is no event for that, and what happened
 before it ran raises none: `Editor.call("get_project_summary")` lists the scenes already open.
 
@@ -1032,8 +1079,8 @@ Plugins** runs.
 | `Editor.pluginName()` | The plugin's name |
 | `Editor.pluginPath()` | The plugin's folder |
 | `Editor.projectPath()` | The project's folder |
-| `Editor.isHeadless()` | `true` on the command line, which has no windows: in an [export](../editor/command-line.md#plugins-in-an-export) and in [`debug`](../editor/command-line.md#debug-debug-from-an-ide) |
-| `Editor.scriptOutputPath()` | Where the plugin writes the Lua of its [script types](#script-types) |
+| `Editor.isHeadless()` | `true` on the command line, which has no windows: in an [export](../editor/command-line.md#plugins-in-an-export), in [`debug`](../editor/command-line.md#debug-debug-from-an-ide) and in [`ide`](../editor/command-line.md#ide-write-the-ide-files) |
+| `Editor.scriptOutputPath()` | Where the plugin writes the Lua or C++ of its [script types](#script-types) |
 
 ## Errors
 
