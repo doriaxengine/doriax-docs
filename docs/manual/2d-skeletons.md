@@ -134,7 +134,7 @@ keeping the speed the animation gave its bodies, with a push where it was hit:
     function Fighter:knockOut(hitBone, direction)
         local ragdoll = Ragdoll2D(self.scene, self.entity)
         ragdoll.mode = Ragdoll2DMode.DYNAMIC
-        ragdoll:applyImpulse(hitBone, direction * 20)
+        ragdoll:applyImpulse(hitBone, direction * 2)
     end
     ```
 
@@ -144,7 +144,7 @@ keeping the speed the animation gave its bodies, with a push where it was hit:
     void Fighter::knockOut(Entity hitBone, Vector2 direction){
         Ragdoll2D ragdoll(getScene(), getEntity());
         ragdoll.setMode(Ragdoll2DMode::DYNAMIC);
-        ragdoll.applyImpulse(hitBone, direction * 20.0f);
+        ragdoll.applyImpulse(hitBone, direction * 2.0f);
     }
     ```
 

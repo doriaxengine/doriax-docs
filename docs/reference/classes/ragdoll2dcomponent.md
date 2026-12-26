@@ -17,7 +17,7 @@ The data a [Ragdoll2D](ragdoll2d.md) is built from. In the editor it is **2D Rag
 | --- | --- | --- |
 | `parts` | `{}` | C++ \| Lua |
 | `mode` | `DYNAMIC` | C++ \| Lua |
-| `mass` | `70` | C++ \| Lua |
+| `mass` | `1` | C++ \| Lua |
 | `friction` | `0.5` | C++ \| Lua |
 | `restitution` | `0` | C++ \| Lua |
 | `linearDamping` | `0.05` | C++ \| Lua |

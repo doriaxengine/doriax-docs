@@ -33,7 +33,7 @@ underneath: it is the pose a `POWERED` ragdoll springs to.
 
     // knocked out: falls with the push of the hit
     ragdoll.setMode(Ragdoll2DMode::DYNAMIC);
-    ragdoll.applyImpulse(head, direction * 20.0f);
+    ragdoll.applyImpulse(head, direction * 2.0f);
     ```
 
 === "Lua"
@@ -42,7 +42,7 @@ underneath: it is the pose a `POWERED` ragdoll springs to.
     local ragdoll = Ragdoll2D(self.scene, self.entity)
 
     ragdoll.mode = Ragdoll2DMode.DYNAMIC
-    ragdoll:applyImpulse(head, direction * 20)
+    ragdoll:applyImpulse(head, direction * 2)
     ```
 
 ### Properties
@@ -50,7 +50,7 @@ underneath: it is the pose a `POWERED` ragdoll springs to.
 | Type | Name | Default | Languages |
 | --- | --- | --- | --- |
 | [Ragdoll2DMode](#ragdoll2dmode) | [mode](#mode) | `DYNAMIC` | C++ \| Lua |
-| float | [mass](#mass) | `70` | C++ \| Lua |
+| float | [mass](#mass) | `1` | C++ \| Lua |
 | float | friction | `0.5` | C++ \| Lua |
 | float | restitution | `0` | C++ \| Lua |
 | float | gravityScale | `1` | C++ \| Lua |
@@ -105,8 +105,9 @@ of the motor settings.
 
 ### mass
 
-In kg, shared by the parts by their area. A change rebuilds the ragdoll, as do `friction`,
-`restitution` and the filter bits.
+In kg, shared by the parts by their area. The default suits a character of about 128 points among
+[bodies](body2d.md) of the default density, where a box of 64 by 64 points weighs 1 kg too. A change
+rebuilds the ragdoll, as do `friction`, `restitution` and the filter bits.
 
 ---
 
