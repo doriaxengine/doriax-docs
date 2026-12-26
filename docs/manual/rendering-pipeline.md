@@ -1328,10 +1328,11 @@ world size of one cell of the pattern; set **Caustics** to 0 to turn them off.
 ### Transparent objects and water
 
 The water writes depth, so a wave hides the trough behind it. Transparent objects —
-blended meshes, particles, and points — are therefore split per camera: an object entirely
-on the far side of the surface from the eye, within the water's area, is drawn before the
-water and seen through it; everything else, including an object that crosses the surface,
-is drawn after it.
+blended meshes, particles, points, and the texts and images of a 3D scene — are therefore
+split per camera: an object entirely on the far side of the surface from the eye, within
+the water's area, is drawn before the water and seen through it; everything else,
+including an object that crosses the surface, is drawn after it. From under the surface,
+texts and images are drawn before the water, so its fade covers them.
 
 ### Underwater
 
