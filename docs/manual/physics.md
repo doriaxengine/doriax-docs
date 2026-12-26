@@ -812,6 +812,10 @@ pushes it aside, except the cloth on its own model. In the editor they run only 
 and stopping gives the mesh its rest shape back. See [SoftBody3D](../reference/classes/softbody3d.md)
 for the whole API.
 
+A light cloth does not hold a heavy body: a cloth of 1 kg lets a ragdoll of 70 kg fall through.
+Up to about three times its weight the cloth holds with the default **Iterations**, and with `15`
+about ten times. Beyond that, give the cloth more **Mass** or the body less.
+
 Looking for collisions is most of what a small cloth costs, more so over a terrain or a large
 mesh. For a flag or a curtain that touches nothing, clear its whole **Mask** under **Collision**.
 
@@ -826,6 +830,7 @@ Right-click the model in the Structure panel and choose **Add 3D Ragdoll**, or u
 in its Properties fits them again. Like the generation of Unreal's Physics Assets, this fits a
 capsule around the vertices each bone moves the most; bones smaller than the size next to the
 button, such as fingers and toes, join their parent's part. The scene view draws the parts, kinematic ones in amber.
+Its **Mass** starts at `70` kg, a person, whatever the size of the model: lower it for a small doll.
 
 ![The capsules generated for a character's ragdoll, and the 3D Ragdoll properties](../assets/screenshots/physics-ragdoll-parts.png)
 

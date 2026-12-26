@@ -89,7 +89,7 @@ component to an entity that has none.
 
 The mass of the soft body in kg, shared equally by the vertices that are not pinned. It weighs
 on what the soft body lies on and pushes. How much the soft body stretches does not depend on
-it.
+it, but a body many times heavier [falls through](../../manual/physics.md#3d-soft-bodies).
 
 ---
 

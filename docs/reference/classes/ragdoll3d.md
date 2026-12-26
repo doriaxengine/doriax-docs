@@ -135,8 +135,8 @@ weight and the influence of Godot's physical bone simulator.
 
 ### mass
 
-The mass of the whole ragdoll in kg, shared by the parts by their volume. Changing it rebuilds
-the ragdoll.
+The mass of the whole ragdoll in kg, shared by the parts by their volume. It starts at a person's
+weight whatever the size of the model. Changing it rebuilds the ragdoll.
 
 ---
 
