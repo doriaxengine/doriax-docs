@@ -25,10 +25,11 @@ It assumes you have done [First 3D Scene](first-3d-scene.md).
 1. Choose **File → New Project**, then **File → Save All**. Save the project in an empty
    directory and name the scene `main`.
 2. Copy a rigged glTF character with idle, walk and jump clips into the project. This
-   tutorial uses `person.glb` from the
-   [Character Control example](https://github.com/doriaxengine/charactercontrol), whose clips
-   are `Idle_Loop`, `Walk_Loop` and `Jump_Start`. For another model, use its own clip names in
-   the script below.
+   tutorial uses [knight.glb](../assets/models/knight.glb), whose clips are `Idle`,
+   `Walking_A` and `Jump_Idle`. It is the knight of
+   [KayKit Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0)
+   by Kay Lousberg (CC0), without its weapons. For another model, use its own clip names in the
+   script below.
 
 ## 2. Build the level
 
@@ -65,7 +66,7 @@ Last, a **Crate** box at `2.5, 0.5, 2`. Give it a body as well, set **Body Type*
 
 ## 3. Add the character
 
-1. Drag `person.glb` from the Resources Browser into the scene view. Name the new Model
+1. Drag `knight.glb` from the Resources Browser into the scene view. Name the new Model
    entity `Player`, put it at `0, 0, 6` and set its rotation to `0, 180, 0` so it faces the
    level. Its origin is at its feet.
 2. Right-click `Player` in the Structure panel and choose **Add 3D Character**. The same
@@ -73,7 +74,7 @@ Last, a **Crate** box at `2.5, 0.5, 2`. Give it a body as well, set **Body Type*
 
     ![The 3D Character component in the New component dialog](../assets/screenshots/tutorial-character-component.png)
 
-3. Set **Height** to `2` and **Radius** to `0.35`, so the capsule drawn in the scene view
+3. Set **Height** to `2.4` and **Radius** to `0.6`, so the capsule drawn in the scene view
    wraps the model. The capsule stands on the entity origin; the amber ring inside it is the
    **Step Up** height.
 
@@ -114,8 +115,8 @@ script places it behind the player, so its position does not matter.
         self.object = Object(self.scene, self.entity)
         self.character = Character3D(self.scene, self.entity)
         self.model = Model(self.scene, self.entity)
-        self.model:findAnimation("Idle_Loop").loop = true
-        self.model:findAnimation("Walk_Loop").loop = true
+        self.model:findAnimation("Idle").loop = true
+        self.model:findAnimation("Walking_A").loop = true
         self.clip = ""
     end
 
@@ -140,11 +141,11 @@ script places it behind the player, so its position does not matter.
             self.character:jump(self.jumpSpeed)
         end
 
-        local clip = "Idle_Loop"
+        local clip = "Idle"
         if not self.character:isSupported() then
-            clip = "Jump_Start"
+            clip = "Jump_Idle"
         elseif moving then
-            clip = "Walk_Loop"
+            clip = "Walking_A"
         end
         if clip ~= self.clip then
             self.model:playAnimation(clip, 0.15)
