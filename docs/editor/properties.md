@@ -448,10 +448,10 @@ Under the **Shader** row, the fields are grouped into sections:
 | **Waves** | **Type** | Simple sums four waves. Ocean sums thousands of them, as the wind raises them on the open sea. |
 | | **Height** | How far the crests rise above the water level. |
 | | **Length** | Length of the longest wave, or of the main waves of an ocean. Longer waves also travel faster. |
+| | **Max Length** | *(Ocean)* The longest the waves will be. Length can then change during Play without a jump. `0` for the length itself. |
 | | **Speed** | Multiplier on the wave travel speed. |
 | | **Direction** | Angle around Y the waves travel toward, in degrees. `0` is `+X`. |
 | | **Steepness** | `0` gives round waves, `1` sharp crests. Lowered where the waves would fold over. |
-| | **Max Length** | *(Ocean)* The longest the waves will be. Length can then change during Play without a jump. `0` for the length itself. |
 | | **Spread** | *(Ocean)* How far the waves turn from the direction. `0` for long even crests, `1` for waves that run every way. |
 | | **Resolution** | *(Ocean)* Texels across the maps of the waves (64, 128, 256). More of them repeat farther away and cost four times as much each step. |
 | **Surf** | **Height** | Height of the waves that come in, break, and run up the beaches of the terrains, `0` for none. Best with Depth Effects and Refraction. |
