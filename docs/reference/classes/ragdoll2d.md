@@ -107,7 +107,9 @@ of the motor settings.
 
 In kg, shared by the parts by their area. The default suits a character of about 128 points among
 [bodies](body2d.md) of the default density, where a box of 64 by 64 points weighs 1 kg too. A change
-rebuilds the ragdoll, as do `friction`, `restitution` and the filter bits.
+rebuilds the ragdoll. The setters of `friction`, `restitution` and the filter bits change it without
+a rebuild, so a falling ragdoll keeps its speed. Set inside `preSolve2D` or `shouldCollide2D`, which
+run mid-step, they rebuild it at the next physics step, and so does a change in the editor.
 
 ---
 
