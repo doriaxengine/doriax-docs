@@ -32,9 +32,9 @@ The scene view draws each bone as a kite from its joint to its end while its ske
 selected, the entity the chain hangs from or anything under it, a polygon skinned to it or the
 target of one of its IKs, or with **Show all bones** in the
 [viewport settings](../editor/scene-view.md#viewport-settings), as a model's bones are, and a
-click on a bone selects it. Bones are posed like any entity, by their rotation, and animated
-with [rotate tracks](animation.md) in the Animation window; sprites parented to bones make a
-cutout character with nothing else.
+click on a bone selects it, even with a sprite over it. Bones are posed like any entity, by
+their rotation, and animated with [rotate tracks](animation.md) in the Animation window;
+sprites parented to bones make a cutout character with nothing else.
 
 ### The rest pose
 
