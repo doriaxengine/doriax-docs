@@ -296,9 +296,10 @@ is all.
 `import(path, output, asset)` turns a file of the kind into files the engine loads, as the
 editor turns an FBX model into a GLB. The editor runs it when the project opens, when a
 file of the kind is added, changed, renamed or moved, within a second or two, when the
-plugin's `version` changes, and before every export. It keeps what it imported in
+plugin's `version` changes, before every export, and in the
+[`ide` command](../editor/command-line.md#ide-write-the-ide-files). It keeps what it imported in
 `.doriax/plugin-imports.json`, so a file that did not change is not imported again, unless
-the files its import made are gone when the project opens or an export starts. An export
+the files its import made are gone when the project opens or an export starts. An export or `ide`
 also reads the file's bytes, so a change that kept its time is imported again too.
 
 The import writes its files as `output` and an extension more, such as `output .. ".png"`.

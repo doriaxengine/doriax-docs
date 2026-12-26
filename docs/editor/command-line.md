@@ -316,8 +316,9 @@ Binary compute shaders with a 3D image use `.sdat` v6. Programs with only
 Writes what the editor writes when it saves a project: `CMakeLists.txt`,
 `CMakeUserPresets.json`, `.vscode`, `.luarc.json`, `.clangd` and the engine API in
 `.doriax`. The source of each scene is written again from its file, so a scene that changed
-outside the editor, as after a `git pull`, is built as it is now. It also compiles the shaders the
-scenes use, which the project built by the preset only reads. A fresh clone is then ready
+outside the editor, as after a `git pull`, is built as it is now. It also converts the
+[FBX models](../manual/3d-graphics.md#fbx-models) that are new or changed and compiles the shaders
+the scenes use, which the project built by the preset only reads. A fresh clone is then ready
 for an IDE or for the `doriax` preset, without opening the editor. See
 [IDE Integration](ide-integration.md).
 
@@ -326,8 +327,9 @@ trusted on this computer or with `--trust`. Their
 [`beforePlay`](../manual/editor-extensions.md#before-play) runs as when the start scene plays,
 and the command waits for the programs it starts, so the
 [scripts plugins make](../manual/editor-extensions.md#script-types) from other languages are
-built first. A build that stops Play, or a script with no Lua or C++ after it, ends the
-command with an error.
+built first. Then the files of their [asset types](../manual/editor-extensions.md#importing)
+are imported, as for an export. A build that stops Play, a script with no Lua or C++ after
+it, or an import that fails ends the command with an error, once the files above are written.
 
 The shaders of meshes held in the scene file, UI, particles, lines and the sky come from
 the scene itself. Those of models, terrains and foliage are only known once the editor
