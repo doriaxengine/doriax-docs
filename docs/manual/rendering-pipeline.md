@@ -1218,6 +1218,10 @@ to the eye instead of sparkling. **Resolution** is the texels across a tile. At 
 maps take about 3 ms of one core per frame and 1 MB of upload, at 64 a quarter of that, and
 at 256 four times as much. A web build without threads has no workers, so prefer 64 there.
 
+For a sea that changes with the weather, set **Max Length** to the longest the waves will be.
+The tiles then fit that length and stay the same while Length moves below it, so the waves
+grow without a jump. The finest waves are those of the longest sea.
+
 The engine evaluates the same waves on the CPU, the ocean and the surf included, so
 [Water.getHeight](../reference/classes/water.md#getheight-getnormal) and the
 [buoyancy](physics.md#buoyancy) of 3D bodies follow the surface the next frame draws.

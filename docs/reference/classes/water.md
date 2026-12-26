@@ -65,6 +65,7 @@ keeps the water out of a boat, a cabin, or a cave.
 | float | [waveDirection](#waves) | `0.0` | C++ \| Lua |
 | float | [waveSteepness](#waves) | `0.6` | C++ \| Lua |
 | [WaterWaveType](../enums.md) | [waveType](#wavetype-wavespread-waveresolution) | `WaterWaveType::SIMPLE` | C++ \| Lua |
+| float | [maxWaveLength](#maxwavelength) | `0.0` | C++ \| Lua |
 | float | [waveSpread](#wavetype-wavespread-waveresolution) | `0.5` | C++ \| Lua |
 | unsigned int | [waveResolution](#wavetype-wavespread-waveresolution) | `128` | C++ \| Lua |
 | float | [surfHeight](#surfheight-surfperiod-groundmask) | `0.0` | C++ \| Lua |
@@ -259,6 +260,35 @@ ocean is best with the [adaptive grid](#adaptivegrid).
     water.waveType = WaterWaveType.OCEAN
     water.waveHeight = 1.2
     water.waveLength = 18
+    ```
+
+---
+
+### maxWaveLength
+
+* *Setter*: void **setMaxWaveLength**(float maxWaveLength)
+* *Getter*: float **getMaxWaveLength**() const
+
+The longest `waveLength` an [ocean](#wavetype-wavespread-waveresolution) will have. With it the
+length can change while the game runs, as when a storm raises the sea, and the waves grow or
+shrink where they are. With `0`, the default, the maps of the waves fit `waveLength` itself, and a
+new length makes the surface jump to other waves. The height, speed, and steepness never do.
+
+The maps then keep the finest waves of the longest length, so set it no higher than the game
+needs. Each new length works the waves out again: change it in small steps, not on every frame.
+
+=== "C++"
+
+    ```cpp
+    water.setMaxWaveLength(30.0f);
+    water.setWaveLength(12.0f + 18.0f * storm); // storm goes from 0 to 1
+    ```
+
+=== "Lua"
+
+    ```lua
+    water.maxWaveLength = 30
+    water.waveLength = 12 + 18 * storm -- storm goes from 0 to 1
     ```
 
 ---
