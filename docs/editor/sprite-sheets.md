@@ -18,7 +18,7 @@ Packing the sprites of a level into one sheet is worth it for that alone.
 ## Creating a sprite from images
 
 Select the images of the frames in the [Resources Browser](resources.md) and drag them onto
-empty space of a 2D scene. **Create Sprite from Images** shows the frames playing at the
+a 2D scene. **Create Sprite from Images** shows the frames playing at the
 chosen interval, each placed as the sprite will place it, and asks for:
 
 | Field | Meaning |

@@ -117,7 +117,7 @@ Files dragged from the Resources Browser are accepted by several editor windows:
 | --- | --- | --- |
 | Model (GLTF/GLB/OBJ/FBX) | Scene view (3D scene) | Creates a Model entity at the drop position |
 | Image | Scene view, empty space (2D / UI scene) | Creates a Sprite (2D) or Image widget (UI) sized to the texture |
-| Several images | Scene view, empty space (2D scene) | Packs them into a [sprite sheet](sprite-sheets.md) and creates a Sprite with a frame for each, animated when asked |
+| Several images | Scene view (2D scene) | Packs them into a [sprite sheet](sprite-sheets.md) and creates a Sprite with a frame for each, animated when asked |
 | Sprite sheet (`.sheet`) | Scene view, empty space (2D scene) | Creates a Sprite with every frame of the sheet |
 | Sprite sheet (`.sheet`) | A mesh entity, or a texture field in Properties | Assigns the packed texture of the sheet |
 | Image or folder | [Sprite Sheet window](sprite-sheets.md#the-sprite-sheet-window) | Adds the images to the open sheet |
