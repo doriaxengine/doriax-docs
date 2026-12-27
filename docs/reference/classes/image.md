@@ -328,7 +328,7 @@ Called each frame the pointer moves while over this element.
 * *Property*: FunctionSubscribe<void(float,float)\> **onPointerUp**
 * *Callback*: void(float x, float y)
 
-Called on mouse/touch press and release.
+Called on mouse/touch press and release. `onPointerDown` is called on the element pressed, and `onPointerUp` on every element except the ones another finger still holds.
 
 ---
 

@@ -227,9 +227,24 @@ laptop gets the right controls. Ignore Escape for this, because Android's Back b
 it. To try them in the editor, turn on
 [touch simulation](../editor/scene-view.md#touch-simulation) before pressing **Play**.
 
-Movement buttons are held while other buttons are pressed, so read them from the active
-touch points each frame instead of using UI buttons: a UI [Button](../reference/classes/button.md)
-is released as soon as any finger lifts.
+Each finger holds its own UI [Button](../reference/classes/button.md), so a movement button
+stays pressed while other fingers tap the rest. Read `pressed` each frame, or use `onPress`
+and `onRelease`:
+
+=== "C++"
+
+    ```cpp
+    bool braking = brakeButton->getComponent<ButtonComponent>().pressed;
+    ```
+
+=== "Lua"
+
+    ```lua
+    local braking = brakeButton:getButtonComponent().pressed
+    ```
+
+A press belongs to the button it started on. For a pad where a finger slides from one
+direction to the other without lifting, use images and read the active touch points:
 
 === "C++"
 

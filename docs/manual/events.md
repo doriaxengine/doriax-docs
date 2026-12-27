@@ -92,8 +92,11 @@ subscribers goes to the handler that was installed before, such as the editor's
 ### Touch cancellation
 
 Use `onTouchEnd` for a finger lifting normally and `onTouchCancel` for an
-interrupted contact. Both identify the finger, but cancellation does not dispatch
-UI pointer-up or click events. In a per-pointer cancellation, the canceled touch is
+interrupted contact, such as one a system gesture takes or a finger that lifts outside
+the canvas. Both identify the finger, but cancellation does not dispatch
+UI pointer-up or click events. It does let go of what the finger holds in the UI, with
+the `onRelease` of a button and the `onDragEnd` of a drag. In a per-pointer
+cancellation, the canceled touch is
 removed from `Input` before its callback runs; other fingers remain active. Release
 only the gameplay action associated with that identifier in your handler.
 

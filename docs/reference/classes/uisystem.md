@@ -32,6 +32,7 @@ UI layout, focus, and pointer routing.
 | `eventOnPointerMove` | C++ \| Lua |
 | `eventOnPointerScroll` | C++ \| Lua |
 | `eventOnPointerLeave` | C++ \| Lua |
+| `eventOnPointerCancel` | C++ \| Lua |
 | `scrollIntoView` | C++ \| Lua |
 | `selectText` | C++ \| Lua |
 | `getSelectedText` | C++ \| Lua |
@@ -49,6 +50,12 @@ geometry. `resetButtonStates()` puts every pressed button back to its normal loo
 calling `onRelease`, and keeps the keyboard and gamepad focus. The engine calls it when it
 removes a scene and when it adds one, so a button focused before the scene runs stays
 focused.
+
+The engine calls the pointer events for the mouse and for each finger. `eventOnPointerDown`,
+`eventOnPointerUp`, `eventOnPointerMove` and `eventOnPointerLeave` take the identifier of the
+finger last, and mean the mouse without it. A finger that lifts lets go of what it pressed and
+leaves alone what another one still holds. `eventOnPointerCancel(pointer)` lets go without a
+click.
 
 `scrollIntoView(entity)` moves the [scroll views](scrollview.md) around an element until it
 shows, as `setFocus` does. `selectText(entity, anchor, end)` selects characters of a

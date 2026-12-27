@@ -962,7 +962,7 @@ Called when a new touch contact begins.
     * **x** — Final horizontal position in canvas coordinates.
     * **y** — Final vertical position in canvas coordinates.
 
-Called when a touch contact is lifted.
+Called when a touch contact is lifted inside the canvas. One lifted outside of it, as on the bars of a letterbox, calls [`onTouchCancel`](#ontouchcancel).
 
 ---
 
@@ -995,7 +995,8 @@ Use `Input::numTouches()` (`Input.numTouches()` in Lua) to check whether any fin
 remain; it is zero during every full-cancel callback.
 
 Use this alongside [`onTouchEnd`](#ontouchend) to clear actions associated with a
-finger. Cancellation does not call UI pointer-up, `onClick`, or `onTouchEnd`.
+finger. Cancellation does not call UI pointer-up, `onClick`, or `onTouchEnd`, but a
+button that finger holds is released, with its `onRelease`.
 Notifications follow `pauseGameEvents`, but do not depend on whether UI consumed
 the original touch or whether its position is inside the canvas.
 
