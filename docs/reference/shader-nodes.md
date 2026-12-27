@@ -328,7 +328,7 @@ The place of a letter in a [rich text](../manual/rich-text.md#your-own-effects),
 
 `input/skyDirection` · any stage · sky
 
-The cube map direction, in the sky's own space.
+Where the pixel looks in the sky's own space, one unit long.
 
 | Output | Type |
 | --- | --- |
