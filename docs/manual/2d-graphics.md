@@ -104,6 +104,14 @@ built from its tiles, see [Tileset Slicer](../editor/tileset-slicer.md#adding-co
 editor, turn on **Snap tile** in the scene view settings to snap placed tiles to their
 own size so they group edge-to-edge — see [Scene View](../editor/scene-view.md#placing-and-grouping-tiles).
 
+Each placed tile can be mirrored or turned in steps of 90°, so one corner or slope in the
+tileset serves every direction. A tile can also be animated, like water or a torch, and every
+placed copy plays along. Set both in the Tilemap Editor, see
+[Flipping and turning](../editor/tilemap-editor.md#flipping-and-turning) and
+[Tile animation](../editor/tilemap-editor.md#tile-animation), or from a script with
+[setTileFlip](../reference/classes/tilemap.md#settileflip) and
+[setRectAnimation](../reference/classes/tilemap.md#setrectanimation).
+
 Rendering cost follows what the camera sees, not the size of the map: tiles are batched
 by texture and, on larger maps, grouped into spatial chunks that are frustum-culled
 individually, so a world far bigger than the screen only submits the chunks in view. A

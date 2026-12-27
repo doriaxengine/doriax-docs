@@ -1,5 +1,5 @@
 ---
-description: The Doriax Tilemap Editor window for painting tiles with brush, line, rectangle, and fill tools, with stamps, random variants, and collision painting.
+description: The Doriax Tilemap Editor window for painting tiles with brush, line, rectangle, and fill tools, with stamps, random variants, flips, tile animation, and collision painting.
 ---
 
 # Tilemap Editor
@@ -59,6 +59,27 @@ stops after 4096 cells and stays inside the area the existing tiles cover. On an
 tilemap it fills from the origin to 15 cells past the clicked one. A rectangle with more
 cells than the 16 383 tiles a tilemap can hold turns red and isn't painted.
 
+## Flipping and turning
+
+The three buttons under the tools turn what you are about to paint, and the preview in the
+scene view shows the result. They work on a single tile, on random variants, and on a whole
+stamp, which keeps its layout as it turns.
+
+| Button | Key | Use |
+| --- | --- | --- |
+| **Flip Horizontal** | X | Mirrors left and right |
+| **Flip Vertical** | Y | Mirrors top and bottom |
+| **Rotate 90°** | Z | Turns clockwise, or to the left with Shift |
+
+The footer shows how the brush is turned. Picking a tile in the palette turns it back, and the
+Eyedropper picks a placed tile with its flips. Flood Fill takes the same tile turned another
+way as a different tile.
+
+To change a tile already placed, paint over it or use its **Flip** options in the Tilemap
+component, in [Properties](properties.md).
+
+## Grid
+
 The grid starts at the tilemap's origin, where the first column line is green and the
 first row line is red. Tiles are painted from the origin onward on both axes. The Eraser
 also removes tiles that sit before the origin, which you can place from the Properties
@@ -72,7 +93,21 @@ window or move there with the gizmo.
 | **Replace tile** | Painting over a tile replaces it. Off stacks the new tile on top |
 | **Randomize** | Paints a random pick of the variants in each cell |
 
-With **Auto** on, painted tiles keep their rect's size. Otherwise they take the cell size.
+With **Auto** on, painted tiles keep their rect's size, and a turned tile that isn't square
+swaps its width and height along with the cell. Otherwise tiles take the cell size.
+
+## Tile animation
+
+Open **Tile Animation** to animate the tile selected in the palette. Turn on the **+** button
+and click the frames in the palette, in order. The tile itself is added as the first frame.
+Every placed copy of the tile then plays the animation in a loop.
+
+The preview at the left plays the frames. Each one has its time in milliseconds and a button to
+remove it, and the trash button under the **+** removes the whole animation. In the palette, a
+film icon marks the animated tiles.
+
+The frames come from the same texture as the tile. In the scene view the tiles show their
+first frame until you press **Play**.
 
 ## Palette
 
@@ -107,9 +142,9 @@ This is the rect's **Collision** setting, which the tilemap's collision shape re
 
 ## Undo
 
-Every stroke, fill, collision drag, and **Clear** is one undo step. Line and Rectangle
-Fill only paint when you release the button, so pressing **Esc** during the drag cancels
-them. With no button held, **Esc** pauses paint mode. Pressing the other mouse button
+Every stroke, fill, collision drag, animation change, and **Clear** is one undo step. Line and
+Rectangle Fill only paint when you release the button, so pressing **Esc** during the drag
+cancels them. With no button held, **Esc** pauses paint mode. Pressing the other mouse button
 during a stroke ends it there.
 
 On a tilemap that belongs to a [bundle](bundles.md), painted tiles reach the bundle's
@@ -120,6 +155,8 @@ other instances.
 | Shortcut | Action |
 | --- | --- |
 | **B**, **E**, **L**, **R**, **G**, **I** | Brush, Eraser, Line, Rectangle Fill, Flood Fill, Eyedropper |
+| **X**, **Y** | Flip the brush horizontally, vertically |
+| **Z**, **Shift+Z** | Turn the brush 90° clockwise, or to the left |
 | Right mouse button | Erase, in 2D and UI scenes |
 | **Shift+click** | Line from the last painted cell, with the Brush |
 | **Ctrl+click** in the scene | Pick the tile under the cursor |

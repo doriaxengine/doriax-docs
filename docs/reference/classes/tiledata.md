@@ -15,3 +15,8 @@ description: TileData API reference (C++ and Lua).
 | `position` | C++ \| Lua |
 | `width` | C++ \| Lua |
 | `height` | C++ \| Lua |
+| `flipH` | C++ \| Lua |
+| `flipV` | C++ \| Lua |
+| `flipD` | C++ \| Lua |
+
+The flips are explained in [setTileFlip](tilemap.md#settileflip).

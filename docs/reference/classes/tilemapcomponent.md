@@ -24,3 +24,9 @@ The data behind a [Tilemap](tilemap.md). In Lua, get it with `tilemap:getTilemap
 | `needUpdateTilemap` | C++ \| Lua |
 | `tilesRect` | C++ |
 | `tiles` | C++ |
+| `frames` | C++ |
+| `numFrames` | C++ |
+
+`frames` holds the frames of every animated rect: the rect, the rect shown, and its time in
+milliseconds. The frames of a rect are in a row. See
+[setRectAnimation](tilemap.md#setrectanimation).

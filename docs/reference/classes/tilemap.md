@@ -36,10 +36,13 @@ A single tilemap can render at most **16 383** tiles — the index buffer is 16-
 | void | [removeRect](#removerect) | C++ \| Lua |
 | void | [clearRects](#clearrects) | C++ \| Lua |
 | [TileRectData](tilerectdata.md) | [getRect](#getrect) | C++ \| Lua |
+| void | [setRectAnimation](#setrectanimation) | C++ \| Lua |
+| void | [removeRectAnimation](#removerectanimation) | C++ \| Lua |
 | void | [addTile](#addtile) | C++ \| Lua |
 | void | [removeTile](#removetile) | C++ \| Lua |
 | void | [clearTiles](#cleartiles) | C++ \| Lua |
 | [TileData](tiledata.md) | [getTile](#gettile) | C++ \| Lua |
+| void | [setTileFlip](#settileflip) | C++ \| Lua |
 | unsigned int | [getWidth](#getwidth-getheight) | C++ \| Lua |
 | unsigned int | [getHeight](#getwidth-getheight) | C++ \| Lua |
 | void | [clearAll](#clearall) | C++ \| Lua |
@@ -147,7 +150,8 @@ The `id` parameter is an explicit integer key; use the simpler overloads when yo
 * void **removeRect**(const std::string& name)
 
 Removes an atlas-frame definition. Tiles that used the removed rect stop drawing. Rects with
-higher IDs move down by one, and the tiles that used them follow, so they keep their image.
+higher IDs move down by one, and the tiles and animations that used them follow, so they keep
+their image. The rect's animation goes with it, and so do the frames that showed it.
 
 ---
 
@@ -155,8 +159,8 @@ higher IDs move down by one, and the tiles that used them follow, so they keep t
 
 * void **clearRects**()
 
-Removes all rect definitions. Tiles keep their rect IDs, so they stop drawing until rects
-with those IDs are added again.
+Removes all rect definitions and their animations. Tiles keep their rect IDs, so they stop
+drawing until rects with those IDs are added again.
 
 ---
 
@@ -168,6 +172,53 @@ with those IDs are added again.
 Returns a reference to the [TileRectData](tilerectdata.md) struct for the given rect. Editing
 the struct in place does not rebuild the tilemap. To change a frame at runtime, call
 [addRect](#addrect) again with the same ID.
+
+---
+
+### setRectAnimation
+
+* void **setRectAnimation**(int rectId, const std::vector<int>& frames, const std::vector<int>& framesTime)
+* void **setRectAnimation**(int rectId, int startFrame, int endFrame, int interval)
+
+Animates a rect: every tile that uses it shows the rects in `frames`, one after the other, in
+a loop. Times are in milliseconds, and `framesTime` repeats when it is shorter than `frames`.
+The second form shows the rects from `startFrame` to `endFrame`, each for `interval`.
+
+The frames must be rects of the same texture as the animated one; a frame of another texture
+shows the rect itself. All tiles of a rect change together, with the clock that moves water
+and wind, so there is nothing to start or stop.
+
+Each frame change rebuilds the tilemap, so in a map of many thousands of tiles, put the
+animated ones in a tilemap of their own.
+
+An exported project holds at least 64 frames per tilemap, see
+[`MAX_TILEMAP_FRAMES`](../build-options.md#engine-capacity-macros).
+
+=== "C++"
+    ```cpp
+    // rects 8 to 11 are the water frames
+    map.setRectAnimation(8, 8, 11, 150);
+
+    // a torch that holds its first frame longer
+    map.setRectAnimation(20, {20, 21, 22}, {400, 100, 100});
+    ```
+
+=== "Lua"
+    ```lua
+    -- rects 8 to 11 are the water frames
+    map:setRectAnimation(8, 8, 11, 150)
+
+    -- a torch that holds its first frame longer
+    map:setRectAnimation(20, {20, 21, 22}, {400, 100, 100})
+    ```
+
+---
+
+### removeRectAnimation
+
+* void **removeRectAnimation**(int rectId)
+
+Removes the animation of a rect, whose tiles show the rect itself again.
 
 ---
 
@@ -230,7 +281,39 @@ Removes all tile instances. The rect definitions are preserved.
 
 Returns a reference to the [TileData](tiledata.md) struct for the given tile. Editing the
 struct in place does not rebuild the tilemap. To move, resize, or remap a tile at runtime,
-call [addTile](#addtile) again with the same ID.
+call [addTile](#addtile) again with the same ID, which also removes its flips.
+
+---
+
+### setTileFlip
+
+* void **setTileFlip**(int id, bool flipH, bool flipV, bool flipD)
+
+Mirrors the image of a tile horizontally, vertically, and diagonally. The diagonal flip swaps
+rows and columns and comes first, as in Tiled, so the three flags of a Tiled map can be passed
+as they are. Together they also turn the tile:
+
+| Turn | flipH | flipV | flipD |
+| --- | --- | --- | --- |
+| 90° clockwise | `true` | `false` | `true` |
+| 180° | `true` | `true` | `false` |
+| 270° clockwise | `false` | `true` | `true` |
+
+The tile keeps its width and height, so swap them yourself for a turned tile that isn't square.
+
+=== "C++"
+    ```cpp
+    // the flags are in the top bits of a Tiled tile ID
+    map.addTile(id, "", rectId, Vector2(x, y), 32, 32);
+    map.setTileFlip(id, gid & 0x80000000, gid & 0x40000000, gid & 0x20000000);
+    ```
+
+=== "Lua"
+    ```lua
+    -- the flags are in the top bits of a Tiled tile ID
+    map:addTile(id, "", rectId, Vector2(x, y), 32, 32)
+    map:setTileFlip(id, gid & 0x80000000 ~= 0, gid & 0x40000000 ~= 0, gid & 0x20000000 ~= 0)
+    ```
 
 ---
 

@@ -186,6 +186,7 @@ baseline.
 | `MAX_SUBMESHES` | 4 | Submeshes per mesh |
 | `MAX_TILEMAP_TILESRECT` | 64 | Tilemap rectangle tiles |
 | `MAX_TILEMAP_TILES` | 512 | Tiles per tilemap |
+| `MAX_TILEMAP_FRAMES` | 64 | Frames of the animated tiles per tilemap |
 | `MAX_CONTAINER_BOXES` | 30 | Children with a layout per `Container` |
 | `MAX_SPRITE_FRAMES` | 32 | Atlas frames per sprite or `Points` object, and frames per sprite animation |
 | `MAX_EXTERNAL_BUFFERS` | 20 | External vertex/index buffers per mesh |
