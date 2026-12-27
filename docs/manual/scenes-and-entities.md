@@ -236,6 +236,27 @@ A child scene that starts inactive is *ready but hidden*. Because it is already 
 showing it later with [`SceneManager.addChildScene`](#switching-scenes-with-scenemanager)
 is instant — there is no loading cost at the moment it appears.
 
+Its scripts are awake too: `init` runs with the parent, and engine events such as `onUpdate`
+and `onKeyDown` keep arriving while the scene is off the screen, also after
+[`SceneManager.removeChildScene`](#switching-scenes-with-scenemanager). A script that should
+only act while its scene is showing asks first:
+
+=== "Lua"
+    ```lua
+    function PauseMenu:onKeyDown(key, repeated, mods)
+        if not Engine.isSceneRunning(self.scene) then return end
+        -- ...
+    end
+    ```
+
+=== "C++"
+    ```cpp
+    void PauseMenu::onKeyDown(int key, bool repeat, int mods) {
+        if (!Engine::isSceneRunning(getScene())) return;
+        // ...
+    }
+    ```
+
 An inactive child scene is preloaded, not loaded on demand: it still takes its share of the
 parent's loading time and memory. That is the opposite trade of a bundle instance with
 [On Demand](../editor/bundles.md#instances-loaded-on-demand), which is not built at all until
