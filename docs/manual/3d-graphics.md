@@ -137,8 +137,9 @@ rebuilds the parts.
 Kept parts take the new geometry, materials, poses and keys of the file, except where you
 changed the pose or the keys. The nodes, joints, clips and tracks that are new in the file are
 added. What the file no longer has stays in the scene, and a node that the file moved to
-another parent stays under the old one. A model in a bundle gets no new clips or tracks, and a
-warning in the log says so: insert the model into the bundle again to have them.
+another parent, even to a new one, stays under the old one: a joint added in the middle of a
+chain does not move the kept joints below it. A model in a bundle gets no new clips or tracks,
+and a warning in the log says so: insert the model into the bundle again to have them.
 
 Whenever the file loads against existing part entities — that in-place reload, or
 reopening a saved scene — each part is paired with a mesh node of the file by **node
@@ -159,8 +160,10 @@ own parent in a full node tree. The
 [submesh overrides](#editing-an-imported-models-submeshes) of kept parts are preserved.
 
 Opening a saved scene after its file changed keeps the transforms and the clips of the
-scene: assign the file again to take those of the file. In a scene saved by v0.8.5 or
-earlier, kept parts get no new clips that way.
+scene: assign the file again to take those of the file. The parts that are new in the file
+are made again at each opening, and appear in the Structure once the file is assigned again.
+A model imported by v0.8.5 or earlier, with its parts kept, gets new clips only when the file
+changes while its scene is open, and no new tracks in the clips it had.
 
 **Otherwise the parts are rebuilt**, and in a full node tree the editor then puts your
 arrangement back by node name: every part you moved returns to the node or group you left
