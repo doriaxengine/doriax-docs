@@ -58,6 +58,7 @@ the canvas:
 | --- | --- |
 | `FITWIDTH` | Keeps the canvas width fixed; the height floats to match the window's aspect ratio. More or less of the world is visible vertically. |
 | `FITHEIGHT` | Keeps the canvas height fixed; the width floats. |
+| `EXPAND` | Shows the whole canvas and fills the window: `FITWIDTH` in a window narrower than the canvas, `FITHEIGHT` in a wider one. The side that floats only grows. |
 | `LETTERBOX` | Preserves the full canvas and its aspect ratio; empty bands fill the leftover space. |
 | `CROP` | Preserves the aspect ratio and fills the window completely; the canvas overflows and its edges are cropped. |
 | `STRETCH` | Stretches the canvas to the window size. No bars and no cropping, but the image distorts when aspect ratios differ. |
@@ -68,6 +69,9 @@ Choosing between them is a design decision:
 - `FITWIDTH` / `FITHEIGHT` suit games that can safely reveal more of the world on one
   axis (many 2D side-scrollers fix the height and let the width breathe, and vice
   versa).
+- `EXPAND` suits a game that runs on phones and tablets alike: nothing designed inside
+  the canvas is ever cut, and there are no bars. Make the background larger than the
+  canvas on every side, and anchor the UI to the edges.
 - `LETTERBOX` guarantees every player sees exactly the same framing — good for puzzle
   boards and fixed compositions. The bands take the scene background color.
 - `CROP` guarantees full-screen coverage — keep important gameplay elements away from
@@ -217,13 +221,15 @@ scrolls. **Integer Scale** only upscales by whole numbers, and the
 | `LETTERBOX`, `STRETCH`, `NATIVE` | The largest that fits both sides | Width × Height | Centered, bars in the background color |
 | `FITWIDTH` | The largest whose width fits | Width × as many whole rows as fit the window | The height is filled, short of less than one scaled pixel; bars left and right |
 | `FITHEIGHT` | The largest whose height fits | As many whole columns as fit the window × Height | The width is filled, short of less than one scaled pixel; bars above and below |
+| `EXPAND` | The largest that fits both sides | As many whole columns and rows as fit the window | The window is filled, short of less than one scaled pixel on each side |
 | `CROP` | The smallest that covers the window | Width × Height | No bars; the edges are cropped evenly |
 
 A 320×180 game in a 1440×900 window shows at 4× as 1280×720 with `LETTERBOX`; with
 `FITWIDTH` it renders 320×225 and shows at 1280×900, 45 more rows of the scene; with
-`FITHEIGHT` it renders 288×180 at 5× and fills the window; with `CROP` it shows at 5×
-with 80 pixels cut from each side. In the fit modes the rendered size follows the
-window, so one side is no longer the one typed in.
+`FITHEIGHT` it renders 288×180 at 5× and fills the window; with `EXPAND` it renders
+360×225 at 4× and fills it too; with `CROP` it shows at 5× with 80 pixels cut from each
+side. In the fit modes and `EXPAND` the rendered size follows the window, so it is no
+longer exactly the one typed in.
 
 The view rect becomes that image, so input and the scenes layered on top stay aligned
 with it, and a canvas that follows the window follows the image instead, keeping pixels
@@ -301,6 +307,7 @@ the camera's settings.
 | Goal | Canvas + scaling | Fixed resolution |
 | --- | --- | --- |
 | Standard 2D/3D game, sharp at any size | Design-size canvas, `FITWIDTH`/`LETTERBOX` | Off |
+| Phones, tablets and desktop without bars or cuts | Design-size canvas, `EXPAND` | Off |
 | Pixel-art / retro | Canvas multiple of the art size, `LETTERBOX` | On, art-native size, Nearest, Integer Scale, with [pixel snapping](#pixel-snapping) |
 | GPU-bound game on weak hardware | Design-size canvas, any mode | On, reduced size (e.g. 70% of 1080p), Linear |
 | Identical framing on all devices | `LETTERBOX` | Optional |

@@ -517,6 +517,7 @@ matches your design resolution and choose a scaling mode:
 | --- | --- |
 | `FITWIDTH` | Keep the canvas width; the height follows the screen aspect ratio |
 | `FITHEIGHT` | Keep the canvas height; the width follows the screen aspect ratio |
+| `EXPAND` | Keep the whole canvas; the side with room to spare grows |
 | `LETTERBOX` | Fit inside the screen maintaining aspect ratio |
 | `CROP` | Fill the screen, cropping edges |
 | `STRETCH` | Stretch to fill (may distort) |

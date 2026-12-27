@@ -147,6 +147,7 @@ Control engine properties and define defaults used across the whole project. `En
 * **CROP** — Keeps both dimensions; parts of the canvas may be cropped off screen.
 * **STRETCH** — Stretches to fill the screen; objects may deform.
 * **NATIVE** — Uses the native window resolution as-is.
+* **EXPAND** — Shows the whole canvas and fills the window: `FITWIDTH` in a window narrower than the canvas, `FITHEIGHT` in a wider one.
 
 ---
 
@@ -342,7 +343,7 @@ Viewport rectangle computed from canvas size, screen size, and scaling mode.
 
 * *Getter:* `static Vector2 getIntegerScaleRenderSize()`
 
-The size the main scene's fixed resolution renders at while its [Integer Scale](scene.md#fixedresolutionintegerscale-fixedresolutionsmoothscroll) is on: the typed size, or with `FITWIDTH` and `FITHEIGHT` the one that fills the window. Zero when Integer Scale does not apply. Read-only.
+The size the main scene's fixed resolution renders at while its [Integer Scale](scene.md#fixedresolutionintegerscale-fixedresolutionsmoothscroll) is on: the typed size, or with `FITWIDTH`, `FITHEIGHT` and `EXPAND` the one that fills the window. Zero when Integer Scale does not apply. Read-only.
 
 ---
 

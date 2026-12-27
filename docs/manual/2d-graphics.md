@@ -263,6 +263,7 @@ devices and window sizes — configure the canvas size and scaling behavior thro
 | --- | --- |
 | `FITWIDTH` | Match the configured canvas width and adjust height |
 | `FITHEIGHT` | Match the configured canvas height and adjust width |
+| `EXPAND` | Never smaller than the configured canvas; show more on the longer side |
 | `LETTERBOX` | Preserve aspect ratio with empty bands if necessary |
 | `CROP` | Preserve aspect ratio and crop overflow |
 | `STRETCH` | Stretch to the output size |
