@@ -21,6 +21,8 @@ The data a [Body3D](body3d.md) is built from. In Lua, get it with `body:getBody3
 | `type` | C++ \| Lua |
 | `motionQuality` | C++ \| Lua |
 | `gravityFactor` | C++ \| Lua |
+| `friction` | C++ \| Lua |
+| `restitution` | C++ \| Lua |
 | `buoyancy` | C++ \| Lua |
 | `waterDrag` | C++ \| Lua |
 | `waterAngularDrag` | C++ \| Lua |

@@ -252,6 +252,9 @@ Body3D component (shown for dynamic bodies). See
 
 Surface material properties shared across all shapes on this body. Friction `[0, ∞)` controls sliding resistance; restitution `[0, 1]` controls bounciness.
 
+Like [gravityFactor](#gravityfactor), they are stored on the body component: the **Friction**
+and **Restitution** fields of the Body3D component in the editor, saved with the scene.
+
 ---
 
 ### position / rotation

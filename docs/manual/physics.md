@@ -158,6 +158,9 @@ reserve mesh shapes for static world geometry.
 | Mesh | Static level collision |
 | Height field | Terrain collision |
 
+How much a body grips and bounces is its **Friction** and **Restitution** in Properties, the
+same for all of its shapes.
+
 Each scene's 3D world holds up to 10,240 bodies, with up to 20,480 pairs of them in contact in
 one step. Past that, Jolt ignores the extra contacts and the log warns; see
 [Engine capacity macros](../reference/build-options.md#engine-capacity-macros) to raise the
