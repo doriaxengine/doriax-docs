@@ -103,7 +103,7 @@ Flips the texture vertically. Useful when a texture is loaded upside-down or for
 * *Setter*: void **setPatchMargin**(unsigned int left, unsigned int right, unsigned int top, unsigned int bottom)
 * Individual getters: **getPatchMarginLeft**, **getPatchMarginRight**, **getPatchMarginTop**, **getPatchMarginBottom**
 
-Sets the 9-patch insets. When all four margins are zero (the default), the image is scaled uniformly. Setting the margins enables 9-patch mode where the corners are preserved.
+Sets the 9-patch insets. When all four margins are zero (the default), the image is scaled uniformly. Setting the margins enables 9-patch mode where the corners are preserved. In an image smaller than its margins they shrink to fit.
 
 An image clips its child elements to its rectangle inside these margins, except on a [Button](button.md). A child that should draw past that area, such as text in a short panel, sets [ignoreScissor](uilayout.md#ignorescissor).
 
