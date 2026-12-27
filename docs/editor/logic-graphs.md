@@ -94,6 +94,8 @@ with another C++ script.
 - An unlinked **Object** input of an engine class is the script's own entity, so
   **Set Position** alone moves the entity the script is on. Other entities come from an
   **Entity** variable or from the nodes that find them.
+- An **Entity** variable links straight into an input of any engine class: into **Play** of
+  a `Sound`, or **Set Color** of a `Light2D`. The entity must have that component.
 - An event's values, as the key of **On Key Down**, are read only by what that event runs.
 
 ## Nodes
