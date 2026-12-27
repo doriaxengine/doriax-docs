@@ -189,7 +189,7 @@ Use it while the player has not picked a language in the game, and keep that pic
 * `virtual void showVirtualKeyboard(std::wstring text = L"")`
 * `void showVirtualKeyboard(const std::string& text)`
 
-Displays the platform's on-screen keyboard with `text` as the initial input buffer, which Lua always passes: `""` for none. Has no effect on desktop platforms. On iOS/Android, raises the software keyboard and fires `Engine::onCharInput` for each key typed.
+Displays the platform's on-screen keyboard with `text` as the initial input buffer, which Lua always passes: `""` for none. Has no effect on desktop platforms or on the web. On iOS/Android, raises the software keyboard and fires `Engine::onCharInput` for each key typed.
 
 === "C++"
 
@@ -210,14 +210,6 @@ Displays the platform's on-screen keyboard with `text` as the initial input buff
 * `virtual void hideVirtualKeyboard()`
 
 Hides the on-screen keyboard.
-
----
-
-### hideVirtualKeyboard
-
-* `virtual void hideVirtualKeyboard()`
-
-Dismisses the on-screen keyboard.
 
 ---
 

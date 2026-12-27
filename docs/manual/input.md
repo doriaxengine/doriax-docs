@@ -527,10 +527,10 @@ off to let the handlers see them too:
     Engine::setIgnoreEventsHandledByUI(false);
     ```
 
-## Virtual keyboard (mobile / web)
+## Virtual keyboard (mobile)
 
-On platforms without a hardware keyboard, open the system virtual keyboard for text
-input:
+On Android and iOS, open the system virtual keyboard for text input. The web export has none,
+so offer another way to choose a name or a number in a phone's browser:
 
 === "Lua"
 

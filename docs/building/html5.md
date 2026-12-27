@@ -68,6 +68,10 @@ The drawing size follows the size the canvas has on the page, so a custom shell 
 needs to style the canvas with CSS. With **Resize Canvas To Window** off and no CSS of
 your own, the canvas has the project's window size.
 
+A phone lays a page out about 980 pixels wide unless the page has a `viewport` meta tag.
+**Resize Canvas To Window** adds the tag when neither the shell nor the **Head Include**
+has one. With it off, add your own.
+
 ## Hidden pages
 
 The game pauses while its page is hidden: another tab in front, the browser minimized,
