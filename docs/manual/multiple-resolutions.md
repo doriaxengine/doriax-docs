@@ -229,7 +229,8 @@ A 320×180 game in a 1440×900 window shows at 4× as 1280×720 with `LETTERBOX`
 `FITHEIGHT` it renders 288×180 at 5× and fills the window; with `EXPAND` it renders
 360×225 at 4× and fills it too; with `CROP` it shows at 5× with 80 pixels cut from each
 side. In the fit modes and `EXPAND` the rendered size follows the window, so it is no
-longer exactly the one typed in.
+longer exactly the one typed in. With `EXPAND` the canvas can then grow on both sides, so a
+pixel of the art keeps its size in it: a 1280×720 canvas becomes 1440×900 in that window.
 
 The view rect becomes that image, so input and the scenes layered on top stay aligned
 with it, and a canvas that follows the window follows the image instead, keeping pixels

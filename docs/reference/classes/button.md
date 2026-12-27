@@ -213,7 +213,7 @@ Returns `true` while this button has the focus, even when the mouse has hidden i
 * *Property*: FunctionSubscribe<void()\> **onPress**
 * *Property*: FunctionSubscribe<void()\> **onRelease**
 
-`onPress` fires when the mouse button is pressed over the button element, or when Enter, Space, or the gamepad A button is pressed while the button has the focus. `onRelease` fires when that press ends, even if the pointer has left the button. On a touch screen each finger presses and releases its own button, and one held by two fingers is released with the last. For a click, use the `onClick` event of the button's [UIComponent](uicomponent.md).
+`onPress` fires when the mouse button is pressed over the button element, or when Enter, Space, or the gamepad A button is pressed while the button has the focus. `onRelease` fires when that press ends, even if the pointer has left the button. On a touch screen each finger presses and releases its own button, and one held by two fingers is released, and clicked, with the last. For a click, use the `onClick` event of the button's [UIComponent](uicomponent.md).
 
 === "C++"
     ```cpp

@@ -147,7 +147,7 @@ Control engine properties and define defaults used across the whole project. `En
 * **CROP** — Keeps both dimensions; parts of the canvas may be cropped off screen.
 * **STRETCH** — Stretches to fill the screen; objects may deform.
 * **NATIVE** — Uses the native window resolution as-is.
-* **EXPAND** — Shows the whole canvas and fills the window: `FITWIDTH` in a window narrower than the canvas, `FITHEIGHT` in a wider one.
+* **EXPAND** — Shows the whole canvas and fills the window: `FITWIDTH` in a window narrower than the canvas, `FITHEIGHT` in a wider one. With [Integer Scale](scene.md#fixedresolutionintegerscale-fixedresolutionsmoothscroll) both sides can grow.
 
 ---
 
@@ -962,7 +962,7 @@ Called when a new touch contact begins.
     * **x** — Final horizontal position in canvas coordinates.
     * **y** — Final vertical position in canvas coordinates.
 
-Called when a touch contact is lifted inside the canvas. One lifted outside of it, as on the bars of a letterbox, calls [`onTouchCancel`](#ontouchcancel).
+Called when a touch contact is lifted inside the canvas. One lifted outside of it, as on the bars of a letterbox, calls [`onTouchCancel`](#ontouchcancel), unless [allowEventsOutCanvas](#alloweventsoutcanvas) is `true`.
 
 ---
 
@@ -996,7 +996,7 @@ remain; it is zero during every full-cancel callback.
 
 Use this alongside [`onTouchEnd`](#ontouchend) to clear actions associated with a
 finger. Cancellation does not call UI pointer-up, `onClick`, or `onTouchEnd`, but a
-button that finger holds is released, with its `onRelease`.
+button that finger holds is released, with its `onRelease`, and a drag gets its `onDragEnd`.
 Notifications follow `pauseGameEvents`, but do not depend on whether UI consumed
 the original touch or whether its position is inside the canvas.
 
