@@ -1043,6 +1043,11 @@ to a target angle or position, or both, with an optional force limit. Use it for
 lifts, cranks, and wheels. In the editor it is the **Motor** section of the joint; from code
 see [Joint3D — Motors](../reference/classes/joint3d.md#motors).
 
+A 2D **revolute**, **prismatic** or **wheel** joint has a motor too, and limits it stops at:
+doors, pinball flippers, lifts, and vehicle wheels. In the editor they are the **Limits** and
+**Motor** sections of the joint; from code see
+[Joint2D — Limits and motor](../reference/classes/joint2d.md#limits-and-motor).
+
 Both bodies of a joint must be in the joint's own scene.
 
 ## Physics across scenes

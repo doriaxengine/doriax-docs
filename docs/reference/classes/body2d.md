@@ -216,7 +216,7 @@ Current angular velocity in radians per second (regardless of `Engine::useDegree
 * *Setters:* `void setLinearDamping(float)` / `void setAngularDamping(float)`
 * *Getters:* `float getLinearDamping() const` / `float getAngularDamping() const`
 
-Drag coefficients that slow down translation and rotation over time. Values in `[0, ∞)`. Zero means no damping.
+Drag coefficients that slow down translation and rotation over time. Values in `[0, ∞)`. Zero means no damping. Saved with the scene, as **Linear Damping** and **Angular Damping** in the editor.
 
 ---
 
@@ -225,7 +225,7 @@ Drag coefficients that slow down translation and rotation over time. Values in `
 * *Setter:* `void setFixedRotation(bool fixedRotation)`
 * *Getter:* `bool isFixedRotation() const`
 
-When `true`, the body cannot rotate. Useful for top-down characters that should always stay upright. It is the rotation lock of [setMotionLocks](#setmotionlocks).
+When `true`, the body cannot rotate. Useful for top-down characters that should always stay upright. It is the rotation lock of [setMotionLocks](#setmotionlocks). Saved with the scene, as **Fixed Rotation** in the editor.
 
 ---
 
@@ -234,7 +234,7 @@ When `true`, the body cannot rotate. Useful for top-down characters that should 
 * *Setter:* `void setBullet(bool bullet)`
 * *Getter:* `bool isBullet() const`
 
-Enables continuous collision detection (CCD) against moving bodies, for a small fast object that would pass through them in a single time step. Static bodies stop every body without it. Two bullets don't see each other, and a fast body can still pass a bullet, so use a [ray](ray.md) for a projectile that must hit.
+Enables continuous collision detection (CCD) against moving bodies, for a small fast object that would pass through them in a single time step. Static bodies stop every body without it. Two bullets don't see each other, and a fast body can still pass a bullet, so use a [ray](ray.md) for a projectile that must hit. Saved with the scene, as **Bullet** in the editor.
 
 ---
 
@@ -243,7 +243,7 @@ Enables continuous collision detection (CCD) against moving bodies, for a small 
 * *Setter:* `void setGravityScale(float gravityScale)`
 * *Getter:* `float getGravityScale() const`
 
-Multiplier applied to global gravity for this body. `0` means the body is unaffected by gravity; negative values invert gravity.
+Multiplier applied to global gravity for this body. `0` means the body is unaffected by gravity; negative values invert gravity. Saved with the scene, as **Gravity Scale** in the editor.
 
 ---
 
@@ -548,8 +548,8 @@ Body2D component. A chain shape gives them to all its segments.
 Stops the body moving along world X, along world Y, or rotating. A locked axis ignores
 gravity, forces and contacts; the others move as usual. A character that only falls, or a
 piston that only slides sideways, is one lock away. The rotation lock is
-[fixedRotation](#fixedrotation). The locks live on the loaded body, so set them after
-[load](#load).
+[fixedRotation](#fixedrotation). The position locks live on the loaded body, so set them
+after [load](#load).
 
 === "Lua"
 

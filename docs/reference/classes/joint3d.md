@@ -6,6 +6,8 @@ description: Joint3D API reference (C++ and Lua).
 
 Jolt 3D joint constraint.
 
+**Inherits:** [EntityHandle](entityhandle.md)
+
 ## Methods
 
 | Name | Languages |

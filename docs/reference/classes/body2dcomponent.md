@@ -16,6 +16,11 @@ The data a [Body2D](body2d.md) is built from. In Lua, get it with `body:getBody2
 | --- | --- |
 | `numShapes` | C++ \| Lua (read-only) |
 | `type` | C++ \| Lua |
+| `linearDamping` | C++ \| Lua |
+| `angularDamping` | C++ \| Lua |
+| `gravityScale` | C++ \| Lua |
+| `fixedRotation` | C++ \| Lua |
+| `bullet` | C++ \| Lua |
 | `needReloadBody` | C++ \| Lua |
 | `needUpdateShapes` | C++ \| Lua |
 | `affectedByWind` | C++ \| Lua |
