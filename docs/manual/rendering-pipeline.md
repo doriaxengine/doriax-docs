@@ -1517,7 +1517,8 @@ coordinates, keeps the batches large while the whole map still uses every model.
 **Cull Instances** (default on) then filters *inside* the entity. The main camera and each
 projective shadow atlas slot keep their own instance list. By default the CPU
 selects instances inside each frustum, sorts them nearest first and groups them
-by [detail level](#mesh-detail-lod).
+by [detail level](#mesh-detail-lod). A directional light's list leaves out the ones
+whose shadow cannot reach the view.
 Mirrors and other render-to-texture cameras still draw the full batch. Turn culling off
 when a shader moves instances away from the bounds the CPU computed — those instances
 would otherwise vanish as soon as their authored positions leave the frustum. With it off
