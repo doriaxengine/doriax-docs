@@ -193,24 +193,16 @@ single-touch to also fire mouse events.
 === "Lua"
 
     ```lua
-    if Input.isTouch() then
-        local n = Input.numTouches()
-        for i = 0, n - 1 do
-            local pos = Input.getTouchPosition(i)
-            handleTap(pos.x, pos.y)
-        end
+    for _, touch in ipairs(Input.getTouches()) do
+        handleTouch(touch.position.x, touch.position.y)
     end
     ```
 
 === "C++"
 
     ```cpp
-    if (Input::isTouch()) {
-        int n = Input::numTouches();
-        for (int i = 0; i < n; i++) {
-            Vector2 pos = Input::getTouchPosition(i);
-            handleTap(pos.x, pos.y);
-        }
+    for (const Touch& touch : Input::getTouches()) {
+        handleTouch(touch.position.x, touch.position.y);
     }
     ```
 
@@ -220,8 +212,11 @@ single-touch to also fire mouse events.
 | --- | --- |
 | `isTouch()` | True while at least one touch point is active |
 | `numTouches()` | Number of active touch points |
-| `getTouchPosition(index)` | Position of a touch point by index |
-| `getTouches()` | Array of all active touch records |
+| `getTouches()` | All active touch points, each with its `pointer` and `position` |
+| `getTouchPosition(pointer)` | Position of the touch point with that `pointer`, or `(-1, -1)` if it is not active |
+
+`pointer` identifies a finger while it stays on the screen, and it is the value the touch
+events receive. It is not a position in the list: some devices use large numbers.
 
 ### On-screen controls
 
@@ -251,6 +246,22 @@ is released as soon as any finger lifts.
         }
         return false;
     }
+    ```
+
+=== "Lua"
+
+    ```lua
+    -- true while any finger is on the image
+    local function isTouched(button)
+        local pos, scale = button:getWorldPosition(), button:getWorldScale()
+        for _, touch in ipairs(Input.getTouches()) do
+            local x, y = touch.position.x - pos.x, touch.position.y - pos.y
+            if x >= 0 and x <= button.width * scale.x and y >= 0 and y <= button.height * scale.y then
+                return true
+            end
+        end
+        return false
+    end
     ```
 
 ## Gamepad

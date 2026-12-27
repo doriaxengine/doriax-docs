@@ -257,7 +257,7 @@ Accumulated scroll wheel delta since the last frame, in `(xoffset, yoffset)`. Re
 
 * `static Vector2 getTouchPosition(int pointer)`
 
-Returns the current position of the touch contact identified by `pointer`. Use [findTouchIndex](#findtouchindex) to convert a pointer ID to an array index if needed.
+Returns the current position of the touch contact identified by `pointer`, the value the touch events receive, or `(-1, -1)` if it is not active. It is not an index: use [getTouches](#gettouches) to go through all of them.
 
 ---
 
