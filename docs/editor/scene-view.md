@@ -340,8 +340,8 @@ capture with VSync forced off, use
 The **phone** button after the play controls makes Play behave like a touch device.
 [`System::isTouchDevice()`](../reference/classes/system.md#istouchdevice) returns `true`,
 and the left mouse button acts as one finger: pressing starts a touch, dragging moves it,
-and releasing ends it, as does dragging out of the view. Stopping or pausing Play cancels
-it, so nothing is clicked. As on a phone, the game gets touch events instead of mouse events,
+and releasing ends it. Releasing outside the view, or stopping or pausing Play, cancels it,
+so nothing is clicked. As on a phone, the game gets touch events instead of mouse events,
 so there is no hover, right click, or scroll. The keyboard still works. The setting is
 saved per user in `.doriax/user/workspace.yaml` and can only be changed while nothing is
 playing.
