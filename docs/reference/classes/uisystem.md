@@ -33,7 +33,6 @@ UI layout, focus, and pointer routing.
 | `eventOnPointerScroll` | C++ \| Lua |
 | `eventOnPointerLeave` | C++ \| Lua |
 | `eventOnPointerCancel` | C++ \| Lua |
-| `cancelPointers` | C++ |
 | `scrollIntoView` | C++ \| Lua |
 | `selectText` | C++ \| Lua |
 | `getSelectedText` | C++ \| Lua |
@@ -56,7 +55,7 @@ The engine calls the pointer events for the mouse and for each finger. `eventOnP
 `eventOnPointerUp`, `eventOnPointerMove` and `eventOnPointerLeave` take the identifier of the
 finger last, and mean the mouse without it. A finger that lifts lets go of what it pressed and
 leaves alone what another one still holds. `eventOnPointerCancel(pointer)` lets go without a
-click, and `cancelPointers()` does it for all of them, as the engine does when it adds a scene.
+click.
 
 `scrollIntoView(entity)` moves the [scroll views](scrollview.md) around an element until it
 shows, as `setFocus` does. `selectText(entity, anchor, end)` selects characters of a
