@@ -88,7 +88,7 @@ Several overloads:
 * void **addPoint**(Vector3 position, Vector4 color, float size, float rotation)
 * void **addPoint**(Vector3 position, Vector4 color, float size, float rotation, Rect textureRect)
 
-Adds a new billboard point. The most complete overload specifies all visual attributes.
+Adds a new billboard point. The most complete overload specifies all visual attributes. The rotation is in radians, also when `Engine::useDegrees` is on.
 
 === "C++"
     ```cpp
