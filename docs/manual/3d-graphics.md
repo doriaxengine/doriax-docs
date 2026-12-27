@@ -118,16 +118,27 @@ file is a fresh import, so the meshes it creates start with the defaults.
 ### Reloading a rearranged model
 
 A model normally rebuilds its child entities on every reload: the old parts are deleted
-and the file creates fresh ones. Loading the **same** model file again keeps what you
-arranged, in one of two ways depending on how the file imports. The editor does it by itself
-when you export over the file from your DCC (see
-[Importing assets](../editor/resources.md#importing-assets)), and re-assigning the file does
-the same.
+and the file creates fresh ones. Loading the **same** model file again keeps what you made
+of the parts, in one of two ways. The editor does it by itself when you export over the file
+from your DCC (see [Importing assets](../editor/resources.md#importing-assets)), and
+re-assigning the file does the same. Assigning a different file, merging, or restoring always
+rebuilds the parts.
 
-**Child-mesh models** (static, or a single skin without clips) whose parts have been
-[rearranged](../editor/structure.md#organizing-the-parts-of-a-model) keep the existing
-part entities and refresh their geometry and materials in place. Assigning a different
-file, merging, or restoring still rebuilds the parts.
+**The parts are kept**, with their entities, when a rebuild would lose something:
+
+- a part has a component of its own, such as a script or a body;
+- something points at a part: a script property, also in another scene of the project, a
+  joint, or an animation of yours;
+- a clip of the model was edited;
+- the model belongs to a [bundle](../editor/bundles.md);
+- a part of a **child-mesh model** (static, or a single skin without clips) was moved or
+  [rearranged](../editor/structure.md#organizing-the-parts-of-a-model).
+
+Kept parts take the new geometry, materials, poses and keys of the file, except where you
+changed the pose or the keys. The nodes, joints, clips and tracks that are new in the file are
+added. What the file no longer has stays in the scene, and a node that the file moved to
+another parent stays under the old one. A model in a bundle gets no new clips or tracks, and a
+warning in the log says so: insert the model into the bundle again to have them.
 
 Whenever the file loads against existing part entities — that in-place reload, or
 reopening a saved scene — each part is paired with a mesh node of the file by **node
@@ -143,18 +154,20 @@ The joints and other nodes of a model are paired in the same way.
 
 A part left without a node stays in the scene as a plain entity and no longer belongs to
 the model (a warning names it in the log); delete it or keep it as you see fit. A new
-node in the file gets a new part under the model root. Kept parts keep the transform
-saved in the scene — the file's node transform is applied only when a part is created —
-and their [submesh overrides](#editing-an-imported-models-submeshes) are preserved.
+node in the file gets a new part, under the model root in a child-mesh model and under its
+own parent in a full node tree. The
+[submesh overrides](#editing-an-imported-models-submeshes) of kept parts are preserved.
 
-**Full node-tree models** cannot be refreshed in place, because the node transforms,
-joints, and animation clips all come from the file. They are rebuilt, and the editor
-then puts your arrangement back by node name: every part you moved returns to the node
-or group you left it under, keeping the local transform you gave it. A part the
-re-export turned into something that may no longer move — it gained keyframes, or now
-sits under an animated node — stays where the new file puts it, with a warning in the
-log. Part entities are new after this kind of reload, so entity references that pointed
-at a part have to be re-assigned.
+Opening a saved scene after its file changed keeps the transforms and the clips of the
+scene: assign the file again to take those of the file. In a scene saved by v0.8.5 or
+earlier, kept parts get no new clips that way.
+
+**Otherwise the parts are rebuilt**, and in a full node tree the editor then puts your
+arrangement back by node name: every part you moved returns to the node or group you left
+it under, keeping the local transform you gave it. A part the re-export turned into
+something that may no longer move — it gained keyframes, or now sits under an animated
+node — stays where the new file puts it, with a warning in the log. The part entities are
+new after this kind of reload.
 
 **Attachments survive both kinds of reload.** Anything you hung on a bone, a helper
 node, or a part — a light, a camera, an empty holding a prop, another model — is kept

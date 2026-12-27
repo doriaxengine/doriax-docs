@@ -214,10 +214,10 @@ That sets the serialized `mergeStaticMeshes` flag and reloads the model in one u
 step. See [3D Graphics — Merging static model meshes](../manual/3d-graphics.md#merging-static-model-meshes).
 
 Setting **Model File** rebuilds the child entities. Re-assigning the **same** file keeps
-what you arranged: a static model whose parts you have
-[rearranged in Structure](structure.md#organizing-the-parts-of-a-model) keeps those parts
-and refreshes them in place, an animated model is rebuilt and your moved parts are put
-back by node name, and entities attached to bones or parts are kept in both cases. See
+what you made of them: parts with components of their own, or that something refers to, are
+kept and refreshed in place, parts you
+[moved in Structure](structure.md#organizing-the-parts-of-a-model) stay where you put them,
+and entities attached to bones or parts are kept in every case. See
 [3D Graphics — Reloading a rearranged model](../manual/3d-graphics.md#reloading-a-rearranged-model).
 
 Each skinned mesh of a model gets a **Skin** component with its bone matrices. The loader
