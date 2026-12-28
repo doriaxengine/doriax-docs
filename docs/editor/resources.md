@@ -80,8 +80,8 @@ An image saved over by a paint program or a script shows its new pixels within a
 second, with no restart: in the scene views, in a running Play session, in its thumbnail
 and in an open image viewer. Sprites and UI images keep their width and height, while
 tiles, image borders and the sprite frames picked in Play, all given in pixels, are placed
-again on the new size; materials follow a new transparency. Skyboxes and terrain maps are
-the exception: reopen the scene to see them change.
+again on the new size; materials follow a new transparency, and terrains take their maps
+and layer images again. Skyboxes are the exception: reopen the scene to see them change.
 
 A GLTF, GLB or OBJ file saved over, or a buffer or image that a `.gltf` links, reloads the
 models of the open scenes that use it, terrain foliage included, and draws its thumbnail
