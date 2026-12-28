@@ -22,6 +22,7 @@ The terrain geometry is a CDLOD quadtree: `rootGridSize` × `rootGridSize` root 
 | int | [resolution](#resolution) | `32` | C++ \| Lua |
 | int | [textureBaseTiles](#texturebasetiles-texturedetailtiles) | `1` | C++ \| Lua |
 | int | [textureDetailTiles](#texturebasetiles-texturedetailtiles) | `20` | C++ \| Lua |
+| float | [baseBlendHeight](#baseblendheight) | `1.0` | C++ \| Lua |
 | int | [rootGridSize](#rootgridsize) | `2` | C++ \| Lua |
 | int | [levels](#levels) | `6` | C++ \| Lua |
 | float | [foliageDistanceScale](#foliagedistancescale) | `1.0` | C++ \| Lua |
@@ -84,6 +85,15 @@ Rounded to the nearest multiple of 4 (minimum 4): nodes stitch to coarser neighb
 * *Setter/Getter*: **setTextureBaseTiles** / **getTextureBaseTiles**, **setTextureDetailTiles** / **getTextureDetailTiles**
 
 How many times the base and detail textures tile across the full terrain. Higher values produce smaller, more repetitive texture patterns; lower values stretch the texture.
+
+---
+
+### baseBlendHeight
+
+* *Setter*: void **setBaseBlendHeight**(float baseBlendHeight)
+* *Getter*: float **getBaseBlendHeight**() const
+
+What the base texture counts as where the layers [blend by height](../../manual/terrain.md#detail-layers), from 0 to 1. At 1 a layer whose height map is lower gives way to the base where it is painted at less than full strength; lower the base to about the height of the layers for them to hold their ground.
 
 ---
 

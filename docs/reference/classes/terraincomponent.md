@@ -27,6 +27,7 @@ The data behind a [Terrain](terrain.md). In Lua, get it with `terrain:getTerrain
 | `maxHeight` | C++ \| Lua |
 | `textureBaseTiles` | C++ \| Lua |
 | `textureDetailTiles` | C++ \| Lua |
+| `baseBlendHeight` | C++ \| Lua |
 | `autoSetRanges` | C++ \| Lua (read-only) |
 | `ranges` | C++ \| Lua (read-only) |
 | `resolution` | C++ \| Lua (read-only) |

@@ -96,6 +96,7 @@ to.
 | Row | Meaning |
 | --- | --- |
 | **Base** | The material's base color texture. Painting it clears the blend map the selected layer sits on, letting the base show through |
+| **Blend Height** | What the base counts as against the height maps of the layers, from 0 to 1 (default). Lower it when a painted layer [gives way to the base](../manual/terrain.md#detail-layers) |
 | **Layer 1…9** | A painted surface. Click the thumbnail to paint that layer; use the folder/clear buttons or drop an image from the [Resources Browser](resources.md) to assign its color |
 | ▾ (per layer) | Opens that layer's settings under the row |
 | **Layers** | Add or remove the last layer, up to nine (three per blend map) |

@@ -57,8 +57,10 @@ Three things shape how the layers meet on screen:
 - **Height blending.** A classic color layer's alpha is read as *layer height*, not opacity.
   Where two layers overlap, the taller one takes the contact zone — gravel settles between
   cobbles instead of cross-fading into them. Fully opaque textures have no height and blend
-  on their blend-map weight alone. The base texture always counts as full height, so a low
-  layer painted at less than full strength gives way to it.
+  on their blend-map weight alone. The base texture has no height map and counts as full
+  height, so a low layer painted at less than full strength gives way to it. Lower **Base
+  Blend Height** to about the height of the layers, such as 0.5 for maps around mid-gray,
+  and they hold their ground.
 - **Triplanar projection on slopes.** A flat top-down projection stretches over a cliff, so
   as the surface turns vertical the layers fade into side projections taken along X and Z.
 - **Distance tile break.** Past a few tiles of distance a second, coarser tiling rate fades
@@ -134,9 +136,10 @@ detail tiling, so one layer can tile finer than its neighbours.
 !!! note "Color layers are left exactly as they were"
     A terrain with only plain color layers and default tiling renders through the same
     shader it always did — no added cost. The wider path switches on as soon as one layer
-    turns on PBR or takes a custom tiling. In a mixed terrain, color layers keep blending
-    their texture raw (and their alpha as height) rather than being re-interpreted, so
-    adding a PBR layer never changes how the existing ones look.
+    turns on PBR or takes a custom tiling, or the base a blend height below 1. In a mixed
+    terrain, color layers keep blending their texture raw (and their alpha as height)
+    rather than being re-interpreted, so adding a PBR layer never changes how the existing
+    ones look.
 
 Painted layers are written to the G-buffer as well, so screen-space reflections see the
 same normal, roughness, metallic and occlusion the lit surface shades with.
@@ -296,6 +299,7 @@ from.
 | `levels` | Quadtree depth — each level halves the node size, so the leaf node is `size / (rootGridSize × 2^(levels-1))` |
 | `textureBaseTiles` | How many times the base texture repeats across the terrain |
 | `textureDetailTiles` | Repeat count for the detail textures |
+| `baseBlendHeight` | What the base counts as where layers [blend by height](#detail-layers), from 0 to 1 (the default) |
 
 Start with the defaults; raise `levels` when the ground near the camera looks too coarse,
 and `resolution` when it still does at the highest level. Both are paid for in nodes and
