@@ -311,8 +311,10 @@ something the shader reads changes: its parameters, the sky color, the backgroun
 that shows where it is transparent, the scene parameters it declares, and the sun if it
 reads it. A sky that changes every frame, such as one reading
 `Engine.time` during Play or sampling a camera's texture, has its lighting follow ten times
-a second. Where the device renders to float textures, the capture keeps values above 1, so
-a sun brighter than white lights the scene as brightly; elsewhere it lights as white.
+a second, each time over a few frames. A slow sun or color is followed only when the light
+changes by about 1%, so a day cycle costs little. Where the device renders to float
+textures, the capture keeps values above 1, so a sun brighter than white lights the scene
+as brightly; elsewhere it lights as white.
 
 While the capture is drawn, `Engine.pass` is `PASS_SKY_CAPTURE`, and
 `vec4 skyCapture(vec3 direction)` reads the last capture back, linear. A sky that is
@@ -667,7 +669,8 @@ changes, and the view reads it back and adds the sun, so drawing it costs about 
 a plain sky. A sky made transparent by its color's alpha works its air out in the view
 instead. `samples` is the number of steps along each direction of the capture; more
 smooth the horizon. A sun that moves every frame, as in a day cycle, has its sky taken
-again up to ten times a second, and its disc follows every frame.
+again when the change could be seen, ten times a second at most, and its disc follows every
+frame.
 
 ## In the editor
 
