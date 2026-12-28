@@ -508,11 +508,12 @@ properties instead, as the template above does. A declaration file, as `types.d.
 script.
 
 The editor runs no compiler: the plugin writes the Lua of each script to
-`Editor.scriptOutputPath()`, the project's `.doriax/scripts` folder, at the path the script
-has in the Lua folder, with `.lua`: `ts/Box.ts` runs `.doriax/scripts/ts/Box.lua`. With
-TypeScriptToLua that is `rootDir` at the Lua folder and `outDir` at that folder. Play, Debug
-and exports read it as part of the Lua folder, so `require("ts.util")` finds
-`.doriax/scripts/ts/util.lua`, and so does a library the compiler writes there, such as
+`Editor.scriptOutputPath()`, a folder for each plugin in the project's `.doriax/scripts`, at
+the path the script has in the Lua folder, with `.lua`: in a plugin named `TypeScript`,
+`ts/Box.ts` runs `.doriax/scripts/TypeScript/ts/Box.lua`. With TypeScriptToLua that is
+`rootDir` at the Lua folder and `outDir` at the plugin's folder. While the plugin runs, Play,
+Debug and exports read its folder as part of the Lua folder, so `require("ts.util")` finds
+its `ts/util.lua`, and so does a library the compiler writes there, such as
 `lualib_bundle.lua`. The ScriptComponent takes a script's properties from its Lua, once
 it is built: a script attached before, or while its plugin does not run, keeps the ones it
 has until then. While no scene plays, the editor looks for new Lua every second, so a
@@ -520,11 +521,11 @@ plugin that also builds on `fileCreated` and `fileChanged`, or a compiler watchi
 files, fills them in as you work. Scripts have to be in the Lua folder.
 
 An export ships each script as its Lua, under the script's path with `.lua`, even when the
-plugin leaves its sources out, and of the other Lua files of `.doriax/scripts`, those the
+plugin leaves its sources out, and of the other Lua files of the plugin's folder, those the
 exported Lua requires by name, as `require("lualib_bundle")`, and those they require in
 turn. A file an older build left there ships only when one requires it, and a Lua file of
-the project's own of the same name comes first. A script with the name of a Lua script
-beside it stops the export. A folder the plugin leaves out, as `node_modules`, goes with its
+the project's own of the same name comes first. Two scripts that would be the same Lua, as
+`Box.ts` beside `Box.lua` or `Box.logic`, stop the export. A folder the plugin leaves out, as `node_modules`, goes with its
 scripts. Renaming or deleting a script in the editor deletes its Lua, which the next build
 writes again. A script with no Lua yet, or whose plugin does not run, as in a project not
 trusted on this computer, stops Debug, exports and the
@@ -550,7 +551,8 @@ Editor.addScriptType({
 
 The plugin writes a header for each script, and a source beside it unless the header has all
 the code, to the same `Editor.scriptOutputPath()`, at the path the script has in the project
-folder: `src/Enemy.hx` runs `.doriax/scripts/src/Enemy.h` and `.doriax/scripts/src/Enemy.cpp`.
+folder: in a plugin named `Haxe`, `src/Enemy.hx` runs `.doriax/scripts/Haxe/src/Enemy.h` and
+`.doriax/scripts/Haxe/src/Enemy.cpp`.
 The header has a class as that of any
 [C++ script](creating-scripts.md#c-script-class-scriptbase), outside any namespace, with its
 `(doriax::Scene*, doriax::Entity)` constructor and the
