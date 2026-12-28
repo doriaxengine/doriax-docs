@@ -263,8 +263,9 @@ assets directory clears the references to it, exactly like deleting it.
 
 ### Missing files
 
-When a project opens, the editor looks for the files its scenes and bundles name. An alert
-and the Output panel list the ones that are not there, with what names them:
+When a project opens, the editor looks for the files its scenes and bundles name, once its
+plugins have [imported](../manual/editor-extensions.md#importing) theirs. An alert and the Output
+panel list the ones that are not there, with what names them:
 
 ```text
 assets/textures/wood.png (scenes/main.scene and 2 more)
