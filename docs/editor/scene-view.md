@@ -89,8 +89,9 @@ Drag from an empty spot to draw a selection box. It replaces the selection with 
 entities that fit entirely inside it.
 
 Clicks and the selection box skip hidden entities, those with **Visible** off on them or on
-a parent, icons hidden in the [viewport settings](#viewport-settings), and disabled occluders.
-Select them in the [Structure panel](structure.md).
+a parent, icons hidden in the [viewport settings](#viewport-settings), disabled occluders, and
+entities with [**Selectable**](structure.md#selectable) off. Select them in the
+[Structure panel](structure.md).
 
 With the camera inside an object, such as a room, a click picks what the room holds. A click
 on one of its walls picks the room, not what is behind the wall.
@@ -106,6 +107,19 @@ row there selects the entity without needing to click through overlapping object
 
 Once an [Instanced Mesh](properties.md#instanced-mesh) entity is selected, a click on one of
 its instances selects that instance.
+
+### Precise selection
+
+A click picks a mesh by its bounding box, so a click inside an arch picks the arch. In a 3D
+scene, hold **Ctrl+Shift** and click to pick by the shape of the mesh instead: the click goes
+through the arch to what is behind it. To always click this way, turn on **Precise Selection**
+in the [Editor Settings](editor-settings.md#general).
+
+A precise click on an Instanced Mesh selects the instance at once. With the setting on, hold
+**Shift** and click to add more instances, of one mesh or of several, and press **Delete** to
+remove them all. The gizmo moves one instance at a time.
+
+Meshes with a skeleton or morph targets are still picked by their box.
 
 Entities the game creates while playing can only be picked in the viewport while the
 camera is [detached](#detached-camera); otherwise select them in the

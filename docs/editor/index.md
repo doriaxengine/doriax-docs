@@ -162,11 +162,12 @@ shortcuts use **Command** instead of Ctrl.
 | **W** / **E** / **R** | Move / Rotate / Scale gizmo |
 | **T** | Toggle local / global transforms |
 | **F** / **Home** | Frame selection / all objects (3D) |
+| **Ctrl+Shift+click** | [Precise selection](scene-view.md#precise-selection) (3D) |
 | **F1** | Open the documentation |
 
 Duplicate and Delete follow the selection: with a tile selected they act on the tile,
-otherwise on the selected entities. Delete also removes a selected instance of an
-[Instanced Mesh](properties.md#instanced-mesh) or child scene reference. F2 jumps to the name field in the
+otherwise on the selected entities. Delete also removes the selected instances of an
+[Instanced Mesh](properties.md#instanced-mesh) or a child scene reference. F2 jumps to the name field in the
 [Properties window](properties.md#selecting-an-entity) for the selected entity, or for the
 scene when nothing is selected. In the [Resources window](resources.md#context-menu), F2
 renames the selected file and Ctrl+D duplicates the selected files. They are ignored while
