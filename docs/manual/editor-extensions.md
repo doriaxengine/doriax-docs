@@ -520,6 +520,9 @@ has until then. While no scene plays, the editor looks for new Lua every second,
 plugin that also builds on `fileCreated` and `fileChanged`, or a compiler watching the
 files, fills them in as you work. Scripts have to be in the Lua folder.
 
+In v0.9 all plugins wrote to `.doriax/scripts` itself. A compiler whose settings name that
+folder, and not `Editor.scriptOutputPath()`, needs the plugin's folder there now.
+
 An export ships each script as its Lua, under the script's path with `.lua`, even when the
 plugin leaves its sources out, and of the other Lua files of the plugin's folder, those the
 exported Lua requires by name, as `require("lualib_bundle")`, and those they require in
