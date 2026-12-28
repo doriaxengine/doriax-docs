@@ -210,7 +210,7 @@ What stays where the file put it, with the tooltip reason:
 | Tooltip | Why |
 | --- | --- |
 | *Joints cannot be reparented* | The joint's world transform feeds skinning, and its keyframes are relative to its parent. Bones can still receive drops. |
-| *Model nodes cannot be reparented* | Transform-only helper nodes of a full node-tree import. |
+| *Model nodes cannot be reparented* | The empty nodes of the file, and the other helper nodes of a full node-tree import. |
 | *Animated parts cannot be reparented* | The part has its own translation, rotation, or scale keyframes, which are relative to the file's parent. |
 | *Parts inheriting animation cannot be reparented* | A rigid part under an animated node moves with that node; pulling it out would stop its animation. |
 | *Parts holding joints cannot be reparented* | The part has joints below it in the file. |

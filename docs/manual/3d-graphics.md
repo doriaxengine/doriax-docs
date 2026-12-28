@@ -68,6 +68,25 @@ How a GLTF becomes entities depends on what the file contains:
 | Several mesh nodes, no clips and a single skin (or none) | One **child mesh entity per mesh node**, parented under the model root. Joints still use the legacy skeleton path when the file has one skin and no clips. |
 | A single static mesh | Geometry lives on the Model entity itself. |
 
+In the last two layouts, the **empty nodes that have a name** become entities too: a grip, a
+seat or a spawn point marked with an empty in the DCC. Each one is where the file has it,
+under the nearest mesh part, joint or empty above it, or under the model, and a script finds it
+by name:
+
+=== "C++"
+    ```cpp
+    Object seat(getScene(), getScene()->findEntity("Seat", modelEntity));
+    Vector3 place = seat.getWorldPosition();
+    ```
+
+=== "Lua"
+    ```lua
+    local seat = Object(self.scene, self.scene:findEntity("Seat", modelEntity))
+    local place = seat:getWorldPosition()
+    ```
+
+An empty that holds meshes or joints has no entity in these layouts: they take its transform.
+
 On both child paths the Model entity keeps only its `Transform` and `ModelComponent`. It
 gets a `MeshComponent` only when the geometry lives on it: a single mesh, an OBJ, or a
 [merged](#merging-static-model-meshes) model.
@@ -103,6 +122,8 @@ into the root:
 2. Right-click and choose **Merge static model**.
 3. Add **Instanced Mesh** (or set `ModelComponent::mergeStaticMeshes` before reload in
    C++ / exported project code).
+
+The named empty nodes stay as entities under the merged model.
 
 **Restore model mesh children** reverses the flatten. Merge is refused for skinned,
 animated, or morph-target models, and when the flattened result would exceed the root
@@ -162,6 +183,7 @@ own parent in a full node tree. The
 Opening a saved scene after its file changed keeps the transforms and the clips of the
 scene: assign the file again to take those of the file. The parts that are new in the file
 are made again at each opening, and appear in the Structure once the file is assigned again.
+So are the named empty nodes in a scene saved by v0.9 or earlier.
 A model imported by v0.8.5 or earlier, with its parts kept, gets new clips only when the file
 changes while its scene is open, and no new tracks in the clips it had.
 
