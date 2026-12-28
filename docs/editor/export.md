@@ -75,6 +75,9 @@ All modes share these settings:
 | **Start Scene** | Scene loaded when the exported game launches |
 | **Shaders** | The shader variants compiled into the build (pre-filled from your scenes; add or remove entries as needed) |
 
+Under the settings the window lists the files that the scenes and bundles name and that are
+not there; see [Missing files](project-workflow.md#missing-files).
+
 The output folder is remembered **per project and per export mode**, so switching from
 Desktop to Source Code brings back the folder you last used for that mode rather than
 overwriting one with the other. A project that has never been exported starts from the

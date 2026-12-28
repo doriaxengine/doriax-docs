@@ -261,6 +261,23 @@ assigning it. Maps painted in the [Terrain Editor](terrain-editor.md) (in the te
 downloaded by the AI assistant are created under the assets root for the same reason. Moving a referenced file out of the
 assets directory clears the references to it, exactly like deleting it.
 
+### Missing files
+
+When a project opens, the editor looks for the files its scenes and bundles name. An alert
+and the Output panel list the ones that are not there, with what names them:
+
+```text
+assets/textures/wood.png (scenes/main.scene and 2 more)
+```
+
+The list covers textures, models, sounds, fonts, the images of rich text, shader files,
+scripts, `.material` files, bundles and the scenes of `project.yaml`, in closed scenes too.
+The [Export Window](export.md) shows it again before an export, and an export from the
+command line prints it. A missing file does not stop the export by itself.
+
+Not listed are the files that only a script names, such as a path in a script property,
+the project's icons, the images of a sprite sheet, and the textures of a `.material` file.
+
 ### Script directories
 
 The **Directories** tab also has a **Script Directories** list, which is about the C++
