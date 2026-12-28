@@ -27,8 +27,9 @@ as well, alongside the built-in variant it falls back to when the file fails to 
 Each scene stores its variants in the `shaderKeys` field of its `.scene` file.
 Saving merges variants from the scene's components and from objects the editor
 has drawn into the stored list. This preserves variants learned during earlier runs.
-A save drops entries for shader files or graphs deleted from the project. You can
-exclude other unwanted entries in the Export Window's **Shaders** list.
+A save drops entries for shader files or graphs deleted from the project. The settings
+you try leave their variants in the list. The Export Window marks them, and
+[**Forget Unused**](../editor/export.md#shaders) takes them out.
 
 A [command-line export](../editor/command-line.md#shader-variants-from-scenes)
 can discover variants without drawing the scene. For example, it can reconstruct

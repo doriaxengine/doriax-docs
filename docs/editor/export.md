@@ -140,6 +140,7 @@ Each entry shows where it came from:
 | Icon | Entry | Meaning |
 | --- | --- | --- |
 | Cubes | Normal | Collected from the project scenes |
+| Clock | Unused | Listed in an open scene that does not use it as it is: Play found it, or a setting has changed since |
 | Plus | Addition | Added by hand with **Add** |
 | Trash | *(Excluded)*, greyed out | Removed by hand, kept in the list so it can be restored |
 
@@ -150,11 +151,17 @@ out and why the list is shorter than the scenes suggest. Selecting an excluded e
 turns the button into **Restore**, and **Reset Shader Overrides** clears every manual
 addition and exclusion at once.
 
+Scenes only add to their lists, so every setting you try leaves its variants behind, and
+each one makes the export slower and larger. **Forget Unused** takes the entries with the
+clock out of the open scenes. Those that only scripts turn on leave too, so save the scenes
+and **Play** them afterwards, until everything has appeared, to find them again. Closed
+scenes keep their lists.
+
 Additions and exclusions are saved in `project.yaml` under `export`, and they are
 **shared by all three export modes** — a shader you exclude for a Desktop test build is
 excluded from the Source Code export too. A [command-line export](command-line.md#project-settings-the-command-line-uses)
 applies them as well, unless `--shader` lists the shaders itself, and AI agents edit them
-with the `set_export_shaders` tool. A variant with a [shader file](../manual/shader-files.md)
+with the `set_export_shaders` tool, which also lists and forgets the unused ones. A variant with a [shader file](../manual/shader-files.md)
 or graph names it after `@` by its project-relative path, rather than by a session id, so
 the list survives reopening the project: `mesh:8@shaders/wind.glsl` is the mesh with the
 engine's wind, and `mesh:8@shaders/see_through.glsl` the mesh with see-through.
