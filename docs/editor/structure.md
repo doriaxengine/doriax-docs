@@ -173,6 +173,7 @@ sounds, physics bodies, UI widgets, points, lines, terrain, and mesh polygons.
 | --- | --- |
 | Clone icon | The entity has an [Instanced Mesh](properties.md#instanced-mesh) with one or more instances (tooltip shows the count) |
 | Play / pause | Child scene **Start active** on / off (see [Child scenes](#child-scenes)) |
+| Crossed-out pointer | [**Selectable**](#selectable) is off |
 
 Imported **Model** entities with child nodes start **collapsed** once their children
 finish loading, so multi-mesh GLTFs and full node trees do not flood the tree. Bones also
@@ -300,6 +301,19 @@ when the row you clicked is part of it, like **Ctrl+D** and the **Delete** key. 
 outside the selection they act on that row only. The menu always acts on entities: with a
 tile or an instance selected in the Scene view, only the
 [keys](index.md#keyboard-shortcuts) act on that tile or instance.
+
+## Selectable
+
+A floor or a wall can get in the way of what you want to click. Right-click it here and turn
+off **Selectable**: clicks and the selection box in the [Scene view](scene-view.md#selection)
+then skip the entity and its children. You can still select it in this panel.
+
+A model dropped from the [Resources Browser](resources.md) still stands on it. An image, a
+material or a font goes past it, like a click, so an image dropped over a 2D background that
+is not selectable makes a new sprite.
+
+The option changes the whole selection when the row you clicked is part of it. It is saved in
+the scene file for the editor only, the running project does not know about it.
 
 ## Renaming
 

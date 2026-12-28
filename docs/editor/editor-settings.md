@@ -22,6 +22,7 @@ The dialog is a modal with six tabs and an **OK** / **Cancel** footer.
 | **Default Export Directory** | Not set | Pre-fills the output folder in the Export Window for projects that have no remembered export directory yet |
 | **Script Editor** | Built-in Editor | Where Lua and C++ scripts open: the built-in editor, VS Code, Visual Studio, CLion or a command of yours |
 | **Editor VSync** | Enabled | VSync for the editor's own frames |
+| **Precise Selection** | Disabled | Clicks in a 3D scene pick a mesh by its shape, not by its box. See [Precise selection](scene-view.md#precise-selection) |
 | **UI Scale** | `100%` | Size of the editor text and panels, on top of the display scale the system reports |
 
 The default export directory is only a starting point: once you export a project, the

@@ -247,7 +247,8 @@ editor shows a warning and writes to the Output panel: instances will not render
 | **Distance Fade** | Shrink instances between **Fade Start** and **Fade End** (model-space distance) instead of popping. Fade End must be greater than Fade Start |
 
 With the entity selected, click an instance in the viewport to select it, move it with the
-gizmo, or remove it with **Delete**. Billboard instances are picked and outlined as they
+gizmo, or remove it with **Delete**. [Precise selection](scene-view.md#precise-selection)
+selects several. Billboard instances are picked and outlined as they
 face the view, while the gizmo keeps the entity's axes.
 
 A clone mark next to the entity in Structure indicates the instance count. See
