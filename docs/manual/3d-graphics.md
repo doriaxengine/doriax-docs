@@ -194,6 +194,11 @@ something that may no longer move — it gained keyframes, or now sits under an 
 node — stays where the new file puts it, with a warning in the log. The part entities are
 new after this kind of reload.
 
+**The model stays in place** when the new file has a first clip or a second mesh, or no longer
+has them, but the numbers of its own `Transform` can change: the transform of the file's root
+node is in the model while it holds the only mesh or a skeleton without clips, and in the parts
+in the other [layouts](#gltf-node-hierarchy).
+
 **Attachments survive both kinds of reload.** Anything you hung on a bone, a helper
 node, or a part — a light, a camera, an empty holding a prop, another model — is kept
 and re-attached to the same-named node with the same local offset, on static models
