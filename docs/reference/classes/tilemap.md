@@ -79,9 +79,10 @@ Changing it later rebuilds the tilemap.
 Explicitly builds or rebuilds the tilemap's geometry and GPU buffers. Configure the
 texture, rects, and tiles first, then call this method if C++ code needs the geometry
 immediately. It is **not bound to Lua**; the mesh system builds and rebuilds tilemaps
-automatically during rendering. Adding, removing, or clearing rects and tiles, and setting
-`textureScaleFactor` or `reserveTiles`, marks the tilemap to be rebuilt on the next frame.
-A texture of another size also rebuilds it, because rects can be in pixels.
+automatically during rendering. Adding, removing, or clearing rects and tiles, flipping a tile,
+animating a rect, and setting `textureScaleFactor` or `reserveTiles` mark the tilemap to be
+rebuilt on the next frame. A texture of another size also rebuilds it, because rects can be
+in pixels.
 
 === "C++"
     ```cpp
