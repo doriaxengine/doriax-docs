@@ -78,6 +78,10 @@ Multiple overloads for different collision targets:
 
 Returns a [RayReturn](rayreturn.md) struct. Test the result with `if (result)` or `result.hit`.
 
+A ray that starts inside an `OBB` or a `Sphere` hits the side it leaves through, with the
+normal pointing outward, and returns no hit if it ends before that side. One that starts
+inside an `AABB` hits at distance 0, with a zero normal.
+
 The `Body2D` overload returns the closest hit among the body's shapes. Both `Body2D`
 overloads return no hit for a body that is not in the physics world yet, and the shape
 overload also for an index past the body's shapes. A ray that starts inside a 2D shape
