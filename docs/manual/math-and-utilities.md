@@ -137,7 +137,7 @@ if result.hit then
 end
 ```
 
-`intersects` also accepts individual `AABB`, `OBB`, `Plane`, `Body2D`, and `Body3D`
+`intersects` also accepts individual `AABB`, `OBB`, `Sphere`, `Plane`, `Body2D`, and `Body3D`
 targets, and `RayFilter.BOUNDS` tests every mesh's bounding box without any physics. Pass an entity or a list of entities to skip those bodies so the ray continues
 through them (`ray:intersects(scene, RayFilter.BODY_3D, self.entity)`). The returned
 `RayReturn` carries `hit`, `distance`, `point`, `normal`, `body` (the entity), and
