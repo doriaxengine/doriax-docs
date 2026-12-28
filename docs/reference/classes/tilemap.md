@@ -186,7 +186,7 @@ a loop. Times are in milliseconds, and `framesTime` repeats when it is shorter t
 The second form shows the rects from `startFrame` to `endFrame`, each for `interval`.
 
 The frames must be rects of the same texture as the animated one; a frame of another texture
-shows the rect itself. All tiles of a rect change together, with the clock that moves water
+logs a warning and shows the rect itself. All tiles of a rect change together, with the clock that moves water
 and wind, so there is nothing to start or stop.
 
 Each frame change rebuilds the tilemap, so in a map of many thousands of tiles, put the

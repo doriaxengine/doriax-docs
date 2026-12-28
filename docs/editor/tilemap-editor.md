@@ -106,8 +106,9 @@ The preview at the left plays the frames. Each one has its time in milliseconds 
 remove it, and the trash button under the **+** removes the whole animation. In the palette, a
 film icon marks the animated tiles.
 
-The frames come from the same texture as the tile. In the scene view the tiles show their
-first frame until you press **Play**.
+The frames come from the same texture as the tile. If a frame's texture changes later, a warning
+icon takes its place in the list and the tile itself shows for that time. In the scene view the
+tiles show their first frame until you press **Play**.
 
 ## Palette
 
