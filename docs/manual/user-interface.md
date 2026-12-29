@@ -180,9 +180,10 @@ is not inside another one. Leave it off for a background, which should fill the 
     ```
 
 [`Engine.safeArea`](../reference/classes/engine.md#safearea) gives that part to scripts. On a
-desktop and in the editor it is the whole canvas. In a phone's browser it is too, because the
-page stays out of the notch, unless the page [asks for the whole
-screen](../building/html5.md#notches).
+desktop and in the editor it is the whole canvas, except the edges that the `CROP`
+[scaling mode](multiple-resolutions.md#scaling-modes) leaves out of the screen. In a phone's
+browser it is too, because the page stays out of the notch, unless the page [asks for the
+whole screen](../building/html5.md#notches).
 
 ## Building UI in code
 
