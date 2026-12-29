@@ -46,7 +46,9 @@ Compiler errors, Lua errors and stack traces name a file and a line. In the Outp
 those locations are underlined when the pointer is on them: **Ctrl+Click** opens the file
 at that line in the script editor, as does **Open** in the right-click menu. The editor
 reads the formats of GCC and Clang (`file:line:column:`), MSVC (`file(line,column):`) and
-Lua (`[string "scripts/Player.lua"]:12:`). Only files that exist are links.
+Lua (`[string "scripts/Player.lua"]:12:`). Only files that exist are links. A location in a
+[logic graph](logic-graphs.md), or in the C++ it makes, opens the graph at the node the
+line came from.
 
 ## Files the editor writes
 

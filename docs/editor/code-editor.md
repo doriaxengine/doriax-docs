@@ -187,7 +187,8 @@ act on the scene that is being debugged too: Play continues from a breakpoint.
 **Call Stack** lists the functions that led to the line; click one to see its line and its
 variables. **Variables** has the locals and upvalues of that function: expand a table to
 see its fields. A Lua error that no `pcall` catches also stops the scene, on the line
-that raised it, with the message in the panel and the variables still there.
+that raised it, with the message in the panel and the variables still there. In a
+[logic graph](logic-graphs.md), the graph opens at the node that raised it.
 
 Breakpoints follow the text as you edit, and can be added or removed while the scene
 runs. Things to know:

@@ -1042,7 +1042,8 @@ Pass `onlyStatic` or category/mask bits to restrict what counts as ground, for e
 `ray.intersects(scene, RayFilter::BODY_3D, true, groundCategory, groundMask, body.getEntity())`.
 The same `Ray` API is available in Lua (`RayFilter.BODY_2D` or `RayFilter.BODY_3D`). The
 returned [RayReturn](../reference/classes/rayreturn.md) also carries the hit `distance`,
-which is handy for step snapping or coyote-time.
+which is handy for step snapping or coyote-time. In a
+[logic graph](../editor/logic-graphs.md#nodes), the **Raycast** node casts it.
 
 A game without a physics backend can still cast against mesh bounds with
 `RayFilter::BOUNDS`. It tests each mesh's axis-aligned box rather than a collider, so it

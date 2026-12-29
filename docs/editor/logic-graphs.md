@@ -105,10 +105,11 @@ with another C++ script.
 | Events | **On Start**, then every event scripts can register: the engine's frame and application events, input, UI, actions, sound, physics and the platform services |
 | Flow | **Branch**, **Sequence**, **For Loop**, **For Each**, **While Loop**, **Do Once**, **Flip Flop**, **Return** |
 | Variables | **Get Variable** and **Set Variable** |
-| Values | Number, boolean, text, vectors and their parts, a rotation |
+| Values | Number, boolean, text, vectors and their parts, a rotation, a ray |
 | Math, Logic, Text | Arithmetic, which also works on vectors, comparisons, and, or, not, select, join, format |
 | Self | The script's entity, its scene, and the entity as an engine class such as `Mesh` |
 | Input | **Key**, the keyboard keys by name |
+| Physics | **Raycast** |
 | Utility | **Print**, **Code Expression**, **Code**, **Call Method** |
 | Engine | A category for each class of the [Lua API](../reference/index.md): a node for each method and constant, a **Get** for each property and a **Set** for the ones scripts can write. Methods that only read, such as **Get World Position** or **Is Key Pressed**, are values; the others run |
 | Enums | One node for each enum, with its value as a setting |
@@ -120,6 +121,14 @@ the names, categories and ids, so `object position` finds **Set Position** of `O
 that run. Both read their inputs as `a`, `b`, `c` and `d` and the script as `self`, or
 `this` in C++, and **Code** gives its value with `return`. What Lua does not accept is
 reported on the node; what C++ does not accept shows when Play builds the scripts.
+
+**Raycast** gives what a [ray](../reference/classes/ray.md) meets first in the scene.
+**Finds** picks 3D bodies, 2D bodies or the bounds of meshes. Link its **Ray** to a **Ray**
+value, to **Get Ray** of `Object`, which starts at the entity, or to **Screen To Ray** of
+`Camera`, for what is under the cursor; the ray ends where its direction does, so a longer
+direction reaches farther. The ray passes through the script's own entity, or through the
+one linked to **Ignore** instead. **Entity**, **Point** and **Normal** mean something only
+when **Hit** is true, and **Fraction** is where along the ray it hit, from 0 to 1.
 
 ## Variables
 
@@ -140,7 +149,9 @@ entity.
 The canvas, undo and the toolbar work as in [Shader Graphs](shader-graphs.md#the-canvas).
 **Code** shows the script the graph makes, Lua or the C++ header and source, and the
 status reads **Lua script** or **C++ script**, or the number of errors. Errors are listed in the side panel and outlined on their nodes; while a graph
-has errors, saving keeps the script it had, and an export stops on it. Ctrl+S, or **File** → **Save**, saves the graph, and so does **Play**, which saves every open graph and script before it starts.
+has errors, saving keeps the script it had, and an export stops on it. An error in
+Play has a [link in Output](ide-integration.md#links-in-output) that opens the graph at
+its node. Ctrl+S, or **File** → **Save**, saves the graph, and so does **Play**, which saves every open graph and script before it starts.
 
 ## From agents
 
