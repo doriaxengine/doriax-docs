@@ -67,7 +67,8 @@ The value is decided by which constructor you use:
   pass around — including handles resolved from script properties or
   [`Scene:findEntity`](entityregistry.md#findentity) — are safe to copy and discard.
 - **Destroying the entity yourself** is fine: an owning handle whose entity no longer
-  exists skips it when the handle is destroyed.
+  exists skips it when the handle is destroyed. The parts of a [Model](model.md) created
+  with `Model(scene)` go with its entity.
 - **Outliving the scene** releases the ownership. When a scene is deleted, for example when
   [`SceneManager.loadScene`](scenemanager.md#loadscene) loads its stack again, its owning
   handles stop owning, so a Lua handle collected later leaves the new scene alone.

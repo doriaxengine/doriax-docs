@@ -197,7 +197,7 @@ Defines a named atlas frame for use with the `textureRect` field of [PointData](
 * void **setTexture**(const std::string& id, TextureData data)
 * void **setTexture**(Framebuffer* framebuffer)
 
-Sets the texture used for all points. When using a texture atlas, call [addSpriteFrame](#addspriteframe) to define the atlas regions.
+Sets the texture used for all points. When using a texture atlas, call [addSpriteFrame](#addspriteframe) to define the atlas regions. A point does not blend with the frame beside its own, except through mipmaps: with a mipmap filter, leave space between the frames.
 
 ---
 
