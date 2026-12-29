@@ -332,11 +332,12 @@ How many layers the terrain currently holds, painted or empty.
 The world height and the unit normal of the ground over the world point `(x, z)`, for a
 terrain moved, scaled or turned around Y, not tilted. It is the full detail surface, read
 from the height map without any physics body, so it costs little and works from the `init()`
-of a script on:
+of a script on. A move of the terrain, or of what it is inside of, counts at once:
 
 === "C++"
 
     ```cpp
+    // a tree inside no other object, so its position is of the world
     Vector3 pos = tree.getPosition();
     pos.y = terrain.getHeight(pos.x, pos.z);
     tree.setPosition(pos);
@@ -345,9 +346,29 @@ of a script on:
 === "Lua"
 
     ```lua
+    -- a tree inside no other object, so its position is of the world
     local pos = tree.position
     pos.y = terrain:getHeight(pos.x, pos.z)
-    tree:setPosition(pos)
+    tree.position = pos
+    ```
+
+The position of an object inside another one is of that parent. Ask with the world position,
+and bring the answer back to the parent:
+
+=== "C++"
+
+    ```cpp
+    Vector3 pos = tree.getWorldPosition();
+    pos.y = terrain.getHeight(pos.x, pos.z);
+    tree.setPosition(parent.getModelMatrix().inverse() * pos);
+    ```
+
+=== "Lua"
+
+    ```lua
+    local pos = tree:getWorldPosition()
+    pos.y = terrain:getHeight(pos.x, pos.z)
+    tree.position = parent.modelMatrix:inverse() * pos
     ```
 
 Past the border of the terrain the values of the border go on. A height map drawn by a
