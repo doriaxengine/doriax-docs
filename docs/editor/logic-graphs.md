@@ -123,12 +123,20 @@ that run. Both read their inputs as `a`, `b`, `c` and `d` and the script as `sel
 reported on the node; what C++ does not accept shows when Play builds the scripts.
 
 **Raycast** gives what a [ray](../reference/classes/ray.md) meets first in the scene.
-**Finds** picks 3D bodies, 2D bodies or the bounds of meshes. Link its **Ray** to a **Ray**
-value, to **Get Ray** of `Object`, which starts at the entity, or to **Screen To Ray** of
-`Camera`, for what is under the cursor; the ray ends where its direction does, so a longer
-direction reaches farther. The ray passes through the script's own entity, or through the
-one linked to **Ignore** instead. **Entity**, **Point** and **Normal** mean something only
-when **Hit** is true, and **Fraction** is where along the ray it hit, from 0 to 1.
+**Finds** picks 3D bodies, 2D bodies or the bounds of meshes, and the ray passes through
+the script's own entity, or through the one linked to **Ignore** instead. Link **Ray** to
+one of these; the ray ends where its direction does, so a longer direction reaches farther:
+
+- **Get Ray** of `Object`, which starts at the entity.
+- **Ray**, from a point and a direction.
+- **Screen To Ray** of `Camera`, for what is under the cursor. It is a node that runs, so
+  the white link goes through it before **Raycast**.
+
+Put a **Branch** on **Hit** before using the other outputs, which mean something only when
+it is true. **Fraction** is where along the ray it hit, from 0 to 1, and -1 when it hit
+nothing.
+
+![On Update runs Raycast, whose ray is Get Ray with the direction 0, 0, -10; Hit is the condition of a Branch, and its True side prints the entity](../assets/screenshots/logic-graph-raycast.png)
 
 ## Variables
 
