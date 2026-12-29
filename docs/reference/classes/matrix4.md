@@ -4,7 +4,8 @@ description: Matrix4 API reference (C++ and Lua).
 
 # Matrix4
 
-4×4 transform matrix.
+4×4 transform matrix. Times a `Vector3` it gives where that point goes: `object.modelMatrix * point`
+takes a point of the object to the world, and the `inverse()` brings one back.
 
 ## Methods
 
