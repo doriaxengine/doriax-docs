@@ -1589,13 +1589,14 @@ occlusion culling for that batch.
 
 Wind is a [shader file](shader-files.md#wind). The scene parameter `Wind.velocity` is
 an air velocity in meters per second, set under **Shader Parameters** in the scene
-properties once a mesh sways, or from scripts. Meshes sway in it through the engine's
+properties once a mesh or a soft body uses it, or from scripts. Meshes sway in it through the engine's
 `shaders/wind.glsl` [vertex offset](shader-files.md#vertex-offsets). The lean grows
 faster than the wind: against 10 m/s it is about a sixth at 3 m/s and nearly twice at
 15 m/s, so light air barely stirs a plant and a gale lays it over. Gusts roll downwind at
 the wind's speed, in fronts broken across it. The plant springs and shivers at a pace set
 by the air going past, and stays still in calm air. It moves the color, depth and G-buffer
-passes alike, so shadows, GTAO and SSR follow, and it moves no physics body.
+passes alike, so shadows, GTAO and SSR follow, and it moves no physics body. A
+[soft body](physics.md#cloth-in-the-wind) with a wind **Factor** feels the same wind and gusts.
 
 ```cpp
 scene->setShaderParameter("Wind", "velocity", Vector3(5.0f, 0.0f, -2.0f));

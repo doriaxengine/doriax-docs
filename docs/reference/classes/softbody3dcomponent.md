@@ -23,6 +23,9 @@ The data a [SoftBody3D](softbody3d.md) is built from. In the editor it is **3D S
 | `friction` | `0.5` | C++ \| Lua |
 | `restitution` | `0` | C++ \| Lua |
 | `gravityFactor` | `1` | C++ \| Lua |
+| `windFactor` | `0` | C++ \| Lua |
+| `windVelocity` | `(0, 0, 0)` | C++ \| Lua |
+| `windTurbulence` | `0.5` | C++ \| Lua |
 | `vertexRadius` | `0.01` | C++ \| Lua |
 | `iterations` | `5` | C++ \| Lua |
 | `tethers` | `true` | C++ \| Lua |
@@ -33,8 +36,8 @@ The data a [SoftBody3D](softbody3d.md) is built from. In the editor it is **3D S
 | `pinnedVertices` | `{}` | C++ \| Lua |
 | `needReloadSoftBody` | `true` | C++ \| Lua |
 
-`pressure`, `damping`, `friction`, `restitution`, `gravityFactor` and `vertexRadius` are read
-at every fixed step. The others are used when the soft body is built: set `needReloadSoftBody`,
+`pressure`, `damping`, `friction`, `restitution`, `gravityFactor`, `vertexRadius` and the three
+of the wind are read at every fixed step. The others are used when the soft body is built: set `needReloadSoftBody`,
 or call [SoftBody3D::load](softbody3d.md#load), after changing them. The
 [SoftBody3D](softbody3d.md) setters set the flag themselves.
 

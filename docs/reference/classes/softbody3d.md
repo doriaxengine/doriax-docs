@@ -58,6 +58,9 @@ component to an entity that has none.
 | float | [friction](#damping-friction-restitution) | `0.5` | C++ \| Lua |
 | float | [restitution](#damping-friction-restitution) | `0` | C++ \| Lua |
 | float | gravityFactor | `1` | C++ \| Lua |
+| float | [windFactor](#windfactor-windvelocity-windturbulence) | `0` | C++ \| Lua |
+| Vector3 | [windVelocity](#windfactor-windvelocity-windturbulence) | `(0, 0, 0)` | C++ \| Lua |
+| float | [windTurbulence](#windfactor-windvelocity-windturbulence) | `0.5` | C++ \| Lua |
 | float | [vertexRadius](#vertexradius) | `0.01` | C++ \| Lua |
 | unsigned int | [iterations](#iterations) | `5` | C++ \| Lua |
 | bool | [tethers](#tethers) | `true` | C++ \| Lua |
@@ -127,6 +130,23 @@ its size and mass, with `bendStiffness` `0.5` and `10` [iterations](#iterations)
 `damping` slows every vertex down, which settles a swinging cloth sooner. `friction` and
 `restitution` are those of the contacts with other bodies. All three apply at once, as do
 `gravityFactor` and `vertexRadius`.
+
+---
+
+### windFactor / windVelocity / windTurbulence
+
+* *Setters*: void **setWindFactor**(float windFactor), void **setWindVelocity**(const Vector3& windVelocity), void **setWindTurbulence**(float windTurbulence)
+* *Getters*: float **getWindFactor**() const, Vector3 **getWindVelocity**() const, float **getWindTurbulence**() const
+
+`windFactor` is how much of the scene wind the soft body feels, and `0` is none. That wind is the
+[scene shader parameter](scene.md#shader-parameters) `Wind.velocity`, in meters per second, with
+the gusts that [sway the plants](../../manual/rendering-pipeline.md#wind). `windVelocity` is a wind
+of its own, in meters per second and world axes, added to the scene's. `windTurbulence` is the
+strength of the eddies in both, which make cloth flutter; `0` is a steady flow. The three apply at
+once. See [Cloth in the wind](../../manual/physics.md#cloth-in-the-wind).
+
+With either wind set, the air also slows a soft body that moves through it. A soft body in the
+wind does not fall asleep.
 
 ---
 

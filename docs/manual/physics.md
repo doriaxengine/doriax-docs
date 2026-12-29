@@ -746,6 +746,7 @@ mesh, such as a **Sphere**, starts as a ball instead of cloth — see
 | **Iterations** | `5` | Solver passes per step: more is stiffer and costs more |
 | **Tethers** | on | Keeps each vertex within its rest distance of the nearest pin |
 | **Max Distance** / **Backstop** | `0` / `0` | How far vertices move from their pins or skin, and behind the skin (`0` is no limit / off) |
+| **Factor** / **Velocity** / **Turbulence**, under **Wind** | `0` / `0, 0, 0` / `0.5` | How much of the scene wind it feels, a wind of its own, and the eddies in both — see [Cloth in the wind](#cloth-in-the-wind) |
 
 ### Pinning vertices
 
@@ -770,6 +771,42 @@ value for the whole mesh. Add the soft body to the cape's own mesh entity, under
 With no pins and no **Max Distance** nothing holds the cloth to the skin: it falls off, and the
 Output panel warns about it when the scene runs. **Backstop** alone does not hold it, as it only
 pushes vertices out from behind the skin.
+
+### Cloth in the wind
+
+Set **Factor**, under **Wind**, to `1` and the soft body feels the scene wind: a flag streams,
+laundry billows and a ball drifts away. This is the wind that
+[sways the plants](rendering-pipeline.md#wind), with the same gusts: `Wind.velocity`, in meters
+per second, which the scene properties show under **Shader Parameters** once a soft body or a
+shader uses it. A lower **Factor** suits a place that the wind hardly reaches.
+
+**Velocity** is a wind of its own, in meters per second and world axes, added to the scene's:
+a fan in front of a curtain needs no script. **Turbulence** is the strength of the eddies in
+both, which make the cloth flutter; `0` is a steady flow.
+
+=== "Lua"
+
+    ```lua
+    self.scene:setShaderParameter("Wind", "velocity", Vector3(8, 0, 0))
+
+    local flag = SoftBody3D(self.scene, self.entity)
+    flag.windFactor = 1
+    ```
+
+=== "C++"
+
+    ```cpp
+    getScene()->setShaderParameter("Wind", "velocity", Vector3(8.0f, 0.0f, 0.0f));
+
+    SoftBody3D flag(getScene(), getEntity());
+    flag.setWindFactor(1.0f);
+    ```
+
+The air presses on each face by how fast it goes through it. So a cape with a **Factor** above
+`0` trails behind a runner without any wind, and the same wind moves a light cloth more than a
+heavy one: a square meter of cotton weighs about 0.2 kg, one of canvas 0.5 kg. In still air the
+cloth comes to rest and costs nothing, and in the wind it never does: set the **Factor** of
+cloth that is too far away to be seen to `0`.
 
 ### Balls and cushions
 
