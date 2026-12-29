@@ -944,7 +944,8 @@ an end event does not come for a body that no longer exists.
 `onBodyDeactivated3D` for bodies); each side is a
 [Collider3D](../reference/classes/collider3d.md), a Body3D, a Character3D or a ragdoll part, and each
 added/persisted callback receives a [Contact3D](../reference/classes/contact3d.md) carrying the
-contact normal and points.
+contact normal and points. In a [logic graph](../editor/logic-graphs.md#nodes), a contact event
+can run for the script's own entity only.
 
 Collision filters use category and mask bits: what something is and what it collides with.
 Two collide only when each one's category shares a bit with the other's mask, so either side

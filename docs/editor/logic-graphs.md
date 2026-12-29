@@ -122,6 +122,14 @@ that run. Both read their inputs as `a`, `b`, `c` and `d` and the script as `sel
 `this` in C++, and **Code** gives its value with `return`. What Lua does not accept is
 reported on the node; what C++ does not accept shows when Play builds the scripts.
 
+The contact events run for every pair of bodies in the scene. With **Bodies** set to
+**This Entity**, one runs only for the contacts of the script's own entity, whichever body
+the engine names first: **Own Body** is always the script's, **Other Body** is what it
+touches, and **Normal** points from the first to the second. **Contact** keeps the engine's
+order, so take the direction from **Normal**. The sensor events have **This Sensor** and
+**This Visitor** instead. The events that ask a question have no such setting: the engine
+asks only the first script that registers one, so that script answers for every pair.
+
 **Raycast** gives what a [ray](../reference/classes/ray.md) meets first in the scene.
 **Finds** picks 3D bodies, 2D bodies or the bounds of meshes, and the ray passes through
 the script's own entity, or through the one linked to **Ignore** instead. Link **Ray** to
@@ -131,6 +139,11 @@ one of these; the ray ends where its direction does, so a longer direction reach
 - **Ray**, from a point and a direction.
 - **Screen To Ray** of `Camera`, for what is under the cursor. It is a node that runs, so
   the white link goes through it before **Raycast**.
+
+**Only Static** finds static bodies only. **Category** and **Mask** are the ray's
+[collision bits](../manual/physics.md#contacts-and-filtering), set on the same grid as a
+body's: a **Mask** with only the ground's category finds the ground and nothing else. The
+bounds of meshes ignore the three.
 
 Put a **Branch** on **Hit** before using the other outputs. When **Hit** is true,
 **Fraction** tells where along the ray the intersection occurred, from 0 to 1.
