@@ -348,6 +348,7 @@ guessing about what lands in the resource.
 | **Version Name** | Shared version | `CFBundleShortVersionString` |
 | **Build Number** | Shared build | `CFBundleVersion` |
 | **Icon** | None | Source image for the generated `AppIcon` asset set |
+| **Orientation** | Any | `UISupportedInterfaceOrientations`: Any, Portrait or Landscape, the last two either way up. From iPadOS 26, an iPad can still show the app in a window of another shape |
 | **Hide Status Bar** | Enabled | Hides the status bar while the app runs |
 | **Hide Home Indicator** | Enabled | Requests hiding the home indicator |
 | **High Refresh Rate** | Enabled | Allows 120 Hz displays where supported |
