@@ -52,6 +52,7 @@ Control engine properties and define defaults used across the whole project. `En
 | static int | [preferredCanvasWidth](#preferredcanvaswidth-preferredcanvasheight) | — | C++ \| Lua |
 | static int | [preferredCanvasHeight](#preferredcanvaswidth-preferredcanvasheight) | — | C++ \| Lua |
 | static Rect | [viewRect](#viewrect) | — | C++ \| Lua |
+| static Rect | [safeArea](#safearea) | — | C++ \| Lua |
 | static Vector2 | [integerScaleRenderSize](#integerscalerendersize) | — | C++ \| Lua |
 | static float | [deltatime](#deltatime) | — | C++ \| Lua |
 | static float | [maxDeltatime](#maxdeltatime) | `0.25` | C++ \| Lua |
@@ -336,6 +337,28 @@ The dimensions originally passed to [setCanvasSize](#setcanvassize), unaffected 
 * *Getter:* `static Rect getViewRect()`
 
 Viewport rectangle computed from canvas size, screen size, and scaling mode.
+
+---
+
+### safeArea
+
+* *Getter:* `static Rect getSafeArea()`
+
+The part of the canvas that no notch or system bar of a phone covers, in canvas units. It is the whole canvas on a desktop and in the editor, except the edges that the `CROP` scaling mode leaves out of the screen. It changes when the player turns the device, so read it when you use it. [UILayout](uilayout.md#safearea) anchors to it.
+
+=== "C++"
+
+    ```cpp
+    Rect safe = Engine::getSafeArea();
+    minimap.setPosition(safe.getX() + safe.getWidth() - 200, safe.getY(), 0);
+    ```
+
+=== "Lua"
+
+    ```lua
+    local safe = Engine.safeArea
+    minimap.position = Vector3(safe.x + safe.width - 200, safe.y, 0)
+    ```
 
 ---
 

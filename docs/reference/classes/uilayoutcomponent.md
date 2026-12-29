@@ -28,6 +28,7 @@ description: UILayoutComponent API reference (C++ and Lua).
 | `pivot` | C++ \| Lua |
 | `anchorPreset` | C++ \| Lua |
 | `usingAnchors` | C++ \| Lua |
+| `safeArea` | C++ \| Lua |
 | `panel` | C++ \| Lua (read-only) |
 | `containerBoxIndex` | C++ \| Lua (read-only) |
 | `expand` | C++ \| Lua |

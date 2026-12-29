@@ -72,6 +72,19 @@ A phone lays a page out about 980 pixels wide unless the page has a `viewport` m
 **Resize Canvas To Window** adds the tag when neither the shell nor the **Head Include**
 has one. With it off, add your own.
 
+## Notches
+
+A phone's browser keeps the page clear of the notch, with bars at the sides in landscape. To
+draw on the whole screen, put a tag with `viewport-fit=cover` in the
+[**Head Include**](../editor/project-settings.md#web):
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+```
+
+Then turn on [**Safe Area**](../manual/user-interface.md#safe-area) in the UI, which keeps it
+clear of the notch.
+
 ## Hidden pages
 
 The game pauses while its page is hidden: another tab in front, the browser minimized,

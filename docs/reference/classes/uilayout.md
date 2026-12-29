@@ -38,6 +38,7 @@ A UI element's position is its top-left corner, and by default it scales and rot
 | float | [positionYOffset](#positionoffset) | `0.0` | C++ \| Lua |
 | Vector2 | [pivot](#pivot) | `(0,0)` | C++ \| Lua |
 | bool | [usingAnchors](#usinganchors) | `true` | C++ \| Lua |
+| bool | [safeArea](#safearea) | `false` | C++ \| Lua |
 | bool | [ignoreScissor](#ignorescissor) | `false` | C++ \| Lua |
 | bool | [expand](#expand) | `true` | C++ \| Lua |
 | float | [stretch](#stretch) | `1.0` | C++ \| Lua |
@@ -179,6 +180,15 @@ layout rectangle, so a pivot is measured from that rectangle, not from the glyph
 * *Getter*: bool **isUsingAnchors**() const
 
 When `false`, the element is positioned using the standard 3D transform from [Object](object.md) rather than the anchor system.
+
+---
+
+### safeArea
+
+* *Setter*: void **setSafeArea**(bool safeArea)
+* *Getter*: bool **isSafeArea**() const
+
+When `true`, the anchors use [Engine::getSafeArea](engine.md#safearea) instead of the whole canvas, so the element keeps clear of the notch and the system bars of a phone. It applies to an anchored element that is not inside another UI element; the elements inside it follow. See [Safe area](../../manual/user-interface.md#safe-area).
 
 ---
 

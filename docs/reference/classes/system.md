@@ -37,6 +37,7 @@ Each target platform provides its own concrete `System` subclass; the engine inj
 | --- | --- | --- |
 | int | [getScreenWidth](#getscreenwidth-getscreenheight) | C++ \| Lua |
 | int | [getScreenHeight](#getscreenwidth-getscreenheight) | C++ \| Lua |
+| Vector4 | [getSafeInsets](#getsafeinsets) | C++ |
 | int | [getSampleCount](#getsamplecount) | C++ |
 | bool | [isTouchDevice](#istouchdevice) | C++ \| Lua |
 | std::string | [getSystemLanguage](#getsystemlanguage) | C++ \| Lua |
@@ -100,6 +101,14 @@ Physical screen (window) dimensions in pixels. These may differ from [Engine::ca
     local w = System.getScreenWidth()
     local h = System.getScreenHeight()
     ```
+
+---
+
+### getSafeInsets
+
+* `virtual Vector4 getSafeInsets()`
+
+Returns the pixels of the screen that a notch or a system bar covers at the left (`x`), top (`y`), right (`z`) and bottom (`w`). Zero on desktop. [Engine::getSafeArea](engine.md#safearea) gives the rest of the screen in canvas units.
 
 ---
 

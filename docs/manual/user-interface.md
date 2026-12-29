@@ -158,6 +158,32 @@ widget.anchorPointBottom = 0.5
 In the editor you can also drag the anchors in the Scene View, or place them on the
 element's edges with **Fit to Rect**. See [UI scene editing](../editor/scene-view.md#ui-scene-editing).
 
+### Safe area
+
+The notch and the system bars of a phone cover part of the screen. Turn on **Safe Area** in
+the UI Layout of an anchored element, such as the root of a HUD, and its anchors use the part
+that nothing covers. The elements inside it follow, so the option is only for an element that
+is not inside another one. Leave it off for a background, which should fill the whole screen.
+
+=== "Lua"
+
+    ```lua
+    hud.anchorPreset = AnchorPreset.FULL_LAYOUT
+    hud.safeArea = true
+    ```
+
+=== "C++"
+
+    ```cpp
+    hud.setAnchorPreset(AnchorPreset::FULL_LAYOUT);
+    hud.setSafeArea(true);
+    ```
+
+[`Engine.safeArea`](../reference/classes/engine.md#safearea) gives that part to scripts. On a
+desktop and in the editor it is the whole canvas. In a phone's browser it is too, because the
+page stays out of the notch, unless the page [asks for the whole
+screen](../building/html5.md#notches).
+
 ## Building UI in code
 
 In Lua, `anchorPreset` and a widget's text/label are **properties**; parenting is done by
