@@ -287,7 +287,8 @@ the build fails with a clear CMake error when the marker is missing. Two more op
 markers give you control over placement: `{{DORIAX_TITLE}}` is replaced with the app
 name, and `{{DORIAX_HEAD_INCLUDE}}` receives the head include, the styles the two
 checkboxes add, and any favicon link and splash screen markup. Without that second
-marker the block is inserted before `</head>`.
+marker the block is inserted before `</head>`. The check for a
+[`viewport` tag](../building/html5.md#screen-density) always goes there.
 
 A game sent to several portals needs one export per portal, since each build includes one
 SDK. Choosing YouTube Playables also adds YouTube's SDK `<script>` to the page head, which
