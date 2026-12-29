@@ -189,7 +189,9 @@ a capsule of that radius, from its foot up to **Collision height**, or a sphere 
 when the height is 0. Both are in the size of the model, so the random scale of the instance
 applies. Leave grass at 0, the default, and give a far copy of a layer no radius either:
 the solid instances belong to the [collision of the terrain](#terrain-collision) and do not
-depend on the draw distances.
+depend on the draw distances. Their number costs nothing in the steps and the rays, but the
+terrain makes them all when it loads, at every Play too: on a desktop computer a million take
+about half a second and 150 MB. The Terrain Editor shows how many a layer can have.
 
 Foliage entities belong to the engine, not to the authored scene: they are not listed in
 the editor's Structure panel and clicking one selects its terrain.

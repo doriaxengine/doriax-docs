@@ -183,6 +183,7 @@ Add a layer, pick its **mesh** (a model file), create its **Density map**, then 
 | **Shader** | A mesh [shader file](custom-shaders.md) the instances draw with. Without one, a layer that sways uses the engine's `shaders/wind.glsl` |
 | **Collision radius** | Makes each instance solid with a capsule of this radius, for trunks and boulders; 0 lets everything through. The terrain needs a [3D Physics Body](../manual/terrain.md#terrain-collision) |
 | **Collision height** | How far up from the foot of the instance the capsule goes; 0 makes a sphere at the foot. Only for a layer with a collision radius |
+| **Solid instances** | How many capsules the layer has where the density map is full, the density times the area of the terrain. The terrain makes them [each time it loads](../manual/terrain.md#foliage) |
 | **Seed** | Change it to reshuffle instance positions |
 
 Collision sizes are in the size of the model, so an instance twice as big is twice as wide
