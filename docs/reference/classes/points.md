@@ -88,7 +88,7 @@ Several overloads:
 * void **addPoint**(Vector3 position, Vector4 color, float size, float rotation)
 * void **addPoint**(Vector3 position, Vector4 color, float size, float rotation, Rect textureRect)
 
-Adds a new billboard point. The most complete overload specifies all visual attributes. The rotation is in radians, also when `Engine::useDegrees` is on.
+Adds a new billboard point. The most complete overload specifies all visual attributes. A positive rotation turns the point clockwise on the screen. It is in degrees, or radians when [Engine::useDegrees](engine.md#usedegrees) is off, except in a [PointData](pointdata.md), where it is always in radians.
 
 === "C++"
     ```cpp
@@ -127,7 +127,7 @@ Adds a new billboard point. The most complete overload specifies all visual attr
 
 * [PointData](pointdata.md)& **getPoint**(size_t index)
 
-Returns a reference to the `PointData` at `index`. Modify in-place then call `updatePoints()`.
+Returns a reference to the `PointData` at `index`. Modify in-place then call `updatePoints()`. Its `rotation` is always in radians.
 
 ---
 
