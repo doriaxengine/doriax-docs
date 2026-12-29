@@ -476,6 +476,8 @@ Under the **Shader** row, the fields are grouped into sections:
 | **Underwater** | **Underwater** | A camera below the surface sees the scene fade into the water with distance. |
 | **Foam** | **Depth Effects** | Shore foam, soft edges, and depth tint from the scene depth. Adds a depth pass when GTAO and SSR are off. |
 | | **Foam Color** | Colour of the foam. |
+| | **Foam Texture** | Tiling pattern of the foam: white stays the longest, dark shows only where the foam is dense. The built-in cells when empty. |
+| | **Foam Scale** | World size of one tile of the foam texture, or of three built-in cells. |
 | | **Shore Foam** | Water depth the shore foam covers. Needs Depth Effects. |
 | | **Crest Foam** | How much of the surface breaks into whitecaps, `0` for none. |
 | **Buoyancy** | **Buoyancy** | Floats the dynamic bodies that have Body3D buoyancy. |

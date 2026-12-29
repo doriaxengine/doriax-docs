@@ -1289,6 +1289,12 @@ flecks. The cells are about a third of a meter across and blend into an even cov
 they would be smaller than a pixel. A shore line narrower than two pixels, as along a hull
 seen from afar, spreads over them and gets fainter.
 
+**Foam Scale** sizes the cells: `2` makes them twice as wide, for a stylized look or a large
+scene. A **Foam Texture** takes their place on the shore, the wake, the surf, and the
+whitecaps alike. It is a tiling grayscale pattern, white where the foam stays the longest as
+it thins, and Foam Scale is then the world size of one tile. Most foam textures hold many
+bubbles, so they need a few meters.
+
 Whitecaps are short streaks along the crests. They run with the longest wave, come and go,
 leave thinner foam behind them, and gather where rougher patches drift through. Their size
 follows **Length**, and higher water breaks a little sooner. Far away, where the streaks

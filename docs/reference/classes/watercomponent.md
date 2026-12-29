@@ -46,6 +46,8 @@ The data behind [Water](water.md). In Lua, get it with `water:getWaterComponent(
 | `specularIntensity` | C++ \| Lua |
 | `roughness` | C++ \| Lua |
 | `foamColor` | C++ \| Lua |
+| `foamTexture` | C++ \| Lua |
+| `foamScale` | C++ \| Lua |
 | `shoreFoam` | C++ \| Lua |
 | `crestFoam` | C++ \| Lua |
 | `receiveShadows` | C++ \| Lua |

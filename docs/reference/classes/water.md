@@ -92,6 +92,7 @@ keeps the water out of a boat, a cabin, or a cave.
 | float | [wakeFade](#wakearea-wakefade) | `8.0` | C++ \| Lua |
 | bool | [depthEffects](#deptheffects) | `true` | C++ \| Lua |
 | [Vector3](vector3.md) | [foamColor](#foamcolor-shorefoam-crestfoam) | `Vector3(1, 1, 1)` | C++ \| Lua |
+| float | [foamScale](#setfoamtexture-foamscale) | `1.0` | C++ \| Lua |
 | float | [shoreFoam](#foamcolor-shorefoam-crestfoam) | `0.4` | C++ \| Lua |
 | float | [crestFoam](#foamcolor-shorefoam-crestfoam) | `0.15` | C++ \| Lua |
 | string | [shader](#shader) | `""` | C++ \| Lua |
@@ -105,6 +106,7 @@ keeps the water out of a boat, a cabin, or a cave.
 | void | [setShallowColor](#shallowcolor-deepcolor-depthfade) | C++ \| Lua |
 | void | [setDeepColor](#shallowcolor-deepcolor-depthfade) | C++ \| Lua |
 | void | [setFoamColor](#foamcolor-shorefoam-crestfoam) | C++ \| Lua |
+| void | [setFoamTexture](#setfoamtexture-foamscale) | C++ \| Lua |
 | void | [setNormalTexture](#ripples) | C++ \| Lua |
 | void | [setShaderUniform](#setshaderuniform) | C++ \| Lua |
 | Vector4 | [getShaderUniform](#setshaderuniform) | C++ \| Lua |
@@ -537,6 +539,35 @@ has the scene depth.
 into whitecaps, `0` for none. See
 [Rendering Pipeline — Foam](../../manual/rendering-pipeline.md#foam) for how the foam is
 drawn.
+
+---
+
+### setFoamTexture / foamScale
+
+* *Setter*: void **setFoamTexture**(const std::string& path)
+* *Setter*: void **setFoamScale**(float foamScale)
+* *Getter*: float **getFoamScale**() const
+
+A tiling texture that shapes the foam in place of the built-in cells: where it is white the
+foam stays the longest, and dark parts are covered only where the foam is dense. Red times
+alpha is read, so white strokes on a transparent image work too. An empty path brings the
+cells back. `foamScale` is the world size of one tile, or of three built-in cells. In an
+exported project, a water that only gets its texture from a script needs the
+[`Foa` shader variant](../../manual/shader-variants.md#water).
+
+=== "C++"
+
+    ```cpp
+    water.setFoamTexture("textures/foam.png");
+    water.setFoamScale(4.0f);
+    ```
+
+=== "Lua"
+
+    ```lua
+    water:setFoamTexture("textures/foam.png")
+    water.foamScale = 4
+    ```
 
 ---
 
