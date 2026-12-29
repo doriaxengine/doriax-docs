@@ -82,9 +82,10 @@ A ray that starts inside an `OBB` or a `Sphere` hits the side it leaves through,
 normal pointing outward, and returns no hit if it ends before that side. One that starts
 inside an `AABB` hits at distance 0, with a zero normal. A null or infinite box is never hit.
 
-The `Body2D` overload returns the closest hit among the body's shapes. Both `Body2D`
-overloads return no hit for a body that is not in the physics world yet, and the shape
-overload also for an index past the body's shapes. A ray that starts inside a 2D shape
+The body overloads return the closest hit among the body's shapes, or the hit of one shape.
+There is no hit for a body that is not in the physics world yet, for an index past the
+body's shapes, or for a shape added since the body was built: the next update puts it in the
+world, and so does the `load()` of the body. A ray that starts inside a 2D shape
 doesn't hit that shape, in these overloads and in `BODY_2D` scene queries, so a ray cast
 from inside a shooter reaches what is in front of it.
 
