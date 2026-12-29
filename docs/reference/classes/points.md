@@ -79,8 +79,6 @@ optional because the render system initialises points automatically.
 
 ### addPoint
 
-Several overloads:
-
 * void **addPoint**([PointData](pointdata.md) point)
 * void **addPoint**(Vector3 position)
 * void **addPoint**(Vector3 position, Vector4 color)

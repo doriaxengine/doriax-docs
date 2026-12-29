@@ -114,8 +114,6 @@ Look up the integer ID of a rect or tile by name. Returns `-1` if not found.
 
 ### addRect
 
-Several overloads are available:
-
 * void **addRect**(int id, const std::string& name, const std::string& texture, [TextureFilter](texture.md#texturefilter) texFilter, [Rect](rect.md) rect)
 * void **addRect**(int id, const std::string& name, const std::string& texture, [Rect](rect.md) rect)
 * void **addRect**(int id, const std::string& name, [Rect](rect.md) rect)
@@ -224,8 +222,6 @@ Removes the animation of a rect, whose tiles show the rect itself again.
 ---
 
 ### addTile
-
-Several overloads are available:
 
 * void **addTile**(int id, const std::string& name, int rectId, Vector2 position, float width, float height)
 * void **addTile**(const std::string& name, int rectId, Vector2 position, float width, float height)

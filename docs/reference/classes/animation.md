@@ -146,8 +146,6 @@ To transition between two clips, fade one out while fading the other in. For cli
 
 ### addActionFrame
 
-Several overloads are available:
-
 * void **addActionFrame**(float startTime, float duration, Entity action, Entity target)
 * void **addActionFrame**(float startTime, Entity timedAction, Entity target)
 * void **addActionFrame**(float startTime, float duration, Entity action)

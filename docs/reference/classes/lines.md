@@ -63,8 +63,6 @@ optional because the render system initialises lines automatically.
 
 ### addLine
 
-Several overloads are available:
-
 * void **addLine**([LineData](linedata.md) line)
 * void **addLine**(Vector3 pointA, Vector3 pointB)
 * void **addLine**(Vector3 pointA, Vector3 pointB, Vector3 color)
