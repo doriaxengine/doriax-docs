@@ -84,7 +84,7 @@ Each file is still read and decoded in one go, so these can take longer than a f
 - a shader the first time a material with it is drawn;
 - the entities and scripts of a scene that `loadScene` builds, as on every platform.
 
-`Engine::getFrameStats()` reports the time the last frame spent loading and its longest
+`Engine::getFrameStats()`, in Lua `Engine.frameStats`, reports the time the last frame spent loading and its longest
 single load, so you can find the file that blocks a frame.
 
 ## Async thread scope (manual background work, C++)

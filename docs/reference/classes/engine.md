@@ -56,7 +56,7 @@ Control engine properties and define defaults used across the whole project. `En
 | static float | [deltatime](#deltatime) | — | C++ \| Lua |
 | static float | [maxDeltatime](#maxdeltatime) | `0.25` | C++ \| Lua |
 | static float | [framerate](#framerate) | — | C++ \| Lua |
-| static [FrameStats](#framestats) | [frameStats](#framestats) | — | C++ |
+| static [FrameStats](#framestats) | [frameStats](#framestats) | — | C++ \| Lua |
 | static double | [systemTime](#systemtime) | — | C++ \| Lua |
 | static [Platform](#platform) | [platform](#platform_1) | — | C++ \| Lua |
 | static [GraphicBackend](#graphicbackend) | [graphicBackend](#graphicbackend_1) | — | C++ \| Lua |
@@ -381,7 +381,7 @@ Current frames-per-second estimate. Computed from the **raw** (unclamped) frame 
 
 * *Getter:* `static const FrameStats& getFrameStats()`
 
-Draw counters for the last completed `systemDraw`, GPU submissions, and the main thread's loading time of the last frame. C++ only — Lua can read [framerate](#framerate) but not these fields.
+Draw counters for the last completed `systemDraw`, GPU submissions, and the main thread's loading time of the last frame.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -401,6 +401,13 @@ the same counters over a measured run.
     const Engine::FrameStats& stats = Engine::getFrameStats();
     Log::print("draws %u  tris %llu", stats.drawCalls,
                (unsigned long long)stats.triangles);
+    ```
+
+=== "Lua"
+
+    ```lua
+    local stats = Engine.frameStats
+    Log.print("draws " .. stats.drawCalls .. "  tris " .. stats.triangles)
     ```
 
 ---

@@ -126,6 +126,7 @@ description: Camera API reference — orthographic and perspective projection, t
 | void | [setSnapVerticesToPixel](#snaptopixel-snaptransformstopixel-snapverticestopixel) | C++ |
 | bool | [isSnapVerticesToPixel](#snaptopixel-snaptransformstopixel-snapverticestopixel) | C++ |
 | Ray | [screenToRay](#screentoray) | C++ \| Lua |
+| Vector3 | [worldToScreen](#worldtoscreen) | C++ \| Lua |
 | float | [getDistanceFromTarget](#getdistancefromtarget) | C++ \| Lua |
 | void | [updateCamera](#updatecamera) | C++ \| Lua |
 | void | [setShaderParameter](#shader-parameters) | C++ \| Lua |
@@ -471,6 +472,37 @@ Converts a screen-space position (in canvas pixels) to a world-space [Ray](ray.m
     Engine.onMouseDown = function(btn, x, y, mods)
         local ray = cam:screenToRay(x, y)
     end
+    ```
+
+---
+
+### worldToScreen
+
+* `Vector3 worldToScreen(const Vector3& position) const`
+
+Where the camera shows a world position, the way back of [screenToRay](#screentoray): `x`
+and `y` are canvas pixels from the top left, and `z` is the distance ahead of the camera
+along its view, in world units. Behind the camera `z` is negative and the place is mirrored
+through the middle of the screen, so check it before drawing anything there. It follows the
+camera as the last frame left it.
+
+=== "C++"
+
+    ```cpp
+    // a name over a character's head
+    Vector3 head = character.getWorldPosition() + Vector3(0, 2, 0);
+    Vector3 place = cam.worldToScreen(head);
+    label.setVisible(place.z > 0);
+    label.setPositionOffset(Vector2(place.x, place.y));
+    ```
+
+=== "Lua"
+
+    ```lua
+    -- a name over a character's head
+    local place = cam:worldToScreen(character:getWorldPosition() + Vector3(0, 2, 0))
+    label.visible = place.z > 0
+    label.positionOffset = Vector2(place.x, place.y)
     ```
 
 ---

@@ -284,6 +284,9 @@ in one call. Foliage layers have no runtime setters — they are authored in the
 read back from the component. `setFoliageDistanceScale` scales the draw distances of all of
 them at once, for a quality setting.
 
+[`getHeight(x, z)`](../reference/classes/terrain.md#getheight-getnormal) and `getNormal(x, z)`
+tell where the ground is and which way it slopes, to place things on it from a script.
+
 ## LOD tuning
 
 The terrain is a quadtree: `rootGridSize` × `rootGridSize` root nodes cover the whole

@@ -47,6 +47,8 @@ The terrain geometry is a CDLOD quadtree: `rootGridSize` × `rootGridSize` root 
 | void | [setTextureDetailRed](#settexturedetailred-settexturedetailgreen-settexturedetailblue) | C++ \| Lua |
 | void | [setTextureDetailGreen](#settexturedetailred-settexturedetailgreen-settexturedetailblue) | C++ \| Lua |
 | void | [setTextureDetailBlue](#settexturedetailred-settexturedetailgreen-settexturedetailblue) | C++ \| Lua |
+| float | [getHeight](#getheight-getnormal) | C++ \| Lua |
+| Vector3 | [getNormal](#getheight-getnormal) | C++ \| Lua |
 | [TerrainComponent](terraincomponent.md) | `getTerrainComponent` | Lua |
 
 ## Property details
@@ -319,6 +321,38 @@ In index mode only the last entry can be removed because IDs are absolute. In cl
 * unsigned int **getNumLayers**() const
 
 How many layers the terrain currently holds, painted or empty.
+
+---
+
+### getHeight / getNormal
+
+* float **getHeight**(float x, float z) const
+* Vector3 **getNormal**(float x, float z) const
+
+The world height and the unit normal of the ground over the world point `(x, z)`, for a
+terrain moved, scaled or turned around Y, not tilted. It is the full detail surface, read
+from the height map without any physics body, so it costs little and works from the `init()`
+of a script on:
+
+=== "C++"
+
+    ```cpp
+    Vector3 pos = tree.getPosition();
+    pos.y = terrain.getHeight(pos.x, pos.z);
+    tree.setPosition(pos);
+    ```
+
+=== "Lua"
+
+    ```lua
+    local pos = tree.position
+    pos.y = terrain:getHeight(pos.x, pos.z)
+    tree:setPosition(pos)
+    ```
+
+Past the border of the terrain the values of the border go on. A height map drawn by a
+framebuffer is not read, so the ground counts as flat. The first call reads the height map if
+the scene has not drawn the terrain yet, and waits for it.
 
 ---
 

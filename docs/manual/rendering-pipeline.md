@@ -1761,7 +1761,7 @@ scene.depthPrepassEnabled = true
 | Textures | Use compressed formats (ETC2/BC) on mobile/desktop respectively |
 
 The editor footer reports FPS, frame time, draw calls, and triangles for the last drawn
-frame. `Engine::getFrameStats()` returns the same counters from C++. For a repeatable
+frame. `Engine::getFrameStats()`, in Lua `Engine.frameStats`, returns the same counters. For a repeatable
 capture with VSync forced off, use the
 [`benchmark`](../editor/command-line.md#benchmark-measure-scene-fps) command.
 

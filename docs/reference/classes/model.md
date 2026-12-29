@@ -28,6 +28,7 @@ For static multi-node GLTFs that need [GPU instancing](../../manual/rendering-pi
 | bool | [loadGLTF](#loadobj-loadgltf) | C++ \| Lua |
 | [Animation](animation.md) | [getAnimation](#getanimation-findanimation) | C++ \| Lua |
 | [Animation](animation.md) | [findAnimation](#getanimation-findanimation) | C++ \| Lua |
+| bool | [hasAnimation](#getanimation-findanimation) | C++ \| Lua |
 | void | [playAnimation](#playanimation-stopanimations) | C++ \| Lua |
 | void | [stopAnimations](#playanimation-stopanimations) | C++ \| Lua |
 | [Bone](bone.md) | [getBone](#getbone) | C++ \| Lua |
@@ -114,13 +115,15 @@ Format-specific loaders. Use these when you want to be explicit about the format
 
 * [Animation](animation.md) **getAnimation**(int index)
 * [Animation](animation.md) **findAnimation**(const std::string& name)
+* bool **hasAnimation**(const std::string& name) const
 
 Retrieve a skeletal or morph-target animation embedded in the loaded model.
 `getAnimation()` accesses by zero-based index; `findAnimation()` searches the animation
 entity name. GLTF import initializes that entity name from the clip name exported by the
 DCC tool, and an unnamed imported clip receives a generated name such as `"Animation 0"`.
 Both methods return an [Animation](animation.md) object that can be started, stopped, and
-configured for looping.
+configured for looping, and throw an error for an animation the model does not have, which
+`hasAnimation()` tells beforehand.
 
 Renaming an animation entity changes the string accepted by `findAnimation()` and the
 named [playAnimation()](#playanimation-stopanimations) overloads. The
