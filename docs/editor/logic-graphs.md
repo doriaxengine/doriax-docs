@@ -131,7 +131,9 @@ contacts out: a 2D shape still needs its **Contact Events**, **Enable Hit Events
 
 **Hit Contact2D**, **On Contact Added3D** and **On Contact Persisted3D** give a **Normal**,
 which points from the first body to the second: with **This Entity**, from its own to the
-other. **Contact** keeps the engine's order, so take the direction from **Normal**.
+other. The 3D **Contact** keeps the engine's order. Its shape 1 and its points on A are the
+own body's, or the other's when **Swapped** is true, and then its own normal points the
+other way as well.
 
 The events that ask a question, as **Should Collide**, have no **Bodies**: the engine asks
 only the first script that registers one, so that script answers for every pair.
