@@ -1279,9 +1279,9 @@ A vector made of components.
 
 ### Transform
 
-`vector/transform` · fragment stage · mesh
+`vector/transform` · any stage · mesh
 
-A direction taken from one space to another: world, tangent or view.
+A direction taken from one space to another: world, object, tangent or view. Only the object ones feed Vertex Offset.
 
 | Input | Type | Default |
 | --- | --- | --- |
@@ -1293,7 +1293,7 @@ A direction taken from one space to another: world, tangent or view.
 
 | Setting | Takes | Default |
 | --- | --- | --- |
-| Spaces (`spaces`) | one of `tangentToWorld`, `worldToTangent`, `worldToView`, `viewToWorld`, `tangentToView`, `viewToTangent` | tangentToWorld |
+| Spaces (`spaces`) | one of `tangentToWorld`, `worldToTangent`, `worldToView`, `viewToWorld`, `tangentToView`, `viewToTangent`, `objectToWorld`, `worldToObject` | tangentToWorld |
 
 ### Swizzle
 

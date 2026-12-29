@@ -130,8 +130,25 @@ color pass.
 | `vec4 instance` | The instance's custom value, see [Per-instance values](#per-instance-values); 0 without instancing |
 | `vec3 objectPosition` | The object's origin in world space, an instance's own with instancing |
 | `vec3 objectScale` | Its scale |
+| `mat3 objectToWorld` | Turns a direction of the object's own axes into world space, without its scale |
 
 A field costs an attribute or a computation only in the variants whose hooks read it.
+
+An offset is in world space, so one along the model's own axes, as a fin or a tail that
+beats, goes through `objectToWorld` and follows the object as it turns:
+
+```glsl
+#pragma shader mesh
+#pragma stage vertex
+#pragma param float swing = 0.15 [0, 1] "How far the tail swings to each side"
+
+vec3 getVertexOffset(VertexContext context){
+    // the fish looks to +Z, its tail is behind
+    float tail = max(-context.localPosition.z, 0.0);
+    float side = sin(Engine.time * 6.0 + tail * 3.0) * tail * params.swing;
+    return context.objectToWorld * vec3(side, 0.0, 0.0);
+}
+```
 
 ### The surface
 
