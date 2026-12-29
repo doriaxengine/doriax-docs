@@ -27,6 +27,7 @@ All UI elements also expose a rich set of pointer/focus callback events (inherit
 | unsigned int | [patchMarginTop](#patchmargin) | `0` | C++ \| Lua |
 | unsigned int | [patchMarginBottom](#patchmargin) | `0` | C++ \| Lua |
 | float | [textureScaleFactor](#texturescalefactor) | `0.0` | C++ \| Lua |
+| Rect | [textureRect](#texturerect) | full texture | C++ \| Lua |
 | float | [fillAmount](#fillamount) | `1.0` | C++ \| Lua |
 | [ImageFillDirection](#imagefilldirection) | [fillDirection](#fillamount) | `LEFT_TO_RIGHT` | C++ \| Lua |
 | string | [shader](#shader) | `""` | C++ \| Lua |
@@ -38,6 +39,10 @@ All UI elements also expose a rich set of pointer/focus callback events (inherit
 | bool | [createImage](#createimage) | C++ |
 | void | [setTexture](#settexture) | C++ \| Lua |
 | void | [setPatchMargin](#patchmargin) | C++ \| Lua |
+| void | [setTextureRect](#texturerect) | C++ \| Lua |
+| void | [addFrame](#addframe) | C++ \| Lua |
+| void | [removeFrame](#removeframe) | C++ \| Lua |
+| void | [setFrame](#setframe) | C++ \| Lua |
 | void | [setColor](#color) | C++ \| Lua |
 | void | [setAlpha](#color) | C++ |
 | AABB | [getAABB](#getaabb-getworldaabb) | C++ \| Lua |
@@ -135,6 +140,39 @@ Insets the UV rectangle by this many texels on every side, `0.0` by default. A s
 
 ---
 
+### textureRect
+
+* *Setter*: void **setTextureRect**(float x, float y, float width, float height)
+* *Setter*: void **setTextureRect**(Rect textureRect)
+* *Getter*: Rect **getTextureRect**() const
+
+The part of the texture the image shows, so many images can share one packed texture. It is
+in pixels, or in shares of the texture when all four values are from `0` to `1`. The margins
+of the nine patches, `textureScaleFactor` and `fillAmount` count inside this part, and an
+image with no size of its own takes the size of the part.
+
+The part stays when the texture changes. `Rect(0, 0, 1, 1)`, the default, shows a texture
+whole.
+
+=== "C++"
+    ```cpp
+    Image coin(&scene);
+    coin.setTexture("ui/icons.png");
+    coin.setTextureRect(64, 0, 32, 32);
+    ```
+
+=== "Lua"
+    ```lua
+    local coin = Image(scene)
+    coin:setTexture("ui/icons.png")
+    coin:setTextureRect(64, 0, 32, 32)
+    ```
+
+[addFrame](#addframe) gives the parts names. A [Button](button.md) shows the same part of
+each of its state textures.
+
+---
+
 ### fillAmount
 
 * *Setter*: void **setFillAmount**(float fillAmount)
@@ -196,6 +234,57 @@ Use it when C++ code needs the geometry immediately.
 * void **setTexture**(Framebuffer* framebuffer)
 
 Assigns the texture to display. Pass a file path, in-memory pixel data with a cache id, or a framebuffer for render-to-texture UI.
+
+---
+
+### addFrame
+
+* void **addFrame**(const std::string& name, Rect rect)
+* void **addFrame**(const std::string& name, float x, float y, float width, float height)
+* void **addFrame**(const std::string& name, Rect rect, Rect region)
+
+Names a part of the texture, in pixels or in shares of it like [textureRect](#texturerect),
+for [setFrame](#setframe) to show. A name the image already has takes the new rect.
+
+`region` is for a trimmed frame, whose rect leaves out the transparent border of the picture:
+the part of the image the rect fills, from 0 to 1, as in
+[Sprite.addFrame](sprite.md#addframe). An image made in the editor can hold every frame of a
+[sprite sheet](../../editor/sprite-sheets.md#frames-in-a-ui-image).
+
+---
+
+### removeFrame
+
+* void **removeFrame**(const std::string& name)
+
+Removes a named frame. The image goes on showing it until another one is set.
+
+---
+
+### setFrame
+
+* void **setFrame**(const std::string& name)
+
+Shows the frame with this name. A name the image does not have is an error in the log, and
+the image stays as it is.
+
+=== "C++"
+    ```cpp
+    Image medal(&scene);
+    medal.setTexture("ui/medals.png");
+    medal.addFrame("bronze", 0, 0, 48, 48);
+    medal.addFrame("gold", 48, 0, 48, 48);
+    medal.setFrame("gold");
+    ```
+
+=== "Lua"
+    ```lua
+    local medal = Image(scene)
+    medal:setTexture("ui/medals.png")
+    medal:addFrame("bronze", 0, 0, 48, 48)
+    medal:addFrame("gold", 48, 0, 48, 48)
+    medal:setFrame("gold")
+    ```
 
 ---
 

@@ -326,6 +326,24 @@ frame.setSize(300, 200);
 Images, panels and buttons clamp their textures to the edge, so a scaled image does not
 show its opposite edge along the border, see [Sprites](2d-graphics.md#sprites).
 
+## Part of a texture
+
+[`textureRect`](../reference/classes/image.md#texturerect) makes an image show a part of its
+texture, in pixels, so the icons of a menu can share one packed texture. The nine-patch
+margins count inside that part:
+
+```cpp
+Image slot(&scene);
+slot.setTexture("ui/atlas.png");
+slot.setTextureRect(128, 0, 48, 48);
+slot.setPatchMargin(12);
+slot.setSize(300, 80);
+```
+
+The editor can pack the separate files of an interface into a
+[sprite sheet](../editor/sprite-sheets.md#frames-in-a-ui-image), where the image picks its
+frame by name.
+
 ## Cutting an image
 
 [`fillAmount`](../reference/classes/image.md#fillamount) draws only part of an image, from

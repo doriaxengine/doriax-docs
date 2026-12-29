@@ -6,7 +6,8 @@ description: Building sprites and frame animations in Doriax from separate image
 
 A **sprite sheet** (`.sheet`) is a list of separate images that the editor packs into one
 texture. A sprite takes its frames from it, one frame for each image, so art that comes as
-one file per frame needs no packing tool and no slicing.
+one file per frame needs no packing tool and no slicing. An image of a UI scene shows one of
+them, so the icons of a game can share one texture too.
 
 Use the [Sprite Slicer](sprite-slicer.md) instead when the art already is one image with the
 frames on a grid.
@@ -38,6 +39,7 @@ Other ways to the same result:
 - Right-click selected images or folders in the Resources Browser and choose **Create
   Sprite Sheet**, or **New → Sprite Sheet** for an empty one.
 - Drag a `.sheet` file onto empty space of a 2D scene: it becomes a sprite with every frame.
+  In a UI scene it becomes an image that shows the first one.
 - Drag a `.sheet` file onto a sprite, or onto its texture in Properties, or pick it with the
   texture's folder button, then add frames with **Add from Sheet**.
 
@@ -114,6 +116,38 @@ the removed frame shows its first frame instead.
 From a script, `startAnimation("walk", 100, true)` plays the frames with `walk` in their
 name without any animation entity.
 
+## Frames in a UI image
+
+An [Image](../reference/classes/image.md), or any widget with an image such as a panel or a
+button, whose texture is a sheet shows two more rows in the
+[Properties window](properties.md):
+
+| Row | Meaning |
+| --- | --- |
+| **Frame** | The frame of the sheet the image shows, or **Whole Texture**. The nine-patch margins and the fill count inside the frame, and a trimmed frame keeps the size and the place of its picture |
+| **All Frames** | Keeps every frame of the sheet in the image, so a script can change the one shown by name with [setFrame](../reference/classes/image.md#setframe). Off by default |
+
+=== "Lua"
+
+    ```lua
+    medal:setFrame("gold")
+    ```
+
+=== "C++"
+
+    ```cpp
+    medal.setFrame("gold");
+    ```
+
+As in a sprite, the frame follows the sheet by name: it moves with the frame when the sheet
+is packed again, and is renamed with it. With **All Frames** the image also gets the frames
+added to the sheet later. A frame the sheet no longer has is marked **(not in the sheet)**
+and stops an export with an error. A button shows the same frame in all of its states: tell
+them apart with the state colors.
+
+An image whose texture is not a sheet has the **Texture Rect** row instead: the part of the
+texture to show, as X, Y, width and height in pixels, or in shares of the texture from 0 to 1.
+
 ## Icons in a text
 
 Drop a sheet on the **Icons** row of a [rich text](../manual/rich-text.md#icons-and-images), and
@@ -159,8 +193,9 @@ so after a fresh clone open the project in the editor once before building it ou
 
 `write_sprite_sheet` creates or changes a sheet from image and folder paths and returns its
 frames and the texture path; `add_sprite_sheet_frames` gives a sprite the sheet's texture and
-frames. The same texture path in the `iconTexture` property of a TextComponent gives a rich text its
-icons. See [MCP Server](mcp-server.md).
+frames, or a UI image the sheet's texture and the first of the frames asked for, with
+**All Frames** on for more than one. The same texture path in the `iconTexture` property of a
+TextComponent gives a rich text its icons. See [MCP Server](mcp-server.md).
 
 ## See also
 
@@ -168,3 +203,4 @@ icons. See [MCP Server](mcp-server.md).
 - [Animation Timeline — Sprite animation](animation.md#sprite-animation)
 - [2D Graphics](../manual/2d-graphics.md)
 - [Sprite](../reference/classes/sprite.md)
+- [Image](../reference/classes/image.md)

@@ -114,7 +114,7 @@ plus `open_project` and `create_project`, which only MCP clients get: the chat r
 the editor, and switching projects would end its own turn. Each tool is marked read-only
 or not (`readOnlyHint`), which clients can use when they ask you to confirm a call.
 A [sprite sheet](sprite-sheets.md) of separate images is made with `write_sprite_sheet`, and
-`add_sprite_sheet_frames` gives a sprite its frames.
+`add_sprite_sheet_frames` gives a sprite its frames, or a UI image the one it shows.
 The [named styles](../manual/rich-text.md#named-styles) of rich texts are the `text_styles` of
 `set_project_settings`.
 Shaders are written with `write_shader_file`, and their values set with `set_shader_uniform`;
