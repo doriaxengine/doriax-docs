@@ -156,7 +156,7 @@ reserve mesh shapes for static world geometry.
 | Box/sphere/capsule/cylinder | Dynamic props and characters |
 | Convex hull | Medium-complexity dynamic objects |
 | Mesh | Static level collision |
-| Height field | Terrain collision |
+| Height field | Terrain collision, [solid foliage](terrain.md#foliage) included |
 
 How much a body grips and bounces is its **Friction** and **Restitution** in Properties, the
 same for all of its shapes.

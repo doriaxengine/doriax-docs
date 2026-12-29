@@ -181,7 +181,13 @@ Add a layer, pick its **mesh** (a model file), create its **Density map**, then 
 | **Cast shadows** | Put this layer into the shadow cascades. Turn off for grass-scale scatter so it still draws in the colour pass without the extra shadow geometry |
 | **Wind sway** | How far the tips bend in 10 m/s of the scene wind; 0 keeps them still |
 | **Shader** | A mesh [shader file](custom-shaders.md) the instances draw with. Without one, a layer that sways uses the engine's `shaders/wind.glsl` |
+| **Collision radius** | Makes each instance solid with a capsule of this radius, for trunks and boulders; 0 lets everything through. The terrain needs a [3D Physics Body](../manual/terrain.md#terrain-collision) |
+| **Collision height** | How far up from the foot of the instance the capsule goes; 0 makes a sphere at the foot. Only for a layer with a collision radius |
 | **Seed** | Change it to reshuffle instance positions |
+
+Collision sizes are in the size of the model, so an instance twice as big is twice as wide
+and tall to the physics too. While the terrain is selected, the Scene view outlines the
+solid instances around the camera.
 
 Foliage entities are created by the engine, not authored: they never appear in the
 [Structure panel](structure.md), and clicking one in the viewport selects its terrain.

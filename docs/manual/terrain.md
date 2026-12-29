@@ -184,12 +184,19 @@ the file's `windSway` and `windSwayHeight` parameters. A layer has no fields for
 other parameters, which keep their declared defaults (edit the file, or a copy of an engine
 one, to change them), and the offsets of a layer's own shader are not clamped.
 
+**Collision radius** makes the instances solid, for tree trunks and boulders. Each one gets
+a capsule of that radius, from its foot up to **Collision height**, or a sphere at the foot
+when the height is 0. Both are in the size of the model, so the random scale of the instance
+applies. Leave grass at 0, the default, and give a far copy of a layer no radius either:
+the solid instances belong to the [collision of the terrain](#terrain-collision) and do not
+depend on the draw distances.
+
 Foliage entities belong to the engine, not to the authored scene: they are not listed in
 the editor's Structure panel and clicking one selects its terrain.
 
-For props that need to be real entities — collision, scripts, animation, or just a
-hand-placed look — use the Terrain Editor's object placement brush instead, which
-parents ordinary models or bundles to the terrain.
+For props that need to be real entities — scripts, animation, a collision shape of their
+own, or just a hand-placed look — use the Terrain Editor's object placement brush instead,
+which parents ordinary models or bundles to the terrain.
 
 ## Editing terrain in the editor
 
@@ -348,6 +355,12 @@ objects rest on the visible surface.
 **Bits Per Sample** how precisely it stores each one (8 by default, up to 16). Each block of
 samples keeps its own height range, so 8 bits are fine on gentle ground; raise the bits for
 steep or detailed terrain, at some memory cost.
+
+[Foliage layers](#foliage) with a **Collision radius** are part of this same body, so
+characters, rays, soft bodies and other bodies meet a trunk as they meet the ground, near
+the camera or not, and a hit reports the terrain. The instances are placed when the body
+loads. A script that changes a layer or the height map calls
+[`load()`](../reference/classes/body3d.md#load) on the body to place them again.
 
 ## See also
 
