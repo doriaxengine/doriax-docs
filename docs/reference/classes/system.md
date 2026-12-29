@@ -198,7 +198,9 @@ Use it while the player has not picked a language in the game, and keep that pic
 * `virtual void showVirtualKeyboard(std::wstring text = L"")`
 * `void showVirtualKeyboard(const std::string& text)`
 
-Displays the platform's on-screen keyboard with `text` as the initial input buffer, which Lua always passes: `""` for none. Has no effect on desktop platforms or on the web. On iOS/Android, raises the software keyboard and fires `Engine::onCharInput` for each key typed.
+Displays the platform's on-screen keyboard on Android, iOS and the browsers of phones and tablets, and fires `Engine::onCharInput` for each key typed. `text` is what comes before the caret, which the keyboard can complete and correct; Lua always passes it, `""` for none. Has no effect on desktop platforms.
+
+A browser opens the keyboard only in answer to a press, so on the web call it from a press or click event. It appears when the press ends.
 
 === "C++"
 

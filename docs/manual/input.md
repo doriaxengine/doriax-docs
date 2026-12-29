@@ -529,8 +529,8 @@ off to let the handlers see them too:
 
 ## Virtual keyboard (mobile)
 
-On Android and iOS, open the system virtual keyboard for text input. The web export has none,
-so offer another way to choose a name or a number in a phone's browser:
+On Android, on iOS and in the browser of a phone or a tablet, open the system virtual keyboard
+for text input:
 
 === "Lua"
 
@@ -549,6 +549,9 @@ so offer another way to choose a name or a number in a phone's browser:
 A tap on a [TextEdit](../reference/classes/textedit.md) opens the keyboard. It closes when
 the typing ends: on a tap elsewhere, on Escape, or when a script moves the focus to a button.
 On Android, Back closes the keyboard first, and pressing it again leaves the field.
+
+A browser opens the keyboard only in answer to a press. On the web, call `showVirtualKeyboard`
+from a press or click event, not from `init` or a timer.
 
 While text is being typed on Android, the keys that type go to the text, and a TV remote's
 center button works as Enter there. The other keys still reach the game, like the arrows, Back,
