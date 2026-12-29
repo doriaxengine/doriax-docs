@@ -135,7 +135,9 @@ color pass.
 A field costs an attribute or a computation only in the variants whose hooks read it.
 
 An offset is in world space, so one along the model's own axes, as a fin or a tail that
-beats, goes through `objectToWorld` and follows the object as it turns:
+beats, goes through `objectToWorld` and follows the object as it turns. The way back is
+`inverse(context.objectToWorld)`, and not its `transpose`: the axes are no longer at right
+angles when a parent with an uneven scale holds a turned object.
 
 ```glsl
 #pragma shader mesh
