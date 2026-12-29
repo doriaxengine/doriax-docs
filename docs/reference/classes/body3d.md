@@ -404,7 +404,7 @@ Group index for disabling self-collision within a group (e.g. ragdoll bones).
 
 * `void load()`
 
-Registers the body and all its shapes with the Jolt physics world, at the entity's transform, so its pose can be read and set right away. Must be called after defining shapes. Re-call if shapes change at runtime.
+Registers the body and all its shapes with the Jolt physics world, at the entity's transform, so its pose can be read and set right away. Must be called after defining shapes. Call it again when shapes change at runtime: the new body goes on with the velocity of the old one, and while a mesh or a height map still loads the old shapes stay. To stop the body too, set its [velocities](#linearvelocity-angularvelocity) to zero.
 
 ---
 
