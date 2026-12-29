@@ -406,6 +406,8 @@ Group index for disabling self-collision within a group (e.g. ragdoll bones).
 
 Registers the body and all its shapes with the Jolt physics world, at the entity's transform, so its pose can be read and set right away. Must be called after defining shapes. Call it again when shapes change at runtime: the new body goes on with the velocity of the old one, and while a mesh or a height map still loads the old shapes stay. To stop the body too, set its [velocities](#linearvelocity-angularvelocity) to zero.
 
+The body also follows the scale of the entity. A `DYNAMIC` body whose shapes have no volume, such as one scaled to zero, leaves the physics until they have one, and then starts from rest. A very small scale, such as `0.001`, keeps it moving.
+
 ---
 
 ### createBoxShape
