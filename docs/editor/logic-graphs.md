@@ -132,9 +132,8 @@ one of these; the ray ends where its direction does, so a longer direction reach
 - **Screen To Ray** of `Camera`, for what is under the cursor. It is a node that runs, so
   the white link goes through it before **Raycast**.
 
-Put a **Branch** on **Hit** before using the other outputs, which mean something only when
-it is true. **Fraction** is where along the ray it hit, from 0 to 1, and -1 when it hit
-nothing.
+Put a **Branch** on **Hit** before using the other outputs. When **Hit** is true,
+**Fraction** tells where along the ray the intersection occurred, from 0 to 1.
 
 ![On Update runs Raycast, whose ray is Get Ray with the direction 0, 0, -10; Hit is the condition of a Branch, and its True side prints the entity](../assets/screenshots/logic-graph-raycast.png)
 
