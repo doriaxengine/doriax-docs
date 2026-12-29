@@ -37,7 +37,7 @@ A UI element's position is its top-left corner, and by default it scales and rot
 | float | [positionXOffset](#positionoffset) | `0.0` | C++ \| Lua |
 | float | [positionYOffset](#positionoffset) | `0.0` | C++ \| Lua |
 | Vector2 | [pivot](#pivot) | `(0,0)` | C++ \| Lua |
-| bool | [usingAnchors](#usinganchors) | `true` | C++ \| Lua |
+| bool | [usingAnchors](#usinganchors) | `false` | C++ \| Lua |
 | bool | [safeArea](#safearea) | `false` | C++ \| Lua |
 | bool | [ignoreScissor](#ignorescissor) | `false` | C++ \| Lua |
 | bool | [expand](#expand) | `true` | C++ \| Lua |
@@ -132,7 +132,7 @@ Applies a [AnchorPreset](#anchorpreset) that sets `anchorPoints` automatically.
 * Individual: **setPositionXOffset**, **setPositionYOffset**
 * *Getter*: Vector2 **getPositionOffset**() const
 
-An additional pixel offset applied to the final computed position. Useful for fine-tuning placement without modifying the anchor configuration.
+An additional pixel offset applied to the position that the anchors give. Useful for fine-tuning placement without modifying the anchor configuration. It does nothing [without anchors](#usinganchors): set the [position](object.md#position) of the object instead.
 
 ---
 
@@ -179,7 +179,7 @@ layout rectangle, so a pivot is measured from that rectangle, not from the glyph
 * *Setter*: void **setUsingAnchors**(bool usingAnchors)
 * *Getter*: bool **isUsingAnchors**() const
 
-When `false`, the element is positioned using the standard 3D transform from [Object](object.md) rather than the anchor system.
+When `false`, the default, the element is positioned using the standard 3D transform from [Object](object.md) rather than the anchor system. Setting an anchor preset, point or offset turns it on.
 
 ---
 

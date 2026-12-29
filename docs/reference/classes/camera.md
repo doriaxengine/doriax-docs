@@ -484,7 +484,8 @@ Where the camera shows a world position, the way back of [screenToRay](#screento
 and `y` are canvas pixels from the top left, and `z` is the distance ahead of the camera
 along its view, in world units. Behind the camera `z` is negative and the place is mirrored
 through the middle of the screen, so check it before drawing anything there. It follows the
-camera as the last frame left it.
+camera as the last frame left it. The place is a position for a UI object
+[without anchors](uilayout.md#usinganchors), the default.
 
 === "C++"
 
@@ -493,7 +494,7 @@ camera as the last frame left it.
     Vector3 head = character.getWorldPosition() + Vector3(0, 2, 0);
     Vector3 place = cam.worldToScreen(head);
     label.setVisible(place.z > 0);
-    label.setPositionOffset(Vector2(place.x, place.y));
+    label.setPosition(place.x, place.y);
     ```
 
 === "Lua"
@@ -502,7 +503,7 @@ camera as the last frame left it.
     -- a name over a character's head
     local place = cam:worldToScreen(character:getWorldPosition() + Vector3(0, 2, 0))
     label.visible = place.z > 0
-    label.positionOffset = Vector2(place.x, place.y)
+    label:setPosition(place.x, place.y)
     ```
 
 ---
