@@ -662,7 +662,7 @@ included. The result matches the surface the next frame draws, so calling it in
     ```lua
     local pos = buoy.position
     pos.y = water:getHeight(pos.x, pos.z)
-    buoy:setPosition(pos)
+    buoy.position = pos
     ```
 
 Neither call checks the water's area: a point outside it gets the waves as if the water

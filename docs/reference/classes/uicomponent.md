@@ -70,7 +70,7 @@ value, so colours set in the Properties window need nothing.
 
 ```lua
 -- These two produce the same pixels
-image:setColor(Vector4(0.29, 0.29, 0.29, 1.0))   -- sRGB, converted for you
+image.color = Vector4(0.29, 0.29, 0.29, 1.0)   -- sRGB, converted for you
 image:getUIComponent().color = Vector4(0.07, 0.07, 0.07, 1.0)  -- linear, as stored
 ```
 

@@ -43,7 +43,7 @@ Convert a value in radians or degrees to the engine's current default angle unit
 === "Lua"
     ```lua
     local angle = Angle.degToDefault(45)
-    obj:setRotation(Quaternion(0, angle, 0))
+    obj.rotation = Quaternion(0, angle, 0)
     ```
 
 ---

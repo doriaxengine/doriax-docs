@@ -110,7 +110,7 @@ The light model to use. See [LightType](#lighttype) for the available values. Ch
     ```lua
     local sun = Light(scene)
     sun:setType(LightType.DIRECTIONAL)
-    sun:setDirection(Vector3(-0.5, -1.0, -0.5))
+    sun.direction = Vector3(-0.5, -1.0, -0.5)
     ```
 
 ---
