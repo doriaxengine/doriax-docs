@@ -119,6 +119,12 @@ state of a button.
 The [named styles](../manual/rich-text.md#named-styles) of rich texts are the `text_styles` of
 `set_project_settings`, and the [input actions](../manual/input.md#input-actions) its
 `input_actions`.
+The same tool sets the icons of each platform, the splash screen, the orientation of the phone
+exports, which physics a build has and, with `compress_images` and `image_quality`, the
+[compressed images](export.md#compressed-images) of the exports. `get_project_summary` shows
+the value of all of them.
+An instanced mesh gets its whole list of instances at once, as `instances_value` of the `instances`
+property.
 Shaders are written with `write_shader_file`, and their values set with `set_shader_uniform`;
 [shader graphs](shader-graphs.md#from-agents) and [logic graphs](logic-graphs.md#from-agents)
 are read and built with `read_graph` and `edit_graph`, from the nodes
@@ -151,6 +157,10 @@ compile after two fixes, and tells you why.
   for undo.
 - Each change an agent makes is logged in the Output panel as `MCP: <what it did>`, and a
   failed call as a warning or an error.
+- `clear_output_log` empties the Output panel, so the next `read_output_log` has only what came
+  after it.
+- `close_scene` closes a scene tab. It refuses one with unsaved changes, unless the call says to
+  discard them.
 - While a project is loading, calls wait. While a scene is saving, calls that change the
   project wait as well, and read-only ones still run. After a scene type change, every
   call waits for the next frame, when the scene has its new type. While a scene starts
