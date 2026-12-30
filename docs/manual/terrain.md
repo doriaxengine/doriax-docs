@@ -196,6 +196,35 @@ them, so they stay fast with many, but the terrain makes them all when it loads,
 Play too. A release build on a Core i7-12700T took about half a second and 150 MB for a
 million. The Terrain Editor shows how many a layer can have.
 
+A ray or a contact names the terrain, not the trunk. Give the point it touched to
+[`findFoliage`](../reference/classes/terrain.md#findfoliage), which tells the layer, a number
+of the instance that is the same in every run, and where it stands. It goes by the distance, so
+the ground right beside a trunk, up to `0.05`, gives the trunk too:
+
+=== "Lua"
+
+    ```lua
+    local hit = ray:intersects(scene, RayFilter.BODY_3D)
+    if hit.hit and hit.body == terrain.entity then
+        local tree = terrain:findFoliage(hit.point)
+        if tree.layer >= 0 then -- a trunk, or the ground touching it
+            shake(tree.index, tree.position)
+        end
+    end
+    ```
+
+=== "C++"
+
+    ```cpp
+    RayReturn hit = ray.intersects(&scene, RayFilter::BODY_3D);
+    if (hit && hit.body == terrain.getEntity()) {
+        FoliageInstance tree = terrain.findFoliage(hit.point);
+        if (tree.layer >= 0) { // a trunk, or the ground touching it
+            shake(tree.index, tree.position);
+        }
+    }
+    ```
+
 Foliage entities belong to the engine, not to the authored scene: they are not listed in
 the editor's Structure panel and clicking one selects its terrain.
 

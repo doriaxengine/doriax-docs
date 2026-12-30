@@ -49,6 +49,7 @@ The terrain geometry is a CDLOD quadtree: `rootGridSize` × `rootGridSize` root 
 | void | [setTextureDetailBlue](#settexturedetailred-settexturedetailgreen-settexturedetailblue) | C++ \| Lua |
 | float | [getHeight](#getheight-getnormal) | C++ \| Lua |
 | Vector3 | [getNormal](#getheight-getnormal) | C++ \| Lua |
+| FoliageInstance | [findFoliage](#findfoliage) | C++ \| Lua |
 | [TerrainComponent](terraincomponent.md) | `getTerrainComponent` | Lua |
 
 ## Property details
@@ -374,6 +375,57 @@ and bring the answer back to the parent:
 Past the border of the terrain the values of the border go on. A height map drawn by a
 framebuffer is not read, so the ground counts as flat. The first call reads the height map if
 the scene has not drawn the terrain yet, and waits for it.
+
+---
+
+### findFoliage
+
+* FoliageInstance **findFoliage**(const Vector3& worldPoint) const
+* FoliageInstance **findFoliage**(const Vector3& worldPoint, float reach, int layer) const
+
+The instance of the [foliage](../../manual/terrain.md#foliage) nearest to a world point. The first
+form looks at the solid layers within `0.05`, for the point a ray, a contact or a character
+touched. The second looks at one layer within `reach`, measured to the foot of an instance when
+the layer is not solid, such as the flower beside the player. Only the distance counts: a point of
+the ground that close to a trunk gives the trunk, and where two trunks cross, either can come.
+
+| Field of FoliageInstance | Type | Meaning |
+| --- | --- | --- |
+| `layer` | `int` | Index of the layer from `0`, or `-1` when there is no instance that near |
+| `index` | `uint64_t` | Number of the instance in its layer. It is the same in every run while the layer and the ground stay as they are, so a save can keep it |
+| `position` | `Vector3` | The foot of the instance |
+| `rotation` | `Quaternion` | Its rotation |
+| `scale` | `Vector3` | Its scale |
+
+All of them are in world space. It looks only at the foliage around the point, so with a short
+reach it is cheap to call for each contact. In a contact event the point comes from the contact, on
+the side of the terrain, which can be either of the two:
+
+=== "C++"
+
+    ```cpp
+    void Player::onContactAdded3D(Collider3D a, Collider3D b, Contact3D contact) {
+        const Entity ground = terrain->getEntity();
+        Vector3 point = contact.getBaseOffset();
+        if (a.getEntity() == ground) point += contact.getRelativeContactPointsOnA(0);
+        else if (b.getEntity() == ground) point += contact.getRelativeContactPointsOnB(0);
+        else return;
+        FoliageInstance tree = terrain->findFoliage(point);
+    }
+    ```
+
+=== "Lua"
+
+    ```lua
+    function Player:onContactAdded3D(a, b, contact)
+        local ground = self.terrain.entity
+        local point = contact:getBaseOffset()
+        if a.entity == ground then point = point + contact:getRelativeContactPointsOnA(0)
+        elseif b.entity == ground then point = point + contact:getRelativeContactPointsOnB(0)
+        else return end
+        local tree = self.terrain:findFoliage(point)
+    end
+    ```
 
 ---
 
