@@ -669,7 +669,7 @@ Returns the top-most scene in the stack (the most recently added layer, or the m
 
 * `static void pauseGameEvents(bool pause)`
 
-Pauses delivery of gameplay events (onUpdate, onFixedUpdate, input callbacks) without stopping the render loop. The editor uses this when the project is not in play mode.
+Pauses delivery of gameplay events (onUpdate, onFixedUpdate, input callbacks) without stopping the render loop. The editor uses this when the project is not in play mode. An event that comes in the pause is lost, except for the [input actions](../../manual/input.md#input-actions): one let go in it gets its [onActionUp](#onactionup) when the events come back.
 
 ---
 
@@ -1219,4 +1219,4 @@ Called when an input action is pressed, by any of its inputs or by [Input.setAct
 * Callback: `void(std::string action)`
     * **action** — Name of the input action.
 
-Called when an input action is released.
+Called when an input action is released, also because it was given other inputs. A change made inside [onActionDown](#onactiondown) or `onActionUp` is told in the next frame, so every handler hears them in order.
