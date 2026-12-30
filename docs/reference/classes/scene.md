@@ -83,6 +83,7 @@ A `Scene` is the root container for all objects, systems, and resources in a pro
 | TextureFilter | [fixedResolutionFilter](#fixedresolutionfilter) | `NEAREST` | C++ \| Lua |
 | bool | [fixedResolutionIntegerScale](#fixedresolutionintegerscale-fixedresolutionsmoothscroll) | `false` | C++ \| Lua |
 | bool | [fixedResolutionSmoothScroll](#fixedresolutionintegerscale-fixedresolutionsmoothscroll) | `false` | C++ \| Lua |
+| float | [fixedResolutionScale](#fixedresolutionscale) | `0` | C++ \| Lua |
 | string | [defaultMeshShader](#defaultmeshshader) | `""` | C++ \| Lua |
 | string | [defaultUIShader](#defaultuishader) | `""` | C++ \| Lua |
 | string | [defaultSkyShader](#defaultskyshader) | `""` | C++ \| Lua |
@@ -188,6 +189,8 @@ A `Scene` is the root container for all objects, systems, and resources in a pro
 | bool | [isFixedResolutionIntegerScale](#fixedresolutionintegerscale-fixedresolutionsmoothscroll) | C++ |
 | void | [setFixedResolutionSmoothScroll](#fixedresolutionintegerscale-fixedresolutionsmoothscroll) | C++ |
 | bool | [isFixedResolutionSmoothScroll](#fixedresolutionintegerscale-fixedresolutionsmoothscroll) | C++ |
+| void | [setFixedResolutionScale](#fixedresolutionscale) | C++ |
+| float | [getFixedResolutionScale](#fixedresolutionscale) | C++ |
 | void | [setDefaultCustomShader](#defaultmeshshader) | C++ |
 | const std::string& | [getDefaultCustomShader](#defaultmeshshader) | C++ |
 | void | [setDefaultShaderUniform](#setdefaultshaderuniform) | C++ \| Lua |
@@ -857,6 +860,15 @@ With [fixedResolutionEnabled](#fixedresolutionenabled) on. `fixedResolutionInteg
 scene.fixedResolutionIntegerScale = true
 scene.fixedResolutionSmoothScroll = true
 ```
+
+---
+
+### fixedResolutionScale
+
+* *Setter:* `void setFixedResolutionScale(float scale)`
+* *Getter:* `float getFixedResolutionScale() const`
+
+With [fixedResolutionEnabled](#fixedresolutionenabled) on. Above `0`, renders that share of the width and of the height of the view, up to `1`, in place of [fixedResolutionWidth and fixedResolutionHeight](#fixedresolutionwidth-fixedresolutionheight). See [A share of the view](../../manual/multiple-resolutions.md#a-share-of-the-view).
 
 ---
 

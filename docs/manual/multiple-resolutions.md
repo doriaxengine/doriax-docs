@@ -115,7 +115,8 @@ Resolution**:
 | Setting | Default | Description |
 | --- | --- | --- |
 | Enabled | off | Renders the main camera at the fixed size and upscales to the view rect. |
-| Width / Height | 640 × 360 | The internal render resolution in pixels. |
+| Scale | 0 | A share of the view to render, in place of the size in pixels. See [A share of the view](#a-share-of-the-view). |
+| Width / Height | 640 × 360 | The internal render resolution in pixels, while **Scale** is 0. |
 | Filter | Nearest | How the image is sampled during the upscale: **Nearest** keeps hard pixel edges (pixel-art look), **Linear** interpolates smoothly. |
 | Integer Scale | off | Upscales by whole multiples only, with bars in the background color. See [Integer scale](#integer-scale). |
 | Smooth Scroll | off | A 2D main camera draws on whole pixels while the upscale keeps it moving below a pixel. See [Smooth scroll](#smooth-scroll). |
@@ -173,41 +174,65 @@ is rasterized with before being stretched into that view rect. In practice:
   single fullscreen pass; the overhead is negligible next to the savings of shading
   fewer pixels.
 
-### Changing resolution at runtime
+### A share of the view
 
-Width, height, and filter can be changed at any time — the internal buffer is resized
-on the next frame with no interruption. This makes a resolution option in a settings
-menu, or even dynamic resolution scaling, straightforward:
+A size in pixels is the same on every screen. For performance, a share of the view fits
+better: a **Scale** of 0.75 renders three quarters of the width and of the height, a little
+over half of the pixels, on a phone and on a 4K monitor. Set the **Filter** to Linear with
+it, as Nearest draws pixels of different sizes. [Integer Scale](#integer-scale) is for a size
+in pixels and does nothing here.
+
+The engine does not change the scale by itself. A frame can also be late because of a script or
+the physics, and fewer pixels would not help it. A game that is slow at drawing on weak devices
+can lower the scale from a script. Start it from a **Scale** of 1 in the scene, with fixed
+resolution on:
 
 === "Lua"
 
     ```lua
-    -- settings menu: apply a render-scale preset
-    function applyRenderScale(scene, scale)
-        local w = math.floor(1280 * scale)
-        local h = math.floor(720 * scale)
-        scene:setFixedResolutionSize(w, h)
+    function Quality:init()
+        self.time, self.frames = 0, 0
+        RegisterEngineEvent(self, "onUpdate")
     end
 
-    applyRenderScale(scene, 0.5)  -- render at 640x360, upscale to the window
+    function Quality:onUpdate()
+        self.time = self.time + Engine.deltatime
+        self.frames = self.frames + 1
+        if self.time < 2 then return end
+
+        if self.frames / self.time < 50 and self.scene.fixedResolutionScale > 0.5 then
+            self.scene.fixedResolutionScale = math.max(self.scene.fixedResolutionScale - 0.1, 0.5)
+        end
+        self.time, self.frames = 0, 0
+    end
     ```
 
 === "C++"
 
     ```cpp
-    // settings menu: apply a render-scale preset
-    void applyRenderScale(Scene& scene, float scale) {
-        unsigned int w = (unsigned int)(1280 * scale);
-        unsigned int h = (unsigned int)(720 * scale);
-        scene.setFixedResolutionSize(w, h);
-    }
+    // in the class: float time = 0; int frames = 0;
+    void Quality::onUpdate() {
+        time += Engine::getDeltatime();
+        frames++;
+        if (time < 2) return;
 
-    applyRenderScale(scene, 0.5f); // render at 640x360, upscale to the window
+        Scene* scene = getScene();
+        if (frames / time < 50 && scene->getFixedResolutionScale() > 0.5f) {
+            scene->setFixedResolutionScale(std::max(scene->getFixedResolutionScale() - 0.1f, 0.5f));
+        }
+        time = frames = 0;
+    }
     ```
+
+### Changing resolution at runtime
+
+Scale, width, height, and filter can be changed at any time — the internal buffer is resized
+on the next frame with no interruption. The scale is all that a resolution option in a
+settings menu needs.
 
 Toggling `fixedResolutionEnabled` at runtime also works, but is heavier than a size
 change: the engine rebuilds render pipelines for the scene's objects, which can cause
-a brief hitch. Prefer leaving it enabled and adjusting the size instead.
+a brief hitch. Prefer leaving it enabled, with a scale of 1 for the full resolution.
 
 ### Integer scale
 
