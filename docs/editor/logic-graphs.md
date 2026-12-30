@@ -185,11 +185,12 @@ entity.
 **On Call** makes a method that other scripts call, and **Call Method** calls one. Both name
 it in **Method**, written the same way, and the text gives them their pins:
 
-| Method | What the node has |
-| --- | --- |
-| `reset` | Nothing but the white arrows |
-| `addScore(float points)` | **Points** |
-| `bool held(string what)` | **What**, and a **Result** |
+| Method | On Call gives | Call Method has |
+| --- | --- | --- |
+| `reset()` | Nothing | Nothing |
+| `addScore(float points)` | **Points** | **Points** |
+| `bool held(string what)` | **What** | **What**, and the **Result** |
+| `reset`, the name alone | Nothing | **A**, **B** and the **Result** |
 
 The types are those of a variable: `float`, `int`, `bool`, `string`, `vector2`, `vector3`,
 `vector4`, `color3`, `color4` and `entity`. Renaming an input in the text keeps what is linked
@@ -206,8 +207,8 @@ A coin that gives points to a `Score.logic` on another entity takes three nodes:
 3. **Call Method** takes it as **Target**, with the same `addScore(float points)`. With no
    **Target**, it calls an **On Call** of its own graph, with the same types.
 
-- The method can be of a hand-written script too. Written by its name alone, **Call Method**
-  has **A** and **B** for up to two values, and leaves out the ones not given.
+- The method can be of a hand-written script too. By the name alone, **A** and **B** are for
+  up to two values, and the ones not given are left out.
 - A script finds only those of its own language: a graph written as Lua calls Lua scripts,
   and one written as C++ calls C++ scripts. In C++ the name is typed in **Find Script**, not
   linked, and some entity of the project has that script.
