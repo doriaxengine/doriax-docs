@@ -133,7 +133,7 @@ exception that a flag owns instead:
 | 2D and 3D Physics | Applied — a disabled backend is left out of the CMake, Xcode and Android Studio builds |
 | Assets and Lua directories | Applied unless `--assets` / `--lua` override them |
 | Start scene | Applied unless `--start-scene` overrides it |
-| **Native Resource Pack** | Applied. There is no command-line override |
+| **Native Resource Pack**, **Compress Images** and **Image Quality** | Applied. There is no command-line override |
 | **Shader additions and exclusions** | Applied unless `--shader` lists the shaders, which are then compiled exactly as given |
 | **Graphic backends saved by the Export Window** | **Ignored.** `--backend` decides, and defaults to every supported backend |
 

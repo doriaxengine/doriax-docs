@@ -169,6 +169,8 @@ project runs.
 | Setting | Effect |
 | --- | --- |
 | **Native Resource Pack** | Experimental. Packs exported assets and Lua files into one `resources.pak` for Desktop exports and Android builds made from Source Code exports |
+| **Compress Images** | Exports the PNG, BMP, TGA and PSD images as WebP, for a smaller download. See [Compressed images](export.md#compressed-images) |
+| **Image Quality** | 100, the default, keeps every pixel of the compressed images; lower is smaller |
 | **Assets Directory** | Root for textures, models, sounds and fonts — what `asset://` and every plain relative path resolve against |
 | **Lua Directory** | Root for Lua script entries and the data files they read — what `lua://` resolves against |
 | **Terrain Maps Directory** | Folder inside the assets directory where the [Terrain Editor](terrain-editor.md#maps) writes the maps it paints, `terrain_maps` by default. Changing it moves the editor's maps to the new folder, rewrites their references and clears the undo history of the scenes |
@@ -469,7 +471,7 @@ Platforms tab keeps a clean file.
 
 | Block | Holds |
 | --- | --- |
-| Top level | `name`, `canvasWidth`, `scalingMode`, `vsync`, `windowMode`, `windowTitle`, `windowIcon`, `assetsDir`, `luaDir`, `scriptDirs`, `cxxStandard`, `physics2D`, `physics3D`, `packNativeResources`, `disabledPlugins`, `libraryPlugins`, `textStyles`, … |
+| Top level | `name`, `canvasWidth`, `scalingMode`, `vsync`, `windowMode`, `windowTitle`, `windowIcon`, `assetsDir`, `luaDir`, `scriptDirs`, `cxxStandard`, `physics2D`, `physics3D`, `packNativeResources`, `compressImages`, `imageQuality`, `disabledPlugins`, `libraryPlugins`, `textStyles`, … |
 | `application` | `name`, `identifier`, `version`, `build` |
 | `capacities` | The [Capacities](#capacities) raised above the engine defaults, as `maxShapes3D: 6` |
 | `web`, `linux`, `windows`, `macos`, `ios`, `android` | That platform's overrides only |

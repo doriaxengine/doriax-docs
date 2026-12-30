@@ -95,7 +95,8 @@ break every path in the scenes.
 
 The experimental **Native Resource Pack** choice also comes from **Project Settings →
 Directories**. It is off by default; see [Native resource pack](#native-resource-pack)
-for its output and runtime restrictions.
+for its output and runtime restrictions. **Compress Images** is beside it; see
+[Compressed images](#compressed-images).
 
 ### Application identity and platform settings
 
@@ -257,6 +258,29 @@ the project directory itself, or its assets or Lua directory.
 Build it afterwards with the appropriate [platform toolchain](#platform-toolchains), or
 run `python3 doriax.py` in the export folder to configure and build it in one step. See
 [Build Script](../building/build-script.md).
+
+## Compressed images
+
+PNG files are often a large part of a download. Enable **Project → Project Settings →
+Directories → Compress Images** and every export writes the PNG, BMP, TGA and PSD images as
+WebP. The files of the project stay as they are, and the exported ones keep their names, so
+scenes and scripts find them as before: the engine reads what is in a file, whatever its
+extension.
+
+**Image Quality** is 100 by default, which keeps every pixel. Below 100 the colors change a
+little and the files get much smaller. In a project with 36 MB of PNG files, 100 made them 17%
+smaller and 85 cut them in half.
+
+Some images keep every pixel at any quality, because their channels are no color and a small
+change in them shows on the surfaces: the normal, metallic, roughness and occlusion maps of
+materials, models and terrain layers, the normal and foam maps of water, the height, weight and
+density maps of terrains, and the textures given to the
+[parameters of a shader](../manual/shader-files.md#textures). The export finds them in the scenes
+and models. For another one that must stay exact, such as a normal map that only a script names,
+use a lossless WebP file of your own.
+
+These ship as they are: JPG, WebP and the other formats, images with 16 bits or a single
+channel, those inside a GLB file, and any that would not get smaller.
 
 ## Native resource pack
 
