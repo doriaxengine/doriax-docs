@@ -1219,4 +1219,4 @@ Called when an input action is pressed, by any of its inputs or by [Input.setAct
 * Callback: `void(std::string action)`
     * **action** — Name of the input action.
 
-Called when an input action is released, also because it was given other inputs. A change made inside [onActionDown](#onactiondown) or `onActionUp` is told in the next frame, so every handler hears them in order.
+Called when an input action is released, also because it was given other inputs. A change made inside [onActionDown](#onactiondown) or `onActionUp` is told after every handler has heard them, by the next frame.

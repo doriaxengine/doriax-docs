@@ -532,9 +532,9 @@ a gamepad, use the [gamepad functions](#gamepad-methods), which take its id.
 | `getActions()` | The names of the actions |
 
 `Engine.onActionDown` and `Engine.onActionUp` tell when one is pressed and released. What
-changes while they run, or while
-[`pauseGameEvents`](../reference/classes/engine.md#pausegameevents) holds the events, is told
-in the next frame that has them.
+changes while they run is told after every handler has heard them, by the next frame. What
+changes while [`pauseGameEvents`](../reference/classes/engine.md#pausegameevents) holds the
+events is told when they come back.
 
 ### Buttons on the screen
 
