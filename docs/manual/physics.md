@@ -189,6 +189,12 @@ body.setAllowedDOFs2DPlane();
 ```
 
 `setAllowedDOFs2DPlane()` keeps the body on the XY plane, as 2D gameplay in a 3D scene needs.
+
+A body turns and balances around its center of mass, which its shapes give. **Override Center** in
+Properties, or [centerOfMass](../reference/classes/body3d.md#centerofmass) from code, puts it
+elsewhere, as at the bottom of a toy that always stands up again. The scene view marks it with an amber
+cross.
+
 In the editor, the Body3D component of a dynamic body has an **Axis Lock** section: tick
 **Position Z** and **Rotation X** and **Y** for the same result. Physics does not move a locked
 axis, and one axis always stays free. From code, see
@@ -862,6 +868,118 @@ about ten times. Beyond that, give the cloth more **Mass** or the body less.
 
 Looking for collisions is most of what a small cloth costs, more so over a terrain or a large
 mesh. For a flag or a curtain that touches nothing, clear its whole **Mask** under **Collision**.
+
+## 3D vehicles
+
+A 3D Vehicle drives a dynamic body on wheels: cars, trucks, karts, buggies, trikes. Jolt
+Physics' vehicle constraint gives it the contact of each wheel with the ground, the suspension
+and the friction. The engine adds the gears, the brakes, the steering, the way the tires lose
+their grip, and a driver assist that makes it easy to drive with a keyboard.
+
+**Create → Physics → Vehicle 3D** makes a car that already drives. For a model of your own,
+right-click it in the Structure panel and choose **Add 3D Vehicle**, or use
+**New component → 3D Vehicle**. It looks for the wheels under the entity, which are the ones with
+*wheel*, *tire* or *tyre* in their name, each a mesh or a group with the parts of a wheel, sizes
+them by their meshes, and adds a dynamic body around the rest of the model when the entity has
+none. **Find Wheels** in Properties looks again. The front of the vehicle is `+Z`, where the arrow
+of the scene view points, and the wheels stay where the model has them: that is where they rest on
+flat ground.
+
+![A 3D Vehicle in the scene view, with its wheels and its front, and its properties](../assets/screenshots/physics-vehicle.png)
+
+A script is the driver. It sets the throttle, the steering and the brakes, and the vehicle does
+the rest, wheels included:
+
+=== "Lua"
+
+    ```lua
+    function Car:init()
+        self.vehicle = Vehicle3D(self.scene, self.entity)
+        RegisterEngineEvent(self, "onFixedUpdate")
+    end
+
+    local function pressed(key)
+        return Input.isKeyPressed(key) and 1 or 0
+    end
+
+    function Car:onFixedUpdate()
+        self.vehicle.throttle = pressed(Input.KEY_UP) - pressed(Input.KEY_DOWN)
+        self.vehicle.steering = pressed(Input.KEY_RIGHT) - pressed(Input.KEY_LEFT)
+        self.vehicle.handbrake = pressed(Input.KEY_SPACE)
+    end
+    ```
+
+=== "C++"
+
+    ```cpp
+    Car::Car(Scene* scene, Entity entity): ScriptBase(scene, entity){
+        REGISTER_ENGINE_EVENT(onFixedUpdate);
+    }
+
+    void Car::onFixedUpdate(){
+        Vehicle3D vehicle(getScene(), getEntity());
+        vehicle.setThrottle(Input::isKeyPressed(D_KEY_UP) - Input::isKeyPressed(D_KEY_DOWN));
+        vehicle.setSteering(Input::isKeyPressed(D_KEY_RIGHT) - Input::isKeyPressed(D_KEY_LEFT));
+        vehicle.setHandbrake(Input::isKeyPressed(D_KEY_SPACE));
+    }
+    ```
+
+A throttle below `0` brakes while the vehicle goes forward and then reverses, so one axis is
+enough to drive. The values are kept until they are changed: a rival's script sets the same ones.
+
+### How it drives
+
+| Property | What it changes |
+| --- | --- |
+| **Top Speed**, **Acceleration**, **Braking** | In m/s and m/s², whatever the vehicle weighs. The tires still have to hold them |
+| **Gears** | Each one is faster and pulls less. `1` pulls the same at any speed, like an electric kart |
+| **Grip** | The friction of the tires: `1.2` is a road car, `2` an arcade racer |
+| **Steer Time** | How long the wheels take to turn all the way, which smooths a keyboard |
+| **Body Roll** | `1` leans in the turns as a real vehicle, `0` stays level |
+| **Assist** | `1` brakes, pulls and turns only as much as the tires hold, and doesn't tip over in a turn. `0` leaves it all to the driver |
+
+With the assist at `1` the player can hold the throttle and the steering all the way and the
+vehicle takes the turn as fast as its tires allow. The handbrake still makes it slide. For a
+game about drifting, lower the assist to about `0.5` and give the back axle less **Grip**.
+
+Each axle has one or two wheels and says whether it steers, is driven and is held by the handbrake.
+Its suspension is set by how far the wheels travel up and down, by a **Frequency** (`1.2` Hz is
+a soft car, `2.5` a sports car, `4` a kart) and by a **Damping**, and holds the vehicle at the same
+height with any weight. A negative **Steer Angle** turns the back wheels the other way, as in a
+forklift. A wheel that a script destroys, or moves out of the vehicle, is off its axle, and the vehicle goes on with
+the others.
+
+The weight comes from the [body](#3d-physics): the density of its shapes, or **Override Mass**. A
+truck that leans too much needs a lower center of mass: turn on **Override Center** in the body.
+
+### Ground
+
+A wheel rolls over anything its body collides with, terrains, meshes and moving platforms
+included. What is higher than the middle of the wheel is a wall, not ground, and stops the body.
+A body with a **Friction** of `0.2`, the default, or more gives the tires all their grip and one with
+less makes them slide: `0.02` is ice.
+
+[getWheelGroundEntity](../reference/classes/vehicle3d.md#wheels) tells what is under each
+wheel, and [getWheelSlip](../reference/classes/vehicle3d.md#wheels) how much its tire slides,
+for the sound of the tires, the smoke, or the grass that holds the vehicle back:
+
+```lua
+local sliding, onGrass = 0, 0
+for i = 0, self.vehicle:getNumWheels() - 1 do
+    local ground = self.vehicle:getWheelGroundEntity(i)
+    if ground == self.grass.entity then onGrass = onGrass + 1 end
+    if self.vehicle:getWheelSlip(i) > 1.5 then sliding = sliding + 1 end
+end
+self.smoke.emitter = sliding > 0
+self.engineSound.speed = 0.6 + self.vehicle:getRPM() / 6000
+
+local body = Body3D(self.scene, self.entity)
+body:applyForce(body.linearVelocity * (-0.1 * onGrass * body.mass))
+```
+
+A vehicle with a **Kinematic** body doesn't drive: it goes where its Transform or an animation
+takes it, and its wheels roll and steer along, which suits distant traffic and cutscenes. See
+[Vehicle3D](../reference/classes/vehicle3d.md) for the whole API.
 
 ## 3D ragdolls
 

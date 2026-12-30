@@ -94,6 +94,7 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 - [TimedActionComponent](classes/timedactioncomponent.md)
 - [Transform](classes/transform.md)
 - [TranslateTracksComponent](classes/translatetrackscomponent.md)
+- [Vehicle3DComponent](classes/vehicle3dcomponent.md)
 - [UIComponent](classes/uicomponent.md)
 - [UIContainerComponent](classes/uicontainercomponent.md)
 - [UILayoutComponent](classes/uilayoutcomponent.md)
@@ -248,6 +249,7 @@ See also [Enumerations](enums.md) and [Build Options](build-options.md).
 - [Ragdoll2D](classes/ragdoll2d.md)
 - [Ragdoll3D](classes/ragdoll3d.md)
 - [SoftBody3D](classes/softbody3d.md)
+- [Vehicle3D](classes/vehicle3d.md)
 
 ## Scripting
 

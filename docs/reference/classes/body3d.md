@@ -43,6 +43,7 @@ description: Body3D API reference — 3D physics body powered by Jolt Physics, s
 | Vector3 | [position](#position-rotation) | — | C++ \| Lua |
 | Quaternion | [rotation](#position-rotation) | — | C++ \| Lua |
 | float | [mass](#mass) | — | C++ \| Lua |
+| Vector3 | [centerOfMass](#centerofmass) | — | C++ \| Lua |
 | float | [gravityFactor](#gravityfactor) | `1.0` | C++ \| Lua |
 | float | [buoyancy](#buoyancy) | `0.0` | C++ \| Lua |
 | float | [waterDrag](#buoyancy) | `0.5` | C++ \| Lua |
@@ -181,6 +182,20 @@ made heavier also gets harder to spin. Set it after calling [load](#load); see
 including a change from `setMass` or
 [setOverrideMassAndInertia](#setmass-setoverridemassandinertia); for a static body it returns
 the mass its shapes would give.
+
+---
+
+### centerOfMass
+
+* *Setter:* `void setCenterOfMass(Vector3 centerOfMass)`
+* *Getter:* `Vector3 getCenterOfMass() const`
+
+The point the body turns and balances around, in the entity's space and scaled with it, as the shapes are. Until it is
+set it is the one its shapes and their densities give. A low one keeps a tall body standing. A
+body already moving keeps its speed, but it is loaded again, so call [setMass](#setmass-setoverridemassandinertia)
+after it. In the editor it is **Override Center** in the Body3D component, saved with the scene, and the scene
+view shows it as an amber cross.
+[getCenterOfMassPosition](#getcenterofmassposition) returns it in world space.
 
 ---
 

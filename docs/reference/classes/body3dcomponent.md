@@ -16,6 +16,8 @@ The data a [Body3D](body3d.md) is built from. In Lua, get it with `body:getBody3
 | --- | --- |
 | `numShapes` | C++ \| Lua (read-only) |
 | `overrideMassProperties` | C++ \| Lua |
+| `overrideCenterOfMass` | C++ \| Lua |
+| `centerOfMass` | C++ \| Lua |
 | `solidBoxSize` | C++ \| Lua |
 | `solidBoxDensity` | C++ \| Lua |
 | `type` | C++ \| Lua |

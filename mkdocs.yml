@@ -202,6 +202,7 @@ nav:
           - SoftBody3D: 'reference/classes/softbody3d.md'
           - Ragdoll3D: 'reference/classes/ragdoll3d.md'
           - Ragdoll2D: 'reference/classes/ragdoll2d.md'
+          - Vehicle3D: 'reference/classes/vehicle3d.md'
       - Actions:
           - Action: 'reference/classes/action.md'
           - Animation: 'reference/classes/animation.md'

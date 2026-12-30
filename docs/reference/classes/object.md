@@ -103,6 +103,8 @@ description: Object API reference — transform, hierarchy, visibility, billboar
 | void | [removeSoftBody3D](#removesoftbody3d) | C++ \| Lua |
 | [Ragdoll3D](ragdoll3d.md) | [getRagdoll3D](#getragdoll3d) | C++ \| Lua |
 | void | [removeRagdoll3D](#removeragdoll3d) | C++ \| Lua |
+| [Vehicle3D](vehicle3d.md) | [getVehicle3D](#getvehicle3d) | C++ \| Lua |
+| void | [removeVehicle3D](#removevehicle3d) | C++ \| Lua |
 | [Ray](ray.md) | [getRay](#getray) | C++ \| Lua |
 | [Transform](transform.md) | `getTransform` | Lua |
 
@@ -592,6 +594,22 @@ component if it does not already exist; its parts come from
 * `void removeRagdoll3D()`
 
 Destroys the 3D ragdoll attached to this object.
+
+---
+
+### getVehicle3D
+
+* `Vehicle3D getVehicle3D()`
+
+Returns the [Vehicle3D](vehicle3d.md) handle for this object. Creates the vehicle component if it does not already exist, with no axles: add them with [findWheels](vehicle3d.md#findwheels) or [addAxle](vehicle3d.md#axles).
+
+---
+
+### removeVehicle3D
+
+* `void removeVehicle3D()`
+
+Removes the 3D vehicle of this object. Its body stays.
 
 ---
 
