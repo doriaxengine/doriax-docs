@@ -71,7 +71,7 @@ first-class languages.
 
 No. Doriax has no equivalent of Godot's `.scn`/`.res` or Unity's imported assets, and no
 import step that rewrites your files. The runtime opens standard formats directly —
-`.glb`/`.gltf`/`.obj` for models, PNG/JPG/TGA/BMP/HDR/PSD/SVG for textures,
+`.glb`/`.gltf`/`.obj` for models, PNG/JPG/WebP/TGA/BMP/HDR/PSD/SVG for textures,
 OGG/WAV/MP3/FLAC for audio, and TTF/OTF/TTC for fonts. The file your content tool produces
 is the file the game loads.
 

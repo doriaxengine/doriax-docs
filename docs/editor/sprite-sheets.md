@@ -66,7 +66,7 @@ size of the texture, the number of frames and how much of the texture they use. 
 a frame shows its name, image and size and marks its row in the list; pointing at a row
 marks its frame.
 
-PNG, JPG, BMP, TGA, GIF and PSD images can be packed; SVG and HDR images cannot.
+PNG, JPG, WebP, BMP, TGA, GIF and PSD images can be packed; SVG and HDR images cannot.
 
 ### Packing settings
 

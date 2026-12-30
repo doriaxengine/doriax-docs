@@ -16,8 +16,8 @@ These are read from a file path by the runtime, on demand, at any point during g
 
 | Asset type | Formats | Loaded by |
 | --- | --- | --- |
-| **Textures** | PNG, JPG, TGA, BMP, PSD, HDR, SVG | `Texture`, texture pools |
-| **3D Models** | GLTF, GLB, OBJ, FBX (converted) | `Model`, `MeshSystem` |
+| **Textures** | PNG, JPG, WebP, TGA, BMP, PSD, HDR, SVG | `Texture`, texture pools |
+| **3D Models** | GLTF, GLB, OBJ, FBX (converted), with PNG, JPG or WebP images (no WebP inside the text of a GLTF) | `Model`, `MeshSystem` |
 | **Audio** | OGG, WAV, MP3, FLAC | `SoundPool`, `Sound` |
 | **Fonts** | TTF, OTF, TTC | Font pool, `Text` components |
 | **Shaders** | `.sdat` shader data (engine format) | `ShaderPool`, `RenderSystem` |

@@ -36,7 +36,7 @@ editor's [Search](index.md#search) (**Ctrl+K**).
 
 | Type | Extensions | Typical use |
 | --- | --- | --- |
-| Textures | PNG, JPG, BMP, TGA, PSD, HDR, SVG | Sprites, UI images, albedo/normal/roughness/metallic maps, skyboxes |
+| Textures | PNG, JPG, WebP, BMP, TGA, PSD, HDR, SVG | Sprites, UI images, albedo/normal/roughness/metallic maps, skyboxes |
 | Models | GLTF, GLB, OBJ, FBX | 3D meshes, skins, node hierarchy, animations, morph targets |
 | Materials | `.material` (YAML) | Reusable PBR material definitions shared across meshes |
 | Sprite sheets | `.sheet` (YAML) | Separate images packed into one texture for sprites — see [Sprite Sheets](sprite-sheets.md) |

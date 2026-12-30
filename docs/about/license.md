@@ -26,6 +26,7 @@ Doriax integrates several open-source libraries, including:
 | [Box2D](https://box2d.org/) | 2D physics |
 | [ENet](https://github.com/zpl-c/enet) | Multiplayer over UDP |
 | [Jolt Physics](https://github.com/jrouwe/JoltPhysics) | 3D physics |
+| [libwebp](https://chromium.googlesource.com/webm/libwebp) | WebP images |
 | [Lua](https://www.lua.org/) | Scripting |
 | [meshoptimizer](https://github.com/zeux/meshoptimizer) | Mesh detail-level (LOD) simplification |
 
