@@ -26,6 +26,7 @@ All UI elements also expose a rich set of pointer/focus callback events (inherit
 | unsigned int | [patchMarginRight](#patchmargin) | `0` | C++ \| Lua |
 | unsigned int | [patchMarginTop](#patchmargin) | `0` | C++ \| Lua |
 | unsigned int | [patchMarginBottom](#patchmargin) | `0` | C++ \| Lua |
+| float | [patchScale](#patchscale) | `1.0` | C++ \| Lua |
 | float | [textureScaleFactor](#texturescalefactor) | `0.0` | C++ \| Lua |
 | Rect | [textureRect](#texturerect) | full texture | C++ \| Lua |
 | float | [fillAmount](#fillamount) | `1.0` | C++ \| Lua |
@@ -127,6 +128,30 @@ An image clips its child elements to its rectangle inside these margins, except 
     panel:setTexture("ui/panel_bg.png")
     panel:setPatchMargin(20)
     panel:setSize(300, 200)
+    ```
+
+---
+
+### patchScale
+
+* *Setter*: void **setPatchScale**(float patchScale)
+* *Getter*: float **getPatchScale**() const
+
+Size on the canvas of a pixel of the [margins](#patchmargin). A picture made twice as large as it
+shows takes `0.5`, so its borders keep their size and have twice the detail.
+
+=== "C++"
+    ```cpp
+    panel.setTexture("ui/panel@2x.png");
+    panel.setPatchMargin(40);  // pixels of the texture
+    panel.setPatchScale(0.5f); // 20 on the canvas
+    ```
+
+=== "Lua"
+    ```lua
+    panel:setTexture("ui/panel@2x.png")
+    panel:setPatchMargin(40)  -- pixels of the texture
+    panel.patchScale = 0.5    -- 20 on the canvas
     ```
 
 ---

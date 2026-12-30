@@ -18,6 +18,7 @@ The nine-patch settings of an [Image](image.md) and the part of the texture it s
 | `patchMarginRight` | C++ \| Lua |
 | `patchMarginTop` | C++ \| Lua |
 | `patchMarginBottom` | C++ \| Lua |
+| `patchScale` | C++ \| Lua |
 | `textureScaleFactor` | C++ \| Lua |
 | `frame` | C++ |
 | `frames` | C++ |
@@ -25,8 +26,10 @@ The nine-patch settings of an [Image](image.md) and the part of the texture it s
 | `fillDirection` | C++ \| Lua |
 | `needUpdatePatches` | C++ \| Lua |
 
-Set `needUpdatePatches` after changing the margins, `textureScaleFactor`, `frame`,
-`fillAmount` or `fillDirection`. See [Image.fillAmount](image.md#fillamount).
+Set `needUpdatePatches` after changing the margins, `patchScale`, `textureScaleFactor`, `frame`,
+`fillAmount` or `fillDirection`. See [Image.fillAmount](image.md#fillamount). The header of a
+panel and the text of a text edit stand inside the margins: set `needUpdatePanel` or
+`needUpdateTextEdit` of their component too, as the functions of [Image](image.md) do.
 
 `frame` is the part of the texture shown, with a `name`, a `rect` and a `region`, and `frames`
 are the ones [Image.setFrame](image.md#setframe) finds by name. A script uses

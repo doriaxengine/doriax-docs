@@ -105,7 +105,8 @@ Configuration for the panel's header bar. `setHeaderMargin()` defines the pixel 
 * *Setter*: void **setMinWidth**(int minWidth) / **setMinHeight**(int minHeight)
 * *Getter*: int **getMinWidth**() / **getMinHeight**() const
 
-Minimum dimensions when [canResize](#windowproperties) is `true`.
+Minimum dimensions when [canResize](#windowproperties) is `true`. The nine-patch margins of the
+panel always keep their room, whatever the minimum is.
 
 ---
 

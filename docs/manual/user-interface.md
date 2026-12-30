@@ -351,6 +351,11 @@ frame.setPatchMargin(12, 12, 12, 12);  // left, right, top, bottom pixel margins
 frame.setSize(300, 200);
 ```
 
+The margins are pixels of the texture and take that size on the canvas. For a picture made
+larger than it shows, as one drawn at twice the size for sharp borders,
+[`patchScale`](../reference/classes/image.md#patchscale) shrinks them: with `0.5`, a margin of
+24 pixels takes 12.
+
 Images, panels and buttons clamp their textures to the edge, so a scaled image does not
 show its opposite edge along the border, see [Sprites](2d-graphics.md#sprites).
 
