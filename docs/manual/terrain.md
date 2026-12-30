@@ -180,9 +180,11 @@ skips the extra shadow geometry. **Wind sway** bends the instances toward the sc
 [wind](rendering-pipeline.md#wind), the tips by that much in 10 m/s, the base still.
 **Shader** gives the instances a mesh [shader file](shader-files.md) of their own, for
 grass that parts round a character or is lit from above; the layer passes its wind sway to
-the file's `windSway` and `windSwayHeight` parameters. A layer has no fields for the file's
-other parameters, which keep their declared defaults (edit the file, or a copy of an engine
-one, to change them), and the offsets of a layer's own shader are not clamped.
+the file's `windSway` and `windSwayHeight` parameters. The values of the file's other
+parameters, except textures, are below the rows of the layer, so two layers can share a file
+with different colors. The offsets of a layer's own shader are not clamped. **Detail bias**
+scales how far the instances keep the detail of their mesh, when the scene has [detail
+levels](rendering-pipeline.md#mesh-detail-lod) on.
 
 **Collision radius** makes the instances solid, for tree trunks and boulders. Each one gets
 a capsule of that radius, from its foot up to **Collision height**, or a sphere at the foot

@@ -178,6 +178,7 @@ Add a layer, pick its **mesh** (a model file), create its **Density map**, then 
 | **Normal alignment** | Blends from upright (0%) to lying along the surface normal (100%) |
 | **Draw distance** | Visibility distance in world units; instances fade in over the last quarter of it |
 | **Min distance** | Instances nearer than this are skipped. A copy of the layer with a simpler mesh, a min distance near this layer's draw distance and a longer draw distance becomes its far detail level |
+| **Detail bias** | Scales how far the instances keep the detail of their mesh: above 1 keeps it longer, below 1 drops it sooner. Needs the scene's [Mesh Detail](../manual/rendering-pipeline.md#mesh-detail-lod) |
 | **Cast shadows** | Put this layer into the shadow cascades. Turn off for grass-scale scatter so it still draws in the colour pass without the extra shadow geometry |
 | **Wind sway** | How far the tips bend in 10 m/s of the scene wind; 0 keeps them still |
 | **Shader** | A mesh [shader file](custom-shaders.md) the instances draw with. Without one, a layer that sways uses the engine's `shaders/wind.glsl` |
@@ -185,6 +186,9 @@ Add a layer, pick its **mesh** (a model file), create its **Density map**, then 
 | **Collision height** | How far up from the foot of the instance the capsule goes; 0 makes a sphere at the foot. Only for a layer with a collision radius |
 | **Solid instances** | How many capsules the layer has where the density map is full, the density times the area of the terrain. The terrain makes them [each time it loads](../manual/terrain.md#foliage) |
 | **Seed** | Change it to reshuffle instance positions |
+
+A layer with a shader file of its own has the parameters of the file, except textures, below these
+rows, with values for this layer only.
 
 Collision sizes are in the size of the model, so an instance twice as big is twice as wide
 and tall to the physics too. While the terrain is selected, the Scene view outlines the
