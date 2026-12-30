@@ -58,8 +58,8 @@ the language keeps the values set in Properties.
 | Numbers | Lua numbers | `float`, and `int` for an integer variable |
 | **Code Expression**, **Code** | Hold Lua | Hold C++ |
 
-A few nodes have no C++ form: **Call Method**, the event properties of components, and
-the methods the Lua API adds on its own. A graph written as C++ reports them as errors
+A few nodes have no C++ form: the event properties of components, and the methods the
+Lua API adds on its own. A graph written as C++ reports them as errors
 on their nodes. An input of an engine node left unlinked and unset is a default-made
 value in C++, so link the objects a method needs.
 
@@ -90,7 +90,8 @@ with another C++ script.
 - Where two paths lead into the same node, what follows is written once for each path.
   Keep the shared part short, or put it in a **Code** node.
 - An event that asks a question, as **Should Collide**, answers yes unless a **Return**
-  node gives another **Result**.
+  node gives another **Result**. After an [On Call](#calls-between-scripts), **Return** gives
+  what the method returns.
 - An unlinked **Object** input of an engine class is the script's own entity, so
   **Set Position** alone moves the entity the script is on. Other entities come from an
   **Entity** variable or from the nodes that find them.
@@ -102,7 +103,7 @@ with another C++ script.
 
 | Category | Holds |
 | --- | --- |
-| Events | **On Start**, then every event scripts can register: the engine's frame and application events, input, UI, actions, sound, physics and the platform services |
+| Events | **On Start**, **On Call** for [other scripts](#calls-between-scripts), then every event scripts can register: the engine's frame and application events, input, UI, actions, sound, physics and the platform services |
 | Flow | **Branch**, **Sequence**, **For Loop**, **For Each**, **While Loop**, **Do Once**, **Flip Flop**, **Return** |
 | Variables | **Get Variable** and **Set Variable** |
 | Values | Number, boolean, text, vectors and their parts, a rotation, a ray |
@@ -172,6 +173,47 @@ entity.
   starts.
 - Drag a variable onto the canvas for a **Get Variable**; **Set Variable** is in the node
   search.
+
+## Calls between scripts
+
+**On Call** makes a method that other scripts call, and **Call Method** calls one. Both name
+it in **Method**, written the same way, and the text gives them their pins:
+
+| Method | What the node has |
+| --- | --- |
+| `reset` | Nothing but the white arrows |
+| `addScore(float points)` | **Points** |
+| `bool held(string what)` | **What**, and a **Result** |
+
+The types are those of a variable: `float`, `int`, `bool`, `string`, `vector2`, `vector3`,
+`vector4`, `color3`, `color4` and `entity`. Renaming an input in the text keeps what is linked
+to it.
+
+![In Score.logic, On Call with addScore(float points) sets a variable; in Coin.logic, Find Script with the name Score is the Target of a Call Method](../assets/screenshots/logic-graph-call.png)
+
+A coin that gives points to a `Score.logic` on another entity takes three nodes:
+
+1. In `Score.logic`, **On Call** with `addScore(float points)` runs what adds them.
+2. In the coin's graph, **Find Script** of `EntityRegistry` gives that script: its **Name** is
+   `Score`, and its **Entity** the one with the script, from an **Entity** variable or
+   **Find Entity**. It looks in the coin's own scene unless another is linked.
+3. **Call Method** takes it as **Target**, with the same `addScore(float points)`. With no
+   **Target**, it calls a method of its own script.
+
+- The method can be of a hand-written script too. Written by its name alone, **Call Method**
+  has **A** and **B** for up to two values, and leaves out the ones not given.
+- A script finds only those of its own language: a graph written as Lua calls Lua scripts,
+  and one written as C++ calls C++ scripts. In C++ the name is typed in **Find Script**, not
+  linked, and some entity of the project has that script.
+- A **Return** after **On Call** gives the **Result**, which without one is 0, false, an empty
+  text or no entity.
+- **On Start** always comes first: a call that arrives before it runs it.
+- When the entity has no such script, Output shows the error with a link to the node, and the
+  event ends there.
+
+Hand-written code calls a graph's methods as any other script's, through
+[`findScript`](../manual/creating-scripts.md#another-entitys-script). In C++,
+`#include ".doriax/scene_scripts.h"` brings the classes of the graphs.
 
 ## The window
 
