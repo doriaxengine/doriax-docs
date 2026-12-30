@@ -284,7 +284,7 @@ Studio workspaces are generated.
 | Setting | Default | Effect |
 | --- | --- | --- |
 | **App Name** | Shared name | Title of the exported web page |
-| **Favicon** | Empty | Browser tab icon. If empty, the export includes the Doriax icon only when [Splash Screen](#splash-screen) is enabled. A custom icon works with either setting |
+| **Favicon** | Empty | Browser tab icon. If empty, the export includes the Doriax icon only when [Splash Screen](#splash-screen) is enabled. A custom icon works with either setting, and the export converts JPG, WebP and the like to PNG |
 | **Custom HTML Shell** | None | HTML wrapper for the generated page. The file **must** contain a `{{DORIAX_DEFAULT_HTML}}` marker |
 | **Head Include** | Empty | HTML inserted into the page's `<head>` |
 | **Resize Canvas To Window** | Enabled | Resizes the rendering surface to the browser window. Aspect ratio and stretching still follow the canvas **Scaling Mode** |
@@ -386,7 +386,7 @@ See [Monetization](../manual/monetization.md) for using both services.
 | **Package Name** | Shared identifier | `applicationId` in `build.gradle`. Must be a valid Java package name |
 | **Version Code** | Shared build | `versionCode`. A whole number from 1 to 2100000000 |
 | **Version Name** | Shared version | `versionName`, the visible version string |
-| **Launcher Icon** | None | Fallback launcher icon |
+| **Launcher Icon** | None | Fallback launcher icon. The export converts icons in other formats, like JPG and WebP, to PNG |
 | **Adaptive Foreground / Background** | None | Adaptive icon layers. Set **both** to get an adaptive icon; otherwise the launcher icon is used |
 | **Min SDK** | `21` | `minSdkVersion` |
 | **Target SDK** | `36` | `targetSdkVersion`. Never below Min SDK |
