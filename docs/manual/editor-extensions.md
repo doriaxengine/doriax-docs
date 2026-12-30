@@ -122,7 +122,8 @@ own keys, with any other modifiers added, and a shortcut that takes one raises a
 `S`, `V`, `X`, `Y`, `Z` or `0`, so `Ctrl+Shift+S` and `Ctrl+Alt+C` are taken too. When two
 items ask for the same shortcut, the first one keeps it, and the other comes without, with
 a warning in the Output window. While a scene that plays has the keyboard, its keys go to
-the scene, not to shortcuts.
+the scene, not to shortcuts. A shortcut takes its key from the scene view: with one on
+`Ctrl+1`, the back view is left to Ctrl and the numpad's 1.
 
 ### UI functions
 

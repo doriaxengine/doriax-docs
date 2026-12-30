@@ -165,8 +165,9 @@ other instances.
 | **Ctrl+scroll** in the palette | Zoom the sheet, or resize the thumbnails |
 | **Esc** | Cancel a Line or Rectangle drag, or pause paint mode |
 
-The tool keys work whenever you are not typing in a field. In paint mode, E and R pick
-the Eraser and Rectangle Fill instead of the Rotate and Scale gizmos.
+The tool keys wait while you type in a field, and in the
+[same cases](index.md#keyboard-shortcuts) as the scene view's other keys. In paint mode, E
+and R pick the Eraser and Rectangle Fill instead of the Rotate and Scale gizmos.
 
 ## See also
 

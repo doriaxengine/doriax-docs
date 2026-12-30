@@ -23,6 +23,7 @@ The dialog is a modal with six tabs and an **OK** / **Cancel** footer.
 | **Script Editor** | Built-in Editor | Where Lua and C++ scripts open: the built-in editor, VS Code, Visual Studio, CLion or a command of yours |
 | **Editor VSync** | Enabled | VSync for the editor's own frames |
 | **Precise Selection** | Disabled | Clicks in a 3D scene pick a mesh by its shape, not by its box. See [Precise selection](scene-view.md#precise-selection) |
+| **Emulate Numpad** | Enabled | The **1**, **3**, **7** and **9** keys above the letters change the 3D view like the numpad ones. See [Navigation](scene-view.md#navigation) |
 | **UI Scale** | `100%` | Size of the editor text and panels, on top of the display scale the system reports |
 
 The default export directory is only a starting point: once you export a project, the

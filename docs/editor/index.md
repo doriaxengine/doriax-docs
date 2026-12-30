@@ -162,6 +162,7 @@ shortcuts use **Command** instead of Ctrl.
 | **W** / **E** / **R** | Move / Rotate / Scale gizmo |
 | **T** | Toggle local / global transforms |
 | **F** / **Home** | Frame selection / all objects (3D) |
+| **1** / **3** / **7** / **9** | Front / right / top / bottom view, with Ctrl for the opposite side (3D). See [Navigation](scene-view.md#navigation) |
 | **Ctrl+Shift+click** | [Precise selection](scene-view.md#precise-selection) (3D) |
 | **F1** | Open the documentation |
 
@@ -172,6 +173,9 @@ otherwise on the selected entities. Delete also removes the selected instances o
 scene when nothing is selected. In the [Resources window](resources.md#context-menu), F2
 renames the selected file and Ctrl+D duplicates the selected files. They are ignored while
 typing in a text field, so a shortcut never steals a keystroke from an input.
+
+The scene view's own keys, such as W, F and 1, also wait while a dialog or a menu is open, or
+while Resources, the Code Editor, a graph, a sprite sheet or the AI Chat has the focus.
 
 While a running scene has the keyboard, only the run keys (**F5** to **F8**, **F11**)
 stay with the editor. Every other key goes to the scene alone, so a game can use F1,

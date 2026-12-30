@@ -23,10 +23,13 @@ In 3D scenes:
 | **Look around** | Right-button drag. While you hold it, **W** **A** **S** **D** move the camera, **E** and **Q** raise and lower it, Shift moves faster, and the wheel changes the speed |
 | **Focus on selection** | **F** key |
 | **Frame the whole scene** | **Home** key |
-| **Preset views** | Numpad **1** front, **3** right, **7** top and **9** bottom, with Ctrl for the opposite side |
+| **Preset views** | **1** front, **3** right, **7** top and **9** bottom, with Ctrl (Command on macOS) for the opposite side, on the numpad or above the letters. Or click an arrow of the axis gizmo in the top right corner |
 
 On a trackpad or a mouse without a middle button, use Alt + left button in its place, also
 with Shift or Ctrl. Start the drag away from the gizmo, where Alt duplicates the selection.
+
+To keep the preset views to the numpad alone, turn off **Emulate Numpad** in the
+[Editor Settings](editor-settings.md#general).
 
 2D and UI scenes have no orbit. Drag with the middle button, Alt + left button, Space +
 left button or the hand tool to pan, and use the mouse wheel to zoom at the cursor.
