@@ -8,6 +8,9 @@ Doriax exposes all input through the static `Input` class. It covers keyboard, m
 touch, gamepad, and modifier state for desktop, mobile, and web targets. All polling APIs
 are safe to call from any script or system update.
 
+For what the player can do from more than one device, such as jumping with a key or a
+gamepad button, give it a name with its inputs: see [Input actions](#input-actions).
+
 ## Key and button constants
 
 Key and button constants are based on GLFW key codes. The naming differs by language:
@@ -454,6 +457,139 @@ Axis values range from `-1.0` to `1.0`. In Lua, replace `D_GAMEPAD_AXIS_` with
     zone to the sticks (for example, ignore values under `0.15`) to avoid drift from analog
     noise.
 
+## Input actions
+
+An **input action** is a name, such as `Jump`, with the inputs that give it a value. Scripts
+and [logic graphs](../editor/logic-graphs.md) ask for the name, not for each device. The
+actions of a project are set in [Project Settings → Input](../editor/project-settings.md#input).
+With these two, a player moves and jumps with the keyboard or with any gamepad:
+
+| Action | Inputs |
+| --- | --- |
+| `Jump` | `KEY_SPACE`, `GAMEPAD_BUTTON_A` |
+| `MoveX` | `KEY_A` (opposite), `KEY_D`, `GAMEPAD_AXIS_LEFT_X` |
+
+=== "Lua"
+
+    ```lua
+    function Player:init()
+        RegisterEngineEvent(self, "onUpdate")
+        RegisterEngineEvent(self, "onActionDown")
+    end
+
+    function Player:onActionDown(action)
+        if action == "Jump" then
+            self:jump()
+        end
+    end
+
+    function Player:onUpdate()
+        self:walk(Input.getActionValue("MoveX") * Engine.deltatime)
+    end
+    ```
+
+=== "C++"
+
+    ```cpp
+    class Player : public doriax::ScriptBase {
+    public:
+        Player(doriax::Scene* scene, doriax::Entity entity)
+            : ScriptBase(scene, entity) {
+            REGISTER_ENGINE_EVENT(onUpdate);
+            REGISTER_ENGINE_EVENT(onActionDown);
+        }
+
+        void onActionDown(std::string action) {
+            if (action == "Jump") jump();
+        }
+
+        void onUpdate() {
+            walk(Input::getActionValue("MoveX") * Engine::getDeltatime());
+        }
+    };
+    ```
+
+The value of an action is the sum of its inputs, kept between `-1` and `1`. A key or a button
+gives `1`, a stick `-1` to `1`, and a trigger `0` to `1`. An **opposite** input counts the
+other way, so `MoveX` is `-1` with A held, `1` with D and `0` with both. Sticks and triggers
+have a dead zone of `0.2`, and the value starts from `0` after it.
+
+An action is pressed while its value is over `0.5`, and one that a stick holds is let go at
+`0.4`. The opposite way never presses it: read the value of an action that goes both ways.
+
+Every gamepad gives the actions, and the one that gives the most counts. When each player has
+a gamepad, use the [gamepad functions](#gamepad-methods), which take its id.
+
+### Action methods
+
+| Method | Purpose |
+| --- | --- |
+| `isActionPressed(action)` | Action is currently pressed |
+| `getActionValue(action)` | Current value, `-1.0`…`1.0` |
+| `setActionValue(action, value)` | Adds a value from a script, until it is set again |
+| `setActionBindings(action, inputs)` | Gives an action other inputs, or adds one |
+| `getActionBindings(action)` | The inputs of an action, as a list |
+| `getActions()` | The names of the actions |
+
+`Engine.onActionDown` and `Engine.onActionUp` tell when one is pressed and released.
+
+### Buttons on the screen
+
+A script presses an action from a UI [Button](../reference/classes/button.md) with
+`setActionValue`, and `0` lets it go:
+
+=== "Lua"
+
+    ```lua
+    function JumpButton:onPress()
+        Input.setActionValue("Jump", 1)
+    end
+
+    function JumpButton:onRelease()
+        Input.setActionValue("Jump", 0)
+    end
+    ```
+
+=== "C++"
+
+    ```cpp
+    void JumpButton::onPress() {
+        Input::setActionValue("Jump", 1.0f);
+    }
+
+    void JumpButton::onRelease() {
+        Input::setActionValue("Jump", 0.0f);
+    }
+    ```
+
+### Letting the player choose
+
+In code, an input is the name of its constant without the `D_`, and a `-` in front makes it
+the opposite one: `{"-KEY_A", "KEY_D"}`. `getKeyName`, `getMouseButtonName`,
+`getGamepadButtonName` and `getGamepadAxisName` give the name for what an event receives:
+
+=== "Lua"
+
+    ```lua
+    function KeyMenu:onKeyDown(key, isRepeat, mods)
+        Input.setActionBindings("Jump", {Input.getKeyName(key), "GAMEPAD_BUTTON_A"})
+        UserSettings.setStringForKey("jumpKey", Input.getKeyName(key))
+    end
+    ```
+
+=== "C++"
+
+    ```cpp
+    void KeyMenu::onKeyDown(int key, bool repeat, int mods) {
+        Input::setActionBindings("Jump", {Input::getKeyName(key), "GAMEPAD_BUTTON_A"});
+        UserSettings::setStringForKey("jumpKey", Input::getKeyName(key).c_str());
+    }
+    ```
+
+The key just chosen is still down, and counts from its next press. The project's own inputs
+come back when it starts again, so a script reads the
+[saved](../reference/classes/usersettings.md) key and sets it then.
+
 ## Modifiers
 
 Modifier key state is available for keyboard shortcuts:
@@ -512,8 +648,8 @@ A button, so menus work with a keyboard or a controller. See
 [Keyboard and gamepad navigation](user-interface.md#keyboard-and-gamepad-navigation).
 
 The events a UI widget uses don't reach the gameplay input handlers (so the player doesn't
-shoot when tapping a button), because `ignoreEventsHandledByUI` is on by default. Turn it
-off to let the handlers see them too:
+shoot when tapping a button), because `ignoreEventsHandledByUI` is on by default. They don't
+reach the [input actions](#input-actions) either. Turn it off to let both see them too:
 
 === "Lua"
 
@@ -559,7 +695,8 @@ and the gamepad buttons. Once the keyboard is hidden with `hideVirtualKeyboard`,
 
 ## Cross-platform advice
 
-- Always provide both keyboard/mouse and touch code paths.
+- Always provide both keyboard/mouse and touch code paths. With
+  [input actions](#input-actions), the scripts that move the player ask for one name.
 - Use the named key constants (`Input.KEY_*` in Lua, `D_KEY_*` in C++) instead of raw
   numbers so the code stays readable.
 - Avoid relying on platform-specific keys (e.g. Windows key, macOS Command) for core

@@ -88,6 +88,7 @@ subscribers goes to the handler that was installed before, such as the editor's
 | `onGamepadConnect/Disconnect` | `void(int)` | Gamepad id connected/disconnected |
 | `onGamepadButtonDown/Up` | `void(int, int)` | Gamepad id, button index |
 | `onGamepadAxisMove` | `void(int, int, float)` | Gamepad id, axis index, value `-1`…`1` |
+| `onActionDown/Up` | `void(std::string)` | Name of the [input action](input.md#input-actions) |
 
 ### Touch cancellation
 

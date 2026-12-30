@@ -137,6 +137,8 @@ Control engine properties and define defaults used across the whole project. `En
 | void(int,int) | [onGamepadButtonDown](#ongamepadbuttondown) | C++ \| Lua |
 | void(int,int) | [onGamepadButtonUp](#ongamepadbuttonup) | C++ \| Lua |
 | void(int,int,float) | [onGamepadAxisMove](#ongamepadaxismove) | C++ \| Lua |
+| void(std::string) | [onActionDown](#onactiondown) | C++ \| Lua |
+| void(std::string) | [onActionUp](#onactionup) | C++ \| Lua |
 
 ## Enumerations
 
@@ -1059,7 +1061,7 @@ Called when a mouse button is pressed.
     * **y** — Vertical position.
     * **mods** — Modifier key bitmask.
 
-Called when a mouse button is released.
+Called when a mouse button is released, also outside the canvas if it was pressed inside.
 
 ---
 
@@ -1129,7 +1131,7 @@ Called when any keyboard key is pressed.
     * **repeat** — Always `false` on key-up.
     * **mods** — Modifier key bitmask.
 
-Called when any keyboard key is released.
+Called when any keyboard key is released, or let go because the window lost the focus.
 
 ---
 
@@ -1198,3 +1200,23 @@ Called when a controller button is released.
     * **value** — Axis value in `-1.0`…`1.0`. Sticks are down-positive on the Y axis; triggers rest at `-1` and reach `+1` when fully pressed.
 
 Called when an analog axis (stick or trigger) changes. For always-on movement, polling [Input.getGamepadAxis](input.md#getgamepadaxis) in `onUpdate` is usually simpler than tracking this event.
+
+---
+
+### onActionDown
+
+* `static FunctionSubscribe<void(std::string)> onActionDown`
+* Callback: `void(std::string action)`
+    * **action** — Name of the [input action](../../manual/input.md#input-actions).
+
+Called when an input action is pressed, by any of its inputs or by [Input.setActionValue](input.md#setactionvalue).
+
+---
+
+### onActionUp
+
+* `static FunctionSubscribe<void(std::string)> onActionUp`
+* Callback: `void(std::string action)`
+    * **action** — Name of the input action.
+
+Called when an input action is released.

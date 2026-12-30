@@ -139,6 +139,12 @@ other way as well.
 The events that ask a question, as **Should Collide**, have no **Bodies**: the engine asks
 only the first script that registers one, so that script answers for every pair.
 
+**On Action Down** and **On Action Up** run when an
+[input action](../manual/input.md#input-actions) is pressed and released. Choose it in
+**Action**, from the list of the project's or typed, and add a node for each action. With no
+**Action** chosen, the event runs for all of them and its **Action** output tells which.
+**Get Action Value** of `Input` gives what moves a character, from -1 to 1.
+
 **Raycast** gives what a [ray](../reference/classes/ray.md) meets first in the scene.
 **Finds** picks 3D bodies, 2D bodies or the bounds of meshes, and the ray passes through
 the script's own entity, or through the one linked to **Ignore** instead. Link **Ray** to

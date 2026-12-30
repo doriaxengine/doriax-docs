@@ -8,6 +8,8 @@ description: Input API reference — keyboard, mouse, touch, and gamepad polling
 
 `Input` is a static polling class that provides the current keyboard, mouse, touch, and gamepad state at any point during a frame. Use it inside `onUpdate` or `onFixedUpdate` to check whether a key or button is held down. For event-based input (press/release and controller connect/disconnect notifications), subscribe to the [Engine](engine.md) callback events instead.
 
+It also holds the [input actions](../../manual/input.md#input-actions), names such as `Jump` with the keys, buttons and axes that give them a value.
+
 !!! note "Constant naming differs by language"
     Key, mouse-button, gamepad, and modifier constants are C++ preprocessor macros prefixed
     `D_` (e.g. `D_KEY_SPACE`, `D_MOUSE_BUTTON_LEFT`, `D_GAMEPAD_BUTTON_A`). In Lua they are
@@ -56,6 +58,18 @@ description: Input API reference — keyboard, mouse, touch, and gamepad polling
 | static size_t | [numGamepads](#numgamepads) | C++ \| Lua |
 | static int | [getGamepadId](#getgamepadid) | C++ \| Lua |
 | static int | [getModifiers](#getmodifiers) | C++ \| Lua |
+| static bool | [isActionPressed](#isactionpressed) | C++ \| Lua |
+| static float | [getActionValue](#getactionvalue) | C++ \| Lua |
+| static void | [setActionValue](#setactionvalue) | C++ \| Lua |
+| static void | [setActionBindings](#setactionbindings) | C++ \| Lua |
+| static std::vector&lt;std::string&gt; | [getActionBindings](#getactionbindings) | C++ \| Lua |
+| static std::vector&lt;std::string&gt; | [getActions](#getactions) | C++ \| Lua |
+| static void | [clearActions](#clearactions) | C++ \| Lua |
+| static std::string | [getKeyName](#getkeyname) | C++ \| Lua |
+| static std::string | [getMouseButtonName](#getmousebuttonname) | C++ \| Lua |
+| static std::string | [getGamepadButtonName](#getgamepadbuttonname) | C++ \| Lua |
+| static std::string | [getGamepadAxisName](#getgamepadaxisname) | C++ \| Lua |
+| static std::vector&lt;std::string&gt; | [getInputNames](#getinputnames) | C++ |
 | static size_t | [findTouchIndex](#findtouchindex) | C++ \| Lua |
 | static size_t | [findGamepadIndex](#findgamepadindex) | C++ |
 
@@ -444,6 +458,145 @@ Returns the current modifier key bitmask. Check individual modifiers with bitwis
         -- Shift is held
     end
     ```
+
+---
+
+### isActionPressed
+
+* `static bool isActionPressed(const std::string& action)`
+
+Returns `true` while the [input action](../../manual/input.md#input-actions) is pressed, by any of its inputs: from when its value goes over `0.5` until it is `0.4` or less. A name with no action returns `false`, and the log tells it once.
+
+=== "C++"
+
+    ```cpp
+    if (Input::isActionPressed("Run")) {
+        speed = runSpeed;
+    }
+    ```
+
+=== "Lua"
+
+    ```lua
+    if Input.isActionPressed("Run") then
+        speed = runSpeed
+    end
+    ```
+
+---
+
+### getActionValue
+
+* `static float getActionValue(const std::string& action)`
+
+Returns the value of an input action, the sum of its inputs kept between `-1.0` and `1.0`. A key or a button gives `1`, a stick `-1` to `1` and a trigger `0` to `1`, both after a dead zone of `0.2`, and an opposite input counts the other way. Of several gamepads, the one that gives the most counts.
+
+=== "C++"
+
+    ```cpp
+    float x = Input::getActionValue("MoveX");
+    ```
+
+=== "Lua"
+
+    ```lua
+    local x = Input.getActionValue("MoveX")
+    ```
+
+---
+
+### setActionValue
+
+* `static void setActionValue(const std::string& action, float value)`
+
+Adds `value` to what the inputs of the action give, until it is set again. A [button on the screen](../../manual/input.md#buttons-on-the-screen) sets `1` when it is pressed and `0` when it is released.
+
+---
+
+### setActionBindings
+
+* `static void setActionBindings(const std::string& action, const std::vector<std::string>& inputs)`
+
+Gives an action its inputs, in place of the ones it has, or adds the action. An input is the name of its constant without the `D_`: `KEY_SPACE`, `MOUSE_BUTTON_LEFT`, `GAMEPAD_BUTTON_A` or `GAMEPAD_AXIS_LEFT_X`. A `-` in front makes it count the opposite way. An unknown name is reported in the log and left out. An input that is down as it is given counts from its next press, so the key chosen in a menu doesn't press the action.
+
+=== "C++"
+
+    ```cpp
+    Input::setActionBindings("Jump", {"KEY_SPACE", "GAMEPAD_BUTTON_A"});
+    Input::setActionBindings("MoveX", {"-KEY_A", "KEY_D", "GAMEPAD_AXIS_LEFT_X"});
+    ```
+
+=== "Lua"
+
+    ```lua
+    Input.setActionBindings("Jump", {"KEY_SPACE", "GAMEPAD_BUTTON_A"})
+    Input.setActionBindings("MoveX", {"-KEY_A", "KEY_D", "GAMEPAD_AXIS_LEFT_X"})
+    ```
+
+---
+
+### getActionBindings
+
+* `static std::vector<std::string> getActionBindings(const std::string& action)`
+
+Returns the inputs of an action, as [setActionBindings](#setactionbindings) takes them.
+
+---
+
+### getActions
+
+* `static std::vector<std::string> getActions()`
+
+Returns the names of the actions, sorted.
+
+---
+
+### clearActions
+
+* `static void clearActions()`
+
+Removes every action, the ones of the project too, with no `onActionUp`.
+
+---
+
+### getKeyName
+
+* `static std::string getKeyName(int key)`
+
+Returns the name that [setActionBindings](#setactionbindings) takes for a key, such as `KEY_F` for `D_KEY_F`, or an empty string for an unknown one. A menu where the player [chooses the inputs](../../manual/input.md#letting-the-player-choose) calls it with the key an event receives.
+
+---
+
+### getMouseButtonName
+
+* `static std::string getMouseButtonName(int button)`
+
+Returns the name of a mouse button for [setActionBindings](#setactionbindings), such as `MOUSE_BUTTON_LEFT`.
+
+---
+
+### getGamepadButtonName
+
+* `static std::string getGamepadButtonName(int button)`
+
+Returns the name of a gamepad button for [setActionBindings](#setactionbindings), such as `GAMEPAD_BUTTON_A`.
+
+---
+
+### getGamepadAxisName
+
+* `static std::string getGamepadAxisName(int axis)`
+
+Returns the name of a gamepad axis for [setActionBindings](#setactionbindings), such as `GAMEPAD_AXIS_LEFT_X`.
+
+---
+
+### getInputNames
+
+* `static std::vector<std::string> getInputNames()`
+* C++ only
+
+Returns every name that [setActionBindings](#setactionbindings) takes.
 
 ---
 

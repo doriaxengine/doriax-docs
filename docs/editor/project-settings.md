@@ -151,6 +151,17 @@ row has a **Name** and the **Tags** it stands for: a style `item` with `[b][colo
 `[style=item]Old Sword[/style]` bold and golden in every text. **Add Style** adds a row and the
 trash button removes one. Open scenes follow the change as soon as you press **OK**.
 
+## Input
+
+![The Input tab of Project Settings, with the actions Jump and MoveX](../assets/screenshots/project-settings-input.png)
+
+The [input actions](../manual/input.md#input-actions) of the project: names such as `Jump` that
+scripts and [logic graphs](logic-graphs.md) ask for, whatever the device. **Add Action** adds one,
+and **Add Input** gives it a key, a mouse button, or a button or axis of a gamepad, from a list
+with a search. **Opposite** makes an input count the other way, as the key that goes left does in
+`MoveX`. Play and exported projects start with these inputs, which a script can change while the
+project runs.
+
 ## Directories
 
 ![The Directories tab of Project Settings](../assets/screenshots/project-settings-directories.png)

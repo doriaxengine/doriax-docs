@@ -334,8 +334,9 @@ character in a TextEdit, don't reach `onKeyDown`, `onKeyUp`, `onGamepadButtonDow
 `onGamepadButtonUp` while `ignoreEventsHandledByUI` is on, and neither does
 `onGamepadAxisMove` while the left stick moves the focus. When the stick starts moving the
 focus, `onGamepadAxisMove` gets it back at rest, so gameplay doesn't keep the last tilt, and
-once no menu takes it anymore, gameplay gets it back as it is. `Input.isKeyPressed` and the
-other polling functions still see everything.
+once no menu takes it anymore, gameplay gets it back as it is.
+[Input actions](input.md#input-actions) get what these events do. `Input.isKeyPressed` and the
+other functions that poll a device still see everything.
 
 ## 9-patch scaling
 
