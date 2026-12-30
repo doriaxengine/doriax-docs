@@ -44,6 +44,10 @@ All UI elements also expose a rich set of pointer/focus callback events (inherit
 | void | [addFrame](#addframe) | C++ \| Lua |
 | void | [removeFrame](#removeframe) | C++ \| Lua |
 | void | [setFrame](#setframe) | C++ \| Lua |
+| void | [startAnimation](#startanimation) | C++ \| Lua |
+| void | [pauseAnimation](#startanimation) | C++ \| Lua |
+| void | [resumeAnimation](#startanimation) | C++ \| Lua |
+| void | [stopAnimation](#startanimation) | C++ \| Lua |
 | void | [setColor](#color) | C++ \| Lua |
 | void | [setAlpha](#color) | C++ |
 | AABB | [getAABB](#getaabb-getworldaabb) | C++ \| Lua |
@@ -194,7 +198,8 @@ whole.
     ```
 
 [addFrame](#addframe) gives the parts names. A [Button](button.md) shows the same part of
-each of its state textures.
+each of its state textures, unless the state has [a frame of its own](button.md#stateframes).
+With a named frame, a state with another texture shows all of it.
 
 ---
 
@@ -289,8 +294,9 @@ Removes a named frame. The image goes on showing it until another one is set.
 ### setFrame
 
 * void **setFrame**(const std::string& name)
+* void **setFrame**(int id)
 
-Shows the frame with this name. A name the image does not have is an error in the log, and
+Shows the frame with this name, or the one at this place in the order they were added, from 0. A name the image does not have is an error in the log, and
 the image stays as it is.
 
 === "C++"
@@ -309,6 +315,39 @@ the image stays as it is.
     medal:addFrame("bronze", 0, 0, 48, 48)
     medal:addFrame("gold", 48, 0, 48, 48)
     medal:setFrame("gold")
+    ```
+
+---
+
+### startAnimation
+
+* void **startAnimation**(std::vector&lt;int&gt; frames, std::vector&lt;int&gt; framesTime, bool loop)
+* void **startAnimation**(int startFrame, int endFrame, int interval, bool loop)
+* void **startAnimation**(const std::string& name, int interval, bool loop)
+* void **pauseAnimation**()
+* void **resumeAnimation**()
+* void **stopAnimation**()
+
+Plays the frames of the image one after another, with times in milliseconds, as
+[Sprite.startAnimation](sprite.md#startanimation) does: the frames of a list, a range with both
+ends, or all whose names contain `name`. The size of the image stays, so give it frames of one shape.
+The animation ends with the object that started it: keep the one that `getFillObject()` of a
+[Progressbar](progressbar.md) returns, for example, while it plays.
+
+=== "C++"
+    ```cpp
+    coin.addFrame("turn_1", 0, 0, 32, 32);
+    coin.addFrame("turn_2", 32, 0, 32, 32);
+    coin.addFrame("turn_3", 64, 0, 32, 32);
+    coin.startAnimation("turn", 90, true);
+    ```
+
+=== "Lua"
+    ```lua
+    coin:addFrame("turn_1", 0, 0, 32, 32)
+    coin:addFrame("turn_2", 32, 0, 32, 32)
+    coin:addFrame("turn_3", 64, 0, 32, 32)
+    coin:startAnimation("turn", 90, true)
     ```
 
 ---

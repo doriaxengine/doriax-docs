@@ -350,7 +350,8 @@ The export also stops, with the reason in the Output panel, when:
 - a texture names the packed texture of a sheet that no longer exists;
 - a sprite has a frame its sheet no longer has, or shows a part of the sheet that is none of
   its frames (see [Frames in a sprite](sprite-sheets.md#frames-in-a-sprite));
-- a [UI image](sprite-sheets.md#frames-in-a-ui-image) shows a frame its sheet no longer has;
+- a [UI image](sprite-sheets.md#frames-in-a-ui-image), a state of a button or a Sprite Animation
+  of one shows a frame its sheet no longer has;
 - an asset already has the path of a packed texture, such as a `hero.sheet.png` next to
   `hero.sheet`: rename it.
 

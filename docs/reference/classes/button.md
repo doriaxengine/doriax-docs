@@ -43,6 +43,9 @@ Buttons can also be focused and pressed with the keyboard or a gamepad. See [Key
 | void | [setTextureHovered](#statetextures) | C++ \| Lua |
 | void | [setTexturePressed](#statetextures) | C++ \| Lua |
 | void | [setTextureDisabled](#statetextures) | C++ \| Lua |
+| void | [setFrameHovered](#stateframes) | C++ \| Lua |
+| void | [setFramePressed](#stateframes) | C++ \| Lua |
+| void | [setFrameDisabled](#stateframes) | C++ \| Lua |
 | void | [setFocus](#setfocus) | C++ \| Lua |
 | bool | [isFocused](#isfocused) | C++ \| Lua |
 
@@ -159,6 +162,40 @@ When `false`, keys and gamepads leave this button alone: the arrow keys, the d-p
 * void **setTextureDisabled**(const std::string& path)
 
 Assigns a unique texture for each interaction state. If not set, all states use the base texture from [Image](image.md) tinted by the state colour. Whenever the button loads or changes state, the state texture replaces the image texture, so change the button's look with `setTextureNormal`, which sets both, rather than `setTexture`.
+
+---
+
+### stateFrames
+
+* void **setFrameHovered**(const std::string& name)
+* void **setFramePressed**(const std::string& name)
+* void **setFrameDisabled**(const std::string& name)
+
+Shows another frame of the button in a state, so all of its looks can share one texture. The frames
+are the ones of [addFrame](image.md#addframe), or of a [sprite sheet](../../editor/sprite-sheets.md#frames-in-a-ui-image).
+An empty name goes back to the frame of the image.
+
+=== "C++"
+    ```cpp
+    play.setTextureNormal("ui/buttons.png");
+    play.addFrame("up", 0, 0, 96, 48);
+    play.addFrame("over", 96, 0, 96, 48);
+    play.addFrame("down", 192, 0, 96, 48);
+    play.setFrame("up");
+    play.setFrameHovered("over");
+    play.setFramePressed("down");
+    ```
+
+=== "Lua"
+    ```lua
+    play:setTextureNormal("ui/buttons.png")
+    play:addFrame("up", 0, 0, 96, 48)
+    play:addFrame("over", 96, 0, 96, 48)
+    play:addFrame("down", 192, 0, 96, 48)
+    play:setFrame("up")
+    play:setFrameHovered("over")
+    play:setFramePressed("down")
+    ```
 
 ---
 

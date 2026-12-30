@@ -9,7 +9,7 @@ description: SpriteAnimation API reference (C++ and Lua).
 
 ## Description
 
-Cycles through a sequence of texture atlas frames on its target [Sprite](sprite.md), creating flip-book-style 2D animation. This is distinct from skeletal animation ([Animation](animation.md)); `SpriteAnimation` only advances the active frame of a sprite sheet.
+Cycles through a sequence of texture atlas frames on its target [Sprite](sprite.md), or [Image](image.md) of the UI, creating flip-book-style 2D animation. This is distinct from skeletal animation ([Animation](animation.md)); `SpriteAnimation` only advances the active frame of a sprite sheet. The frames of an image are the ones of its [addFrame](image.md#addframe).
 
 ### Constructors
 

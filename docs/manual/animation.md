@@ -207,6 +207,9 @@ sprite:startAnimation(0, 7, 80, true)
 sprite:stopAnimation()
 ```
 
+An [`Image`](../reference/classes/image.md#startanimation) of the UI has the same functions, and a
+`SpriteAnimation` can target one: a spinning coin beside the score, or an animated panel.
+
 To switch animations, call `startAnimation` again. The new one shows its first frame
 right away, so there is no need to stop or pause the old one first. With one
 `SpriteAnimation` action per animation on the same sprite, stop the one playing and start

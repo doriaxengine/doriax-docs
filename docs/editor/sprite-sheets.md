@@ -111,7 +111,7 @@ Removing a frame from a sprite also removes it from the Sprite Animations that t
 sprite, and keeps their other frames pointing at the same pictures. A sprite that was showing
 the removed frame shows its first frame instead.
 
-**Create Animations** adds one Sprite Animation for each run of frames that are named alike:
+**Create Animations** adds one Sprite Animation for each group of frames that are named alike:
 `idle_01`, `idle_02`, `walk_01`, `walk_02`, `walk_03` give an `idle` and a `walk` animation.
 From a script, `startAnimation("walk", 100, true)` plays the frames with `walk` in their
 name without any animation entity.
@@ -125,7 +125,7 @@ button, whose texture is a sheet shows two more rows in the
 | Row | Meaning |
 | --- | --- |
 | **Frame** | The frame of the sheet the image shows, or **Whole Texture**. The nine-patch margins and the fill count inside the frame, and a trimmed frame keeps the size and the place of its picture |
-| **All Frames** | Keeps every frame of the sheet in the image, so a script can change the one shown by name with [setFrame](../reference/classes/image.md#setframe). Off by default |
+| **All Frames** | Keeps every frame of the sheet in the image, for a [Sprite Animation](animation.md#sprite-animation) of the image, or a script that changes the one shown by name with [setFrame](../reference/classes/image.md#setframe). Off by default, and always on while a Sprite Animation has the image as its target |
 
 === "Lua"
 
@@ -139,14 +139,27 @@ button, whose texture is a sheet shows two more rows in the
     medal.setFrame("gold");
     ```
 
+**Create Animations** adds a Sprite Animation under the image for each group of frames named alike,
+as it does [for a sprite](#frames-in-a-sprite), and turns **All Frames** on.
+
 As in a sprite, the frame follows the sheet by name: it moves with the frame when the sheet
 is packed again, and is renamed with it. With **All Frames** the image also gets the frames
-added to the sheet later. A frame the sheet no longer has is marked **(not in the sheet)**
-and stops an export with an error. A button shows the same frame in all of its states: tell
-them apart with the state colors.
+added to the sheet later, after the ones it has: a frame that leaves the sheet keeps its place, so
+the animations of the image go on counting right, and one that reaches it holds the frame before.
+A frame the sheet no longer has is marked **(not in the sheet)** and stops an export with an error.
+
+A button also has **Frame Hovered**, **Frame Pressed** and **Frame Disabled** in its Button
+component, each with the frames of its sheet: the frame it shows in that state, or **Frame of the
+Image**. A state with a texture of its own, as **Texture Hovered**, picks its frame from that sheet,
+and shows all of a texture that is no sheet.
+In a script, [setFrameHovered](../reference/classes/button.md#stateframes) and the others pick one
+of the frames that **All Frames** keeps, which are those of the image's sheet, or one made with
+[addFrame](../reference/classes/image.md#addframe): never one of the sheet of the state.
 
 An image whose texture is not a sheet has the **Texture Rect** row instead: the part of the
-texture to show, as X, Y, width and height in pixels, or in shares of the texture from 0 to 1.
+texture to show, as X, Y, width and height in pixels, or in shares of the texture from 0 to 1. A
+button has one for each state too, **Rect Hovered**, **Rect Pressed** and **Rect Disabled**,
+where all zero is the one of the image.
 
 ## Icons in a text
 
@@ -194,8 +207,9 @@ so after a fresh clone open the project in the editor once before building it ou
 `write_sprite_sheet` creates or changes a sheet from image and folder paths and returns its
 frames and the texture path; `add_sprite_sheet_frames` gives a sprite the sheet's texture and
 frames, or a UI image the sheet's texture and the first of the frames asked for, with
-**All Frames** on for more than one. The same texture path in the `iconTexture` property of a
-TextComponent gives a rich text its icons. See [MCP Server](mcp-server.md).
+**All Frames** on for more than one, as a `sprite_animation` under the image does. With
+`button_state` it gives a state of a button its frame. The same texture path in the `iconTexture`
+property of a TextComponent gives a rich text its icons. See [MCP Server](mcp-server.md).
 
 ## See also
 

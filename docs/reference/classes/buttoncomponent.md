@@ -19,6 +19,9 @@ description: ButtonComponent API reference (C++ and Lua).
 | `textureHovered` | C++ \| Lua |
 | `texturePressed` | C++ \| Lua |
 | `textureDisabled` | C++ \| Lua |
+| `frameHovered` | C++ |
+| `framePressed` | C++ |
+| `frameDisabled` | C++ |
 | `colorNormal` | C++ \| Lua |
 | `colorHovered` | C++ \| Lua |
 | `colorPressed` | C++ \| Lua |
@@ -33,3 +36,7 @@ description: ButtonComponent API reference (C++ and Lua).
 | `disabled` | C++ \| Lua |
 | `focusable` | C++ \| Lua |
 | `needUpdateButton` | C++ \| Lua |
+
+`frameHovered`, `framePressed` and `frameDisabled` are the parts of the texture shown in each state,
+like the `frame` of an [ImageComponent](imagecomponent.md). One with an empty `rect` keeps the frame
+of the image. A script uses [Button.setFrameHovered](button.md#stateframes).
