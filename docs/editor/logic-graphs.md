@@ -193,7 +193,7 @@ it in **Method**, written the same way, and the text gives them their pins:
 
 The types are those of a variable: `float`, `int`, `bool`, `string`, `vector2`, `vector3`,
 `vector4`, `color3`, `color4` and `entity`. Renaming an input in the text keeps what is linked
-to it.
+to it. When it changes to a type the link does not fit, the node shows an error.
 
 ![In Score.logic, On Call with addScore(float points) sets a variable; in Coin.logic, Find Script with the name Score is the Target of a Call Method](../assets/screenshots/logic-graph-call.png)
 
@@ -204,15 +204,15 @@ A coin that gives points to a `Score.logic` on another entity takes three nodes:
    `Score`, and its **Entity** the one with the script, from an **Entity** variable or
    **Find Entity**. It looks in the coin's own scene unless another is linked.
 3. **Call Method** takes it as **Target**, with the same `addScore(float points)`. With no
-   **Target**, it calls a method of its own script.
+   **Target**, it calls an **On Call** of its own graph, with the same types.
 
 - The method can be of a hand-written script too. Written by its name alone, **Call Method**
   has **A** and **B** for up to two values, and leaves out the ones not given.
 - A script finds only those of its own language: a graph written as Lua calls Lua scripts,
   and one written as C++ calls C++ scripts. In C++ the name is typed in **Find Script**, not
   linked, and some entity of the project has that script.
-- A **Return** after **On Call** gives the **Result**, which without one is 0, false, an empty
-  text or no entity.
+- A **Return** after **On Call** gives the **Result**. A method that ends without one gives 0,
+  false, an empty text or no entity.
 - **On Start** always comes first: a call that arrives before it runs it.
 - When the entity has no such script, Output shows the error with a link to the node, and the
   event ends there.
