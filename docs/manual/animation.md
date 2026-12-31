@@ -400,6 +400,12 @@ single model; to crossfade arbitrary clips by hand, ramp their weights directly 
 set [`blendWeight`](../reference/classes/animation.md#blendweight) yourself for layered
 blending.
 
+A one-shot that ends while it fades out leaves its last pose in the blend until the fade is
+over, so the clip that follows a jump or an attack can begin at its last moment. The one-shot
+itself stops at its end, with its `onStop` there, and stopping it again, or a `playAnimation`
+without a fade, takes the pose out at once. Begin the next clip before the one-shot stops: a
+clip that has already stopped leaves nothing to fade from, and the pose jumps.
+
 You can preview a transition without running the game — see
 [Blending clips in the editor](../editor/animation.md#skeletal-animation).
 
