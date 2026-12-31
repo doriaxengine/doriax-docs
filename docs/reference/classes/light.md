@@ -271,6 +271,8 @@ The resolution of the shadow map texture in pixels (e.g. `512`, `1024`, `2048`).
 
 The near and far clip planes of the shadow-map camera. Tighten these around the scene geometry to maximise shadow-map precision. `setShadowCameraNearFar()` sets both at once.
 
+The shadows of a `DIRECTIONAL` light reach as far as `cameraFar`. With a perspective camera they start at its near plane, whatever `cameraNear` is.
+
 Setting a new value turns [automaticShadowCamera](#automaticshadowcamera) off, because the automatic camera replaces both planes every frame.
 
 ---

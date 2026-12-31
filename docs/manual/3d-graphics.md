@@ -393,9 +393,10 @@ Directional lights support cascaded shadow maps. Tune edge smoothness with
 `Scene::setShadowQuality` (`NONE` / `LOW` / `MEDIUM` / `HIGH` PCF filtering).
 
 A directional light draws its shadows as far as its **Range**, or up to the camera's far
-plane when the range is `0`. If distant objects have no shadow, raise the range; if near
-shadows look blurry, lower it. Turn **Automatic** off in the light's shadow camera to set
-the near and far distances yourself.
+plane when the range is `0`. Where they end before the view does, those on meshes and water fade
+out over the last tenth of the way. If distant objects have no shadow, raise the range; if near shadows look
+blurry, lower it. Turn **Automatic** off in the light's shadow camera to set the distance
+yourself with **Camera Far**.
 
 ### Projected spot-light masks
 
