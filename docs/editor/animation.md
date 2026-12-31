@@ -93,6 +93,10 @@ away. Until the whole animation ends:
 - Particles have no pose to keep: inside a looping nested `Animation` they go on until the
   whole animation ends.
 
+An action that ends before the animation has its `onStart` and `onStop` once in each cycle,
+not again while its last value is kept. An emitter starts over with each cycle: its bursts
+come again, once, or at the emitter's own pace when it loops.
+
 Because the result stays, let only one action change each property of a target. Two frames
 that change the same one do not take turns:
 
