@@ -852,6 +852,10 @@ pushes it aside, except the cloth on its own model. In the editor they run only 
 and stopping gives the mesh its rest shape back. See [SoftBody3D](../reference/classes/softbody3d.md)
 for the whole API.
 
+What runs into a cloth needs a shape broad enough to span several of its vertices, or it passes
+between them and shows through the cloth, above all with a coarse mesh. A round one, such as a
+capsule that lies across the way, helps the cloth slide over it.
+
 A light cloth does not hold a heavy body: a cloth of 1 kg lets a ragdoll of 70 kg fall through.
 Up to about three times its weight the cloth holds with the default **Iterations**, and with `15`
 about ten times. Beyond that, give the cloth more **Mass** or the body less.
