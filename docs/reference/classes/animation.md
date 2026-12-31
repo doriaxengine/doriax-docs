@@ -123,7 +123,7 @@ The crossfade duration (in **seconds**) used by [Model::playAnimation()](model.m
 
 Crossfade primitives that ramp the clip's [blendWeight](#blendweight) over `duration` seconds.
 
-* `fadeIn(duration)` starts the clip (if not already running) and ramps its weight from `0` up to `1`. A `duration` of `0` starts it instantly at full weight.
+* `fadeIn(duration)` starts the clip (if not already running) and ramps its weight from `0` up to `1`. A `duration` of `0` starts it instantly at full weight. A clip that is fading out comes back from the weight it has: a looping one goes on, any other plays from its beginning, without another `onStart` of its own.
 * `fadeOut(duration)` ramps a running clip's weight down to `0` and stops it when it reaches zero. A `duration` of `0` stops it immediately. A clip that reaches its own end first stops there, with `onStop`, while its last pose stays in the blend for the rest of the fade.
 
 To transition between two clips, fade one out while fading the other in. For clips on the same [Model](model.md), [Model::playAnimation()](model.md#playanimation-stopanimations) does this for you.

@@ -163,7 +163,7 @@ Switch the model's active clip with a **smooth crossfade** instead of an instant
 
 This is the recommended way to change animation state at runtime (idle → run → jump → die). During the fade both clips play and their poses are blended by weight, so the character eases between motions rather than popping. When `fadeTime` is omitted, the target clip's authored [defaultFadeTime](animation.md#defaultfadetime) is used (set per-clip as **AnimationComponent → Fade time**). A `fadeTime` of `0` switches instantly.
 
-Unlike [getAnimation()](#getanimation-findanimation), which returns a handle you start yourself, `playAnimation()` manages the transition for you. Set looping on the clips you intend to hold (idle, run) via [Animation::loop](animation.md#loop).
+Unlike [getAnimation()](#getanimation-findanimation), which returns a handle you start yourself, `playAnimation()` manages the transition for you. Set looping on the clips you intend to hold (idle, run) via [Animation::loop](animation.md#loop). A clip without it that is played again while it fades out, like a second attack, plays from its beginning.
 
 === "C++"
     ```cpp
