@@ -265,7 +265,10 @@ under [Engine capacity macros](../reference/build-options.md#engine-capacity-mac
 | **Indices per 3D Shape** | 192 | `MAX_SHAPE_INDICES_3D` |
 
 A larger array costs memory in every component that has one, used or not, so raise only
-what a script needs.
+what a script needs. Play tells which: when a script makes more than an export would
+hold, the Output shows a warning with the row to raise, once in that Play, as
+`Shapes per 3D Body: Play made 6 and an export holds 4`. It looks once a second, so it can
+miss an object that lives for less than that.
 
 ## Platforms
 
