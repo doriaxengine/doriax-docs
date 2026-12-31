@@ -195,8 +195,8 @@ baseline.
 | `MAX_SHAPES_2D` | 4 | Shapes per 2D body |
 | `MAX_SHAPE_POINTS_2D` | 8 | Points per 2D polygon or chain shape |
 | `MAX_SHAPES_3D` | 4 | Shapes per 3D body |
-| `MAX_SHAPE_VERTICES_3D` | 64 | Vertices per 3D convex hull or mesh shape |
-| `MAX_SHAPE_INDICES_3D` | 192 | Indices per 3D mesh shape |
+| `MAX_SHAPE_VERTICES_3D` | 64 | Vertices per 3D convex hull or mesh shape. A larger mesh that a script makes is kept outside the component |
+| `MAX_SHAPE_INDICES_3D` | 192 | Indices per 3D mesh shape, as above |
 
 `MAX_EXTERNAL_BUFFERS` is counted from the glTF files the models and foliage layers use
 (an FBX through its imported `.glb`), including the buffers the loader generates, so it
