@@ -279,6 +279,9 @@ density maps of terrains, and the textures given to the
 and models. For another one that must stay exact, such as a normal map that only a script names,
 use a lossless WebP file of your own.
 
+An image also keeps every pixel when the loss would not make it at least a third smaller. Icons
+and other flat art are often like that, and would lose their clean edges for little.
+
 These ship as they are: JPG, WebP and the other formats, images with 16 bits or a single
 channel, those inside a GLB file, and any that would not get smaller.
 
