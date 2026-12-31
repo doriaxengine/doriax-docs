@@ -20,7 +20,7 @@ A timeline-based animation composed of `ActionFrame` entries. Each frame schedul
 | bool | [loop](#loop) | `false` | C++ \| Lua |
 | bool | [ownedActions](#ownedactions) | `false` | C++ \| Lua |
 | std::string | [name](#name) | `""` | C++ \| Lua |
-| float | [duration](#duration) | `0.0` | C++ |
+| float | [duration](#duration) | the length of its frames | C++ |
 | float | [blendWeight](#blendweight) | `1.0` | C++ \| Lua |
 | float | [defaultFadeTime](#defaultfadetime) | `0.15` | C++ \| Lua |
 
@@ -80,11 +80,11 @@ separate name stored in `AnimationComponent`.
 ### duration
 
 * *Setter*: void **setDuration**(const float& duration)
-* *Getter*: const float& **getDuration**() const
+* *Getter*: float **getDuration**() const
 
-Total length of the animation in **seconds**. When loading a model, this is set
-automatically from the GLTF data. The getter and setter are not exposed to Lua;
-Lua-created sequences derive their duration from their action frames.
+Total length of the animation in **seconds**. Until it is set, or with a negative value, it is
+the length of the action frames at the speed of each action, as for the clips of a model. The
+getter and setter are not exposed to Lua.
 
 ---
 

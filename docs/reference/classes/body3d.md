@@ -497,6 +497,8 @@ Creates a static triangle-mesh collider. **Mesh shapes can only be STATIC.** Use
 For a large mesh, [setShapeBuildQuality](#setshapebuildquality) trades query speed for a
 faster build.
 
+An exported game holds up to [`MAX_SHAPE_VERTICES_3D`](../build-options.md#engine-capacity-macros) explicit vertices and `MAX_SHAPE_INDICES_3D` indices, 64 and 192 by default, and cuts a larger mesh, which can leave it without its body. The editor holds larger ones, up to 65,535 of each. For a larger ground that a script makes, lay it in several bodies, or raise both in [Project Settings → Build → Capacities](../../editor/project-settings.md#capacities), which every shape then pays for in memory.
+
 ---
 
 ### createHeightFieldShape
