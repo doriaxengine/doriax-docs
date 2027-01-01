@@ -1686,8 +1686,8 @@ compile-time cap.
 A detail level is chosen from **projected geometric error**: the simplification's
 deviation from the source, in mesh units, is compared with how many world units one
 screen pixel spans at that distance. The scene's **Threshold** is how many pixels of
-error a simplified mesh may show (default `1`). Shadow maps use a fixed two-texel budget
-instead, so casters stay sharp enough for the PCF filter.
+error a simplified mesh may show (default `1`). In a shadow map it is two texels for each
+of those pixels: with the default, casters stay sharp enough for the PCF filter.
 
 | Control | Default | Effect |
 | --- | --- | --- |
