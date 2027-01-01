@@ -26,9 +26,9 @@ backend and the native Apple app backend.
 4. Open `workspaces/xcode/Doriax.xcodeproj` in the export folder.
 5. Select a simulator or a connected device, then build and run from Xcode.
 
-**Run** in Xcode uses the Debug configuration. Its C++ code is optimized too, so the
-project plays at about its final speed. To step through the C++ code line by line, set
-**Optimization Level** of Debug to `-O0` in the Build Settings.
+**Run** in Xcode uses the Debug configuration, whose C++ code is compiled with `-O2` too,
+for iOS and for macOS. To step through the C++ code line by line, set **Optimization
+Level** of Debug to `-O0` in the Build Settings. Measure performance on a Release build.
 
 ## The exported workspace
 

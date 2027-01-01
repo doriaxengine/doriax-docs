@@ -28,10 +28,10 @@ Android with an OpenGL ES 3.1 backend through the Android Native Activity path.
 6. Open the generated Android workspace in Android Studio, then build and run on a
    device or emulator.
 
-**Run** in Android Studio starts the debug variant. Its C++ code is optimized too, so the
-project plays at about its final speed, and `Log::debug` still writes to Logcat. To step
-through the C++ code line by line, take the `-O2` of `CONFIG:Debug` out of the exported
-`CMakeLists.txt`.
+**Run** in Android Studio starts the debug variant. Its C++ code is compiled with `-O2`
+too, and `Log::debug` still writes to Logcat. To step through the C++ code line by line,
+take the `-O2` of `CONFIG:Debug` out of the exported `CMakeLists.txt`. Measure performance
+on a release build.
 
 ## Project configuration
 
