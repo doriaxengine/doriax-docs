@@ -236,7 +236,8 @@ folder:
   `scene_scripts.cpp` includes it by.
 - **Lua sources** only reach `lua/`, the root `lua://` and `require` resolve against; they
   are not copied to `assets/` as well. A Lua file outside the Lua directory has no other
-  home, so it still ships as an asset.
+  home, so it still ships as an asset. With [Lua](project-settings.md#lua) off, no Lua
+  source ships.
 - **Data files** a script may read through either prefix (`.json`, `.txt`, `.csv`, `.dat`
   and similar) are copied to both trees.
 

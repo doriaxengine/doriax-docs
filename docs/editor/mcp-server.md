@@ -120,7 +120,7 @@ The [named styles](../manual/rich-text.md#named-styles) of rich texts are the `t
 `set_project_settings`, and the [input actions](../manual/input.md#input-actions) its
 `input_actions`.
 The same tool sets the icons of each platform, the splash screen, the orientation of the phone
-exports, which physics a build has and, with `compress_images` and `image_quality`, the
+exports, which physics a build has, whether it has Lua and, with `compress_images` and `image_quality`, the
 [compressed images](export.md#compressed-images) of the exports. `get_project_summary` shows
 the value of all of them.
 An instanced mesh gets its whole list of instances at once, as `instances_value` of the `instances`

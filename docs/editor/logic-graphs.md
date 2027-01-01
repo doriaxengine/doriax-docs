@@ -48,7 +48,8 @@ A graph is written as Lua unless you ask for C++:
   the project says.
 
 The graph, its variables and the way it is attached stay the same in both, and changing
-the language keeps the values set in Properties.
+the language keeps the values set in Properties. An export with
+[Lua](project-settings.md#lua) off only has the graphs written as C++.
 
 | | Lua | C++ |
 | --- | --- | --- |

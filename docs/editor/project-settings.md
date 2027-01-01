@@ -200,6 +200,7 @@ The tab has two sections: **General**, open by default, holds the settings below
 | --- | --- | --- |
 | **2D Physics** | On | Builds Box2D into exported games |
 | **3D Physics** | On | Builds Jolt into exported games |
+| **Lua** | On | Builds [Lua](#lua) into exported games |
 | **C++ Standard** | `C++17` | Language standard the project's C++ scripts are compiled with, in Play and in exported games |
 | **Logic Graphs** | `Lua` | What [logic graphs](logic-graphs.md#lua-or-c) are written as: Lua, or C++ compiled with the C++ scripts. A graph can set its own in its window |
 
@@ -231,6 +232,17 @@ the exported game runs without those bodies and joints. A C++ script that includ
 that must build either way can test `DORIAX_PHYSICS_2D` and `DORIAX_PHYSICS_3D`, which are
 only defined for an enabled backend. For picking and line-of-sight without any physics, cast against mesh
 bounds with [`RayFilter::BOUNDS`](../reference/classes/ray.md#rayfilter).
+
+### Lua
+
+Turn it off in a project whose scripts are all C++, and the export leaves out Lua, its API
+and every Lua file, those of plugins included. The Web build of a nearly empty project goes
+from 11.6 MB to 6.6 MB, or from 3.0 MB to 2.2 MB compressed.
+
+Play always runs Lua. The export warns when a scene uses a Lua script, or a logic graph
+written as Lua, and the exported game runs without them; set **Logic Graphs** to C++ to
+keep the graphs. A C++ script that includes `LuaBinding.h` stops the export build with an
+error naming this setting; code that must build either way can test `DORIAX_LUA`.
 
 ### Capacities
 
@@ -474,7 +486,7 @@ Platforms tab keeps a clean file.
 
 | Block | Holds |
 | --- | --- |
-| Top level | `name`, `canvasWidth`, `scalingMode`, `vsync`, `windowMode`, `windowTitle`, `windowIcon`, `assetsDir`, `luaDir`, `scriptDirs`, `cxxStandard`, `physics2D`, `physics3D`, `packNativeResources`, `compressImages`, `imageQuality`, `disabledPlugins`, `libraryPlugins`, `textStyles`, … |
+| Top level | `name`, `canvasWidth`, `scalingMode`, `vsync`, `windowMode`, `windowTitle`, `windowIcon`, `assetsDir`, `luaDir`, `scriptDirs`, `cxxStandard`, `physics2D`, `physics3D`, `lua`, `packNativeResources`, `compressImages`, `imageQuality`, `disabledPlugins`, `libraryPlugins`, `textStyles`, … |
 | `application` | `name`, `identifier`, `version`, `build` |
 | `capacities` | The [Capacities](#capacities) raised above the engine defaults, as `maxShapes3D: 6` |
 | `web`, `linux`, `windows`, `macos`, `ios`, `android` | That platform's overrides only |
