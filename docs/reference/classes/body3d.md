@@ -193,7 +193,7 @@ the mass its shapes would give.
 The point the body turns and balances around, in the entity's space and scaled with it, as the shapes are. Until it is
 set it is the one its shapes and their densities give. A low one keeps a tall body standing. A
 body already moving keeps its speed, but it is loaded again, so call [setMass](#setmass-setoverridemassandinertia)
-after it. In the editor it is **Override Center** in the Body3D component, saved with the scene, and the scene
+after it. A mesh or a height field, always static, keeps its own. In the editor it is **Override Center** in the Body3D component, saved with the scene, and the scene
 view shows it as an amber cross.
 [getCenterOfMassPosition](#getcenterofmassposition) returns it in world space.
 
