@@ -291,7 +291,7 @@ When `true`, the near plane of the shadow-map camera comes from the scene camera
 * *Setter*: void **setNumCascades**(unsigned int numCascades)
 * *Getter*: float **getNumCascades**() const
 
-Number of cascades for Cascaded Shadow Maps (CSM). Only relevant for `DIRECTIONAL` lights. More cascades distribute shadow-map resolution more evenly across the view frustum, reducing the "blurry distant shadows" artefact at the cost of additional render passes. Typical values are `1` (off) to `4`.
+Number of cascades for Cascaded Shadow Maps (CSM). Only relevant for `DIRECTIONAL` lights. More cascades distribute shadow-map resolution more evenly across the view frustum, reducing the "blurry distant shadows" artefact at the cost of additional render passes. From `1` (off) to `4`, the engine's limit.
 
 ---
 
