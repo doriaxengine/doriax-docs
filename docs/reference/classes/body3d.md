@@ -57,7 +57,7 @@ description: Body3D API reference — 3D physics body powered by Jolt Physics, s
 | bool | [collideKinematicVsNonDynamic](#collidekinematicvsnondynamic) | `false` | C++ \| Lua |
 | uint16_t | [categoryBitsFilter](#categorybitsfilter-maskbitsfilter) | `1` | C++ \| Lua |
 | uint16_t | [maskBitsFilter](#categorybitsfilter-maskbitsfilter) | `0xFFFF` | C++ \| Lua |
-| uint32_t | [collisionGroupID](#collisiongroupid) | `0` | C++ \| Lua |
+| uint32_t | [collisionGroupID](#collisiongroupid) | `0xFFFFFFFF` | C++ \| Lua |
 
 ### Methods
 
@@ -411,7 +411,8 @@ to the component apply at the next fixed step, or at `load()`, as when Play star
 
 ### collisionGroupID
 
-Group index for disabling self-collision within a group (e.g. ragdoll bones).
+Group index for disabling self-collision within a group (e.g. ragdoll bones). Bodies of the same group
+pass through each other; the default is no group.
 
 ## Method details
 
@@ -419,7 +420,7 @@ Group index for disabling self-collision within a group (e.g. ragdoll bones).
 
 * `void load()`
 
-Registers the body and all its shapes with the Jolt physics world, at the entity's transform, so its pose can be read and set right away. Must be called after defining shapes. Call it again when shapes change at runtime: the new body goes on with the velocity of the old one, and while a mesh or a height map still loads the old shapes stay. To stop the body too, set its [velocities](#linearvelocity-angularvelocity) to zero.
+Registers the body and all its shapes with the Jolt physics world, at the entity's transform, so its pose can be read and set right away. Must be called after defining shapes. Call it again when shapes change at runtime: the new body goes on with the velocity, the collision group and the sleeping setting of the old one, and while a mesh or a height map still loads the old shapes stay. To stop the body too, set its [velocities](#linearvelocity-angularvelocity) to zero.
 
 The body also follows the scale of the entity. A `DYNAMIC` body whose shapes have no volume, such as one scaled to zero, leaves the physics until they have one, and then starts from rest. A very small scale, such as `0.001`, keeps it moving.
 

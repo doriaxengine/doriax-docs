@@ -955,7 +955,10 @@ truck that leans too much needs a lower center of mass: turn on **Override Cente
 ### Ground
 
 A wheel rolls over anything its body collides with, terrains, meshes and moving platforms
-included, except a soft body. What is higher than the middle of the wheel is a wall, not ground, and stops the body.
+included, except a soft body. It finds its ground by itself, with the category, the mask and the
+collision group of the body: `shouldCollide3D` is not asked, and a body that is a **Sensor** still stands
+on its wheels. Ground lower than the middle of the wheel comes first: what is higher beside it is a wall,
+which stops the body and does not lift the wheel.
 A body with a **Friction** of `0.2`, the default, or more gives the tires all their grip and one with
 less makes them slide: `0.02` is ice.
 

@@ -205,7 +205,8 @@ from their meshes, so it is called once the model is loaded. Returns `false`, an
 * `void setSuspension(size_t axle, float travel, float frequency, float damping)`
 
 `addAxle` returns the index of the new axle, which neither steers nor pulls. Its wheels are entities under
-the vehicle, placed where they rest on flat ground; either can be `NULL_ENTITY`. The angle is
+the vehicle, placed where they rest on flat ground; either can be `NULL_ENTITY`. The wheels of an axle
+taken out by `removeAxle`, if still under the vehicle, go back to where they were placed. The angle is
 in degrees, and below `0` turns the wheels the other way. The grip of an axle multiplies the
 [one of the vehicle](#grip). For the rest see [Vehicle3DAxle](vehicle3dcomponent.md#vehicle3daxle).
 
