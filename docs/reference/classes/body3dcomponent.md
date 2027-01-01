@@ -25,6 +25,10 @@ The data a [Body3D](body3d.md) is built from. In Lua, get it with `body:getBody3
 | `gravityFactor` | C++ \| Lua |
 | `friction` | C++ \| Lua |
 | `restitution` | C++ \| Lua |
+| `linearDamping` | C++ \| Lua |
+| `angularDamping` | C++ \| Lua |
+| `maxLinearVelocity` | C++ \| Lua |
+| `maxAngularVelocity` | C++ \| Lua |
 | `buoyancy` | C++ \| Lua |
 | `waterDrag` | C++ \| Lua |
 | `waterAngularDrag` | C++ \| Lua |

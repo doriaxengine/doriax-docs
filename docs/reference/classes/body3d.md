@@ -52,6 +52,10 @@ description: Body3D API reference — 3D physics body powered by Jolt Physics, s
 | float | [restitution](#friction-restitution) | `0.0` | C++ \| Lua |
 | Vector3 | [linearVelocity](#linearvelocity-angularvelocity) | `(0,0,0)` | C++ \| Lua |
 | Vector3 | [angularVelocity](#linearvelocity-angularvelocity) | `(0,0,0)` | C++ \| Lua |
+| float | [linearDamping](#lineardamping-angulardamping) | `0.05` | C++ \| Lua |
+| float | [angularDamping](#lineardamping-angulardamping) | `0.05` | C++ \| Lua |
+| float | [maxLinearVelocity](#maxlinearvelocity-maxangularvelocity) | `500` | C++ \| Lua |
+| float | [maxAngularVelocity](#maxlinearvelocity-maxangularvelocity) | `47.12` | C++ \| Lua |
 | bool | allowSleeping | `true` | C++ \| Lua |
 | bool | [sensor](#sensor) | `false` | C++ \| Lua |
 | bool | [collideKinematicVsNonDynamic](#collidekinematicvsnondynamic) | `false` | C++ \| Lua |
@@ -324,6 +328,28 @@ Use these for teleports — respawns, checkpoints, portals. For continuous movem
 * *Getters:* `Vector3 getLinearVelocity() const` / `Vector3 getAngularVelocity() const`
 
 Current velocity vectors. Linear velocity is in world units/second; angular velocity is in radians/second around each world axis.
+
+---
+
+### linearDamping / angularDamping
+
+* *Setters:* `void setLinearDamping(float)` / `void setAngularDamping(float)`
+* *Getters:* `float getLinearDamping() const` / `float getAngularDamping() const`
+
+How fast a dynamic body loses its speed and its rotation by itself, as the air would slow it. Values in `[0, ∞)`, where `0` keeps the speed. A body with a damping of `0.5` loses about 40% of its speed in a second.
+
+Like [gravityFactor](#gravityfactor), they are stored on the body component. In the editor they are in the **Velocity** section of the Body3D component (shown for dynamic bodies).
+
+---
+
+### maxLinearVelocity / maxAngularVelocity
+
+* *Setters:* `void setMaxLinearVelocity(float)` / `void setMaxAngularVelocity(float)`
+* *Getters:* `float getMaxLinearVelocity() const` / `float getMaxAngularVelocity() const`
+
+The fastest a dynamic body can move, in meters per second, and turn, in radians per second (regardless of `Engine::useDegrees`). A faster body is slowed down to them in the next fixed step. Raise `maxAngularVelocity` for a wheel or a top that spins more than 7.5 turns a second.
+
+Stored and edited like [linearDamping](#lineardamping-angulardamping), as **Max Linear** and **Max Angular**.
 
 ---
 
