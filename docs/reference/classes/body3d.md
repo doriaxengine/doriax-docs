@@ -55,7 +55,7 @@ description: Body3D API reference — 3D physics body powered by Jolt Physics, s
 | float | [linearDamping](#lineardamping-angulardamping) | `0.05` | C++ \| Lua |
 | float | [angularDamping](#lineardamping-angulardamping) | `0.05` | C++ \| Lua |
 | float | [maxLinearVelocity](#maxlinearvelocity-maxangularvelocity) | `500` | C++ \| Lua |
-| float | [maxAngularVelocity](#maxlinearvelocity-maxangularvelocity) | `47.12` | C++ \| Lua |
+| float | [maxAngularVelocity](#maxlinearvelocity-maxangularvelocity) | `47.124` | C++ \| Lua |
 | bool | allowSleeping | `true` | C++ \| Lua |
 | bool | [sensor](#sensor) | `false` | C++ \| Lua |
 | bool | [collideKinematicVsNonDynamic](#collidekinematicvsnondynamic) | `false` | C++ \| Lua |
@@ -347,9 +347,11 @@ Like [gravityFactor](#gravityfactor), they are stored on the body component. In 
 * *Setters:* `void setMaxLinearVelocity(float)` / `void setMaxAngularVelocity(float)`
 * *Getters:* `float getMaxLinearVelocity() const` / `float getMaxAngularVelocity() const`
 
-The fastest a dynamic body can move, in meters per second, and turn, in radians per second (regardless of `Engine::useDegrees`). A faster body is slowed down to them in the next fixed step. Raise `maxAngularVelocity` for a wheel or a top that spins more than 7.5 turns a second.
+The fastest a body can move, in meters per second, and turn, in radians per second (regardless of `Engine::useDegrees`). A [velocity](#linearvelocity-angularvelocity) set above them, on a dynamic or a kinematic body, is cut at once. A dynamic body that forces make faster, or that was faster when its limit was lowered, slows down to them in the next fixed step. A kinematic body moved by its Transform has no limit.
 
-Stored and edited like [linearDamping](#lineardamping-angulardamping), as **Max Linear** and **Max Angular**.
+Raise `maxAngularVelocity` for a body that spins more than 7.5 turns a second, as a fan or a wheel on a hinge. The wheels of a [Vehicle3D](vehicle3d.md) turn on their own and do not need it.
+
+Stored on the body component too, as **Max Linear** and **Max Angular** in the same **Velocity** section, also shown for kinematic bodies.
 
 ---
 
@@ -652,7 +654,7 @@ rebuilt on the next update. In the editor it is **Build Quality** on a mesh shap
 
 ### setLinearVelocityClamped / setAngularVelocityClamped
 
-Velocity setters that clamp the new value to the body's configured speed limits (set in Jolt body settings). Safer for kinematic controllers.
+Velocity setters that clamp the new value to the body's [speed limits](#maxlinearvelocity-maxangularvelocity), as [linearVelocity and angularVelocity](#linearvelocity-angularvelocity) do, but without waking a body that sleeps.
 
 ---
 

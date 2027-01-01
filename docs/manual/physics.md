@@ -159,7 +159,9 @@ reserve mesh shapes for static world geometry.
 | Height field | Terrain collision, [solid foliage](terrain.md#foliage) included |
 
 How much a body grips and bounces is its **Friction** and **Restitution** in Properties, the
-same for all of its shapes.
+same for all of its shapes. In its **Velocity** section, **Linear Damping** and **Angular Damping**
+slow a dynamic body down by itself, and **Max Linear** and **Max Angular** are the fastest it can
+move and turn. See [Body3D — linearDamping](../reference/classes/body3d.md#lineardamping-angulardamping).
 
 Each scene's 3D world holds up to 10,240 bodies, with up to 20,480 pairs of them in contact in
 one step. Past that, Jolt ignores the extra contacts and the log warns; see
