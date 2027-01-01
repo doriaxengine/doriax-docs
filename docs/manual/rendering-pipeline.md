@@ -1686,8 +1686,9 @@ compile-time cap.
 A detail level is chosen from **projected geometric error**: the simplification's
 deviation from the source, in mesh units, is compared with how many world units one
 screen pixel spans at that distance. The scene's **Threshold** is how many pixels of
-error a simplified mesh may show (default `1`). In a shadow map it is two texels for each
-of those pixels: with the default, casters stay sharp enough for the PCF filter.
+error a simplified mesh may show (default `1`). In the shadow map of a directional or spot
+light it is two texels for each of those pixels: with the default, casters stay sharp
+enough for the PCF filter.
 
 | Control | Default | Effect |
 | --- | --- | --- |
@@ -1697,8 +1698,9 @@ of those pixels: with the default, casters stay sharp enough for the PCF filter.
 | `Mesh::setLodBias` | `1.0` | Above 1 keeps detail longer; below 1 drops it sooner |
 
 Terrain and tilemaps keep their own LOD and are not simplified this way. Detail levels
-apply to the main camera and to shadow maps; mirrors and other render-to-texture cameras
-draw the source mesh. Instanced meshes pick a level *per instance* in those same views.
+apply to the main camera and to the shadow maps of directional and spot lights; the
+shadow maps of point lights, mirrors and other render-to-texture cameras draw the source
+mesh. Instanced meshes pick a level *per instance* in those same views.
 
 In the editor the scene controls live under **Scene → Mesh Detail (LOD)** when nothing
 is selected, and each mesh has **Detail Levels** / **Detail Bias** on the Mesh component.
