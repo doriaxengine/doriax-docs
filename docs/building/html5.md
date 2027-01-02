@@ -160,6 +160,31 @@ emcmake cmake -S engine -B build-web -G "Ninja" \
 
 Web builds use memory growth and start with a 256 MB initial memory configuration.
 
+## Smaller builds
+
+Two options make the `.wasm` of a Release build smaller. Together they cut it to about half
+in a small project, and by about a third once the server compresses it:
+
+```bash
+emcmake cmake -S engine -B build-web -G "Ninja" \
+    -DPROJECT_ROOT=/path/to/project \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DDORIAX_WEB_OPTIMIZE_SIZE=ON \
+    -DDORIAX_WEB_PROFILING_FUNCS=OFF
+```
+
+- `DORIAX_WEB_OPTIMIZE_SIZE` makes heavy math slower. A pile of 400 3D bodies took about 40%
+  longer to simulate, so measure a game that depends on physics.
+- `DORIAX_WEB_PROFILING_FUNCS=OFF` leaves out the function names, so the browser's stack
+  traces and profiles show only numbers.
+
+The editor exports with the defaults. To use the options there, export Source Code and pass
+them to the [build script](build-script.md):
+
+```bash
+python3 doriax.py -p web -D DORIAX_WEB_OPTIMIZE_SIZE=ON -D DORIAX_WEB_PROFILING_FUNCS=OFF
+```
+
 ## 3. Run it
 
 Opening the generated `.html` file directly from the filesystem can trigger browser

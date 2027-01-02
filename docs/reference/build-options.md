@@ -111,6 +111,8 @@ x86 ignore the option.
 | `DORIAX_WEB_PORTAL` | `none` | Web only: the game portal SDK built in for [`WebPortal`](classes/webportal.md): `none`, `crazygames`, `poki`, `gamedistribution`, `yandex` or `youtube`. Any other value fails configuration. A portal also defines `DORIAX_WEB_PORTAL_<NAME>`, like `DORIAX_WEB_PORTAL_POKI`. |
 | `DORIAX_WEB_PORTAL_GAME_ID` | `""` | Web only: the game ID of portals that need one, which is GameDistribution. |
 | `DORIAX_WEB_MAX_PIXEL_RATIO` | `2` | Web only: the most pixels drawn for each CSS pixel on phones and HiDPI screens. See [Screen density](../building/html5.md#screen-density). |
+| `DORIAX_WEB_OPTIMIZE_SIZE` | `OFF` | Web only: build the engine and the game for size, with `-Oz` and link-time optimization. Debug builds ignore it. See [Smaller builds](../building/html5.md#smaller-builds). |
+| `DORIAX_WEB_PROFILING_FUNCS` | `ON` | Web only: keep the function names in release builds, for stack traces and browser profiles. `OFF` makes the `.wasm` smaller. |
 
 The editor writes these options into exported CMake projects from **Project
 Settings** (VSync, the Window settings, the C++ standard, the physics backends, Lua, iOS
