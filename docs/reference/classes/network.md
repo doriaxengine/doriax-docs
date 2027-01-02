@@ -184,8 +184,8 @@ the searches call, 0 for 29560. See
 
 Looks for the servers of the same [version](#setversion) that are announced on the local
 network, until `stopSearch`. [`onHostFound`](#events) and [`onHostLost`](#events) tell what
-changes. Starting again empties the list first, without events, and so do stopping and another
-`setVersion`. `port` is the one given to `announce`. False in a web build.
+changes. Starting again empties the list first, without events, and so do stopping and
+changing the version. `port` is the one given to `announce`. False in a web build.
 
 ---
 
@@ -195,6 +195,9 @@ changes. Starting again empties the list first, without events, and so do stoppi
 
 The servers that answer the search now, the first found first. In Lua, a list of tables with
 `address`, `port` and `info`.
+
+A server with two addresses is there once. When the one listed stops answering and the other
+still does, [`onHostLost`](#events) tells the first and [`onHostFound`](#events) the second.
 
 ---
 
