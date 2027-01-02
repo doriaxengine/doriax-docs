@@ -141,6 +141,10 @@ Builds the bodies now instead of at the next physics step. Parts changed on a bu
 in the editor or from code with `needReloadRagdoll`, build it again with the old bodies
 destroyed.
 
+It also puts the ragdoll somewhere, in every mode. Parts that follow the animation are carried to
+a skeleton that jumped and throw what they touch. After `setPosition` on its object and `load`
+they are there at once, without a speed.
+
 ---
 
 ### generateParts

@@ -359,6 +359,9 @@ Control the draw/update order of this object among its siblings.
 
 Sets local position. See [position](#position) property.
 
+An object with a **kinematic** body is carried there by it, with a velocity. To put both there at
+once, use `setPosition` of the body instead. See [Moving a body](../../manual/physics.md#moving-a-body).
+
 ---
 
 ### getWorldPosition

@@ -238,6 +238,24 @@ Builds the ragdoll again from its parts, on the bones' current pose. The physics
 it on its own once the model's bones exist, and again when the parts, the mass or the entity's
 scale change.
 
+It also puts the ragdoll somewhere, in every mode. Parts that follow the animation are carried
+to a model that jumped and throw what they touch. After `load` they are there at once, without a
+speed:
+
+=== "C++"
+
+    ```cpp
+    model.setPosition(spawnPoint);
+    ragdoll.load();
+    ```
+
+=== "Lua"
+
+    ```lua
+    model.position = spawnPoint
+    ragdoll:load()
+    ```
+
 ## Contacts
 
 A part's contacts reach `onContactAdded3D` and the other 3D contact events as a

@@ -152,14 +152,7 @@ Sets the body simulation mode. See [BodyType](#bodytype). Must be set before cal
 
 The body's own pose in **world space** as of the last fixed step, read from and written straight to the simulation, and the only way to place a body from `onFixedUpdate`. The entity is drawn [between steps](../../manual/physics.md#smooth-motion-between-steps), so a camera that follows the body reads `getAttachedObject().getWorldPosition()` instead (`body:getAttachedObject():getWorldPosition()` in Lua). Setting either also updates the same part of the entity [Object](object.md) transform so rendering follows and the next step does not undo the move. Both wake the body. Box2D owns only X and Y, so the Transform's Z is left untouched.
 
-Use these for teleports — respawns, checkpoints, portals. For continuous movement prefer [linearVelocity](#linearvelocity) or [applyForce](#applyforce), which let the solver resolve collisions instead of pushing bodies through walls.
-
-!!! note "Parented bodies"
-
-    The world pose is converted to the entity's local space using the parent's transform as
-    of the last variable-timestep sync. Moving a body's **parent** and teleporting the body
-    in the same callback therefore places it relative to the parent's *previous* pose — do
-    one or the other per frame. Bodies with no parent, the common case, are exact.
+Use these for teleports — respawns, checkpoints, portals. This is also how a **kinematic** body jumps: one moved by its transform is [carried there](../../manual/physics.md#moving-a-body) with a velocity, and throws what it touches when the way is long. For continuous movement prefer [linearVelocity](#linearvelocity) or [applyForce](#applyforce), which let the solver resolve collisions instead of pushing bodies through walls.
 
 === "C++"
 

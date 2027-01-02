@@ -387,7 +387,7 @@ API you use depends on where your code runs.
 | Where | Continuous movement | Teleport |
 | --- | --- | --- |
 | `onFixedUpdate` | `setLinearVelocity` / `applyForce` | `Body2D`/`Body3D` `setPosition` |
-| `onUpdate`, input events | not recommended for bodies | `Object::setPosition` also works |
+| `onUpdate`, input events | not recommended for bodies | `Object::setPosition` also works, but not for a kinematic body |
 
 !!! warning "Transform positions and rotations written in onFixedUpdate are discarded"
 
@@ -459,8 +459,30 @@ the fixed step — an [animation](animation.md#keyframe-tracks-timeline-authored
 parent, or `Object::setPosition` in `onUpdate` — the body moves there with a velocity over
 the fixed steps of the frame. That velocity carries the bodies standing on a moving
 platform and pushes the ones in its way. Only the changed part is driven: a kinematic body
-turned by its transform keeps the linear velocity a script gave it. To jump a kinematic
-body somewhere instead, use its `setPosition`.
+turned by its transform keeps the linear velocity a script gave it.
+
+A jump of a hundred metres is then a speed of thousands of metres a second, and what touches
+the body is thrown. To put a kinematic body somewhere instead, use its own `setPosition` and
+`setRotation`: it is there at once, without a velocity, and goes on following its transform.
+When its parent jumps, move the parent first and then put the body. The parts of a
+[3D](#3d-ragdolls) or [2D](2d-skeletons.md#2d-ragdolls) ragdoll follow the animation the same way,
+so after its model jumps call the ragdoll's `load`.
+
+=== "C++"
+
+    ```cpp
+    // a horse back at the farm
+    body.setPosition(stable);
+    body.setRotation(facingOut);
+    ```
+
+=== "Lua"
+
+    ```lua
+    -- a horse back at the farm
+    body.position = stable
+    body.rotation = facingOut
+    ```
 
 ### Smooth motion between steps
 
