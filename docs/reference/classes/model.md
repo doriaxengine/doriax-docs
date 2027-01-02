@@ -48,6 +48,8 @@ For static multi-node GLTFs that need [GPU instancing](../../manual/rendering-pi
 | Position + normal or position + tangent morph targets | Up to **4** targets per mesh primitive. |
 | Position + normal + tangent morph targets | Up to **2** targets per mesh primitive. |
 | Sparse morph accessors | Supported. The loader expands sparse target data into a dense GPU buffer, including accessors that omit the optional base `bufferView` and therefore start from zeroes. |
+| Quantized attributes and animations | Supported (`KHR_mesh_quantization`). Positions, normals, tangents, UVs, morph targets and animation values in bytes or shorts are converted to floats. |
+| Required extensions | `KHR_mesh_quantization`, `KHR_materials_emissive_strength` and `EXT_texture_webp`. The log warns of any other one, and of `KHR_texture_transform` when a material scales, moves or turns its UVs with it, as the model may look wrong. |
 
 The morph limit is derived from the leading target prefix that the loader actually
 binds. Extra trailing targets are ignored; semantics that appear only after that loaded

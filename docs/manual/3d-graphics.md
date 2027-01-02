@@ -58,6 +58,12 @@ including sparse accessors without a dense base `bufferView`; Doriax expands the
 dense GPU vertex data during loading. See the [Model reference](../reference/classes/model.md#gltf-import-support-and-limits)
 for the exact import behaviour.
 
+Quantized models (`KHR_mesh_quantization`, as `gltfpack` writes) load too. Their positions,
+normals, tangents and UVs become floats in memory, so the file is smaller but the loaded
+model is not. `gltfpack` also scales the UVs with `KHR_texture_transform`, which Doriax does
+not read: pass it `-vtf` to keep the UVs in floats. The log names each extension that a
+model requires and Doriax does not support.
+
 ### GLTF node hierarchy
 
 How a GLTF becomes entities depends on what the file contains:
