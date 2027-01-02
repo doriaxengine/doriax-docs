@@ -71,7 +71,7 @@ cmake --build build-runtime --config Release --target doriax-project
 ```
 
 Assets and Lua files are copied next to the build output when the project contains
-`assets/` and `lua/` folders.
+`assets/` and `lua/` folders. Every build brings them up to date, also when no code changed.
 
 In a Source Code export, `python3 doriax.py` runs both commands. See
 [Build Script](build-script.md).

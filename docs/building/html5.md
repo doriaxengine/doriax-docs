@@ -136,7 +136,7 @@ cmake --build build-web --config Release --target doriax-project
 
 The runtime selects the `gles3` graphics backend and Emscripten app backend for web
 builds. Assets and Lua files are preloaded into the virtual filesystem when the project
-contains `assets/` and `lua/` folders. [Compress
+contains `assets/` and `lua/` folders, and packed again when one of them changes. [Compress
 Images](../editor/export.md#compressed-images) makes that download smaller. The experimental
 Native Resource Pack setting does not apply to Web mode — Emscripten still emits its `.data`
 bundle from the loose folders. Leave packing off if you export Source Code and then run this Emscripten build yourself.
