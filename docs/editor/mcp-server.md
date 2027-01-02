@@ -199,6 +199,11 @@ Two saves would need a dialog that only you can answer, so the tools take a path
   does, into a directory that is empty or does not exist yet. An optional `name` renames
   it too. A project that is not temporary is saved where it is, without `path`.
 
+A scene whose file [changed on disk](version-control.md) since the editor read it is not
+saved either, and Play, which saves modified scenes, does not start. The answer names these
+scenes. `save_scene` with `overwrite` saves over the file, and `open_scene` with
+`discard_changes` takes what the file has.
+
 The editor can determine the [shader variants](../manual/shader-variants.md) for
 supported 2D and UI scenes before drawing them. If `save_scene` returns
 `shader_keys_stale`, the agent should select the scene, wait for it to finish
@@ -264,6 +269,7 @@ token applies from the next request, so every connected client needs the new com
 | `open_project` or `create_project` fails over unsaved work | The editor does not drop work to switch projects. Let the agent save it, or save or discard it yourself; see [Opening and creating projects](#opening-and-creating-projects) |
 | `open_project` says the project is already open in another Doriax editor | A project opens in one editor at a time. Close it in that editor first, or connect the agent to that editor's server |
 | Saving fails with *have no file yet* | The scenes it names, or child scenes of the one being saved, were never saved. The agent has to save each one with `save_scene`, its `scene_id` and a `path` |
+| Saving or playing fails with *changed on disk* | Something else wrote the scene files it names. The agent has to choose between the file and the scene in the editor; see [Saving an agent's work](#saving-an-agents-work) |
 | The agent still lists tools that **Allow Changes** removed, or misses ones it added | Clients keep the tool list they read when they connected. Reconnect the client |
 
 ## Protocol details

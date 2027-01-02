@@ -121,10 +121,12 @@ An open scene whose file changes on disk — a `git pull`, a branch switch, a to
 writes scenes — is reloaded by the editor within a second or two, and so is a child
 scene shown inline in its parent. If that scene has unsaved changes, the editor asks
 first, one scene at a time: **Yes** reloads it from disk and drops them, **No** keeps
-what you have, and your next save overwrites the file. Nothing is reloaded while a scene
-is playing; it happens after Stop. A file that is empty or does not read as a scene is
-left alone with a warning until it changes again. A file that reads but fails to load
-closes the scene with an error, and the editor opens it again once the file is fixed.
+what you have, and your next save overwrites the file. A save or a Play before the
+editor reloaded the file asks as well: **Yes** saves over the file, **No** saves
+nothing. Nothing is reloaded while a scene is playing; it happens after Stop. A file
+that is empty or does not read as a scene is left alone with a warning until it changes
+again. A file that reads but fails to load closes the scene with an error, and the
+editor opens it again once the file is fixed.
 
 If a scene file is missing from your checkout — a branch you have not fetched, or an
 asset still uploading — the editor keeps its entry in `project.yaml` and warns instead of
