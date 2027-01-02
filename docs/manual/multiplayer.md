@@ -86,10 +86,16 @@ short text of its own, and the others **search**:
 === "Lua"
 
     ```lua
-    -- on the server, again whenever the text changes
+    -- on the server
     function Lobby:open()
-        Network.host(7777)
-        Network.announce("Ana's farm, 2 of 4")
+        if Network.host(7777) then
+            self:announce(1)
+        end
+    end
+
+    -- again when a player joins or leaves; hosting again would drop them all
+    function Lobby:announce(players)
+        Network.announce("Ana's farm, " .. players .. " of 4")
     end
 
     -- on who looks for a server, the answers come in the next frames
@@ -112,10 +118,16 @@ short text of its own, and the others **search**:
 === "C++"
 
     ```cpp
-    // on the server, again whenever the text changes
+    // on the server
     void Lobby::open(){
-        Network::host(7777);
-        Network::announce("Ana's farm, 2 of 4");
+        if (Network::host(7777)){
+            announce(1);
+        }
+    }
+
+    // again when a player joins or leaves; hosting again would drop them all
+    void Lobby::announce(int players){
+        Network::announce("Ana's farm, " + std::to_string(players) + " of 4");
     }
 
     // on who looks for a server, the answers come in the next frames
