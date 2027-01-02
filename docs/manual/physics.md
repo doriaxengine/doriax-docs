@@ -396,7 +396,9 @@ API you use depends on where your code runs.
     anything renders it, so the write silently does nothing — no error, no warning,
     unless you also call `Object::updateTransform()` to refresh the world transform the
     pre-step sync reads. Moving a **parent** of a body-carrying entity has the same
-    effect on the body. The body pose API below avoids the whole ordering question.
+    effect on the body. The body pose API below avoids the whole ordering question, except
+    when a parent moved in the same callback: call `updateTransform()` on the parent before
+    placing the body.
 
     The exact scope is worth knowing:
 
