@@ -51,6 +51,7 @@ A `Scene` is the root container for all objects, systems, and resources in a pro
 | Vector3 | [ambientLight2DColor](#ambientlight2dcolor) | `(1,1,1)` | C++ \| Lua |
 | [ShadowQuality](#shadowquality) | [shadow2DQuality](#shadow2dquality) | `LOW` | C++ \| Lua |
 | Vector2 | [gravity2D](#gravity2d) | `(0,-9.81)` | C++ \| Lua |
+| float | [timeScale](#timescale) | `1.0` | C++ \| Lua |
 | bool | [wind2DEnabled](#wind2denabled-wind2dvelocity) | `false` | C++ \| Lua |
 | Vector2 | [wind2DVelocity](#wind2denabled-wind2dvelocity) | `(0,0)` | C++ \| Lua |
 | Vector3 | [gravity3D](#gravity3d) | `(0,-9.81,0)` | C++ \| Lua |
@@ -471,6 +472,37 @@ Gravity of the **2D physics world** (Box2D), in meters per second squared. Affec
 
     ```lua
     scene.gravity2D = Vector2(0, -20)
+    ```
+
+---
+
+### timeScale
+
+* *Setter:* `void setTimeScale(float timeScale)`
+* *Getter:* `float getTimeScale() const`
+
+Speed of the time of the scene: `1` by default, `0.2` for slow motion, `2` for twice as fast
+and `0` to hold it. It scales the physics, the actions, animations and particles, the water,
+the wind and the time of shaders. Each scene has its own, so a HUD in a child scene keeps its
+speed. It is never saved, and Stop takes it back to `1`.
+
+The frames and fixed steps come as often as before, and each step covers less time, so slow
+motion stays smooth. Scripts, UI and audio keep their time: a script that moves something by
+`Engine::getDeltatime()` multiplies it by the time scale to slow down too. At `0` the physics
+does not step, and forces applied meanwhile are dropped. A scale under `0.00001` becomes `0`.
+
+=== "C++"
+
+    ```cpp
+    scene->setTimeScale(0.2f);
+    angle += speed * Engine::getDeltatime() * scene->getTimeScale();
+    ```
+
+=== "Lua"
+
+    ```lua
+    scene.timeScale = 0.2
+    angle = angle + speed * Engine.deltatime * scene.timeScale
     ```
 
 ---

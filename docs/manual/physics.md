@@ -497,6 +497,12 @@ To have the transform hold the body pose of the last step instead, turn it off w
 `PhysicsSystem::setInterpolation(false)` (`scene:getPhysicsSystem().interpolation = false`
 in Lua).
 
+### Slow motion
+
+The [timeScale](../reference/classes/scene.md#timescale) of the scene slows the physics down
+or speeds it up, together with its actions, particles and water. Each fixed step then covers
+less or more time, so slow bodies still move smoothly.
+
 ## 3D characters
 
 A player or an NPC that walks is usually not a dynamic body: a dynamic capsule tips over,

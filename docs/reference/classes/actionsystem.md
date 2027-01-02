@@ -29,7 +29,8 @@ the length of one [ActionFrame](actionframe.md) of an animation. `particleAction
 stops a particle action and clears its particles.
 
 `timeScale` is the speed of every action, animation and particle of the scene: `1` by default,
-`0.5` for slow motion, and `0` to hold them. Physics and scripts keep their time.
+`0.5` for slow motion, and `0` to hold them. Physics and scripts keep their time. To slow the
+physics too, use the [timeScale of the scene](scene.md#timescale), which multiplies this one.
 
 ## Events
 
