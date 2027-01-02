@@ -87,36 +87,52 @@ short text of its own, and the others **search**:
 
     ```lua
     -- on the server, again whenever the text changes
-    Network.host(7777)
-    Network.announce("Ana's farm, 2 of 4")
+    function Lobby:open()
+        Network.host(7777)
+        Network.announce("Ana's farm, 2 of 4")
+    end
 
-    -- on who looks for a server
-    Network.onHostFound = function(address, port, info)
+    -- on who looks for a server, the answers come in the next frames
+    function Lobby:search()
+        RegisterEvent(self, Network.onHostFound, "onHostFound")
+        Network.startSearch()
+    end
+
+    function Lobby:onHostFound(address, port, info)
         print(info .. " at " .. address)
     end
-    Network.startSearch()
 
-    -- when one is picked
-    local host = Network.getFoundHosts()[1]
-    Network.stopSearch()
-    Network.connect(host.address, host.port)
+    -- when the player picks one of those found
+    function Lobby:join(address, port)
+        Network.stopSearch()
+        Network.connect(address, port)
+    end
     ```
 
 === "C++"
 
     ```cpp
     // on the server, again whenever the text changes
-    Network::host(7777);
-    Network::announce("Ana's farm, 2 of 4");
+    void Lobby::open(){
+        Network::host(7777);
+        Network::announce("Ana's farm, 2 of 4");
+    }
 
-    // on who looks for a server
-    REGISTER_EVENT(Network::onHostFound, onHostFound);
-    Network::startSearch();
+    // on who looks for a server, the answers come in the next frames
+    void Lobby::search(){
+        REGISTER_EVENT(Network::onHostFound, onHostFound);
+        Network::startSearch();
+    }
 
-    // when one is picked
-    NetworkHost host = Network::getFoundHosts()[0];
-    Network::stopSearch();
-    Network::connect(host.address, host.port);
+    void Lobby::onHostFound(std::string address, int port, std::string info){
+        Log::print("%s at %s", info.c_str(), address.c_str());
+    }
+
+    // when the player picks one of those found
+    void Lobby::join(std::string address, int port){
+        Network::stopSearch();
+        Network::connect(address, port);
+    }
     ```
 
 | Event | When |
