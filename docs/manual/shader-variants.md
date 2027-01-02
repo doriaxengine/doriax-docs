@@ -42,10 +42,10 @@ be drawn.
 Use **Play** to capture variants that depend on what happens at runtime.
 
 When Play finds variants that a scene file does not list yet, Stop adds them, including
-those of entities scripts created while it played, such as a HUD built from C++ or Lua, as
-long as they were drawn before Stop. A scene that only loaded during Play, such as a level
-opened from the title menu, gets just its `shaderKeys` rewritten, and the rest of its file
-stays as it was.
+those of entities scripts created while it played, such as a HUD built from C++ or Lua.
+What a script destroyed or turned off again before Stop counts too, such as an explosion
+or a storm. A scene that only loaded during Play, such as a level opened from the title
+menu, gets just its `shaderKeys` rewritten, and the rest of its file stays as it was.
 
 Each save also stores a `shaderKeysHash` of the rest of the scene and of the bundles its
 instances use. If a scene or bundle changed outside the editor, or the scene was
@@ -57,7 +57,7 @@ Shader keys of Level1 may be out of date, and the exported project exits if it n
 ```
 
 Open the scene, wait for it to finish drawing and save it. If a script creates
-objects only during gameplay, make sure they appear during Play before you stop.
+objects only during gameplay, make sure each of them appears once during Play.
 
 ## Property reference
 
