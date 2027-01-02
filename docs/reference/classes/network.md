@@ -68,6 +68,12 @@ and how to use it.
 | static bool | [connect](#connect) | C++ \| Lua |
 | static void | [close](#close) | C++ \| Lua |
 | static void | [disconnect](#disconnect) | C++ \| Lua |
+| static bool | [announce](#announce-stopannounce) | C++ \| Lua |
+| static void | [stopAnnounce](#announce-stopannounce) | C++ \| Lua |
+| static bool | [startSearch](#startsearch-stopsearch) | C++ \| Lua |
+| static void | [stopSearch](#startsearch-stopsearch) | C++ \| Lua |
+| static std::vector&lt;[NetworkHost](#networkhost)&gt; | [getFoundHosts](#getfoundhosts) | C++ \| Lua |
+| static std::string | [getLocalAddress](#getlocaladdress) | C++ \| Lua |
 | static [NetworkState](#networkstate) | [getState](#getstate) | C++ |
 | static bool | [isServer](#isserver-isconnected) | C++ \| Lua |
 | static bool | [isConnected](#isserver-isconnected) | C++ \| Lua |
@@ -94,6 +100,8 @@ and how to use it.
 | void() | [onConnected](#events) | C++ \| Lua |
 | void(std::string) | [onConnectionFailed](#events) | C++ \| Lua |
 | void() | [onDisconnected](#events) | C++ \| Lua |
+| void(std::string, int, std::string) | [onHostFound](#events) | C++ \| Lua |
+| void(std::string, int) | [onHostLost](#events) | C++ \| Lua |
 
 ## Method details
 
@@ -153,6 +161,50 @@ event fires on this peer.
 * static void **disconnect**(int peer)
 
 On the server, removes a client. [`onPeerDisconnected`](#events) fires for it.
+
+---
+
+### announce / stopAnnounce {#announce-stopannounce}
+
+* static bool **announce**(const std::string& info, uint16_t port = 0)
+* static void **stopAnnounce**()
+
+Shows this server to the searches of the local network, with a text of at most 256 bytes.
+Call it again to change the text. It ends with the session. False without a server that has a
+port, or when the UDP port can't be opened. `port` is not the one of the server but where
+the searches call, 0 for 29560. See
+[Finding servers on the local network](../../manual/multiplayer.md#local-network).
+
+---
+
+### startSearch / stopSearch {#startsearch-stopsearch}
+
+* static bool **startSearch**(uint16_t port = 0)
+* static void **stopSearch**()
+
+Looks for the servers of the same [version](#setversion) that are announced on the local
+network, until `stopSearch`. [`onHostFound`](#events) and [`onHostLost`](#events) tell what
+changes. Starting again empties the list first, and so does stopping, without events. `port`
+is the one given to `announce`. False in a web build.
+
+---
+
+### getFoundHosts
+
+* static std::vector&lt;[NetworkHost](#networkhost)&gt; **getFoundHosts**()
+
+The servers that answer the search now, the first found first. In Lua, a list of tables with
+`address`, `port` and `info`.
+
+---
+
+### getLocalAddress
+
+* static std::string **getLocalAddress**()
+
+The IPv4 address of this device on its network, as `192.168.0.10`, for a player to read to the
+others. Empty without a network and in a web build. It asks the system each time, so read it
+when a screen opens and not in every frame.
 
 ---
 
@@ -331,6 +383,18 @@ or `RegisterEvent` in Lua (see [Events](../../manual/events.md#service-events)).
 | `onConnected` | — | On a client, the server accepted the connection |
 | `onConnectionFailed` | `std::string reason` | On a client, no connection: `unreachable`, `timeout`, `version`, `full` or `protocol` |
 | `onDisconnected` | — | On a client, the server closed or was lost |
+| `onHostFound` | `std::string address, int port, std::string info` | A search found a server, or the text of one changed |
+| `onHostLost` | `std::string address, int port` | A server that the search found gave no answer for 5 seconds |
+
+## Structures
+
+### NetworkHost
+
+| Type | Name | Meaning |
+| --- | --- | --- |
+| std::string | `address` | What [connect](#connect) takes |
+| uint16_t | `port` | The port it hosts on |
+| std::string | `info` | The text of its [announce](#announce-stopannounce) |
 
 ## Enumerations
 

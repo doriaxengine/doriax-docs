@@ -78,6 +78,75 @@ of this peer.
 `Network.disconnect(peer)` removes one client. The editor closes the session when Play
 stops.
 
+## Finding servers on the local network {#local-network}
+
+Players on one Wi-Fi don't have to type an address. The server **announces** itself with a
+short text of its own, and the others **search**:
+
+=== "Lua"
+
+    ```lua
+    -- on the server, again whenever the text changes
+    Network.host(7777)
+    Network.announce("Ana's farm, 2 of 4")
+
+    -- on who looks for a server
+    Network.onHostFound = function(address, port, info)
+        print(info .. " at " .. address)
+    end
+    Network.startSearch()
+
+    -- when one is picked
+    local host = Network.getFoundHosts()[1]
+    Network.stopSearch()
+    Network.connect(host.address, host.port)
+    ```
+
+=== "C++"
+
+    ```cpp
+    // on the server, again whenever the text changes
+    Network::host(7777);
+    Network::announce("Ana's farm, 2 of 4");
+
+    // on who looks for a server
+    REGISTER_EVENT(Network::onHostFound, onHostFound);
+    Network::startSearch();
+
+    // when one is picked
+    NetworkHost host = Network::getFoundHosts()[0];
+    Network::stopSearch();
+    Network::connect(host.address, host.port);
+    ```
+
+| Event | When |
+| --- | --- |
+| `onHostFound(address, port, info)` | A server was found, or its text changed |
+| `onHostLost(address, port)` | A server found before gave no answer for 5 seconds |
+
+`getFoundHosts()` is the list of those that answer now. The text has at most 256 bytes. The
+announce ends with the session, or with `stopAnnounce()` when nobody else may join. A search
+goes on until `stopSearch()`, also while connecting.
+
+- Only servers of the same [version](#versions) are found. Projects that never call
+  `setVersion` see each other, so give yours one with its name, as in
+  `Network.setVersion("farm 1.2")`.
+- The search has a UDP port of its own, 29560, which the firewall of the server must allow
+  too. `announce` and `startSearch` take another port as their last argument. One server at
+  a time can announce on a port of a computer, and any number can search.
+- A search calls the whole network, and also up to 254 addresses one by one, every 3 seconds,
+  since a Wi-Fi may lose the call to all. Stop it when the list is not on the screen.
+- Some networks, as in hotels and schools, keep their devices from reaching each other.
+  Nothing is found there, and connecting by address fails too.
+
+For when the list stays empty, `Network.getLocalAddress()` gives the address of this device
+to show on the server's screen. The other players type it and connect to it.
+
+On **Android**, turn on the **INTERNET** permission in **Project Settings → Android**. A web
+build can't search, and `startSearch` returns false there. **iOS** was not tried: it asks the
+player before an app uses the local network, and calls to a whole network need leave from
+Apple.
+
 ## RPCs {#rpcs}
 
 The receiving side registers a function under a name. The first argument is always the
