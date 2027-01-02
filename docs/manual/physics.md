@@ -463,25 +463,30 @@ turned by its transform keeps the linear velocity a script gave it.
 
 A jump of a hundred metres is then a speed of thousands of metres a second, and what touches
 the body is thrown. To put a kinematic body somewhere instead, use its own `setPosition` and
-`setRotation`: it is there at once, without a velocity, and goes on following its transform.
-When its parent jumps, move the parent first and then put the body. The parts of a
+`setRotation`, or `setAngle` in 2D: it is there at once, and then goes on following its
+transform. The jump gives it no velocity, but one that a script set before stays, so clear it if
+the body has to stand still. When its parent jumps, move the parent first and then put the body. The parts of a
 [3D](#3d-ragdolls) or [2D](2d-skeletons.md#2d-ragdolls) ragdoll follow the animation the same way,
 so after its model jumps call the ragdoll's `load`.
 
 === "C++"
 
     ```cpp
-    // a horse back at the farm
+    // a horse back at the farm, a Body3D
     body.setPosition(stable);
     body.setRotation(facingOut);
+    body.setLinearVelocity(Vector3(0, 0, 0));
+    body.setAngularVelocity(Vector3(0, 0, 0));
     ```
 
 === "Lua"
 
     ```lua
-    -- a horse back at the farm
+    -- a horse back at the farm, a Body3D
     body.position = stable
     body.rotation = facingOut
+    body.linearVelocity = Vector3(0, 0, 0)
+    body.angularVelocity = Vector3(0, 0, 0)
     ```
 
 ### Smooth motion between steps
